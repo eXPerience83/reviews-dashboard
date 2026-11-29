@@ -1,0 +1,69 @@
+name: Build Store Generator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Allow distribution only from main
+        run: test "$GITHUB_REF" = "refs/heads/main"
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
+      - name: Validate sources and checked-in generator
+        run: npm run js:check
+
+      - name: Build release ZIP
+        run: npm run release:zip
+
+      - name: Verify release contents and SHA-256
+        run: bash scripts/verify_release_artifacts.sh
+
+      - name: Upload generar_dashboard.html
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: generar_dashboard.html
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload release ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: dist/google-reviews-dashboard-v*.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload release ZIP checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: dist/google-reviews-dashboard-v*.zip.sha256
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

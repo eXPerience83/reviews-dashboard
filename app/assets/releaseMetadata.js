@@ -1,0 +1,89 @@
+(function exposeReleaseMetadata(root, factory) {
+  const metadata = factory();
+  if (typeof module === "object" && module.exports) {
+    module.exports = metadata;
+  }
+  if (root) {
+    root.ReleaseMetadata = metadata;
+  }
+})(
+  typeof globalThis === "object" ? globalThis : this,
+  function createReleaseMetadata() {
+    const METADATA = Object.freeze({
+      appName: "Dashboard Reseñas Google",
+      version: "0.1.3",
+      channel: "Candidato v0.2.0",
+      revision: "2026.11.29-r30",
+      fingerprint: "__BUILD_FINGERPRINT__",
+      changes: Object.freeze([
+        "Piloto de nombres internacionales con contexto explícito y procedencia separada.",
+        "Contextos comerciales en seis idiomas con catálogo acreditado y textos separados.",
+        "Metadatos de edición de reseñas en seis idiomas; conservar fechas y textos originales.",
+        "Minimización de nombres completos inferidos; conservar los aliases configurados.",
+        "Límites acumulados del historial y estructura de configuración.",
+        "Lectura acotada de respuestas y tamaño acumulado de Apify.",
+        "Límites de tamaño y filas en importaciones locales y restauración.",
+        "Interfaz en portugués de Portugal e italiano, con paridad de catálogo.",
+        "Catálogo extensible preparado para nuevos idiomas, con control de paridad.",
+        "Metadatos de versión, atribución y avisos JPG localizados.",
+        "Errores parametrizados de configuración e importación localizados.",
+        "Diagnósticos conocidos de adquisición, capturas y copias localizados.",
+        "Selección, resumen, descargas y restauración del generador localizados.",
+        "Mensajes de Apify actualizados al cambiar el idioma en ambos HTML.",
+        "Mensajes y resultados Apify del generador localizados.",
+        "Mensajes de adquisición Apify del dashboard localizados.",
+        "Vistas previas, confirmaciones y exportaciones del dashboard localizadas.",
+        "Indicadores de captura y recuentos localizados al cambiar el idioma.",
+        "Procedencia del catálogo de nombres documentada; cobertura preservada.",
+        "Avisos de licencia PolyForm Small Business 1.0.0 en ambos HTML.",
+        "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
+        "Mensajes de configuración, asignación de comerciales y guardado localizados.",
+        "Comparativas, fechas visibles y diagnósticos conocidos localizados sin alterar la analítica.",
+        "Tablas de reseñas y configuración, alertas y avisos de cobertura localizados.",
+        "Ranking HTML y JPG localizados en cuatro idiomas (fase experimental).",
+        "Primera fase de idiomas offline: selectores, catálogo, textos estáticos y KPIs (experimental).",
+        "Tres temas visuales reutilizables para el dashboard y el ranking JPG.",
+        "Protección frente a identidades de reseña dudosas y snapshots contradictorios.",
+        "Información de versión y compilación integrada en el dashboard.",
+        "Enlaces individuales a Google y diagnóstico de posibles ausencias.",
+        "Actualización incremental por ID sin perder las reseñas anteriores.",
+        "Importación múltiple de históricos y copia completa JSON restaurable.",
+        "Grupos comerciales fusionados: ignorar y reactivar conservando aliases.",
+        "Actualización Apify autorizada, recuperación de capturas y guardado HTML autónomo.",
+      ]),
+      authorLine: "Roberto Ribes, 2026",
+      usageLabel: "En desarrollo",
+    });
+
+    function formatBuildLabel() {
+      return `v${METADATA.version} · ${METADATA.revision}`;
+    }
+
+    function formatFingerprint() {
+      return /^[a-f0-9]{16}$/.test(METADATA.fingerprint)
+        ? METADATA.fingerprint
+        : "Sin ensamblar (desarrollo)";
+    }
+
+    function formatFooter() {
+      return [
+        METADATA.appName,
+        `v${METADATA.version}`,
+        METADATA.authorLine,
+        METADATA.usageLabel,
+      ].join(" · ");
+    }
+
+    function formatDashboardFooter() {
+      return formatFooter();
+    }
+
+    return Object.freeze({
+      METADATA,
+      formatDashboardFooter,
+      formatBuildLabel,
+      formatFingerprint,
+      formatFooter,
+    });
+  },
+);

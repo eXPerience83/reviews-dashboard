@@ -1,0 +1,80 @@
+# Smoke test real — Chrome de escritorio
+
+Este checklist es la aceptación final del producto Chrome-only. Debe ejecutarse en un Windows equivalente al entorno de destino, no en el navegador integrado de desarrollo.
+
+## Preparación
+
+- Chrome disponible sin extensiones o permisos especiales.
+- Internet desconectado durante la prueba.
+- Sin depender de Node, Python, servidor local ni instalación.
+- Copia local de `generar_dashboard.html`.
+- JSONL real y `config_tienda.json` opcional fuera del repositorio.
+
+## Flujo obligatorio
+
+1. Abrir `generar_dashboard.html` directamente con Chrome (`file://`).
+2. Seleccionar el JSONL/JSON real.
+3. Confirmar que detecta todas las tiendas del archivo y conserva la captura completa.
+4. Elegir tienda; con varias capturas, verificar consolidación predeterminada, conteos de auditoría y los modos de última/captura elegida.
+5. Importar config opcional y confirmar que una config de otra tienda queda bloqueada.
+6. Generar y descargar `dashboard_tienda_<store_id>.html`.
+7. Abrir el dashboard descargado mediante `file://`.
+8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos.
+9. Confirmar comerciales a cero, multi-menciones sin duplicar ranking y editadas/excluidas fuera del cómputo.
+10. Revisar “A revisar / posibles ausentes” sin afirmaciones confirmadas de borrado.
+11. Corregir una reseña sin identificar añadiendo alias o creando comercial; exportar después la configuración.
+12. Editar objetivos, aliases y ranking; probar Ignorar, Reactivar y Fusionar.
+13. Exportar el ranking JPG y verificar que no contiene textos de reseñas ni identificadores de reseñadores; puede contener nombres de comerciales y métricas, por lo que debe protegerse.
+14. Exportar `config_tienda_<store_id>.json`.
+15. Cerrar ambos HTML y repetir el flujo importando la configuración exportada.
+16. Confirmar `show_in_ranking:false`, aliases, fusiones y que `ignored` no se reactiva.
+17. Revisar la consola de Chrome: sin errores relevantes ni intentos de red.
+
+## Evidencia y cierre
+
+- Anotar versión/revisión/huella de la pestaña Información, commit de distribución, fecha, modelo de Windows y versión de Chrome. Verificar que la huella coincide entre generador y dashboard y no cambia al guardar/reabrir o importar datos.
+- Registrar únicamente conteos o errores; no adjuntar reseñas, IDs, nombres o direcciones reales al repositorio.
+- Si un paso falla, mantener el hito abierto y documentar reproducción mínima con datos ficticios.
+
+## Ampliación v0.2.0 — adquisición y actualización autónoma
+
+Ejecutar en ambos HTML locales `file://`, sin instalaciones. Primero probar offline, después recuperación online, y solo en la siguiente extracción útil probar POST con presupuesto autorizado. No solicitar el token por chat ni registrarlo.
+
+- [ ] Offline: abrir ambos HTML sin conexión; verificar que no hay solicitudes de red automáticas. Importar JSONL, ajustar configuración, guardar HTML y reabrir dos veces; comprobar objetivos, aliases, ignorados, fusiones, reseñas y auditoría. Exportar JSON, JSONL y JPG. Comparar KPIs con la misma entrada manual.
+- [ ] Recuperación: introducir token y Run ID anterior de la cuenta y tienda correctas; pulsar Recuperar resultados sin iniciar otra extracción. Comprobar progreso, coste histórico informado, ventana desconocida si corresponde, vista previa y ausencia de cambios antes de confirmar. Rechazar una tienda incompatible con datos ficticios; no hacer extracciones de pago para ese caso.
+- [ ] Confirmar aplicación, conservar configuración y comprobar que una captura corta no reduce los KPIs previos; avisos de posible ausencia no excluyen automáticamente. Importar varios archivos históricos fechados, verificar cronología y dedupe. Descargar JSONL de la última observación, guardar HTML y reabrir sin red. Exportar copia completa JSON, restaurarla desde el generador y comparar histórico, avisos, configuración y KPIs. Verificar que token y Run ID nuevo no aparecen en exportaciones; no copiar datos reales al repositorio. Probar enlace individual Google solo por acción explícita.
+- [ ] Próxima extracción útil autorizada: validar cuenta/precio y límite explícito en USD, destino de tienda, progreso y aceptación de resultados. Comprobar que no se repite el POST automáticamente ante fallo, que el token se limpia y que una ejecución recuperada no puede cancelarse desde el HTML. No provocar gastos o cancelaciones solo para demostrar un caso ya cubierto con mocks.
+- [ ] Confirmar enlace corto en generador cuando sea útil; comprobar Chrome del entorno de destino/red real y consola/Network. Mantener alternativa de importación manual si falla la API.
+- [ ] Registrar versión, SHA, navegador/entorno, fecha, resultado y errores saneados; nunca IDs de tienda/run ni datos reales. Revisar los controles de aceptación antes de etiquetar o distribuir v0.2.0.
+
+La evidencia automatizada no acredita aceptación real; registrar los resultados del entorno de destino antes de distribuir.
+
+
+## Recorrido consolidado de aceptación con demo
+
+Usar un único candidato identificado por SHA, revisión y huella; anotar versión de Chrome y Windows. No es una segunda batería de pruebas obligatoria: aprovecha los pasos siguientes para registrar la evidencia offline de los apartados anteriores. Cualquier operación no cubierta permanece pendiente.
+
+- [ ] Abrir el generador y dashboard desde archivo local con red desconectada. Usar exclusivamente [la demo](demo/README.md) al compartir capturas. Verificar los valores iniciales, importación, aplicación/descartado, actualización parcial e histórico con los dos archivos adicionales. Confirmar KPIs según la tabla de demo.
+- [ ] Descargar copia completa JSON y restaurarla en el generador; comparar conteos, clasificación, objetivos y ranking. Guardar HTML y reabrirlo dos veces; comprobar huella y datos. Exportar JSONL observado (2 filas de la actualización) y config; no confundirlos con la copia completa.
+- [ ] Recorrer los seis idiomas en los dos HTML. Elegir idioma en Configuración, aplicar, revisar pestañas, botones, fechas, números, avisos, vista de actualización y mensajes de error; exportar JPG en cada idioma y verificar legibilidad, ausencia de textos cortados, semáforos y misma atribución. Las reseñas originales y diagnósticos externos desconocidos no deben traducirse. Comprobar los manuales correspondientes; no exigir una generación nueva para cada idioma.
+- [ ] Probar al menos dos temas genéricos (azul y verde), comprobar HTML/JPG y que los KPIs no cambian.
+- [ ] Probar aliases, ignorar/reactivar, fusión y comercial activo fuera de ranking; hacerlo después de comprobar la tabla base para no confundir cambios de configuración con fallos de histórico. Exportar/reimportar y confirmar preferencias. Rechazar una config de otra tienda y una captura inválida sin perder datos vigentes.
+- [ ] Revisar consola y Network: sin peticiones externas automáticas. Registrar sólo resultado, conteos y errores saneados, nunca datos reales o credenciales.
+
+No repetir recuperación de Apify sólo para recrear evidencia existente: aprovechar la siguiente operación útil para verificar lo pendiente, con presupuesto y consentimiento explícitos. La prueba offline no acredita red del entorno de destino, preflight POST, enlaces individuales reales, CSP experimental ni aceptación lingüística independiente. Registrar estos pendientes por separado.
+
+### Registro mínimo de resultado
+
+| Campo | Evidencia |
+| --- | --- |
+| SHA / revisión / huella | |
+| Chrome / Windows / fecha | |
+| Generación, actualización, histórico | OK / fallo / no probado |
+| Configuración, exportaciones, restauración | OK / fallo / no probado |
+| ES / EN / FR / DE / PT / IT | OK / fallo / no probado por idioma |
+| Consola / red offline | OK / fallo / no probado |
+| Incidencias y pendientes | Sólo descripción saneada |
+
+## Candidato CSP experimental
+
+Antes de sustituir la política actual, seguir [CSP_CANDIDATE.md](CSP_CANDIDATE.md). Probar ambos HTML experimentales en Chrome `file://` con datos exclusivamente ficticios, exportar y reabrir, verificar huella y hashes, y confirmar que una inyección de prueba sin hash queda bloqueada. No abrir el repositorio ni publicar el candidato por mero CI verde.

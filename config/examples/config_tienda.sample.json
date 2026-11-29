@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "config_type": "google_reviews_store_config",
+  "store": {
+    "id": "store-demo-centro",
+    "placeId": "demo-place-id",
+    "cid": "demo-cid",
+    "title": "Tienda Demo",
+    "address": "Calle Ficticia 123"
+  },
+  "goals": {
+    "store_reviews_per_month": 200,
+    "salesperson_default_reviews_per_month": 20
+  },
+  "salespeople": [
+    {
+      "id": "jose",
+      "name": "Jose",
+      "status": "active",
+      "aliases": ["jose", "jose antonio"],
+      "show_in_ranking": true,
+      "goal_reviews_per_month": 35
+    },
+    {
+      "id": "paula",
+      "name": "Paula",
+      "status": "active",
+      "aliases": ["paula"],
+      "show_in_ranking": false
+    },
+    {
+      "id": "jose-antonio",
+      "name": "Jose Antonio",
+      "status": "ignored",
+      "merged_into": "jose"
+    }
+  ],
+  "metadata": {
+    "exported_at": "2026-06-20T12:00:00+02:00",
+    "exported_from": "dashboard_tienda.html",
+    "app_version": null
+  }
+}

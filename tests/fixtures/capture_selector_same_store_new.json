@@ -1,0 +1,22 @@
+[
+  {
+    "reviewId": "new-demo-1",
+    "stars": 5,
+    "text": "Primera reseña ficticia nueva",
+    "placeId": "demo-place-capture",
+    "cid": "demo-cid-capture",
+    "title": "Tienda Captura Demo",
+    "address": "Plaza Imaginaria 3",
+    "scrapedAt": "2026-06-01T09:00:00Z"
+  },
+  {
+    "reviewId": "new-demo-2",
+    "stars": 5,
+    "text": "Segunda reseña ficticia nueva",
+    "placeId": "demo-place-capture",
+    "cid": "demo-cid-capture",
+    "title": "Tienda Captura Demo",
+    "address": "Plaza Imaginaria 3",
+    "scrapedAt": "2026-06-01T09:00:05Z"
+  }
+]

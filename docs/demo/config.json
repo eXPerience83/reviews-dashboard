@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "config_type": "google_reviews_store_config",
+  "store": {
+    "id": "demo-fictional-store",
+    "title": "Tienda Ficticia Demo"
+  },
+  "goals": {
+    "store_reviews_per_month": 200,
+    "salesperson_default_reviews_per_month": 20
+  },
+  "salespeople": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "aliases": [
+        "ana"
+      ],
+      "status": "active",
+      "show_in_ranking": true
+    },
+    {
+      "id": "carlos",
+      "name": "Carlos",
+      "aliases": [
+        "carlos"
+      ],
+      "status": "active",
+      "show_in_ranking": true
+    },
+    {
+      "id": "pablo",
+      "name": "Pablo",
+      "aliases": [
+        "pablo"
+      ],
+      "status": "active",
+      "show_in_ranking": true
+    },
+    {
+      "id": "marta",
+      "name": "Marta",
+      "aliases": [
+        "marta"
+      ],
+      "status": "ignored"
+    }
+  ],
+  "theme_id": "blue",
+  "ui_locale": "es-ES"
+}

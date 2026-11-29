@@ -1,0 +1,3 @@
+{"reviewId":"demo-a-1","stars":5,"text":"Atención de prueba A","placeId":"demo-place-a","cid":"demo-cid-a","title":"Tienda Demo","address":"Calle Ficticia 1","scrapedAt":"2026-05-20T10:00:00Z"}
+{"reviewId":"demo-a-2","stars":4,"text":"Segunda reseña ficticia A","placeId":"demo-place-a","cid":"demo-cid-a","title":"Tienda Demo","address":"Calle Ficticia 1","scrapedAt":"2026-05-20T10:00:05Z"}
+{"reviewId":"demo-b-1","stars":3,"text":"Atención de prueba B","placeId":"demo-place-b","cid":"demo-cid-b","title":"Tienda Demo","address":"Avenida Inventada 2","scrapedAt":"2026-05-20T10:00:10Z"}

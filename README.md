@@ -1,0 +1,115 @@
+# Google Reviews Dashboard
+
+Herramienta local Chrome-only para convertir exportaciones JSONL/JSON de reseñas públicas de Google en un dashboard autónomo por tienda.
+
+## Uso
+
+1. Descarga `generar_dashboard.html`.
+2. Ábrelo como archivo local en Chrome.
+3. Selecciona uno o varios JSONL/JSON Apify-compatible y, opcionalmente, un `config_tienda.json` anterior.
+4. Elige tienda y consolida capturas compatibles —modo predeterminado— o usa una captura completa concreta.
+5. Descarga `dashboard_tienda_<store_id>.html`.
+6. Abre el dashboard, revisa ranking/KPIs/alertas y exporta su configuración para el siguiente uso.
+
+El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CDN ni permisos especiales. Los cambios se conservan en memoria durante la sesión; guarda el HTML actualizado o exporta la configuración JSON para persistirlos.
+
+### Actualización autónoma (candidato v0.2.0)
+
+En el dashboard, abre **Actualizar datos** e importa JSONL/JSON de la misma tienda, o utiliza Apify opcionalmente con conexión a internet, tu token y tu cuenta. Obtener reseñas requiere consentimiento y límite en USD; Recuperar resultados usa un Run ID anterior sin iniciar otra extracción. Revisa la vista previa y pulsa Aplicar actualización, después Guarda el dashboard actualizado. Una captura parcial no confirma desapariciones ni elimina automáticamente las reseñas anteriores. El token no se guarda. Cerrar el HTML no cancela una ejecución remota. Para reemplazar manualmente el archivo anterior, activa la pregunta de ubicación de descarga en Chrome.
+
+La funcionalidad está integrada pero la versión continúa siendo v0.1.3 hasta completar los gates de aceptación de v0.2.0. No se trata de una release nueva.
+
+### Manuales de usuario
+
+- [Español — manual completo](docs/manual/ES.md)
+- [English — user guide](docs/manual/EN.md)
+- [Français — guide utilisateur](docs/manual/FR.md)
+- [Deutsch — Benutzerhandbuch](docs/manual/DE.md)
+- [Português (Portugal) — manual do utilizador](docs/manual/PT.md)
+- [Italiano — manuale utente](docs/manual/IT.md)
+
+Documentación del candidato v0.2.0 (código v0.1.3), pendiente de revisión y aceptación.
+
+### Demo ficticia sin Apify
+
+Prueba el flujo offline con la [demo reproducible y sus resultados esperados](docs/demo/README.md). Descarga el JSONL y la configuración de ejemplo por separado. Selecciona Todo el rango importado para comprobar sus fechas fijas. No contiene datos reales ni requiere una cuenta de Apify.
+
+## Funcionalidad MVP
+
+- Captura completa agrupada por archivo/importación + tienda, nunca por cada `scrapedAt`.
+- Dedupe por `reviewId`, con hash local marcado cuando falta.
+- Un dashboard por tienda, con consolidación segura de capturas solapadas y auditoría conservadora de ausencias.
+- Periodo predeterminado de últimos 30 días, meses naturales y rango completo.
+- KPIs, comparación con periodo anterior, ranking, objetivos con semáforo, multi-mención y alertas ≤3★.
+- Reseñas editadas/excluidas fuera del cómputo y posibles ausencias separadas como auditoría.
+- Corrección de reseñas sin identificar mediante aliases/configuración y exportación de ranking JPG.
+- Catálogo offline de nombres españoles con aliases probables, integrado en los HTML.
+- Configuración editable e importable/exportable en JSON.
+- Estados comerciales `active` e `ignored`, exclusión de ranking y fusiones validadas.
+
+CSV, ZIP multi-tienda, histórico persistente, confirmación fiable de desapariciones, scraper y backend permanecen fuera del MVP.
+
+## Licencia
+
+El núcleo general se ofrece bajo [PolyForm Small Business License 1.0.0](LICENSE), una licencia de código fuente disponible que no es open source OSI. El texto oficial sin modificar prevalece. Para uso en beneficio de una empresa, se aplican ambos límites definidos por la licencia (personal y facturación, incluidos grupos bajo control común). No presupone autorización para grandes empresas. Las dependencias de desarrollo conservan sus propias licencias.
+
+El proyecto está en desarrollo; la apertura del código no equivale a una versión estable aceptada. El HTML autónomo incluye la referencia a la licencia y la atribución del proyecto. No se otorgan derechos sobre datos de terceros, marcas, reseñas ni servicios externos. No confundir el uso de Apify con autorización de adquisición o redistribución de datos.
+
+Los 113 nombres de pila seleccionados y normalizados de las estadísticas del INE (Censos anuales de población, 01/01/2025) se mantienen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sin las restricciones PolyForm del software. Los complementos lingüísticos se documentan por separado. El piloto de Berlín 2023 utiliza 60 nombres seleccionados y normalizados, con atribución a BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO), [repositorio fuente](https://github.com/berlin/haeufige-vornamen-berlin) y [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/), sin restricciones adicionales de PolyForm sobre los datos. Véase [procedencia y condiciones de los datos](docs/NAME_CATALOG_SOURCES.md).
+
+Ver [roadmap](docs/ROADMAP.md) y [condiciones oficiales](https://polyformproject.org/licenses/small-business/1.0.0).
+
+## Desarrollo
+
+Requiere Node.js únicamente para tooling.
+
+Para crear el **archivo usable del generador** desde el repositorio:
+
+```bash
+npm ci
+npm run generator:build
+npm run js:check
+```
+
+El resultado es:
+
+```text
+generar_dashboard.html
+```
+
+Ese es el HTML autónomo que se copia o entrega al PC de tienda y se abre directamente en Chrome. No necesita Node, Python, servidor ni internet en el equipo de destino.
+
+No editar `generar_dashboard.html` manualmente: se regenera desde las fuentes de `app/` con `npm run generator:build`.
+
+### Build manual desde GitHub Actions
+
+También puede generarse sin entorno Node local desde:
+
+`GitHub → Actions → Build Store Generator → Run workflow`
+
+Desde **`main`**, el workflow ejecuta `npm ci`, `npm audit --audit-level=moderate`, `npm run js:check`, `npm run release:zip` y `bash scripts/verify_release_artifacts.sh`. Si todo pasa, publica **tres archivos** descargables durante 14 días: `generar_dashboard.html`, el ZIP y su `.zip.sha256`. No hace commits, no modifica `main` ni publica una release. Las descargas deben aceptarse en Chrome real antes de distribución.
+
+Para empaquetarlo como artefacto de distribución:
+
+```bash
+npm run release:zip
+```
+
+`release:zip` genera localmente:
+
+```text
+dist/google-reviews-dashboard-v<version>.zip
+dist/google-reviews-dashboard-v<version>.zip.sha256
+```
+
+El ZIP contiene únicamente `generar_dashboard.html`. `dist/` está ignorado y no se versiona. La versión se lee de `ReleaseMetadata.METADATA.version`.
+
+`js:check` ejecuta `release:check`, sintaxis, Biome, tests, sincronización del generador, checker Chrome-only, no-real-data y html-validate.
+
+Desde v0.1.3 no hay fecha de caducidad, aviso de expiración ni bloqueo temporal del generador o los dashboards nuevos. `release:check` verifica únicamente la coincidencia de versiones entre los metadatos y `package.json`. Los HTML de versiones anteriores siguen incorporando las reglas de la versión con que se generaron; para eliminarlas hay que regenerarlos con v0.1.3.
+
+- Contrato: [`docs/STORE_GENERATOR_CONTRACT.md`](docs/STORE_GENERATOR_CONTRACT.md)
+- Desarrollo y release: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
+- Smoke test real: [`docs/SMOKE_TEST.md`](docs/SMOKE_TEST.md)
+
+Los datos reales deben permanecer en carpetas locales ignoradas, nunca en Git. Los ejemplos y fixtures versionados son completamente ficticios.

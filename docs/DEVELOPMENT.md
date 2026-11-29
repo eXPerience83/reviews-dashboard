@@ -1,0 +1,156 @@
+# Desarrollo
+
+## Requisitos
+
+- Node.js para tooling de build, lint y tests.
+- Un navegador moderno para abrir los HTML generados. Chrome es el entorno de aceptación ya probado; Edge y Firefox son objetivos compatibles mientras soporten las APIs web estándar utilizadas.
+
+El contrato de ejecución es **browser-only + offline**: el PC que usa el Store Generator/dashboard no necesita Node, Python, servidor, CDN, conexión a Internet ni APIs propietarias de Chrome. El nombre histórico `check:chrome-only` se conserva por compatibilidad del tooling, pero el checker protege este contrato más amplio.
+
+```bash
+npm ci
+```
+
+## Build del generador usable
+
+```bash
+npm run generator:build
+```
+
+Genera `generar_dashboard.html` en la raíz del repositorio a partir de las plantillas y fuentes en `app/`.
+
+**`generar_dashboard.html` es el archivo usable que se entrega o copia al PC de tienda.** Se abre directamente como archivo local en un navegador compatible y no necesita Node, Python, servidor ni internet.
+
+No editar `generar_dashboard.html` manualmente. Si cambia cualquier fuente embebida, plantilla o `releaseMetadata.js`, regenerarlo con `npm run generator:build`.
+
+Flujo recomendado antes de usar o distribuir un build:
+
+```bash
+npm ci
+npm run generator:build
+npm run js:check
+```
+
+Si sólo quieres probar localmente el generador, el resultado a abrir es:
+
+```text
+generar_dashboard.html
+```
+
+### Build manual desde GitHub Actions
+
+Existe un workflow manual para obtener tanto el generador suelto como el paquete ZIP sin preparar Node localmente:
+
+`GitHub → Actions → Build Store Generator → Run workflow`
+
+Workflow: `.github/workflows/build-store-generator.yml`.
+
+Ejecuta, **únicamente desde `main`**:
+
+```text
+npm ci
+npm audit --audit-level=moderate
+npm run js:check
+npm run release:zip
+bash scripts/verify_release_artifacts.sh
+```
+
+CI y distribución usan Node 26 y Ubuntu 26.04. La verificación independiente comprueba integridad del ZIP, entrada única, igualdad del HTML extraído, SHA-256 y que el build no haya alterado el generador versionado.
+
+`release:zip` regenera `generar_dashboard.html` antes de empaquetarlo. Si la validación termina correctamente, el workflow publica durante 14 días tres archivos descargables directamente:
+
+- `generar_dashboard.html`.
+- `google-reviews-dashboard-v<version>.zip`.
+- `google-reviews-dashboard-v<version>.zip.sha256`.
+
+Los tres se suben sin un segundo envoltorio ZIP del artifact; el paquete de distribución que se descarga es el ZIP generado por el proyecto.
+
+El workflow usa `contents: read`, y checkout no conserva credenciales: no hace commits, no modifica `main`, no publica releases y no incorpora datos reales. Los artefactos de una rama distinta a `main` quedan bloqueados. **No sustituye la aceptación manual con el HTML descargado abierto en Chrome (`file://`).**
+
+## Mantenimiento automático de dependencias
+
+Renovate gestiona las actualizaciones de `package.json`, las dependencias transitivas del lockfile y las versiones de Node/Ubuntu de los workflows. La configuración está en `renovate.json`.
+
+El preset oficial `customManagers:biomeVersions` mantiene la URL de `$schema` de `biome.json` sincronizada con la versión del paquete `@biomejs/biome`. Al revisar un PR de Biome, comprobar ambos archivos y la ausencia de avisos por versión de esquema.
+
+`js:check` y el smoke `release:zip` son requisitos previos a fusionar actualizaciones. Las acciones de mantenimiento no se deben bloquear por fechas de vigencia del producto.
+
+## Validación de JavaScript y tests
+
+El entorno de desarrollo y GitHub Actions emplean **Node.js 26**. La aplicación distribuida sigue siendo HTML autónomo; el PC de tienda no requiere Node ni Biome.
+
+```bash
+npm run js:check
+```
+
+Ejecuta en orden: `release:check` (coincidencia de versión), `js:syntax`, `js:lint` (Biome), `js:test`, `check:chrome-only`, `html:validate`.
+
+- **`js:syntax`** recorre automáticamente los archivos `.js`, `.mjs` y `.cjs` bajo `app/assets/`, `scripts/` y `tests/`. No hace falta registrar archivos nuevos manualmente; el generador embebido también se comprueba.
+- **`js:test`** usa el descubrimiento nativo de `node --test`: incorpora automáticamente los nuevos `*.test.js`, `*.test.mjs` y patrones soportados por Node. Mantener esos sufijos en los nuevos tests.
+- **`js:lint`** ejecuta Biome en modo CI, con las reglas recomendadas y el control adicional de variables no declaradas.
+- **`js:coverage`** ejecuta los mismos tests con cobertura de `app/assets/`, incluyendo archivos de fuente no cargados. Es un informe informativo sin porcentaje mínimo: no equivale a una prueba real en navegador. CI publica este informe en el log, sin añadir dependencias ni artefactos privados.
+- **`js:fix`** usa `biome check --write` para formato y correcciones seguras; es un comando local que modifica archivos. Revisar `git diff` y volver a pasar `npm run js:check` antes de confirmar cambios.
+
+```bash
+npm run js:coverage
+npm run js:fix
+npm run js:check
+```
+
+No activar correcciones inseguras de Biome automáticamente ni imponer umbrales de cobertura hasta disponer de una línea base evaluada.
+
+## Release ZIP
+
+Para crear el paquete descargable de distribución:
+
+```bash
+npm run release:zip
+```
+
+Este comando **regenera primero `generar_dashboard.html` desde las fuentes actuales** y sólo después crea el ZIP. Así, ejecutar `release:zip` directamente no puede empaquetar deliberadamente un generador obsoleto respecto a las fuentes del checkout.
+
+Genera:
+
+```text
+dist/google-reviews-dashboard-v<version>.zip
+dist/google-reviews-dashboard-v<version>.zip.sha256
+```
+
+El ZIP contiene únicamente `generar_dashboard.html`. La versión del ZIP se lee de `ReleaseMetadata.METADATA.version`. El archivo `.zip.sha256` externo permite verificar la integridad del paquete.
+
+## Versión y metadatos de release
+
+### Fuentes de versión
+
+- `app/assets/releaseMetadata.js` → `METADATA.version`: versión mostrada en el generador, dashboard y JPG.
+- `package.json` → `version`: versión de los comandos de desarrollo.
+- `package-lock.json` → versión del paquete raíz, sincronizada con `package.json`.
+- `scripts/build_release_zip.mjs` → nombre del ZIP derivado de `ReleaseMetadata.METADATA.version`.
+
+El comando `npm run release:check` comprueba la coincidencia entre `ReleaseMetadata.METADATA.version` y `package.json`. El pipeline `npm run js:check` también comprueba sintaxis, lint, tests, el ensamblado del generador, contrato offline, ausencia de datos reales y HTML.
+
+### Footer visible
+
+`ReleaseMetadata.formatFooter()` y `formatDashboardFooter()` incluyen nombre de la aplicación, versión, autor y «Uso interno». Se muestran en `generar_dashboard.html` y `dashboard_tienda_*.html`; el JPG incorpora la misma atribución. **No incluyen fecha de validez**.
+
+### Política de vigencia desde v0.1.3
+
+Por decisión de producto de 2026-11-21 se elimina el mecanismo de caducidad por fecha: no existen `validUntil`, avisos previos, estados de gracia ni bloqueos operativos de la aplicación. El CI no compara la fecha del reloj con una fecha de expiración. No se comprueba caducidad por fecha.
+
+**Importante:** un `generar_dashboard.html` o `dashboard_tienda_*.html` creado con una versión anterior conserva la lógica antigua embebida. Regenera el generador desde v0.1.3 y vuelve a generar los dashboards con los JSONL y `config_tienda.json` conservados para distribuir archivos sin caducidad. El cambio de código no modifica retrospectivamente archivos antiguos.
+
+### Validación de release
+
+```bash
+npm ci
+npm run generator:build
+npm run js:check
+npm run release:zip
+git diff --check
+```
+
+El workflow de CI también ejecuta el empaquetado ZIP y `scripts/verify_release_artifacts.sh` como comprobación final, además de bloquear vulnerabilidades npm moderadas o superiores. El workflow manual `Build Store Generator` publica artefactos únicamente desde `main`, sin modificarlo.
+
+### Distribución
+
+El código se distribuye bajo una licencia de código fuente disponible, no open source OSI. La aceptación de una release es un gate separado.

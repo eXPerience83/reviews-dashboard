@@ -1,0 +1,354 @@
+const assert = require("node:assert/strict");
+const test = require("node:test");
+
+const DashboardApp = require("../app/assets/dashboardApp.js");
+
+test("summary KPI model mirrors the visible dashboard block", () => {
+  const cards = DashboardApp.summaryMetricsForDisplay(
+    {
+      total: 29,
+      average_stars: 5,
+      period: { label: "Mes en curso" },
+      store_goal: 200,
+      store_goal_percentage: 14.5,
+      low_star_count: 0,
+      excluded_count: 1,
+      possible_disappeared_count: 0,
+      needs_review_count: 0,
+      classified_reviews: [
+        { classification: "identified" },
+        { classification: "identified" },
+        { classification: "multiple" },
+        { classification: "unidentified" },
+      ],
+    },
+    { reviewsCount: 2688, totalScore: 4.6 },
+  );
+
+  assert.deepEqual(
+    cards.map((card) => card.label),
+    [
+      "Reseñas",
+      "Nota media",
+      "Total reseñas Google",
+      "Puntuación Google",
+      "Objetivo tienda",
+      "Alertas ≤3★",
+      "Identificadas",
+      "Varios comerciales",
+      "Sin identificar",
+      "Editadas/excluidas",
+      "A revisar",
+    ],
+  );
+  assert.equal(cards[0].value, "29");
+  assert.equal(cards[1].value, "5,00★");
+  assert.equal(cards[2].value, "2688");
+  assert.equal(cards[3].value, "4,60★");
+  assert.equal(cards[4].value, "29/200");
+});
+
+test("ranking image layout reserves space for KPIs, table, legend and footer", () => {
+  const compact = DashboardApp.rankingImageLayout(1, 11);
+  const full = DashboardApp.rankingImageLayout(10, 11);
+
+  assert.equal(full.canvasWidth, 1536);
+  assert.equal(full.kpiColumns, 6);
+  assert.ok(full.summaryTitleY < full.kpiY);
+  assert.ok(full.rankingTitleY > full.kpiY);
+  assert.ok(full.legendY > full.tableBottom);
+  assert.equal(full.footerY - full.legendY, 126);
+  assert.ok(full.canvasHeight > full.footerY);
+  assert.ok(full.canvasHeight > compact.canvasHeight);
+});
+
+test("ranking export legend matches the HTML traffic-light scale", () => {
+  assert.deepEqual(DashboardApp.rankingLegendItems(), [
+    { band: "danger", label: "Crítico", range: "<50%" },
+    { band: "warn", label: "Riesgo", range: "50–79%" },
+    { band: "near", label: "Cerca", range: "80–99%" },
+    { band: "good", label: "Cumplido", range: "100–119%" },
+    { band: "excellent", label: "Excelente", range: "≥120%" },
+  ]);
+});
+
+test("invalid publication-date warning is explicit and non-blocking", () => {
+  assert.equal(DashboardApp.invalidPublicationDateWarning(0), "");
+  assert.equal(DashboardApp.invalidPublicationDateWarning(undefined), "");
+
+  const singular = DashboardApp.invalidPublicationDateWarning(1);
+  assert.match(
+    singular,
+    /1 reseña tiene una fecha de publicación ausente o inválida/,
+  );
+  assert.match(singular, /Se conserva en «Todo el rango importado»/);
+  assert.match(singular, /no se incluye en periodos acotados por fecha/);
+  assert.match(singular, /no bloquea el informe/);
+
+  const plural = DashboardApp.invalidPublicationDateWarning(3);
+  assert.match(
+    plural,
+    /3 reseñas tienen una fecha de publicación ausente o inválida/,
+  );
+  assert.match(plural, /Se conservan en «Todo el rango importado»/);
+  assert.match(plural, /no se incluyen en periodos acotados por fecha/);
+});
+
+test("HTML and ranking use one decorative palette with safe fallback", () => {
+  const codec = require("../app/assets/configCodec.js");
+  const accents = new Set();
+  for (const id of codec.THEME_IDS) {
+    const properties = {};
+    const root = {
+      style: {
+        setProperty: (key, value) => {
+          properties[key] = value;
+        },
+      },
+    };
+    const palette = DashboardApp.applyTheme(root, id);
+    assert.equal(palette, DashboardApp.themePalette(id));
+    assert.equal(properties["--theme-accent"], palette.accent);
+    assert.equal(properties["--theme-gradient"], palette.gradient);
+    assert.equal(properties["--theme-ink"], palette.ink);
+    assert.equal(properties["--theme-stars"], palette.stars);
+    assert.ok(
+      Object.values(palette).every((value) => /^#[a-f0-9]{6}$/.test(value)),
+    );
+    assert.equal(palette.danger, undefined);
+    accents.add(palette.accent);
+  }
+  assert.equal(accents.size, 3);
+  assert.equal(
+    DashboardApp.themePalette("__proto__"),
+    DashboardApp.themePalette("blue"),
+  );
+});
+
+test("ranking image reserves a bounded slot for all four capture labels", () => {
+  const layout = DashboardApp.rankingImageLayout(10, 11);
+  assert.equal(layout.chips.length, 4);
+  for (const chip of layout.chips) {
+    assert.ok(chip.x >= layout.margin);
+    assert.ok(chip.x + chip.width <= layout.canvasWidth - layout.margin);
+    assert.ok(chip.y + chip.height <= layout.headerHeight);
+  }
+  assert.ok(layout.chips[0].x + layout.chips[0].width < layout.chips[1].x);
+  assert.ok(layout.chips[0].y + layout.chips[0].height < layout.chips[2].y);
+  assert.ok(layout.headerHeight < layout.periodY);
+});
+
+test("store target status is localized without changing the KPI band", () => {
+  const analysis = {
+    total: 10,
+    average_stars: 4.5,
+    period: { id: "current-month" },
+    store_goal: 20,
+    store_goal_percentage: 50,
+    low_star_count: 0,
+    excluded_count: 0,
+    possible_disappeared_count: 0,
+    needs_review_count: 0,
+    classified_reviews: [],
+  };
+  const expected = {
+    "es-ES": "50,0% · Riesgo · 20",
+    en: "50.0% · At risk · 20",
+    "fr-FR": "50,0% · À risque · 20",
+    "de-DE": "50,0% · Gefährdet · 20",
+  };
+  for (const [locale, hint] of Object.entries(expected)) {
+    const card = DashboardApp.summaryMetricsForDisplay(
+      analysis,
+      {},
+      locale,
+    ).find((item) => item.className === "warn");
+    assert.equal(card.hint, hint);
+    assert.equal(card.value, "10/20");
+  }
+});
+
+test("review controls localize without modifying identifiers or eligibility", () => {
+  const review = { reviewId: 'demo-"id', computable: true };
+  const people = [{ id: "demo-person", name: "<Ana>", status: "active" }];
+  const labels = [
+    "Alias exacto",
+    "Exact alias",
+    "Alias exact",
+    "Exakter Alias",
+  ];
+  const locales = ["es-ES", "en", "fr-FR", "de-DE"];
+  for (const [index, locale] of locales.entries()) {
+    const html = DashboardApp.reviewAssignmentMarkup(review, people, locale);
+    assert.ok(html.includes(labels[index]));
+    assert.match(html, /demo-&quot;id/);
+    assert.match(html, /&lt;Ana&gt;/);
+    assert.match(html, /data-action="assign-alias"/);
+    assert.equal(
+      DashboardApp.reviewAssignmentMarkup(
+        { ...review, computable: false },
+        people,
+        locale,
+      ),
+      "—",
+    );
+  }
+});
+
+test("visible date formatting preserves canonical days and unknown evidence", () => {
+  const day = "2026-03-29";
+  assert.equal(DashboardApp.displayDate(day, "es-ES"), "29/03/2026");
+  assert.equal(DashboardApp.displayDate(day, "en"), "29/03/2026");
+  assert.equal(DashboardApp.displayDate(day, "fr-FR"), "29/03/2026");
+  assert.equal(DashboardApp.displayDate(day, "de-DE"), "29.03.2026");
+  assert.equal(DashboardApp.displayDate("2026-02-30", "en"), "2026-02-30");
+  assert.equal(DashboardApp.displayDate("2 days ago", "de-DE"), "2 days ago");
+  assert.equal(DashboardApp.displayDate(null, "en"), "No date");
+});
+
+test("comparison presentation localizes months and preserves unavailable states", () => {
+  const analysis = {
+    period: { id: "current-month", start: "2026-01-01" },
+    previous: {
+      available: true,
+      label: "Diciembre de 2025",
+      total: 1,
+      total_delta: -1,
+      average_stars: 4.5,
+      average_stars_delta: null,
+    },
+  };
+  const result = DashboardApp.comparisonForDisplay(analysis, "de-DE");
+  assert.equal(result.title, "Vergleich mit Dezember 2025");
+  assert.equal(
+    result.detail,
+    "1 Rezension (-1) und 4,50★ im Durchschnitt (—).",
+  );
+  assert.equal(
+    DashboardApp.comparisonForDisplay(
+      { ...analysis, coverage: { unverified: true } },
+      "en",
+    ).detail,
+    "Comparison unavailable: snapshot coverage is unverified.",
+  );
+  assert.equal(
+    DashboardApp.comparisonForDisplay({ ...analysis, previous: null }, "en")
+      .title,
+    "Comparison unavailable",
+  );
+  assert.equal(
+    DashboardApp.comparisonForDisplay(
+      { ...analysis, period: { id: "last-30-days" } },
+      "en",
+    ).title,
+    "Comparison with Previous 30 days",
+  );
+});
+
+test("audit display translates only recognized diagnostics and leaves originals intact", () => {
+  const value = "No observada en la nueva captura; cobertura no verificada.";
+  assert.equal(DashboardApp.auditMessageForDisplay(value), value);
+  assert.equal(
+    DashboardApp.auditMessageForDisplay(value, "en"),
+    "Not observed in the new snapshot; coverage unverified.",
+  );
+  const unknown = "<Ana> evidencia importada";
+  assert.equal(DashboardApp.auditMessageForDisplay(unknown, "de-DE"), unknown);
+  const counts =
+    "1000 reseñas previas comparables; 2 posibles ausencias en esta actualización. Cobertura no verificada.";
+  assert.equal(
+    DashboardApp.auditMessageForDisplay(counts, "en"),
+    "Comparable previous reviews: 1,000; potentially missing in this update: 2. Coverage unverified.",
+  );
+});
+
+test("capture badges localize dates and counts without changing source evidence", () => {
+  const payload = {
+    capture: {
+      consolidation_mode: "consolidated",
+      capture_count: 1,
+      capture_finished_at: "2026-11-20T10:15:00Z",
+      coverage_unverified: true,
+    },
+    consolidation_summary: {
+      current_review_count: 1234,
+      needs_review_count: 2,
+      possible_disappeared_count: 3,
+    },
+    reviews: [],
+  };
+  const before = JSON.stringify(payload);
+  const result = DashboardApp.captureBadgesForDisplay(payload, "en");
+  assert.equal(result.captureLabel, "1 consolidated snapshot");
+  assert.equal(
+    result.sourceLabel,
+    "1,234 retained observations · 5 under audit",
+  );
+  assert.match(result.snapshotLabel, /^Snapshot: /);
+  const german = DashboardApp.captureBadgesForDisplay(payload, "de-DE");
+  assert.equal(german.captureLabel, "1 zusammengeführte Momentaufnahme");
+  assert.match(german.snapshotLabel, /^Momentaufnahme: /);
+  assert.match(german.sourceLabel, /^1\.234 /);
+  assert.equal(JSON.stringify(payload), before);
+});
+
+test("capture badges keep filenames literal and do not infer unverified dates", () => {
+  const payload = {
+    capture: {
+      source_file_name: "<demo>{count}.jsonl",
+      sort_timestamp: "2026-11-20T10:15:00Z",
+      coverage_unverified: true,
+    },
+    reviews: [{}],
+  };
+  const result = DashboardApp.captureBadgesForDisplay(payload, "en");
+  assert.equal(result.captureLabel, "<demo>{count}.jsonl");
+  assert.equal(result.sourceLabel, "1 imported review");
+  assert.equal(
+    result.snapshotLabel,
+    DashboardApp.captureBadgesForDisplay({ reviews: [] }, "en").snapshotLabel,
+  );
+  const french = DashboardApp.captureBadgesForDisplay({ reviews: [] }, "fr-FR");
+  assert.equal(french.captureLabel, "Capture locale");
+  assert.equal(french.sourceLabel, "0 avis importés");
+});
+
+test("incremental preview localizes counts and preserves diagnostics and dates", () => {
+  const staged = {
+    previewKind: "incremental",
+    previewDate: "2026-11-20T10:15:00Z",
+    counts: { added: 1234, changed: 2, repeated: 3, retained: 4, flagged: 1 },
+    payload: {
+      capture: {
+        absence_evaluation: "No evaluadas: ventana original desconocida",
+      },
+    },
+  };
+  const before = JSON.stringify(staged);
+  const en = DashboardApp.updatePreviewForDisplay(staged, "en");
+  assert.match(en, /1,234 new/);
+  assert.match(en, /Not evaluated: original window unknown/);
+  assert.match(en, /2026-11-20T10:15:00Z/);
+  const de = DashboardApp.updatePreviewForDisplay(staged, "de-DE");
+  assert.match(de, /1\.234 neu/);
+  assert.match(de, /ursprünglicher Zeitraum unbekannt/);
+  assert.equal(JSON.stringify(staged), before);
+  staged.previewDate = null;
+  staged.payload.capture.absence_evaluation = "<demo> {added}";
+  const unknown = DashboardApp.updatePreviewForDisplay(staged, "en");
+  assert.ok(unknown.includes("<demo> {added}"));
+  assert.ok(unknown.includes("Snapshot date: unknown"));
+});
+
+test("historical preview preserves coverage warning across interface languages", () => {
+  const staged = {
+    previewKind: "history",
+    counts: { files: 2, added: 3, updated: 4, repeated: 5 },
+  };
+  const en = DashboardApp.updatePreviewForDisplay(staged, "en");
+  assert.match(en, /2 historical files · 3 reviews added/);
+  assert.match(en, /The current snapshot is unchanged. Coverage unverified/);
+  const fr = DashboardApp.updatePreviewForDisplay(staged, "fr-FR");
+  assert.match(fr, /2 fichiers historiques · 3 avis ajoutés/);
+  assert.match(fr, /Couverture non vérifiée/);
+});

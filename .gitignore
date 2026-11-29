@@ -1,0 +1,64 @@
+# Environment
+.env
+
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Legacy/advanced local data directories
+private_config/
+local_config/
+data/
+
+# Input data (real scraper exports and exported configs)
+input/
+
+# Generated outputs
+output/
+dist/
+
+# Exports
+exports/
+
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Binary images/screenshots (real test captures must stay outside Git)
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# CSV (except test fixtures)
+*.csv
+!tests/fixtures/*.csv
+
+# JSON/JSONL (except test fixtures)
+*.json
+*.jsonl
+!tests/fixtures/*.jsonl
+!tests/fixtures/*.json
+!package.json
+!package-lock.json
+!biome.json
+
+# Real store configs — never version these
+config/stores.yml
+config/salespeople.yml
+config/salespeople.place-*.yml
+config/goals.yml
+config/goals.place-*.yml
+config/config-sync-report.yml
+
+# Allow only example configs
+!config/examples/
+!config/examples/*.yml
+!config/examples/*.json

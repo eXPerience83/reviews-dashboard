@@ -1,0 +1,12 @@
+[
+  {
+    "reviewId": "old-demo-1",
+    "stars": 4,
+    "text": "Captura antigua ficticia",
+    "placeId": "demo-place-capture",
+    "cid": "demo-cid-capture",
+    "title": "Tienda Captura Demo",
+    "address": "Plaza Imaginaria 3",
+    "scrapedAt": "2026-04-01T09:00:00Z"
+  }
+]

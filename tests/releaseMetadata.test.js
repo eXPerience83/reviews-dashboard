@@ -1,0 +1,134 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const ReleaseMetadata = require("../app/assets/releaseMetadata.js");
+const StoreGenerator = require("../app/assets/storeGenerator.js");
+const pkg = require("../package.json");
+
+const EXPECTED_FOOTER =
+  "Dashboard Reseñas Google · v0.1.3 · Roberto Ribes, 2026 · En desarrollo";
+
+test("metadata version matches package.json", () => {
+  assert.equal(ReleaseMetadata.METADATA.version, pkg.version);
+  assert.equal(pkg.license, "PolyForm-Small-Business-1.0.0");
+  assert.equal(pkg.private, true);
+});
+
+test("build metadata exposes a reproducible fingerprint and candidate changes", async () => {
+  const { build, buildFingerprint } = await import(
+    "../scripts/build_store_generator.mjs"
+  );
+  assert.equal(buildFingerprint("demo"), buildFingerprint("demo"));
+  assert.notEqual(buildFingerprint("demo"), buildFingerprint("demo2"));
+  assert.match(ReleaseMetadata.formatBuildLabel(), /v0\.1\.3/);
+  assert.equal(
+    ReleaseMetadata.formatFingerprint(),
+    "Sin ensamblar (desarrollo)",
+  );
+  assert.ok(ReleaseMetadata.METADATA.changes.length > 0);
+  const html = build();
+  const fingerprints = [
+    ...html.matchAll(/fingerprint:\s*(?:\\?")([a-f0-9]{16})(?:\\?")/g),
+  ].map((match) => match[1]);
+  assert.equal(fingerprints.length, 2);
+  assert.equal(fingerprints[0], fingerprints[1]);
+  assert.doesNotMatch(html, /__BUILD_FINGERPRINT__/);
+  assert.equal(html, build());
+});
+
+test("generator and dashboard footers retain attribution without expiry", () => {
+  assert.equal(ReleaseMetadata.formatFooter(), EXPECTED_FOOTER);
+  assert.equal(ReleaseMetadata.formatDashboardFooter(), EXPECTED_FOOTER);
+  assert.doesNotMatch(EXPECTED_FOOTER, /válido hasta|caduca/i);
+});
+
+test("release metadata no longer exposes time limits or operational blocks", () => {
+  for (const field of [
+    "validUntil",
+    "warningDaysBeforeExpiry",
+    "graceDaysAfterExpiry",
+  ]) {
+    assert.equal(Object.hasOwn(ReleaseMetadata.METADATA, field), false);
+  }
+  for (const method of [
+    "getReleaseStatus",
+    "formatExpiryWarning",
+    "isOperationalUseBlocked",
+  ]) {
+    assert.equal(Object.hasOwn(ReleaseMetadata, method), false);
+  }
+});
+
+test("generated dashboard retains footer and has no expiry controls", () => {
+  const assets = [
+    ["commercialCoreSource", "commercialCore.js"],
+    ["configCodecSource", "configCodec.js"],
+    ["dashboardAnalyticsSource", "dashboardAnalytics.js"],
+    ["dashboardAppSource", "dashboardApp.js"],
+    ["dashboardConfigSource", "dashboardConfig.js"],
+    ["spanishNameCatalogSource", "spanishNameCatalog.js"],
+    ["dashboardI18nSource", "dashboardI18n.js"],
+    ["releaseMetadataSource", "releaseMetadata.js"],
+    ["storeGeneratorSource", "storeGenerator.js"],
+    ["apifyReviewImporterSource", "apifyReviewImporter.js"],
+    ["apifyProviderSource", "apifyProvider.js"],
+  ];
+  const runtime = Object.fromEntries(
+    assets.map(([key, name]) => [
+      key,
+      fs.readFileSync(path.resolve(__dirname, "../app/assets", name), "utf8"),
+    ]),
+  );
+  runtime.dashboardTemplate = fs.readFileSync(
+    path.resolve(__dirname, "../app/templates/storeDashboard.template.html"),
+    "utf8",
+  );
+  const html = StoreGenerator.buildDashboardHtml(
+    {
+      store: { id: "store-footer", title: "Tienda Footer" },
+      reviews: [],
+      config: StoreGenerator.createDefaultConfig({
+        id: "store-footer",
+        title: "Tienda Footer",
+      }),
+      source_files: [],
+    },
+    runtime,
+  );
+
+  assert.match(html, /release-footer/);
+  assert.ok(html.includes("CC BY 4.0"));
+  assert.ok(html.includes("https://creativecommons.org/licenses/by/4.0/"));
+  assert.ok(
+    html.includes("https://polyformproject.org/licenses/small-business/1.0.0"),
+  );
+  assert.match(html, /formatDashboardFooter/);
+  assert.match(html, /data-tab="info"/);
+  assert.match(html, /data-panel="info"/);
+  assert.match(html, /info-fingerprint/);
+  assert.match(html, /info-changes/);
+  assert.doesNotMatch(
+    html,
+    /release-expiry|getReleaseStatus|isOperationalUseBlocked|Válido hasta/,
+  );
+});
+
+test("assembled generator has footer and no expiry controls", () => {
+  const html = fs.readFileSync(
+    path.resolve(__dirname, "../generar_dashboard.html"),
+    "utf8",
+  );
+  assert.match(html, /release-footer/);
+  assert.ok(html.includes("CC BY 4.0"));
+  assert.ok(html.includes("https://creativecommons.org/licenses/by/4.0/"));
+  assert.ok(
+    html.includes("https://polyformproject.org/licenses/small-business/1.0.0"),
+  );
+  assert.match(html, /formatFooter/);
+  assert.doesNotMatch(
+    html,
+    /release-expiry|getReleaseStatus|isOperationalUseBlocked|Válido hasta/,
+  );
+});

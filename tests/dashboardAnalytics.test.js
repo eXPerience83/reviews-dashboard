@@ -1,0 +1,1000 @@
+const assert = require("node:assert/strict");
+const test = require("node:test");
+
+const Analytics = require("../app/assets/dashboardAnalytics.js");
+const ConfigCodec = require("../app/assets/configCodec.js");
+const DashboardConfig = require("../app/assets/dashboardConfig.js");
+const SpanishNameCatalog = require("../app/assets/spanishNameCatalog.js");
+
+function config(salespeople = []) {
+  return ConfigCodec.parseConfig({
+    config_type: "google_reviews_store_config",
+    goals: {
+      salesperson_default_reviews_per_month: 20,
+      store_reviews_per_month: 200,
+    },
+    salespeople,
+    schema_version: 1,
+    store: { id: "store-demo" },
+  });
+}
+
+function active(id, overrides = {}) {
+  return {
+    aliases: [id],
+    id,
+    name: id.charAt(0).toUpperCase() + id.slice(1),
+    show_in_ranking: true,
+    status: "active",
+    ...overrides,
+  };
+}
+
+function review(reviewId, publishedAtDate, text, stars = 5) {
+  return { publishedAtDate, reviewId, stars, text };
+}
+
+test("catalog fallback activates one contextual mention", () => {
+  const result = Analytics.enrichConfigWithFallback(
+    [review("r1", "2026-06-10", "Lola nos atendió estupendamente")],
+    config(),
+  );
+  assert.deepEqual(result.added_ids, ["dolores"]);
+  assert.equal(result.config.salespeople[0].status, "active");
+  assert.equal(result.config.salespeople[0].show_in_ranking, true);
+  assert.deepEqual(result.config.salespeople[0].aliases, ["dolores", "lola"]);
+});
+
+test("catalog aliases are non-empty and ID normalization matches dashboard config", () => {
+  for (const entry of SpanishNameCatalog.entries) {
+    for (const alias of entry.aliases) {
+      assert.notEqual(SpanishNameCatalog.normalize(alias), "");
+    }
+  }
+  assert.equal(SpanishNameCatalog.idFromName(" Ana_María "), "ana_maria");
+  assert.equal(
+    SpanishNameCatalog.idFromName(" Ana_María "),
+    DashboardConfig.normalizedId(" Ana_María "),
+  );
+});
+
+test("catalog fallback requires two distinct reviews without context", () => {
+  const one = Analytics.enrichConfigWithFallback(
+    [review("r1", "2026-06-10", "Carlos estuvo allí")],
+    config(),
+  );
+  assert.deepEqual(one.added_ids, []);
+
+  const two = Analytics.enrichConfigWithFallback(
+    [
+      review("r1", "2026-06-10", "Carlos estuvo allí"),
+      review("r2", "2026-06-11", "Volveremos por Carlos"),
+    ],
+    config(),
+  );
+  assert.deepEqual(two.added_ids, ["carlos"]);
+});
+
+test("unknown title-cased name is accepted only with strong context", () => {
+  const contextual = Analytics.enrichConfigWithFallback(
+    [review("r1", "2026-06-10", "Anxo nos atendió muy bien")],
+    config(),
+  );
+  assert.deepEqual(contextual.added_ids, ["anxo"]);
+
+  const repeated = Analytics.enrichConfigWithFallback(
+    [
+      review("r1", "2026-06-10", "Anxo estuvo allí"),
+      review("r2", "2026-06-11", "Anxo fue genial"),
+    ],
+    config(),
+  );
+  assert.deepEqual(repeated.added_ids, []);
+});
+
+test("compound catalog names suppress covered simple names", () => {
+  const result = Analytics.enrichConfigWithFallback(
+    [review("r1", "2026-06-10", "José Luis nos atendió muy bien")],
+    config(),
+  );
+  assert.deepEqual(result.added_ids, ["jose-luis"]);
+});
+
+test("ignored and configured aliases are never re-added by fallback", () => {
+  const result = Analytics.enrichConfigWithFallback(
+    [
+      review("r1", "2026-06-10", "Paloma nos atendió muy bien"),
+      review("r2", "2026-06-11", "Manu nos atendió muy bien"),
+    ],
+    config([
+      { aliases: ["paloma"], id: "paloma", name: "Paloma", status: "ignored" },
+      active("manuel", { aliases: ["manuel", "manu"] }),
+    ]),
+  );
+  assert.deepEqual(result.added_ids, []);
+  assert.equal(result.config.salespeople.length, 2);
+});
+
+test("periods default to last 30 days and date parsing avoids timezone shifts", () => {
+  assert.equal(
+    Analytics.reviewDate({ publishedAtDate: "2026-06-01T23:30:00-07:00" }),
+    "2026-06-01",
+  );
+  const periods = Analytics.availablePeriods(
+    [review("r1", "2026-04-03", "Sin nombre")],
+    new Date(2026, 5, 21),
+  );
+  assert.equal(periods[0].id, "last-30-days");
+  assert.ok(periods.some((period) => period.id === "month:2026-04"));
+  assert.equal(
+    Analytics.periodRange("last-30-days", new Date(2026, 5, 21)).start,
+    "2026-05-23",
+  );
+});
+
+test("ranking keeps zero rows and multi mentions count only for the store", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana"), active("bea")]),
+    periodId: "month:2026-06",
+    reviews: [
+      review("r1", "2026-06-03", "Ana fue genial", 5),
+      review("r2", "2026-06-04", "Ana y Bea fueron geniales", 4),
+      review("r3", "2026-06-05", "Sin nombre", 2),
+    ],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(result.total, 3);
+  assert.equal(result.low_star_count, 1);
+  assert.deepEqual(
+    result.ranking.map((row) => [row.id, row.count]),
+    [
+      ["ana", 1],
+      ["bea", 0],
+    ],
+  );
+  assert.equal(
+    result.classified_reviews.find((item) => item.reviewId === "r2")
+      .classification,
+    "multiple",
+  );
+});
+
+test("outside-ranking mentions remain identified but never rank", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana", { show_in_ranking: false })]),
+    periodId: "month:2026-06",
+    reviews: [review("r1", "2026-06-03", "Ana fue genial")],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(result.ranking.length, 0);
+  assert.equal(result.classified_reviews[0].classification, "outside_ranking");
+});
+
+test("coverage warning requires current month plus two previous months", () => {
+  const result = Analytics.analyze({
+    config: config(),
+    reviews: [
+      review("r1", "2026-04-01", "Sin nombre"),
+      review("r2", "2026-06-20", "Sin nombre"),
+    ],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(result.coverage.covered, true);
+
+  const partial = Analytics.analyze({
+    config: config(),
+    reviews: [review("r1", "2026-05-01", "Sin nombre")],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(partial.coverage.covered, false);
+});
+
+test("analytics excludes invalid stars instead of corrupting KPIs", () => {
+  for (const badReview of [
+    { reviewId: "bad-stars", stars: null, text: "Ana nos atendió" },
+    { reviewId: "nan-stars", stars: "nope", text: "Ana nos atendió" },
+    { reviewId: "missing-stars", text: "Ana nos atendió" },
+    { reviewId: "fractional-stars", stars: 4.5, text: "Ana nos atendió" },
+  ]) {
+    const result = Analytics.analyze({
+      config: config([active("ana")]),
+      periodId: "all",
+      reviews: [badReview],
+      today: new Date(2026, 5, 21),
+    });
+    assert.equal(result.total, 0, badReview.reviewId);
+    assert.equal(result.low_star_count, 0, badReview.reviewId);
+    assert.equal(result.average_stars, null, badReview.reviewId);
+    assert.equal(result.excluded_count > 0, true, badReview.reviewId);
+    assert.equal(
+      result.classified_reviews.find((r) => r.reviewId === badReview.reviewId)
+        .classification,
+      "excluded",
+      badReview.reviewId,
+    );
+    assert.equal(
+      result.classified_reviews.find((r) => r.reviewId === badReview.reviewId)
+        .computable,
+      false,
+      badReview.reviewId,
+    );
+  }
+  const validResult = Analytics.analyze({
+    config: config([active("ana")]),
+    periodId: "all",
+    reviews: [{ reviewId: "valid", stars: 5, text: "Ana genial" }],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(validResult.total, 1);
+  assert.equal(validResult.average_stars, 5);
+});
+
+test("fallback blocklist rejects generic words and brands without overriding config", () => {
+  for (const value of ["Hola", "Jazztel", "También", "Orange", "Gracias"]) {
+    assert.equal(Analytics.isFallbackBlocked(value), true);
+    const result = Analytics.enrichConfigWithFallback(
+      [review(`r-${value}`, "2026-06-10", `${value} nos atendió muy bien`)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, []);
+  }
+  const configured = Analytics.enrichConfigWithFallback(
+    [review("r-config", "2026-06-10", "Jazztel nos atendió muy bien")],
+    config([active("persona", { aliases: ["Jazztel"] })]),
+  );
+  assert.equal(configured.config.salespeople[0].aliases[0], "Jazztel");
+  assert.deepEqual(configured.added_ids, []);
+  const ignored = Analytics.enrichConfigWithFallback(
+    [review("r-ignored", "2026-06-10", "Hola nos atendió muy bien")],
+    config([
+      { aliases: ["Hola"], id: "hola", name: "Hola", status: "ignored" },
+    ]),
+  );
+  assert.equal(ignored.config.salespeople[0].status, "ignored");
+  assert.deepEqual(ignored.added_ids, []);
+  assert.equal(Analytics.isFallbackBlocked("Servicio"), true);
+  const servicioResult = Analytics.enrichConfigWithFallback(
+    [review("r-servicio", "2026-06-10", "Servicio nos atendió muy bien")],
+    config(),
+  );
+  assert.deepEqual(servicioResult.added_ids, []);
+});
+
+test("unknown contextual fallback rejects generic uppercase words and adverbs", () => {
+  const nonNames = [
+    "Bien",
+    "Realmente",
+    "Ayer",
+    "Hoy",
+    "Ahora",
+    "Después",
+    "Así",
+    "Muy",
+    "Todo",
+    "Perfecto",
+    "Excelente",
+    "Genial",
+    "Estupendo",
+    "Amablemente",
+    "Normalmente",
+    "Totalmente",
+    "Servicio",
+    "Orange",
+  ];
+  for (const word of nonNames) {
+    for (const text of [
+      `Ayer me atendió ${word}.`,
+      `Me atendió ${word}.`,
+      `Atendida por ${word}.`,
+      `Gracias a ${word}.`,
+      `Quedé atendida por ${word}.`,
+      `Muchas gracias a ${word} por todo.`,
+      `${word} nos atendió estupendamente.`,
+    ]) {
+      const result = Analytics.enrichConfigWithFallback(
+        [review("ejemplo", "2026-06-10", text)],
+        config(),
+      );
+      assert.deepEqual(result.added_ids, [], text);
+    }
+  }
+  assert.equal(Analytics.isFallbackBlocked("Bien"), true);
+  assert.equal(Analytics.isFallbackBlocked("Realmente"), true);
+});
+
+test("unknown contextual fallback keeps uncommon single given names", () => {
+  const examples = [
+    ["Ayer me atendió Anxo.", "anxo"],
+    ["Quedé atendido por Xabi.", "xabi"],
+    ["Jhony nos atendió estupendamente.", "jhony"],
+    ["Me atendió Clemente.", "clemente"],
+    ["Atendida por Anxo.", "anxo"],
+    ["Gracias a Xabi.", "xabi"],
+  ];
+  for (const [text, expectedId] of examples) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("ejemplo", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, [expectedId], text);
+  }
+});
+
+test("unknown detection preserves a name before emphatic uppercase qualifiers", () => {
+  const examples = [
+    ["Me atendió Xabi Muy Bien.", ["xabi"]],
+    ["Gracias a Xabi Y Todo El Equipo.", ["xabi"]],
+    ["Me ha atendido Xabi y fue genial.", ["xabi"]],
+    ["Nos ha atendido Anxo.", ["anxo"]],
+    ["Me atendio Jhony.", ["jhony"]],
+    ["Xabi me ha atendido perfectamente.", ["xabi"]],
+    ["Me atendió Bien y fue fantástico.", []],
+  ];
+  for (const [text, expected] of examples) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("r-test", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, expected, text);
+  }
+});
+
+test("explicit compound names do not generate spurious simple identities", () => {
+  for (const [text, expected] of [
+    ["Me atendió Ana María.", ["ana-maria"]],
+    ["Me atendió Xabi Zorvex.", []],
+    ["Me atendió María José.", ["maria-jose"]],
+  ]) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("r-test", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, expected, text);
+  }
+});
+
+test("ambiguous catalog names require an explicit mention in a service context", () => {
+  for (const [text, expected] of [
+    ["Un mar de dudas, pero el trato fue excelente.", []],
+    ["Compré un móvil de color rosa, trato impecable.", []],
+    ["La victoria fue encontrar una buena oferta y atención.", []],
+    ["Me atendió Mar con paciencia.", ["mar"]],
+    ["Paloma nos atendió muy bien.", ["paloma"]],
+    ["Gracias a Rosa por su atención.", ["rosa"]],
+  ]) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("r-test", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, expected, text);
+  }
+  const repeated = Analytics.enrichConfigWithFallback(
+    [
+      review("r1", "2026-06-10", "El color rosa es bonito."),
+      review("r2", "2026-06-11", "Queda bien el color rosa."),
+    ],
+    config(),
+  );
+  assert.deepEqual(repeated.added_ids, []);
+});
+
+test("fallback never changes configured or ignored non-name identities", () => {
+  const saved = config([
+    active("agente", { aliases: ["Bien", "agente"] }),
+    {
+      aliases: ["Realmente"],
+      id: "realmente",
+      name: "Realmente",
+      status: "ignored",
+    },
+  ]);
+  const reviews = [
+    review("r1", "2026-06-10", "Bien nos atendió estupendamente."),
+    review("r2", "2026-06-11", "Realmente nos atendió muy bien."),
+  ];
+  const result = Analytics.enrichConfigWithFallback(reviews, saved);
+  assert.deepEqual(result.added_ids, []);
+  assert.deepEqual(result.config.salespeople, saved.salespeople);
+  const repeated = Analytics.enrichConfigWithFallback(reviews, result.config);
+  assert.deepEqual(repeated.added_ids, []);
+});
+
+test("edited and excluded reviews stay visible but never compute", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana"), active("bea")]),
+    periodId: "month:2026-06",
+    reviews: [
+      review("normal", "2026-06-03", "Ana fue genial", 5),
+      {
+        ...review("edited", "2026-06-04", "Ana y Bea", 1),
+        is_edited: true,
+        excluded_from_kpis: true,
+        exclusion_reason: "editada",
+      },
+      {
+        ...review("excluded", "2026-06-05", "Sin nombre", 2),
+        excluded_from_kpis: true,
+        exclusion_reason: "excluida",
+      },
+    ],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(result.total, 1);
+  assert.equal(result.average_stars, 5);
+  assert.equal(result.low_star_count, 0);
+  assert.equal(result.excluded_count, 2);
+  assert.equal(result.edited_count, 1);
+  assert.equal(result.ranking.find((row) => row.id === "ana").count, 1);
+  assert.equal(
+    result.classified_reviews.find((item) => item.reviewId === "edited")
+      .classification,
+    "excluded",
+  );
+});
+
+test("previous-period comparison uses the same multi-commercial and exclusion rules", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana"), active("bea")]),
+    periodId: "month:2026-06",
+    reviews: [
+      review("previous-multi", "2026-05-03", "Ana y Bea", 4),
+      { ...review("previous-edited", "2026-05-04", "Ana", 1), is_edited: true },
+      review("current-ana", "2026-06-03", "Ana", 5),
+    ],
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(result.previous.total, 1);
+  assert.equal(result.previous.total_delta, 0);
+  assert.equal(
+    result.ranking.find((row) => row.id === "ana").previous_count,
+    0,
+  );
+  assert.equal(result.ranking.find((row) => row.id === "ana").count_delta, 1);
+});
+
+test("audit-only disappeared reviews do not affect store or ranking metrics", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana")]),
+    periodId: "all",
+    reviews: [
+      review("current", "2026-06-03", "Ana", 5),
+      {
+        ...review("missing", "2026-05-03", "Ana", 1),
+        audit_status: "possible_disappeared",
+        excluded_from_kpis: true,
+      },
+    ],
+  });
+  assert.equal(result.total, 1);
+  assert.equal(result.low_star_count, 0);
+  assert.equal(result.possible_disappeared_count, 1);
+  assert.equal(result.ranking[0].count, 1);
+});
+
+test("needs_review rows are excluded from store KPIs, ranking, and alerts", () => {
+  const result = Analytics.analyze({
+    config: config([active("ana")]),
+    periodId: "all",
+    reviews: [
+      review("current", "2026-06-03", "Ana", 5),
+      {
+        ...review("needs-check", "2026-05-03", "Ana", 1),
+        audit_status: "needs_review",
+        excluded_from_kpis: true,
+      },
+    ],
+  });
+  assert.equal(result.total, 1);
+  assert.equal(result.low_star_count, 0);
+  assert.equal(result.needs_review_count, 1);
+  assert.equal(result.possible_disappeared_count, 0);
+  assert.equal(result.average_stars, 5);
+  assert.equal(result.ranking[0].count, 1);
+});
+
+test("exclusion detail text never contains confirmed deletion wording", () => {
+  const appeared = {
+    ...review("r-dis", "2026-06-01", "Ana", 5),
+    audit_message:
+      "Posible reseña ausente: Aparecía en una captura anterior y no aparece en la captura más reciente comparable. Revisa manualmente.",
+    audit_status: "possible_disappeared",
+    excluded_from_kpis: true,
+  };
+  const needsReviewRow = {
+    ...review("r-needs", "2026-06-01", "Ana", 5),
+    audit_message:
+      "A revisar: aparecía en una captura anterior, pero no se puede confirmar si ha desaparecido porque la captura nueva podría no ser comparable o completa.",
+    audit_status: "needs_review",
+    excluded_from_kpis: true,
+  };
+  const forbidden = [
+    /borrada/,
+    /eliminada/,
+    /ocultada por Google/,
+    /borrada por el cliente/,
+    /la borró/,
+    /lo eliminó/,
+  ];
+  const opt = {
+    config: config([active("ana")]),
+    periodId: "all",
+    reviews: undefined,
+  };
+  for (const row of [appeared, needsReviewRow]) {
+    const result = Analytics.analyze({ ...opt, reviews: [row] });
+    const found = result.classified_reviews.find(
+      (r) => r.audit_status === row.audit_status,
+    );
+    assert.ok(found);
+    for (const pattern of forbidden) {
+      assert.doesNotMatch(found.exclusion_reason || "", pattern);
+    }
+    assert.doesNotMatch(
+      row.audit_message,
+      /borrada|eliminada|ocultada por Google|borrada por el cliente/,
+    );
+  }
+  const resultAppeared = Analytics.analyze({ ...opt, reviews: [appeared] });
+  const foundAppeared = resultAppeared.classified_reviews.find(
+    (r) => r.audit_status === "possible_disappeared",
+  );
+  assert.match(foundAppeared.exclusion_reason, /Revisa manualmente/);
+  assert.match(foundAppeared.exclusion_reason, /Posible reseña ausente/);
+  const resultNeeds = Analytics.analyze({ ...opt, reviews: [needsReviewRow] });
+  const foundNeeds = resultNeeds.classified_reviews.find(
+    (r) => r.audit_status === "needs_review",
+  );
+  assert.match(foundNeeds.exclusion_reason, /no se puede confirmar/);
+});
+
+test("goal traffic-light bands are stable at their boundaries", () => {
+  assert.equal(Analytics.goalBand(20), "danger");
+  assert.equal(Analytics.goalBand(45), "danger");
+  assert.equal(Analytics.goalBand(75), "warn");
+  assert.equal(Analytics.goalBand(95), "near");
+  assert.equal(Analytics.goalBand(100), "good");
+  assert.equal(Analytics.goalBand(120), "excellent");
+});
+
+test("goalStatusLabel returns correct Spanish labels at boundaries", () => {
+  assert.equal(Analytics.goalStatusLabel(49.9), "Crítico");
+  assert.equal(Analytics.goalStatusLabel(50), "Riesgo");
+  assert.equal(Analytics.goalStatusLabel(79.9), "Riesgo");
+  assert.equal(Analytics.goalStatusLabel(80), "Cerca");
+  assert.equal(Analytics.goalStatusLabel(99.9), "Cerca");
+  assert.equal(Analytics.goalStatusLabel(100), "Cumplido");
+  assert.equal(Analytics.goalStatusLabel(119.9), "Cumplido");
+  assert.equal(Analytics.goalStatusLabel(120), "Excelente");
+});
+
+test("invalid and missing publication dates stay in all but not bounded periods", () => {
+  assert.equal(Analytics.reviewDate({ publishedAtDate: "2026-02-31" }), null);
+  assert.equal(Analytics.reviewDate({ publishedAtDate: "2026-99-99" }), null);
+  assert.equal(Analytics.reviewDate({}), null);
+  assert.equal(
+    Analytics.reviewDate({
+      publishedAtDate: "2026-02-31",
+      publishAt: "2026-06-02T12:00:00.000Z",
+    }),
+    "2026-06-02",
+  );
+
+  const reviews = [
+    review("valid", "2026-06-03", "Sin nombre", 5),
+    review("overflow-day", "2026-02-31", "Sin nombre", 4),
+    review("overflow-month", "2026-99-99", "Sin nombre", 3),
+    { reviewId: "missing-date", stars: 2, text: "Sin nombre" },
+  ];
+  const all = Analytics.analyze({
+    config: config(),
+    periodId: "all",
+    reviews,
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(all.total, 4);
+  assert.equal(all.invalid_date_count, 3);
+  assert.deepEqual(all.classified_reviews.map((item) => item.reviewId).sort(), [
+    "missing-date",
+    "overflow-day",
+    "overflow-month",
+    "valid",
+  ]);
+
+  const bounded = Analytics.analyze({
+    config: config(),
+    periodId: "month:2026-06",
+    reviews,
+    today: new Date(2026, 5, 21),
+  });
+  assert.equal(bounded.total, 1);
+  assert.equal(bounded.invalid_date_count, 3);
+  assert.deepEqual(
+    bounded.classified_reviews.map((item) => item.reviewId),
+    ["valid"],
+  );
+});
+
+test("ignored merged group stays out of ranking and fallback until reactivated", () => {
+  const initial = config([
+    active("ana"),
+    active("bea", { aliases: ["Beatriz"] }),
+    active("lola"),
+  ]);
+  const merged = DashboardConfig.mergeSalesperson(initial, "bea", "ana");
+  const ignored = DashboardConfig.ignoreSalesperson(merged, "ana");
+  const reviews = [
+    review("r1", "2026-06-10", "Ana nos atendió muy bien"),
+    review("r2", "2026-06-11", "Bea nos atendió muy bien"),
+    review("r3", "2026-06-12", "Beatriz nos atendió muy bien"),
+    review("r4", "2026-06-13", "Lola nos atendió muy bien"),
+  ];
+  const enriched = Analytics.enrichConfigWithFallback(reviews, ignored);
+  assert.deepEqual(enriched.added_ids, []);
+  const analyze = (current) =>
+    Analytics.analyze({
+      config: current,
+      periodId: "all",
+      reviews,
+      today: new Date(2026, 5, 21),
+    });
+  const inactive = analyze(enriched.config);
+  assert.equal(inactive.total, 4);
+  assert.deepEqual(
+    inactive.ranking.map((row) => [row.id, row.count]),
+    [["lola", 1]],
+  );
+  const restored = analyze(
+    DashboardConfig.reactivateSalesperson(enriched.config, "ana"),
+  );
+  assert.equal(restored.ranking.find((row) => row.id === "ana").count, 3);
+  assert.equal(restored.ranking.find((row) => row.id === "lola").count, 1);
+});
+
+test("catalog preserves the 114 distinct given-name entries and aliases", () => {
+  const entries = SpanishNameCatalog.entries;
+  const ids = entries.map((entry) => entry.id);
+  assert.equal(entries.length, 114);
+  assert.equal(new Set(ids).size, entries.length);
+  assert.ok(ids.includes("maria-del-mar"));
+  assert.ok(ids.includes("jose-luis"));
+  assert.deepEqual(entries.find((entry) => entry.id === "francisco").aliases, [
+    "francisco",
+    "fran",
+    "paco",
+  ]);
+  assert.deepEqual(entries.find((entry) => entry.id === "manuel").aliases, [
+    "manuel",
+    "manu",
+    "manolo",
+  ]);
+});
+
+test("ambiguous multi-word mentions never create names, aliases or IDs", () => {
+  const rows = [
+    review("r1", "2026-06-10", "Me atendió Ana Zorvex."),
+    review("r2", "2026-06-11", "Gracias a Ana Zorvex."),
+    review("r3", "2026-06-12", "Xabi Zorvex nos atendió."),
+    review("r4", "2026-06-13", "Atendida por Ana María Zorvex."),
+    review("r5", "2026-06-14", "Gracias a Ana Zorvex. Carlos nos atendió."),
+  ];
+  const before = JSON.stringify(rows);
+  const result = Analytics.enrichConfigWithFallback(rows, config());
+  assert.deepEqual(result.added_ids, ["carlos"]);
+  assert.doesNotMatch(JSON.stringify(result.config), /zorvex/i);
+  assert.equal(JSON.stringify(rows), before);
+});
+
+test("explicit multi-word names and ignored identities remain unchanged", () => {
+  const input = config([
+    active("manual", { name: "Ana Zorvex", aliases: ["Ana Zorvex"] }),
+    {
+      id: "ignored",
+      name: "Xabi Zorvex",
+      aliases: ["Xabi Zorvex"],
+      status: "ignored",
+    },
+  ]);
+  const rows = [
+    review("r1", "2026-06-10", "Me atendió Ana Zorvex."),
+    review("r2", "2026-06-11", "Gracias a Xabi Zorvex."),
+  ];
+  const expected = ConfigCodec.parseConfig(input);
+  const result = Analytics.enrichConfigWithFallback(rows, input);
+  assert.deepEqual(result.added_ids, []);
+  assert.deepEqual(result.config, expected);
+  assert.deepEqual(
+    Analytics.analyze({
+      config: result.config,
+      reviews: rows,
+      periodId: "all",
+    }),
+    Analytics.analyze({ config: expected, reviews: rows, periodId: "all" }),
+  );
+});
+
+test("explicit foreign service contexts activate existing catalog names", () => {
+  const examples = [
+    "Helped by Carlos.",
+    "Merci à Carlos.",
+    "Beraten von Carlos.",
+    "Obrigado a Carlos.",
+    "Grazie a Carlos.",
+  ];
+  for (const text of examples) {
+    const rows = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(rows, config());
+    assert.deepEqual(result.added_ids, ["carlos"], text);
+  }
+});
+
+test("foreign contexts do not promote ambiguous spans or unknown names", () => {
+  const rows = [
+    review("r1", "2026-06-10", "Helped by Carlos Zorvex."),
+    review("r2", "2026-06-11", "Merci à Carlos Zorvex."),
+    review("r3", "2026-06-12", "Beraten von Carlos von Zorvex."),
+    review("r4", "2026-06-13", "Obrigado a Zorvex."),
+    review("r5", "2026-06-14", "Grazie a Orange."),
+  ];
+  const result = Analytics.enrichConfigWithFallback(rows, config());
+  assert.deepEqual(result.added_ids, []);
+});
+
+test("original and translated texts do not fabricate a name or double evidence", () => {
+  const rows = [
+    {
+      ...review("r1", "2026-06-10", "Helped by"),
+      textTranslated: "Carlos estuvo allí",
+    },
+    {
+      ...review("r2", "2026-06-11", "Ana estuvo allí"),
+      textTranslated: "Ana was there",
+    },
+  ];
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+    [],
+  );
+});
+
+test("configured compound aliases cannot match across translation boundaries", () => {
+  const input = config([
+    active("manual", { aliases: ["Ana María"], name: "Ana María" }),
+  ]);
+  const rows = [
+    {
+      ...review("r1", "2026-06-10", "Gracias a Ana"),
+      textTranslated: "María",
+    },
+    {
+      ...review("r2", "2026-06-11", "Ana María"),
+      textTranslated: "Ana María helped me.",
+    },
+  ];
+  const result = Analytics.analyze({
+    config: input,
+    periodId: "all",
+    reviews: rows,
+  });
+  assert.equal(result.ranking.find((row) => row.id === "manual").count, 1);
+  assert.equal(result.total, 2);
+});
+
+test("foreign context preserves configured and ignored identities across UI locales", () => {
+  const input = config([
+    { aliases: ["Carlos"], id: "carlos", name: "Carlos", status: "ignored" },
+  ]);
+  const rows = [review("r1", "2026-06-10", "Merci à Carlos.")];
+  for (const ui_locale of ["es-ES", "en", "fr-FR", "de-DE", "pt-PT", "it-IT"]) {
+    const current = ConfigCodec.parseConfig({ ...input, ui_locale });
+    const result = Analytics.enrichConfigWithFallback(rows, current);
+    assert.deepEqual(result.added_ids, []);
+    assert.deepEqual(result.config, current);
+  }
+});
+
+test("foreign service contexts preserve multi-particle ambiguous spans", () => {
+  const examples = [
+    "Helped by Carlos de la Zorvex.",
+    "Merci à Carlos de la Zorvex.",
+    "Beraten von Carlos von der Zorvex.",
+    "Obrigado a Carlos dos Zorvex.",
+    "Grazie a Carlos della Zorvex.",
+  ];
+  const rows = examples.map((text, index) =>
+    review(`r${index}`, "2026-06-10", text),
+  );
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+    [],
+  );
+});
+
+test("additional explicit service contexts activate documented names", () => {
+  const examples = [
+    "Served by Carlos.",
+    "Aidé par Carlos.",
+    "Unterstützt von Carlos.",
+    "Aconselhado por Carlos.",
+    "Consigliato da Carlos.",
+  ];
+  for (const text of examples) {
+    const rows = [review("r1", "2026-06-10", text)];
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+      ["carlos"],
+      text,
+    );
+  }
+});
+
+test("ambiguous spans block automatic promotion across both text versions", () => {
+  const examples = [
+    ["Helped by Carlos de la Zorvex.", "Me atendió Carlos."],
+    ["Me atendió Carlos.", "Helped by Carlos Zorvex."],
+    ["Helped by Xabi Zorvex.", "Me atendió Xabi."],
+    ["Me atendió Xabi.", "Merci à Xabi Zorvex."],
+  ];
+  for (const [text, textTranslated] of examples) {
+    const rows = [{ ...review("r1", "2026-06-10", text), textTranslated }];
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+      [],
+    );
+  }
+});
+
+test("cross-version ambiguity does not block unrelated or configured identities", () => {
+  const input = config([active("carlos")]);
+  const rows = [
+    {
+      ...review("r1", "2026-06-10", "Helped by Carlos Zorvex."),
+      textTranslated: "Me atendió Carlos. Ana nos atendió muy bien.",
+    },
+  ];
+  const result = Analytics.enrichConfigWithFallback(rows, input);
+  assert.deepEqual(result.added_ids, ["ana"]);
+  const analysis = Analytics.analyze({
+    config: input,
+    periodId: "all",
+    reviews: rows,
+  });
+  assert.equal(analysis.ranking.find((row) => row.id === "carlos").count, 1);
+});
+
+test("international pilot is separate from the historic Spanish catalog", () => {
+  assert.equal(SpanishNameCatalog.entries.length, 114);
+  assert.equal(SpanishNameCatalog.internationalNames.length, 60);
+  assert.equal(SpanishNameCatalog.internationalEntries.length, 41);
+  const aliases = new Set(
+    SpanishNameCatalog.entries.flatMap((entry) => entry.aliases),
+  );
+  for (const entry of SpanishNameCatalog.internationalEntries) {
+    assert.ok(!aliases.has(entry.id));
+    assert.deepEqual(entry.aliases, [entry.id]);
+  }
+});
+
+test("international candidates require direct service context in each language", () => {
+  const examples = [
+    "Me atendió Felix.",
+    "Helped by Felix.",
+    "Aidé par Felix.",
+    "Beraten von Felix.",
+    "Aconselhado por Felix.",
+    "Consigliato da Felix.",
+  ];
+  for (const text of examples) {
+    const rows = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(rows, config());
+    assert.deepEqual(result.added_ids, ["felix"], text);
+  }
+});
+
+test("international candidates do not activate from gratitude or repetition", () => {
+  const examples = [
+    "Thanks to Felix.",
+    "Merci à Felix.",
+    "Vielen Dank an Felix.",
+    "Obrigado a Felix.",
+    "Grazie a Felix.",
+    "Gracias a Felix.",
+    "Felix.",
+    "Felix.",
+  ];
+  const rows = examples.map((text, index) =>
+    review(`r${index}`, "2026-06-10", text),
+  );
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+    [],
+  );
+});
+
+test("international homographs and ambiguous names are not auto-promoted", () => {
+  const examples = [
+    "Helped by Ella.",
+    "Me atendió Mira.",
+    "Aidé par Ali.",
+    "Beraten von Felix von der Zorvex.",
+    "Me atendió Felix de la Zorvex.",
+  ];
+  const rows = examples.map((text, index) =>
+    review(`r${index}`, "2026-06-10", text),
+  );
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+    [],
+  );
+});
+
+test("international pilot keeps translation ambiguity and configured aliases", () => {
+  const rows = [
+    {
+      ...review("r1", "2026-06-10", "Helped by Felix Zorvex."),
+      textTranslated: "Me atendió Felix.",
+    },
+  ];
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+    [],
+  );
+  const input = config([active("felix")]);
+  const result = Analytics.enrichConfigWithFallback(rows, input);
+  assert.deepEqual(result.added_ids, []);
+  assert.deepEqual(result.config, input);
+  const analysis = Analytics.analyze({
+    config: result.config,
+    periodId: "all",
+    reviews: rows,
+  });
+  assert.equal(analysis.total, 1);
+  assert.equal(analysis.ranking.find((row) => row.id === "felix").count, 1);
+});
+
+test("international pilot is independent of UI locale and does not double count", () => {
+  const rows = [
+    {
+      ...review("r1", "2026-06-10", "Beraten von Felix."),
+      textTranslated: "Me atendió Felix.",
+    },
+  ];
+  for (const ui_locale of ["es-ES", "en", "fr-FR", "de-DE", "pt-PT", "it-IT"]) {
+    const input = ConfigCodec.parseConfig({ ...config(), ui_locale });
+    const result = Analytics.enrichConfigWithFallback(rows, input);
+    assert.deepEqual(result.added_ids, ["felix"]);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews: rows,
+    });
+    assert.equal(analysis.total, 1);
+    assert.equal(analysis.ranking.find((row) => row.id === "felix").count, 1);
+  }
+});
+
+test("Spanish particle spans suppress historic and international automatic identities", () => {
+  for (const text of [
+    "Me atendió Carlos de la Zorvex.",
+    "Me atendió Felix de la Zorvex.",
+    "Gracias a Carlos de la Zorvex.",
+    "Gracias a Felix de la Zorvex.",
+  ]) {
+    const rows = [review("r1", "2026-06-10", text)];
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+      [],
+      text,
+    );
+  }
+});
+
+test("international context does not erase unsupported alphabet suffixes", () => {
+  for (const text of ["Helped by FelixЖ.", "Me atendió FelixЖ."]) {
+    const rows = [review("r1", "2026-06-10", text)];
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+      [],
+      text,
+    );
+  }
+});

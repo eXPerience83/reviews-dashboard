@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title data-i18n="gen.pageTitle">Generador de dashboard de reseñas</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6fb; color: #172033; }
+    main { width: min(960px, calc(100% - 32px)); margin: 38px auto 64px; }
+    header { margin-bottom: 24px; }
+    h1 { max-width: 760px; margin: 8px 0 12px; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.02; }
+    h2 { margin-top: 0; }
+    .eyebrow { color: #2867d8; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .lede, .hint { color: #5b667a; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { padding: 22px; border: 1px solid #dbe3ef; border-radius: 18px; background: #fff; box-shadow: 0 16px 44px rgba(25, 45, 80, .07); }
+    label { display: block; margin-bottom: 10px; font-weight: 750; }
+    input[type="file"] { width: 100%; padding: 14px; border: 1px dashed #9ba9bd; border-radius: 12px; background: #f9fbff; }
+    input[type="text"], input[type="password"], input[type="number"] { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #9ba9bd; border-radius: 10px; font: inherit; }
+    select { width: 100%; padding: 12px; border: 1px solid #9ba9bd; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+    .selector-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .selector-block { padding: 16px; border-radius: 12px; background: #f7f9fd; }
+    .notice { padding: 12px 14px; border-radius: 10px; background: #fff4d6; color: #684d08; line-height: 1.45; }
+    [hidden] { display: none !important; }
+    .summary { margin: 18px 0 0; padding: 0; list-style: none; }
+    .summary li { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid #edf1f7; }
+    .summary strong { text-align: right; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+    button { padding: 13px 20px; border: 0; border-radius: 11px; background: #2867d8; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+    button:disabled { background: #9ba9bd; cursor: not-allowed; }
+    .status { min-height: 24px; color: #315b35; font-weight: 700; }
+    #apify-progress { width: 100%; height: 12px; accent-color: #2867d8; margin-top: 12px; }
+    .error { min-height: 24px; margin: 14px 0 0; color: #a32626; font-weight: 700; }
+    code { padding: 2px 5px; border-radius: 5px; background: #eaf0fa; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Store Generator · Chrome-only</p>
+      <h1 data-i18n="gen.title">Genera un dashboard local, sin instalar nada.</h1>
+      <p id="generator-build" class="hint"></p>
+      <label for="generator-locale" data-i18n="language">Idioma</label><select id="generator-locale"><option value="es-ES">Español</option><option value="en">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português (Portugal)</option><option value="it-IT">Italiano</option></select>
+      <p class="hint" data-i18n="dash.localeNote">Idioma de interfaz (experimental). Los datos originales y los diagnósticos externos desconocidos no se traducen.</p>
+      <p class="lede" data-i18n="gen.intro">Abre archivos locales o adquiere reseñas mediante Apify. El análisis y el dashboard funcionan sin conexión, sin servidor ni instalación.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="reviews-title">
+        <h2 id="reviews-title" data-i18n="gen.source">1. Origen de reseñas</h2>
+        <label for="source-mode" data-i18n="gen.origin">Origen</label>
+        <select id="source-mode"><option value="file" data-i18n="gen.local">Abrir archivo (offline)</option><option value="apify" data-i18n="gen.apify">Obtener reseñas mediante Apify (online)</option></select>
+        <div id="local-source">
+        <label for="review-files">JSONL o JSON</label>
+        <input id="review-files" type="file" accept=".jsonl,.json,application/json" multiple>
+        <p class="hint"><span data-i18n="gen.fileNote">Exporta el dataset en JSONL si puedes; JSON también es compatible. Admite exportaciones del actor Apify</span> <code>compass/google-maps-reviews-scraper</code><span data-i18n="gen.fileNoteEnd">, listas JSON y</span> <code>{ store, reviews }</code>.</p>
+        <p class="notice"><strong data-i18n="gen.recommended">Rango recomendado:</strong> <span data-i18n="gen.recommendedNote">carga el mes en curso y los 2 meses anteriores completos para disponer de datos suficientes para comparaciones posteriores.</span></p>
+        </div>
+        <div id="apify-source" hidden>
+          <p class="notice" data-i18n="gen.billing">Apify factura en USD a tu propia cuenta. No se inicia ninguna extracción automáticamente. Cerrar el navegador no cancela una ejecución remota.</p>
+          <label for="apify-token" data-i18n="api.token">Token personal Apify</label>
+          <!-- html-validate-disable-next autocomplete-password: token API efímero, no contraseña de inicio de sesión -->
+          <input id="apify-token" type="password" autocomplete="off" spellcheck="false">
+          <label for="apify-target" data-i18n="gen.target">Enlace de Google Maps o Place ID</label>
+          <input id="apify-target" type="text" autocomplete="off" spellcheck="false" placeholder="Enlace de Compartir o ficha" data-i18n-placeholder="gen.targetPlaceholder">
+          <label for="apify-days" data-i18n="gen.days">Días naturales (incluido hoy)</label>
+          <input id="apify-days" type="number" min="1" max="365" value="90">
+          <label for="apify-max" data-i18n="api.max">Máximo de reseñas</label>
+          <input id="apify-max" type="number" min="1" max="5000" value="600">
+          <label for="apify-budget" data-i18n="api.budget">Límite solicitado (USD)</label>
+          <input id="apify-budget" type="number" min="0.01" max="10" step="0.01" value="0.75">
+          <p class="hint" data-i18n="gen.budgetNote">El tope se solicita a Apify; no equivale a un importe exacto en euros. Las fechas usan la zona Europe/Madrid.</p>
+          <label><input id="apify-consent" type="checkbox"> <span data-i18n="gen.consent">Autorizo una ejecución con estos parámetros y el coste indicado.</span></label>
+          <div class="actions"><button id="apify-start" type="button" data-i18n="api.start">Obtener reseñas</button><button id="apify-cancel" type="button" disabled data-i18n="api.cancel">Cancelar ejecución</button></div>
+          <label for="apify-run" data-i18n="gen.run">Run ID (recuperar sin repetir extracción)</label>
+          <input id="apify-run" type="text" autocomplete="off" spellcheck="false">
+          <button id="apify-resume" type="button" data-i18n="api.resume">Recuperar resultados</button>
+          <progress id="apify-progress" aria-label="Progreso de adquisición Apify" data-i18n-aria-label="api.progress" hidden></progress>
+          <p id="apify-status" class="hint" role="status"></p>
+          <p id="apify-preview" class="hint"></p>
+          <button id="apify-apply" type="button" disabled data-i18n="gen.confirm">Confirmar tienda y usar reseñas</button>
+          <button id="apify-backup" type="button" disabled data-i18n="download.jsonl">Descargar JSONL</button>
+          <a id="apify-backup-link" href="#" download hidden data-i18n="gen.downloadCopy">Descargar copia</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="config-title">
+        <h2 id="config-title" data-i18n="gen.config">2. Configuración opcional</h2>
+        <label for="config-file">config_tienda.json</label>
+        <input id="config-file" type="file" accept=".json,application/json">
+        <p class="hint" data-i18n="gen.configNote">Es opcional, pero recomendamos exportarla desde el primer dashboard para conservar comerciales, aliases y objetivos. Sólo se aplica cuando corresponde a la tienda detectada.</p>
+        <button id="remove-config-button" type="button" hidden data-i18n="gen.noConfig">Continuar sin configuración</button>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top: 18px" aria-labelledby="restore-title">
+      <h2 id="restore-title" data-i18n="gen.restore">Restaurar copia completa (opcional)</h2>
+      <label for="backup-file" data-i18n="gen.backupFile">Copia JSON del dashboard</label>
+      <input id="backup-file" type="file" accept=".json,application/json">
+      <p class="hint" data-i18n="gen.restoreNote">Genera un HTML con el código de este generador conservando reseñas, histórico, avisos y configuración de la copia. No mezcla los archivos de la selección normal.</p>
+      <button id="restore-backup" type="button" disabled data-i18n="gen.restoreButton">Restaurar y generar dashboard</button>
+      <p id="backup-status" class="hint" role="status"></p>
+    </section>
+
+    <section id="selection-panel" class="card" aria-labelledby="selection-title" style="margin-top: 18px" hidden>
+      <h2 id="selection-title" data-i18n="gen.selection">3. Selección</h2>
+      <p id="import-status" class="hint" aria-live="polite"></p>
+      <div class="selector-grid">
+        <div id="store-selector-block" class="selector-block" hidden>
+          <label for="store-selector" data-i18n="store">Tienda</label>
+          <select id="store-selector">
+            <option value="" data-i18n="gen.chooseStore">Elige una tienda</option>
+          </select>
+          <p class="hint" data-i18n="gen.multiStore">Se han detectado varias tiendas. Elige una tienda para generar su dashboard.</p>
+        </div>
+        <div id="capture-selector-block" class="selector-block" hidden>
+          <label for="capture-mode" data-i18n="gen.captureMode">Uso de capturas</label>
+          <select id="capture-mode"><option value="consolidate" data-i18n="gen.consolidate">Consolidar capturas</option><option value="latest" data-i18n="gen.latest">Usar última captura</option><option value="single" data-i18n="gen.single">Usar captura elegida</option></select>
+          <label for="capture-selector" data-i18n="gen.fullCapture">Captura completa</label>
+          <select id="capture-selector"></select>
+          <p id="capture-notice" class="notice" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="summary-title" style="margin-top: 18px">
+      <h2 id="summary-title" data-i18n="summary">Resumen</h2>
+      <ul class="summary">
+        <li><span data-i18n="gen.files">Archivos seleccionados</span><strong id="file-count">0</strong></li>
+        <li><span data-i18n="gen.detectedStore">Tienda detectada</span><strong id="store-summary">Pendiente</strong></li>
+        <li><span data-i18n="gen.selectedCapture">Captura seleccionada</span><strong id="capture-summary">Pendiente</strong></li>
+        <li><span data-i18n="config">Configuración</span><strong id="config-summary">Sin cargar</strong></li>
+        <li><span data-i18n="gen.importedReviews">Reseñas importadas</span><strong id="review-count">0</strong></li>
+      </ul>
+      <p id="error-message" class="error" role="alert"></p>
+      <div class="actions">
+        <button id="generate-button" type="button" disabled data-i18n="gen.generate">Generar dashboard</button>
+        <span id="download-status" class="status" aria-live="polite"></span>
+      </div>
+      <a id="download-link" href="#" download hidden data-i18n="download.dashboard">Descargar dashboard</a>
+    </section>
+  </main>
+
+  <footer style="width:min(960px,calc(100% - 32px));margin:0 auto 48px;padding-top:16px;border-top:1px solid #dbe3ef;color:#5b667a;font-size:.82rem"><span id="release-footer"></span><p style="overflow-wrap:anywhere">PolyForm Small Business License 1.0.0 · https://polyformproject.org/licenses/small-business/1.0.0 </p><p style="overflow-wrap:anywhere"><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025; selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p><p style="overflow-wrap:anywhere"><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p></footer>
+
+  <script id="apify-provider">/*__APIFY_PROVIDER_SOURCE__*/</script>
+  <script id="generator-review-importer">/*__APIFY_REVIEW_IMPORTER_SOURCE__*/</script>
+  <script id="generator-store-runtime">/*__STORE_GENERATOR_SOURCE__*/</script>
+  <script>
+    const FINAL_CONFIG_CODEC_SOURCE = "__FINAL_CONFIG_CODEC_SOURCE_JSON__";
+    const FINAL_DASHBOARD_I18N_SOURCE = "__FINAL_DASHBOARD_I18N_SOURCE_JSON__";
+    const FINAL_DASHBOARD_CONFIG_SOURCE = "__FINAL_DASHBOARD_CONFIG_SOURCE_JSON__";
+    const FINAL_SPANISH_NAME_CATALOG_SOURCE = "__FINAL_SPANISH_NAME_CATALOG_SOURCE_JSON__";
+    const FINAL_COMMERCIAL_CORE_SOURCE = "__FINAL_COMMERCIAL_CORE_SOURCE_JSON__";
+    const FINAL_DASHBOARD_ANALYTICS_SOURCE = "__FINAL_DASHBOARD_ANALYTICS_SOURCE_JSON__";
+    const FINAL_DASHBOARD_APP_SOURCE = "__FINAL_DASHBOARD_APP_SOURCE_JSON__";
+    const FINAL_DASHBOARD_TEMPLATE = "__FINAL_DASHBOARD_TEMPLATE_JSON__";
+    const FINAL_RELEASE_METADATA_SOURCE = "__FINAL_RELEASE_METADATA_SOURCE_JSON__";
+/*__CONFIG_CODEC_SOURCE__*/
+/*__DASHBOARD_I18N_SOURCE__*/
+/*__STORE_CAPTURE_SELECTOR_SOURCE__*/
+/*__RELEASE_METADATA_SOURCE__*/
+
+    const reviewInput = document.getElementById("review-files");
+    const backupInput = document.getElementById("backup-file");
+    const restoreButton = document.getElementById("restore-backup");
+    const configInput = document.getElementById("config-file");
+    const generateButton = document.getElementById("generate-button");
+    const removeConfigButton = document.getElementById("remove-config-button");
+    const selectionPanel = document.getElementById("selection-panel");
+    const storeSelector = document.getElementById("store-selector");
+    const captureSelector = document.getElementById("capture-selector");
+    const captureMode = document.getElementById("capture-mode");
+    const downloadLink = document.getElementById("download-link");
+    const errorMessage = document.getElementById("error-message");
+    const downloadStatus = document.getElementById("download-status");
+    const state = {
+      config: null,
+      captures: [],
+      error: "",
+      reviewFiles: [],
+      selectedCaptureId: null,
+      selectedMode: null,
+      selectedStoreId: null,
+      selection: null,
+    };
+
+    const localeSelector = document.getElementById("generator-locale");
+    let uiLocale = "es-ES";
+    const tr = (key, parameters) => DashboardI18n.t(uiLocale, key, parameters);
+    const formatCount = (count) => new Intl.NumberFormat(DashboardI18n.locale(uiLocale)).format(count);
+    let downloadName = "";
+    let backupFeedback = null;
+    function renderGeneralFeedback() {
+      downloadStatus.textContent = downloadName ? tr("gen.downloaded", { name: downloadName }) : "";
+      document.getElementById("backup-status").textContent = backupFeedback ? backupFeedback() : "";
+    }
+    function setDownloadFeedback(name) {
+      downloadName = name;
+      renderGeneralFeedback();
+    }
+    function setBackupFeedback(render) {
+      backupFeedback = render;
+      renderGeneralFeedback();
+    }
+    function applyLocale(value) {
+      uiLocale = ConfigCodec.normalizeLocale(value);
+      localeSelector.value = uiLocale;
+      DashboardI18n.applyStatic(document, uiLocale);
+      renderApiFeedback();
+      renderGeneralFeedback();
+      renderReleaseInfo();
+    }
+
+    function renderReleaseInfo() {
+      const info = DashboardI18n.releaseInfo(uiLocale, ReleaseMetadata.METADATA, ReleaseMetadata.formatFingerprint());
+      document.getElementById("release-footer").textContent = info.footer;
+      document.getElementById("generator-build").textContent = tr("release.build", { build: ReleaseMetadata.formatBuildLabel(), channel: info.channel, fingerprint: info.fingerprint });
+    }
+
+    const api = (id) => document.getElementById("apify-" + id);
+    const sourceMode = document.getElementById("source-mode");
+    let apiBusy = false;
+    let apiAttempted = false;
+    let apiClient = null;
+    let apiStaged = null;
+    let apiCancelling = false;
+    let apiCancelRequested = false;
+    let apiRunContext = null;
+    let apiFeedback = null;
+    let apiUnresolved = false;
+    let reviewLoading = false;
+    let configLoading = false;
+
+    function apiControls() {
+      const busy = apiBusy || apiCancelling || reviewLoading || configLoading;
+      for (const id of ["token", "target", "days", "max", "budget", "consent", "run", "resume"]) {
+        api(id).disabled = busy;
+      }
+      api("start").disabled = busy || apiAttempted || apiUnresolved;
+      api("cancel").disabled = !apiBusy || !apiClient?.canCancel() || apiCancelling;
+      api("apply").disabled = busy || !apiStaged;
+      api("backup").disabled = busy || !apiStaged;
+      sourceMode.disabled = busy;
+      localeSelector.disabled = busy;
+      reviewInput.disabled = busy;
+      backupInput.disabled = busy;
+      restoreButton.disabled = busy || !backupInput.files?.length || apiUnresolved;
+      configInput.disabled = busy;
+      removeConfigButton.disabled = busy;
+      updateSummary();
+    }
+
+    function apiOptions() {
+      return {
+        target: api("target").value,
+        days: Number(api("days").value),
+        maxReviews: Number(api("max").value),
+        budget: Number(api("budget").value),
+        consent: api("consent").checked,
+      };
+    }
+
+    function renderApiFeedback() {
+      api("status").textContent = apiFeedback ? apiFeedback() : "";
+      api("preview").textContent = apiStaged
+        ? DashboardI18n.apiGeneratorPreview(uiLocale, apiStaged.captures[0].store, apiStaged.file)
+        : "";
+    }
+
+    function diagnostic(message) {
+      return DashboardI18n.generatorDiagnostic(uiLocale, message);
+    }
+
+    function setApiFeedback(render) {
+      apiFeedback = render;
+      renderApiFeedback();
+    }
+
+    async function acquireFromApi(resume) {
+      if (apiBusy || apiCancelling || reviewLoading || configLoading || (!resume && (apiAttempted || apiUnresolved))) return;
+      apiBusy = true;
+      apiCancelRequested = false;
+      apiStaged = null;
+      const progress = api("progress");
+      progress.removeAttribute("value");
+      progress.hidden = false;
+      setApiFeedback(() => tr(resume ? "api.checkRun" : "api.preflight"));
+      apiControls();
+      try {
+        apiClient = ApifyProvider.createClient(api("token").value);
+        api("token").value = "";
+        let id = api("run").value.trim();
+        let recovery = null;
+        if (resume) {
+          recovery = ApifyProvider.prepareRecovery(apiRunContext, id, apiUnresolved, apiAttempted, () =>
+            window.confirm(tr("api.confirmRecovery")));
+          if (!recovery) return;
+        }
+        if (!resume) {
+          const options = apiOptions();
+          ApifyProvider.createInput(options);
+          if (!options.consent) throw new Error(tr("api.consentRequired"));
+          api("run").value = "";
+          setApiFeedback(() => tr("api.starting"));
+          const result = await apiClient.start(options, (runId) => {
+            api("run").value = runId;
+            apiRunContext.id = runId;
+            apiRunContext.verified = true;
+            apiControls();
+          }, (context) => {
+            apiRunContext = { ...context, id: null, preferences: { days: options.days, maxReviews: options.maxReviews, budget: options.budget } };
+            apiUnresolved = true;
+            apiAttempted = true;
+            apiControls();
+          });
+          id = result.id;
+        }
+        if (!/^[A-Za-z0-9]{8,64}$/.test(id)) throw new Error(tr("api.invalidRunId"));
+        const context = recovery || apiRunContext;
+        apiUnresolved = true;
+        const file = await apiClient.collect(id, {
+          input: context.input,
+          budget: context.budget,
+          expectedAccountId: context.accountId,
+          onProgress: (event) => {
+            apiFeedback = () => DashboardI18n.apiProgressMessage(uiLocale, event);
+            ApifyProvider.renderProgress(progress, api("status"), event, apiFeedback);
+          },
+          onStatus: (status, terminal) => {
+            if (!recovery || recovery.verified) apiUnresolved = !terminal;
+            setApiFeedback(() => tr("api.runStatus", { status }) + (resume && !terminal ? tr("api.cancelRemote") : ""));
+            apiControls();
+          },
+        });
+        if (apiCancelRequested) {
+          setApiFeedback(() => tr("api.cancelledResults"));
+          return;
+        }
+        progress.removeAttribute("value");
+        setApiFeedback(() => tr("api.validateGenerator"));
+        const captures = ApifyReviewImporter.importReviewFiles([file]);
+        if (captures.length !== 1) throw new Error(tr("update.oneStore"));
+        apiStaged = { file, captures, preferences: context.preferences || null };
+        apiRunContext = { ...context, verified: true };
+        apiUnresolved = false;
+        setApiFeedback(() => DashboardI18n.apiUpdateResult(uiLocale, file, "api.generatorResult"));
+      } catch (error) {
+        if (apiClient?.hasUnresolvedRun?.()) apiUnresolved = true;
+        setApiFeedback(() => tr("api.keepRun", { detail: diagnostic(error) }));
+      } finally {
+        apiBusy = false;
+        apiClient = null;
+        progress.hidden = true;
+        progress.removeAttribute("value");
+        api("token").value = "";
+        api("consent").checked = false;
+        apiControls();
+      }
+    }
+
+    function applyApiResult() {
+      if (apiBusy || apiCancelling || reviewLoading || configLoading || !apiStaged) return;
+      const candidate = StoreCaptureSelector.createSelectionModel(
+        apiStaged.captures, null, null, state.config, null,
+      );
+      if (configInput.files?.length && !state.config) {
+        setApiFeedback(() => tr("api.fixConfig"));
+        return;
+      }
+      const expectedPlaceId = state.config?.store?.placeId;
+      if (state.config && (!candidate.config_matches ||
+          (expectedPlaceId && expectedPlaceId !== apiStaged.captures[0].store.placeId))) {
+        setApiFeedback(() => tr("api.configMismatch"));
+        return;
+      }
+      if (!candidate.can_generate) {
+        const detail = candidate.blocking_message;
+        setApiFeedback(() => DashboardI18n.generatorDiagnostic(uiLocale, detail) || tr("api.invalidCapture"));
+        return;
+      }
+      state.error = "";
+      setDownloadFeedback("");
+      reviewInput.value = "";
+      state.reviewFiles = [apiStaged.file];
+      state.captures = apiStaged.captures;
+      state.selectedCaptureId = null;
+      state.selectedMode = null;
+      state.selectedStoreId = null;
+      refreshSelection();
+      setApiFeedback(() => tr("api.generatorApplied"));
+    }
+
+    function setError(render) {
+      state.error = render;
+      setDownloadFeedback("");
+      updateSummary();
+    }
+
+    function replaceSelectOptions(select, options, placeholder) {
+      select.replaceChildren();
+      if (placeholder) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = placeholder;
+        select.append(option);
+      }
+      for (const item of options) {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        select.append(option);
+      }
+    }
+
+    function refreshSelection() {
+      state.selection = StoreCaptureSelector.createSelectionModel(
+        state.captures,
+        state.selectedStoreId,
+        state.selectedCaptureId,
+        state.config,
+        state.selectedMode,
+      );
+      state.selectedStoreId = state.selection.selected_store_id;
+      state.selectedCaptureId = state.selection.selected_capture_id;
+      state.selectedMode = state.selection.mode;
+
+      selectionPanel.hidden = state.captures.length === 0;
+      document.getElementById("store-selector-block").hidden = !state.selection.multiple_stores;
+      replaceSelectOptions(
+        storeSelector,
+        state.selection.store_options.map((option) => ({
+          label: DashboardI18n.generatorStoreLabel(uiLocale, option),
+          value: option.store_id,
+        })),
+        state.selection.multiple_stores ? tr("gen.chooseStore") : null,
+      );
+      storeSelector.value = state.selectedStoreId || "";
+
+      const hasSelectedStore = Boolean(state.selectedStoreId);
+      document.getElementById("capture-selector-block").hidden = !hasSelectedStore;
+      replaceSelectOptions(
+        captureSelector,
+        state.selection.capture_options.map((capture) => ({
+          label: DashboardI18n.generatorCaptureLabel(uiLocale, capture),
+          value: capture.capture_id,
+        })),
+        null,
+      );
+      captureSelector.value = state.selectedCaptureId || "";
+      captureSelector.disabled = state.selection.capture_options.length < 2 || state.selectedMode !== "single";
+      captureMode.value = state.selectedMode;
+      captureMode.disabled = state.selection.capture_options.length < 2;
+      const captureNotice = document.getElementById("capture-notice");
+      captureNotice.hidden = !state.selection.notice;
+      captureNotice.textContent = DashboardI18n.generatorDiagnostic(uiLocale, state.selection.notice);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const selection = state.selection || StoreCaptureSelector.createSelectionModel([]);
+      const capture = selection.selected_capture;
+      let consolidation = null;
+      if (
+        capture &&
+        selection.can_generate &&
+        state.selectedMode === "consolidate" &&
+        selection.capture_options.length > 1
+      ) {
+        consolidation = StoreCaptureSelector.consolidateCaptures(
+          state.captures,
+          state.selectedStoreId,
+        );
+      }
+      document.getElementById("file-count").textContent = formatCount(state.reviewFiles.length);
+      document.getElementById("store-summary").textContent = capture
+        ? capture.store.title || capture.store.id
+        : tr("gen.pending");
+      document.getElementById("capture-summary").textContent = capture
+        ? consolidation
+          ? tr("gen.consolidatedSummary", {
+              captures: formatCount(selection.capture_options.length),
+              current: formatCount(consolidation.summary.current_review_count),
+              missing: formatCount(consolidation.summary.possible_disappeared_count),
+              review: formatCount(consolidation.summary.needs_review_count),
+            })
+          : `${capture.source_file_name} · ${DashboardI18n.generatorReviewCount(uiLocale, capture.row_count)}`
+        : tr("gen.pending");
+      document.getElementById("config-summary").textContent = state.config
+        ? capture
+          ? selection.config_matches
+            ? tr("gen.compatible", { count: formatCount(state.config.salespeople.length) })
+            : tr("gen.configMismatch")
+          : tr("gen.configWaiting")
+        : tr("gen.unloaded");
+      document.getElementById("review-count").textContent = formatCount(
+        consolidation?.summary.review_count || capture?.reviews.length || 0,
+      );
+      document.getElementById("import-status").textContent = state.captures.length
+        ? tr("gen.importSummary", {
+          files: formatCount(state.reviewFiles.length),
+          stores: formatCount(selection.store_options.length),
+          captures: formatCount(state.captures.length),
+        })
+        : "";
+      const invalidConfig = Boolean(configInput.files?.length && !state.config && !configLoading);
+      errorMessage.textContent = (state.error ? state.error() : "") || (invalidConfig ? tr("gen.invalidConfig") : "") || DashboardI18n.generatorDiagnostic(uiLocale, selection.blocking_message);
+      removeConfigButton.hidden = !state.config && !invalidConfig;
+      generateButton.disabled = apiBusy || apiCancelling || reviewLoading || configLoading || invalidConfig || Boolean(state.error) || !selection.can_generate;
+    }
+
+    async function readReviewFiles() {
+      if (apiBusy || apiCancelling || reviewLoading || configLoading) return;
+      reviewLoading = true;
+      apiControls();
+      state.error = "";
+      errorMessage.textContent = "";
+      setDownloadFeedback("");
+      const selectedFiles = Array.from(reviewInput.files || []);
+
+      try {
+        ConfigCodec.assertReviewFileBatch(selectedFiles);
+        const files = [];
+        for (const [index, file] of selectedFiles.entries()) {
+          files.push({
+            id: `${index}:${file.name}:${file.lastModified || "sin-fecha"}`,
+            lastModified: file.lastModified,
+            name: file.name,
+            text: await ConfigCodec.readImportFile(file, "reviewFileBytes"),
+          });
+        }
+        const captures = ApifyReviewImporter.importReviewFiles(files);
+        state.reviewFiles = selectedFiles;
+        state.captures = captures;
+        state.selectedCaptureId = null;
+        state.selectedMode = null;
+        state.selectedStoreId = null;
+      } catch (error) {
+        reviewInput.value = "";
+        setError(() => DashboardI18n.generatorDiagnostic(uiLocale, error));
+      } finally {
+        reviewLoading = false;
+        refreshSelection();
+        apiControls();
+      }
+    }
+
+    async function readConfigFile() {
+      if (apiBusy || apiCancelling || reviewLoading || configLoading) return;
+      configLoading = true;
+      apiControls();
+      state.error = "";
+      errorMessage.textContent = "";
+      setDownloadFeedback("");
+      const file = configInput.files?.[0];
+      state.config = null;
+      try {
+        if (file) {
+          state.config = ConfigCodec.parseConfig(await ConfigCodec.readImportFile(file, "configBytes"));
+          if (state.config.ui_locale !== undefined) applyLocale(state.config.ui_locale);
+        }
+      } catch (error) {
+        state.config = null;
+        setError(() => tr("gen.invalidConfigDetail", { detail: diagnostic(error) }));
+      } finally {
+        configLoading = false;
+        refreshSelection();
+        apiControls();
+      }
+    }
+
+    function downloadDashboard() {
+      try {
+        const payload = StoreCaptureSelector.selectedPayloadForCapture(
+          state.captures,
+          state.selectedStoreId,
+          state.selectedCaptureId,
+          state.config,
+          state.selectedMode,
+        );
+        payload.config = payload.config || StoreGenerator.createDefaultConfig(payload.store);
+        if (uiLocale !== "es-ES" || payload.config.ui_locale !== undefined) {
+          payload.config = ConfigCodec.parseConfig({ ...payload.config, ui_locale: uiLocale });
+        }
+        if (apiStaged?.preferences && state.reviewFiles.length === 1 && state.reviewFiles[0] === apiStaged.file) {
+          payload.config = ConfigCodec.parseConfig({ ...payload.config, acquisition: apiStaged.preferences });
+        }
+        downloadPayload(payload);
+      } catch (error) {
+        setError(() => tr("gen.generateError", { detail: DashboardI18n.generatorDiagnostic(uiLocale, error) }));
+      }
+    }
+
+    function downloadPayload(payload) {
+        const html = StoreGenerator.buildDashboardHtml(payload, {
+          commercialCoreSource: FINAL_COMMERCIAL_CORE_SOURCE,
+          configCodecSource: FINAL_CONFIG_CODEC_SOURCE,
+          dashboardI18nSource: FINAL_DASHBOARD_I18N_SOURCE,
+          dashboardAnalyticsSource: FINAL_DASHBOARD_ANALYTICS_SOURCE,
+          dashboardAppSource: FINAL_DASHBOARD_APP_SOURCE,
+          dashboardConfigSource: FINAL_DASHBOARD_CONFIG_SOURCE,
+          dashboardTemplate: FINAL_DASHBOARD_TEMPLATE,
+          releaseMetadataSource: FINAL_RELEASE_METADATA_SOURCE,
+          spanishNameCatalogSource: FINAL_SPANISH_NAME_CATALOG_SOURCE,
+          storeGeneratorSource: document.getElementById("generator-store-runtime").textContent,
+          apifyReviewImporterSource: document.getElementById("generator-review-importer").textContent,
+          apifyProviderSource: document.getElementById("apify-provider").textContent,
+        });
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const objectUrl = URL.createObjectURL(blob);
+        downloadLink.href = objectUrl;
+        downloadLink.download = StoreGenerator.dashboardFileName(payload.store.id);
+        downloadLink.click();
+        setDownloadFeedback(downloadLink.download);
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
+
+    async function restoreBackup() {
+      const file = backupInput.files?.[0];
+      if (!file || apiBusy || apiCancelling || reviewLoading || configLoading || apiUnresolved) return;
+      reviewLoading = true;
+      apiControls();
+      try {
+        const payload = StoreGenerator.parseDashboardBackup(await ConfigCodec.readImportFile(file, "backupBytes"));
+        if (!window.confirm(tr("gen.restoreConfirm", { store: payload.store.title || payload.store.id, count: formatCount(payload.reviews.length) }))) return;
+        downloadPayload(payload);
+        setBackupFeedback(() => tr("gen.restoreReady"));
+      } catch (error) {
+        setBackupFeedback(() => tr("gen.restoreError", { detail: diagnostic(error) }));
+      } finally {
+        reviewLoading = false;
+        apiControls();
+      }
+    }
+
+    const isAssembledGenerator =
+      typeof ConfigCodec !== "undefined" &&
+      typeof ApifyReviewImporter !== "undefined" &&
+      typeof StoreCaptureSelector !== "undefined" &&
+      typeof StoreGenerator !== "undefined";
+
+    if (!isAssembledGenerator) {
+      errorMessage.textContent =
+        "Este archivo es la plantilla de desarrollo. Abre generar_dashboard.html desde la raíz del repositorio.";
+    } else {
+      sourceMode.addEventListener("change", () => {
+        const online = sourceMode.value === "apify";
+        document.getElementById("local-source").hidden = online;
+        document.getElementById("apify-source").hidden = !online;
+        api("consent").checked = false;
+        if (!online) api("token").value = "";
+      });
+      for (const id of ["target", "days", "max", "budget", "token"]) {
+        api(id).addEventListener("input", () => { api("consent").checked = false; });
+      }
+      api("start").addEventListener("click", () => acquireFromApi(false));
+      api("resume").addEventListener("click", () => acquireFromApi(true));
+      api("cancel").addEventListener("click", async () => {
+        if (!apiClient?.canCancel() || apiCancelling || !window.confirm(tr("api.confirmCancel"))) return;
+        apiCancelling = true;
+        apiCancelRequested = true;
+        apiControls();
+        try {
+          await apiClient.cancel();
+          setApiFeedback(() => tr("api.cancelRequested"));
+        } catch (error) {
+          setApiFeedback(() => diagnostic(error));
+        } finally {
+          apiCancelling = false;
+          apiControls();
+        }
+      });
+      api("apply").addEventListener("click", applyApiResult);
+      api("backup").addEventListener("click", () => {
+        if (apiBusy || apiCancelling || reviewLoading || configLoading || !apiStaged || !window.confirm(tr("api.confirmStore"))) return;
+        const file = apiStaged.file;
+        const url = URL.createObjectURL(new Blob([file.text], { type: "application/x-ndjson;charset=utf-8" }));
+        const link = api("backup-link");
+        link.href = url;
+        link.download = file.name;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      apiControls();
+      backupInput.addEventListener("change", apiControls);
+      restoreButton.addEventListener("click", restoreBackup);
+      reviewInput.addEventListener("change", readReviewFiles);
+      configInput.addEventListener("change", readConfigFile);
+      storeSelector.addEventListener("change", () => {
+        state.error = "";
+        setDownloadFeedback("");
+        state.selectedStoreId = storeSelector.value || null;
+        state.selectedCaptureId = null;
+        state.selectedMode = null;
+        refreshSelection();
+      });
+      captureSelector.addEventListener("change", () => {
+        state.error = "";
+        setDownloadFeedback("");
+        state.selectedCaptureId = captureSelector.value || null;
+        state.selectedMode = "single";
+        refreshSelection();
+      });
+      captureMode.addEventListener("change", () => {
+        state.error = "";
+        setDownloadFeedback("");
+        state.selectedMode = captureMode.value;
+        refreshSelection();
+      });
+      removeConfigButton.addEventListener("click", () => {
+        state.config = null;
+        state.error = "";
+        configInput.value = "";
+        refreshSelection();
+      });
+      localeSelector.addEventListener("change", () => {
+        applyLocale(localeSelector.value);
+        refreshSelection();
+      });
+      applyLocale(uiLocale);
+      generateButton.addEventListener("click", downloadDashboard);
+      updateSummary();
+    }
+  </script>
+</body>
+</html>

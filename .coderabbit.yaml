@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "es-ES"
+early_access: false
+tone_instructions: >-
+  Responde en español, conciso y técnico. Prioriza errores reproducibles,
+  seguridad, privacidad, regresiones y contratos. Evita nitpicks de Biome.
+  No reproduzcas datos personales ni secretos en comentarios.
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: true
+  high_level_summary: true
+  review_status: true
+  review_details: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+    ignore_usernames:
+      - "renovate[bot]"
+  finishing_touches:
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+  path_instructions:
+    - path: "app/assets/**"
+      instructions: |
+        Respeta Chrome file:// y HTML autónomo. No añadir conexiones,
+        almacenamiento del navegador, dependencias de runtime o persistencia de tokens.
+        Comprueba validación de entradas, XSS, CSP, escape contextual, límites de red,
+        identidad de tienda/reseña, fusiones, exclusiones y conservación de snapshots.
+        La interfaz no debe alterar KPIs ni atribución. No incorporar personas reales
+        al catálogo de nombres; nombres compuestos legítimos no son apellidos.
+    - path: "app/**/*.html"
+      instructions: |
+        Revisa CSP, inyección HTML/JS, recursos externos, descarga Blob y accesibilidad.
+        Los HTML ensamblados deben corresponder exactamente a las fuentes.
+    - path: "tests/**"
+      instructions: |
+        Exige fixtures ficticias, no red real ni tokens, regresiones verificables y
+        cobertura de casos límite. No debilitar tests para hacer verde el CI.
+    - path: ".github/workflows/**"
+      instructions: |
+        Permisos mínimos, referencias SHA inmutables, entradas no confiables,
+        publicación explícita, no exposición de secretos ni artefactos privados.
+        Mantén el CI obligatorio sin filtros por rutas y valida ZIP/SHA.
+    - path: "**/*.md"
+      instructions: |
+        Distingue desarrollo, apertura pública y release aceptada. PolyForm Small
+        Business no es licencia OSI. No prometer cobertura total de auditoría.
+        Conserva el roadmap y el contrato de funcionamiento offline.
+
+chat:
+  auto_reply: true
