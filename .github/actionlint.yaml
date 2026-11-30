@@ -1,0 +1,5 @@
+# actionlint v1.7.12 predates this GitHub-hosted runner label.
+# CI confirms the ubuntu-26.04 image; remove when actionlint recognizes it.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
