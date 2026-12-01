@@ -6,6 +6,7 @@ import {spawn} from "node:child_process";
 const root=process.cwd();
 const tmp=await fs.mkdtemp(path.join(process.env.RUNNER_TEMP,"chrome-acceptance-"));
 const downloads=path.join(tmp,"downloads");await fs.mkdir(downloads);
+const received=path.join(tmp,"received");await fs.mkdir(received);let downloadIndex=0;
 const exe=process.env.CHROMEDRIVER_EXE;
 assert(exe,"ChromeDriver executable not found");
 const proc=spawn(exe,["--port=9515","--allowed-ips=127.0.0.1"],{stdio:"ignore",windowsHide:true});
@@ -20,6 +21,10 @@ const call=(method,endpoint,body)=>request(method,"/session/"+sid+endpoint,body)
 const js=(script,...args)=>call("POST","/execute/sync",{script,args});
 const cdp=(cmd,params)=>call("POST","/goog/cdp/execute",{cmd,params});
 const click=selector=>js("const e=document.querySelector(arguments[0]);if(!e||e.disabled)throw Error('control unavailable');e.click()",selector);
+async function nativeClick(selector){
+ const e=await call("POST","/element",{using:"css selector",value:selector});
+ await call("POST","/element/"+e["element-6066-11e4-a52e-4f735466cecf"]+"/click",{});
+}
 const select=(selector,value)=>js("const e=document.querySelector(arguments[0]);e.value=arguments[1];if(e.value!==arguments[1])throw Error('option missing');e.dispatchEvent(new Event('change',{bubbles:true}));",selector,value);
 const text=selector=>js("return document.querySelector(arguments[0])?.textContent?.trim()||''",selector);
 const ready=selector=>js("const e=document.querySelector(arguments[0]);return !!e&&!e.disabled",selector);
@@ -33,7 +38,7 @@ async function navigate(filename){await call("POST","/url",{url:pathToFileURL(fi
 async function download(action,extension){
  const before=new Set(await fs.readdir(downloads));await action();
  const name=await wait(async()=>{const names=await fs.readdir(downloads);return names.find(x=>!before.has(x)&&x.endsWith(extension)&&!x.endsWith(".crdownload"));},"download "+extension,20000);
- return path.join(downloads,name);
+ const dest=path.join(received,String(++downloadIndex)+"-"+name);await fs.rename(path.join(downloads,name),dest);return dest;
 }
 async function check(total,ana,pablo){
  await wait(async()=>await text("#summary-grid article:first-child strong")===String(total),"KPI "+total);
@@ -41,7 +46,7 @@ async function check(total,ana,pablo){
  assert.deepEqual(rows,[["ana",String(ana)],["carlos","1"],["pablo",String(pablo)]]);
 }
 async function setAll(){await wait(()=>ready("#period-select"),"period selector");await select("#period-select","all");}
-async function newTab(){const tab=await call("POST","/window/new",{type:"tab"});await call("POST","/window",{handle:tab.handle});await offline();}
+async function newTab(){const tab=await call("POST","/window/new",{type:"tab"});await call("POST","/window",{handle:tab.handle});await cdp("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:downloads});await offline();}
 async function offline(){await cdp("Network.enable",{});await cdp("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});}
 async function logCheck(){
  const browser=await call("POST","/log",{type:"browser"});
@@ -85,7 +90,12 @@ try {
   assert.equal(await js("return document.documentElement.lang"),locales[k]==="en"?"en-GB":locales[k]);
   assert.equal(await js("return getComputedStyle(document.documentElement).getPropertyValue('--theme-accent').trim()"),accents[k]);
   await check(7,2,1);await click('[data-tab="ranking"]');
-  const jpg=await download(()=>click("#ranking-export"),".jpg");const data=await fs.readFile(jpg);assert(data.length>1000&&data[0]===255&&data[1]===216);
+  phase="JPG "+locales[k]+" "+themes[k];
+  let jpg;
+  try {jpg=await download(()=>nativeClick("#ranking-export"),".jpg");}
+  catch(error){console.log("RANKING_STATUS",await text("#ranking-status"),"DOWNLOAD_FILES",await fs.readdir(downloads));throw error;}
+  const data=await fs.readFile(jpg);assert(data.length>1000&&data[0]===255&&data[1]===216);
+  console.log("JPG_OK",locales[k],themes[k],data.length);
  }
  console.log("FIVE_THEMES_SIX_LOCALES_SIX_JPEGS_OK");
  phase="exports";await click('[data-tab="config"]');const cfg=await download(()=>click("#config-export"),".json");const config=JSON.parse(await fs.readFile(cfg,"utf8"));assert.equal(config.theme_id,"violet");assert.equal(config.ui_locale,"it-IT");
