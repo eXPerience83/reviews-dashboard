@@ -22,6 +22,8 @@
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
         "release.change.originalReviewIds":
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
+        "release.change.catalogVerification":
+          "Proveniência do INE e de Berlim novamente verificada; data de publicação do INE na atribuição.",
         "release.change.internationalNames":
           "Piloto de nomes internacionais com contexto explícito e proveniência separada.",
         "release.berlinNamesCredit":
@@ -64,7 +66,7 @@
         "release.unassembled": "Não compilado (desenvolvimento)",
         "release.build": "{build} · {channel} · compilação {fingerprint}",
         "release.namesCredit":
-          "Dados de nomes: INE, Censos anuales de población, 01/01/2025; seleção e normalização (113 nomes)",
+          "Dados de nomes: INE, Censos anuales de población, 01/01/2025 (publicado a 23/04/2026); seleção e normalização (113 nomes)",
         "gen.pageTitle": "Gerador de painel de avaliações",
         "jpg.downloadError": "Não foi possível gerar o JPG.",
         "release.change.metadata":
@@ -741,6 +743,8 @@
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
         "release.change.originalReviewIds":
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
+        "release.change.catalogVerification":
+          "Provenienza di INE e Berlino verificata di nuovo; data di pubblicazione INE nell’attribuzione.",
         "release.change.internationalNames":
           "Progetto pilota di nomi internazionali con contesto esplicito e provenienza separata.",
         "release.berlinNamesCredit":
@@ -784,7 +788,7 @@
         "release.unassembled": "Non assemblato (sviluppo)",
         "release.build": "{build} · {channel} · build {fingerprint}",
         "release.namesCredit":
-          "Dati sui nomi: INE, Censos anuales de población, 01/01/2025; selezione e normalizzazione (113 nomi)",
+          "Dati sui nomi: INE, Censos anuales de población, 01/01/2025 (pubblicato il 23/04/2026); selezione e normalizzazione (113 nomi)",
         "gen.pageTitle": "Generatore di dashboard delle recensioni",
         "jpg.downloadError": "Impossibile generare il JPG.",
         "release.change.metadata":
@@ -1491,6 +1495,12 @@
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
       ],
+      "release.change.catalogVerification": [
+        "Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.",
+        "INE and Berlin provenance rechecked; INE publication date in the attribution.",
+        "Provenance INE et Berlin revérifiée ; date de publication INE dans l’attribution.",
+        "Herkunft der INE- und Berliner Daten erneut geprüft; INE-Veröffentlichungsdatum in der Quellenangabe.",
+      ],
       "release.change.internationalNames": [
         "Piloto de nombres internacionales con contexto explícito y procedencia separada.",
         "International name pilot with explicit context and separate provenance.",
@@ -1672,10 +1682,10 @@
         "{build} · {channel} · Build {fingerprint}",
       ],
       "release.namesCredit": [
-        "Datos de nombres: INE, Censos anuales de población, 01/01/2025; selección y normalización (113 nombres)",
-        "Name data: INE, Censos anuales de población, 01/01/2025; selection and normalization (113 names)",
-        "Données de prénoms : INE, Censos anuales de población, 01/01/2025 ; sélection et normalisation (113 prénoms)",
-        "Namensdaten: INE, Censos anuales de población, 01/01/2025; Auswahl und Normalisierung (113 Namen)",
+        "Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)",
+        "Name data: INE, Censos anuales de población, 01/01/2025 (published 23/04/2026); selection and normalization (113 names)",
+        "Données de prénoms : INE, Censos anuales de población, 01/01/2025 (publié le 23/04/2026) ; sélection et normalisation (113 prénoms)",
+        "Namensdaten: INE, Censos anuales de población, 01/01/2025 (veröffentlicht am 23.04.2026); Auswahl und Normalisierung (113 Namen)",
       ],
       "gen.pageTitle": [
         "Generador de dashboard de reseñas",

@@ -34,6 +34,28 @@ test("offline catalogue covers every annotated static key in both templates", ()
   assert.equal(I18n.t("en", "__proto__"), "__proto__");
 });
 
+test("INE credit preserves source date and selection across all locales", () => {
+  for (const locale of ConfigCodec.LOCALES) {
+    const credit = I18n.t(locale, "release.namesCredit");
+    assert.match(credit, /INE/);
+    assert.match(credit, /01\/01\/2025/);
+    assert.match(credit, /23[/.]04[/.]2026/);
+    assert.match(credit, /113/);
+  }
+  for (const file of [
+    "generator/generar_dashboard.template.html",
+    "templates/storeDashboard.template.html",
+  ]) {
+    const html = fs.readFileSync(
+      path.resolve(__dirname, "../app", file),
+      "utf8",
+    );
+    assert.ok(html.includes(I18n.t("es-ES", "release.namesCredit")));
+    assert.match(html, /creativecommons\.org\/licenses\/by\/4\.0\//);
+    assert.match(html, /creativecommons\.org\/licenses\/by\/3\.0\/de\//);
+  }
+});
+
 test("locale preference is optional and survives config and full backup", () => {
   const store = { id: "demo-locale", placeId: "demo-place" };
   const config = Generator.createDefaultConfig(store);

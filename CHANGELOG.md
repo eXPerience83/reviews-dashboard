@@ -2,6 +2,7 @@
 
 ## Unreleased — candidato v0.2.0
 
+- Verificación reproducible de fuentes de nombres del INE y Berlín; fecha de publicación del INE en la atribución de ambos HTML.
 - Identificadores originales obligatorios en nuevas observaciones; omisión explícita de filas sin ID, cobertura no verificada y conservación de identidades legacy en copias completas.
 
 - Generación y actualización de dashboards autónomos Chrome-only, un HTML por tienda.
