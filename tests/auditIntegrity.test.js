@@ -4,6 +4,7 @@ const test = require("node:test");
 const Importer = require("../app/assets/apifyReviewImporter.js");
 const ConfigCodec = require("../app/assets/configCodec.js");
 const DashboardConfig = require("../app/assets/dashboardConfig.js");
+const DashboardApp = require("../app/assets/dashboardApp.js");
 const Selector = require("../app/assets/storeCaptureSelector.js");
 const Generator = require("../app/assets/storeGenerator.js");
 
@@ -242,6 +243,43 @@ test("missing original ids never inflate new observations or establish coverage"
     Generator.sourceFingerprint({ ...next, missing_review_id_count: 1 }),
   );
   assert.equal(JSON.stringify(payload), before);
+});
+
+test("historical omissions remain visible after apply, restore and replay", () => {
+  const latest = capture("latest.json", [row]);
+  const older = capture("older.json", [
+    { ...row, reviewId: "historic", scrapedAt: "2026-11-21T10:00:00Z" },
+    { ...row, reviewId: undefined, scrapedAt: "2026-11-21T10:00:00Z" },
+  ]);
+  const initial = {
+    ...Selector.selectedPayloadForCapture([latest]),
+    config: Generator.createDefaultConfig(latest.store),
+  };
+  const staged = Generator.stageHistoricalReviewImport(initial, [older]);
+  assert.equal(staged.missingIdCount, 1);
+  assert.match(
+    DashboardApp.updatePreviewForDisplay(
+      { ...staged, previewKind: "history" },
+      "en",
+    ),
+    /1 rows without/,
+  );
+  assert.equal(DashboardApp.omittedReviewIdCount(staged.payload), 1);
+  assert.equal(staged.payload.reviews.length, 2);
+  assert.equal(staged.payload.capture.coverage_unverified, true);
+  const restored = Generator.parseDashboardBackup(
+    Generator.exportDashboardBackup(staged.payload),
+  );
+  assert.equal(DashboardApp.omittedReviewIdCount(restored), 1);
+  const replay = Generator.stageHistoricalReviewImport(restored, [older]);
+  assert.equal(replay.missingIdCount, 0);
+  assert.equal(DashboardApp.omittedReviewIdCount(replay.payload), 1);
+  assert.deepEqual(replay.payload.reviews, restored.reviews);
+  const next = capture("next.json", [
+    { ...row, scrapedAt: "2026-11-27T10:00:00Z" },
+  ]);
+  const updated = Generator.stageIncrementalReviewUpdate(restored, next);
+  assert.equal(DashboardApp.omittedReviewIdCount(updated.payload), 1);
 });
 
 test("source replay cannot inject historical exclusions after a newer observation", () => {

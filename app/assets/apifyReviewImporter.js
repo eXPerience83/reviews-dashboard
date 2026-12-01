@@ -304,10 +304,10 @@
     }
 
     function normalizeReview(entry) {
-      const sourceReviewId = textOrEmpty(valueFrom(entry, "reviewId"));
+      const sourceReviewId = textOrEmpty(entry.row.reviewId);
       if (
         !sourceReviewId ||
-        valueFrom(entry, "reviewIdSource") === "local_hash" ||
+        entry.row.reviewIdSource === "local_hash" ||
         /^local-[0-9a-f]{16}$/i.test(sourceReviewId)
       ) {
         return null;

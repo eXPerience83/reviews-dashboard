@@ -72,6 +72,32 @@ test("JSON arrays and provisional store/reviews JSON are supported", () => {
   assert.equal(wrapperCaptures[0].reviews[0].reviewId, "wrapped-1");
 });
 
+test("review identity never comes from store metadata", () => {
+  const store = {
+    id: "demo",
+    reviewId: "shared",
+    reviewIdSource: "local_hash",
+  };
+  const rows = [
+    { reviewId: "original-A", stars: 5 },
+    { stars: 5 },
+    { reviewId: "legacy", reviewIdSource: "local_hash", stars: 4 },
+  ];
+  for (const [name, text] of [
+    ["wrapped.json", JSON.stringify({ store, reviews: rows })],
+    ["nested.jsonl", jsonl(rows.map((row) => ({ ...row, store })))],
+  ]) {
+    const [capture] = Importer.importReviewFile(file(name, text));
+    assert.deepEqual(
+      capture.reviews.map((row) => row.reviewId),
+      ["original-A"],
+    );
+    assert.equal(capture.input_row_count, 3);
+    assert.equal(capture.missing_review_id_count, 2);
+    assert.equal(capture.coverage_unverified, true);
+  }
+});
+
 test("malformed JSONL reports its source line", () => {
   assert.throws(
     () =>

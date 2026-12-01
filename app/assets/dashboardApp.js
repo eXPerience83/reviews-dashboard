@@ -259,6 +259,19 @@
       });
     }
 
+    function omittedReviewIdCount(payload) {
+      // The applied source list includes historical imports and does not
+      // grow when a known source is replayed.
+      const sourceCount = (payload.source_files || []).reduce(
+        (total, source) => total + (source.missing_review_id_count || 0),
+        0,
+      );
+      return Math.max(
+        payload.capture?.missing_review_id_count || 0,
+        sourceCount,
+      );
+    }
+
     function updatePreviewForDisplay(staged, locale = "es-ES") {
       const tr = (key, parameters) => DashboardI18n.t(locale, key, parameters);
       const format = (value) => number(value, 0, locale);
@@ -854,7 +867,7 @@
             coverageNotice.textContent += " " + invalidDateWarning;
           }
         }
-        const omittedIds = payload.capture?.missing_review_id_count || 0;
+        const omittedIds = omittedReviewIdCount(payload);
         const legacyIds = payload.reviews.filter(
           (review) =>
             !review.reviewId || review.reviewIdSource === "local_hash",
@@ -2390,11 +2403,7 @@
             ...candidate,
             preferences: null,
             previewKind: "history",
-            missingIdCount: captures.reduce(
-              (total, capture) =>
-                total + (capture.missing_review_id_count || 0),
-              0,
-            ),
+            missingIdCount: candidate.missingIdCount,
           };
           byId("update-preview").hidden = false;
           setUpdateFeedback("update.historyPending");
@@ -2684,6 +2693,7 @@
       comparisonForDisplay,
       displayDate,
       invalidPublicationDateWarning,
+      omittedReviewIdCount,
       rankingImageFileName,
       rankingImageLayout,
       rankingLegendItems,
