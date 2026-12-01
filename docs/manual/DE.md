@@ -36,7 +36,7 @@ Aktiv und in der Rangliste: individuell anrechenbar, auch bei null Rezensionen s
 
 Mehrdeutige zusammengesetzte Namen erfordern eine manuelle Prüfung. Eine ausdrückliche Konfiguration hat Vorrang vor dem Katalog. Verwenden Sie automatische Ranglisten nicht als abschließende Personalbewertung.
 
-Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. Alle sechs Oberflächensprachen sind experimentell. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen.
+Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. Alle sechs Oberflächensprachen sind experimentell. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
 
 ## 5. Daten aktualisieren und Verlauf erweitern
 

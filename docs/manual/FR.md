@@ -36,7 +36,7 @@ Actif et au classement : éligible au crédit individuel, visible même à zéro
 
 Les noms composés ambigus nécessitent une vérification manuelle. La configuration explicite est prioritaire sur le catalogue. N'utilisez pas le classement automatique comme évaluation professionnelle définitive.
 
-Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. Les six langues de l'interface sont expérimentales. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs.
+Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. Les six langues de l'interface sont expérimentales. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
 
 ## 5. Actualiser les données et étendre l'historique
 

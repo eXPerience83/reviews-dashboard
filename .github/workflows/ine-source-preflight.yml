@@ -1,0 +1,92 @@
+name: INE source provenance preflight
+on:
+  push:
+    branches: [preflight/review-id-9]
+permissions:
+  contents: read
+jobs:
+  verify-source:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch and verify official aggregate catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/ine-audit.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 60 --max-filesize 12000000 --output "$work/source.xlsx" 'https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx'
+          python3 - "$work/source.xlsx" <<'PY'
+          import hashlib, json, re, sys, unicodedata, zipfile
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path(sys.argv[1])
+          data = path.read_bytes()
+          digest = hashlib.sha256(data).hexdigest()
+          print("SOURCE_SIZE:", len(data))
+          print("SOURCE_SHA256:", digest)
+          expected = "1edb4e05f9ba539efb19205c94d5c1c0d97124f4e99fa5a30163d7b67bab7305"
+          print("ORIGINAL_HASH_MATCH:", digest == expected)
+          ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+          def normalize(value):
+              value = unicodedata.normalize("NFD", value.lower())
+              value = re.sub(r"[\u0300-\u036f]", "", value)
+              return re.sub(r"[^a-z0-9]+", " ", value).strip()
+          def integer(value):
+              try:
+                  number = int(value)
+                  return number
+              except (ValueError, TypeError):
+                  return None
+          names = set()
+          counts = []
+          with zipfile.ZipFile(path) as book:
+              if sum(x.file_size for x in book.infolist()) > 120000000:
+                  raise ValueError("Unexpected decompressed size")
+              workbook = ET.fromstring(book.read("xl/workbook.xml"))
+              sheets = [x.attrib.get("name") for x in workbook.findall("s:sheets/s:sheet", ns)]
+              print("SHEET_NAMES_MATCH:", sheets == ["Hombres", "Mujeres"])
+              assert sheets == ["Hombres", "Mujeres"]
+              shared = []
+              if "xl/sharedStrings.xml" in book.namelist():
+                  shared = ["".join(t.text or "" for t in x.iterfind(".//s:t", ns)) for x in ET.fromstring(book.read("xl/sharedStrings.xml")).findall("s:si", ns)]
+              def val(cell):
+                  raw = cell.findtext("s:v", default="", namespaces=ns)
+                  if cell.get("t") == "s":
+                      return shared[int(raw)]
+                  if cell.get("t") == "inlineStr":
+                      return "".join(x.text or "" for x in cell.iterfind(".//s:t", ns))
+                  return raw
+              for index in (1, 2):
+                  sheet = ET.fromstring(book.read(f"xl/worksheets/sheet{index}.xml"))
+                  rows = 0
+                  for row in sheet.findall("s:sheetData/s:row", ns):
+                      if int(row.get("r", "0")) < 8:
+                          continue
+                      cells = {re.sub(r"\d+", "", c.get("r", "")): val(c) for c in row.findall("s:c", ns)}
+                      order, freq = integer(cells.get("A")), integer(cells.get("C"))
+                      name = cells.get("B", "")
+                      if order is not None and freq is not None and freq >= 20 and name:
+                          names.add(normalize(name))
+                          rows += 1
+                  counts.append(rows)
+          print("VALID_ROWS:", counts)
+          print("NORMALIZED_NAMES:", len(names))
+          source = Path("app/assets/spanishNameCatalog.js").read_text()
+          match = re.search(r"const INE_GIVEN_NAMES = (\[.*?\]);", source, re.S)
+          assert match
+          selected = json.loads(re.sub(r",\s*\]", "]", match.group(1)))
+          missing = set(selected) - names
+          print("SELECTED_COUNT:", len(selected))
+          print("MISSING_COUNT:", len(missing))
+          print("LOCAL_COMPOUND_PRESENT:", "maria del mar" in names)
+          assert counts == [31119, 32321]
+          assert len(names) == 62423
+          assert len(selected) == 113 and len(set(selected)) == 113 and not missing
+          assert digest == expected, "Source byte mismatch; review edition and structure before accepting."
+          print("INE_SOURCE_VERIFIED")
+          PY

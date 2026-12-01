@@ -71,6 +71,28 @@
         periodText: "#166534",
         highlight: "#f2fcf5",
       }),
+      "warm-orange": Object.freeze({
+        accent: "#fb923c",
+        gradient: "#fed7aa",
+        ink: "#431407",
+        soft: "#ffedd5",
+        text: "#9a3412",
+        stars: "#9a3412",
+        period: "#fff7ed",
+        periodText: "#9a3412",
+        highlight: "#fff7ed",
+      }),
+      violet: Object.freeze({
+        accent: "#c4b5fd",
+        gradient: "#ddd6fe",
+        ink: "#2e1065",
+        soft: "#ede9fe",
+        text: "#5b21b6",
+        stars: "#6d28d9",
+        period: "#f5f3ff",
+        periodText: "#5b21b6",
+        highlight: "#f5f3ff",
+      }),
     });
 
     function themePalette(id) {

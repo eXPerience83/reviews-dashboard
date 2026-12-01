@@ -88,6 +88,43 @@ test("changing the interface locale does not change review analysis", () => {
   }
 });
 
+test("all five themes preserve analysis and have localized labels", () => {
+  const store = { id: "demo-theme", placeId: "demo-place" };
+  const config = Generator.createDefaultConfig(store);
+  const reviews = [{ reviewId: "demo-review", stars: 5, text: "Demo" }];
+  const expected = DashboardAnalytics.analyze({
+    config,
+    periodId: "all",
+    reviews,
+  });
+  assert.equal(ConfigCodec.THEME_IDS.length, 5);
+  for (const theme_id of ConfigCodec.THEME_IDS) {
+    assert.deepEqual(
+      DashboardAnalytics.analyze({
+        config: { ...config, theme_id },
+        periodId: "all",
+        reviews,
+      }),
+      expected,
+    );
+    for (const locale of ConfigCodec.LOCALES) {
+      const key = "theme." + theme_id;
+      assert.ok(I18n.keys.includes(key));
+      assert.notEqual(I18n.t(locale, key), key);
+    }
+    const restored = Generator.parseDashboardBackup(
+      Generator.exportDashboardBackup({
+        store,
+        config: { ...config, theme_id },
+        capture: { capture_id: "demo-theme", consolidation_mode: "single" },
+        reviews,
+        source_files: [],
+      }),
+    );
+    assert.equal(restored.config.theme_id, theme_id);
+  }
+});
+
 test("period labels change only presentation and static translation uses text nodes", () => {
   assert.equal(I18n.periodLabel("en", { id: "last-30-days" }), "Last 30 days");
   assert.equal(

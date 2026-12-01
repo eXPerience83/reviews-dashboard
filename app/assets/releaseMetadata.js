@@ -13,7 +13,7 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.01-r32",
+      revision: "2026.12.01-r33",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.",
@@ -43,7 +43,7 @@
         "Tablas de reseñas y configuración, alertas y avisos de cobertura localizados.",
         "Ranking HTML y JPG localizados en cuatro idiomas (fase experimental).",
         "Primera fase de idiomas offline: selectores, catálogo, textos estáticos y KPIs (experimental).",
-        "Tres temas visuales reutilizables para el dashboard y el ranking JPG.",
+        "Cinco temas visuales reutilizables para el dashboard y el ranking JPG.",
         "Protección frente a identidades de reseña dudosas y snapshots contradictorios.",
         "Información de versión y compilación integrada en el dashboard.",
         "Enlaces individuales a Google y diagnóstico de posibles ausencias.",
