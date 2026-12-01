@@ -1,85 +1,182 @@
 {
-  "app/assets/apifyReviewImporter.js": [
+  "app/assets/configCodec.js": [
     {
-      "from": "const sourceReviewId = textOrEmpty(valueFrom(entry, \"reviewId\"));",
-      "to": "const sourceReviewId = textOrEmpty(entry.row.reviewId);",
-      "count": 1
-    },
-    {
-      "from": "valueFrom(entry, \"reviewIdSource\") === \"local_hash\"",
-      "to": "entry.row.reviewIdSource === \"local_hash\"",
+      "from": "const THEME_IDS = Object.freeze([\"blue\", \"yellow\", \"green\"]);",
+      "to": "const THEME_IDS = Object.freeze([\"blue\", \"yellow\", \"green\", \"warm-orange\", \"violet\"]);",
       "count": 1
     }
   ],
   "app/assets/dashboardApp.js": [
     {
-      "from": "    function updatePreviewForDisplay(staged, locale = \"es-ES\") {",
-      "to": "    function omittedReviewIdCount(payload) {\n      // The applied source list includes historical imports and does not\n      // grow when a known source is replayed.\n      const sourceCount = (payload.source_files || []).reduce(\n        (total, source) => total + (source.missing_review_id_count || 0),\n        0,\n      );\n      return Math.max(payload.capture?.missing_review_id_count || 0, sourceCount);\n    }\n\n    function updatePreviewForDisplay(staged, locale = \"es-ES\") {",
-      "count": 1
-    },
-    {
-      "from": "const omittedIds = payload.capture?.missing_review_id_count || 0;",
-      "to": "const omittedIds = omittedReviewIdCount(payload);",
-      "count": 1
-    },
-    {
-      "from": "            missingIdCount: captures.reduce(\n              (total, capture) =>\n                total + (capture.missing_review_id_count || 0),\n              0,\n            ),",
-      "to": "            missingIdCount: candidate.missingIdCount,",
-      "count": 1
-    },
-    {
-      "from": "      invalidPublicationDateWarning,\n      rankingImageFileName,",
-      "to": "      invalidPublicationDateWarning,\n      omittedReviewIdCount,\n      rankingImageFileName,",
+      "from": "        highlight: \"#f2fcf5\",\n      }),\n    });",
+      "to": "        highlight: \"#f2fcf5\",\n      }),\n      \"warm-orange\": Object.freeze({\n        accent: \"#fb923c\",\n        gradient: \"#fed7aa\",\n        ink: \"#431407\",\n        soft: \"#ffedd5\",\n        text: \"#9a3412\",\n        stars: \"#9a3412\",\n        period: \"#fff7ed\",\n        periodText: \"#9a3412\",\n        highlight: \"#fff7ed\",\n      }),\n      violet: Object.freeze({\n        accent: \"#c4b5fd\",\n        gradient: \"#ddd6fe\",\n        ink: \"#2e1065\",\n        soft: \"#ede9fe\",\n        text: \"#5b21b6\",\n        stars: \"#6d28d9\",\n        period: \"#f5f3ff\",\n        periodText: \"#5b21b6\",\n        highlight: \"#f5f3ff\",\n      }),\n    });",
       "count": 1
     }
   ],
-  "app/assets/storeGenerator.js": [
+  "app/assets/dashboardI18n.js": [
     {
-      "from": "      let updated = 0;\n      let repeated = 0;\n      for (const [index, incoming] of validated.entries()) {",
-      "to": "      let updated = 0;\n      let repeated = 0;\n      let missingIdCount = 0;\n      for (const [index, incoming] of validated.entries()) {",
+      "from": "        \"theme.yellow\": \"Amarelo\",\n        \"theme.green\": \"Verde\",",
+      "to": "        \"theme.yellow\": \"Amarelo\",\n        \"theme.green\": \"Verde\",\n        \"theme.warm-orange\": \"Laranja quente\",\n        \"theme.violet\": \"Violeta\",",
       "count": 1
     },
     {
-      "from": "          sourceFiles.push(file);\n        }\n      }\n      return {\n        counts: { added, updated, repeated, files: validated.length },",
-      "to": "          sourceFiles.push(file);\n          missingIdCount += file.missing_review_id_count || 0;\n        }\n      }\n      return {\n        counts: { added, updated, repeated, files: validated.length },\n        missingIdCount,",
-      "count": 1
-    }
-  ],
-  "tests/apifyReviewImporter.test.js": [
-    {
-      "from": "test(\"malformed JSONL reports its source line\", () => {",
-      "to": "test(\"review identity never comes from store metadata\", () => {\n  const store = {\n    id: \"demo\",\n    reviewId: \"shared\",\n    reviewIdSource: \"local_hash\",\n  };\n  const rows = [\n    { reviewId: \"original-A\", stars: 5 },\n    { stars: 5 },\n    { reviewId: \"legacy\", reviewIdSource: \"local_hash\", stars: 4 },\n  ];\n  for (const [name, text] of [\n    [\"wrapped.json\", JSON.stringify({ store, reviews: rows })],\n    [\"nested.jsonl\", jsonl(rows.map((row) => ({ ...row, store })))],\n  ]) {\n    const [capture] = Importer.importReviewFile(file(name, text));\n    assert.deepEqual(\n      capture.reviews.map((row) => row.reviewId),\n      [\"original-A\"],\n    );\n    assert.equal(capture.input_row_count, 3);\n    assert.equal(capture.missing_review_id_count, 2);\n    assert.equal(capture.coverage_unverified, true);\n  }\n});\n\ntest(\"malformed JSONL reports its source line\", () => {",
-      "count": 1
-    }
-  ],
-  "tests/auditIntegrity.test.js": [
-    {
-      "from": "const DashboardConfig = require(\"../app/assets/dashboardConfig.js\");",
-      "to": "const DashboardConfig = require(\"../app/assets/dashboardConfig.js\");\nconst DashboardApp = require(\"../app/assets/dashboardApp.js\");",
+      "from": "        \"theme.yellow\": \"Giallo\",\n        \"theme.green\": \"Verde\",",
+      "to": "        \"theme.yellow\": \"Giallo\",\n        \"theme.green\": \"Verde\",\n        \"theme.warm-orange\": \"Arancione caldo\",\n        \"theme.violet\": \"Viola\",",
       "count": 1
     },
     {
-      "from": "test(\"source replay cannot inject historical exclusions after a newer observation\", () => {",
-      "to": "test(\"historical omissions remain visible after apply, restore and replay\", () => {\n  const latest = capture(\"latest.json\", [row]);\n  const older = capture(\"older.json\", [\n    { ...row, reviewId: \"historic\", scrapedAt: \"2026-11-21T10:00:00Z\" },\n    { ...row, reviewId: undefined, scrapedAt: \"2026-11-21T10:00:00Z\" },\n  ]);\n  const initial = {\n    ...Selector.selectedPayloadForCapture([latest]),\n    config: Generator.createDefaultConfig(latest.store),\n  };\n  const staged = Generator.stageHistoricalReviewImport(initial, [older]);\n  assert.equal(staged.missingIdCount, 1);\n  assert.match(\n    DashboardApp.updatePreviewForDisplay(\n      { ...staged, previewKind: \"history\" },\n      \"en\",\n    ),\n    /1 rows without/,\n  );\n  assert.equal(DashboardApp.omittedReviewIdCount(staged.payload), 1);\n  assert.equal(staged.payload.reviews.length, 2);\n  assert.equal(staged.payload.capture.coverage_unverified, true);\n  const restored = Generator.parseDashboardBackup(\n    Generator.exportDashboardBackup(staged.payload),\n  );\n  assert.equal(DashboardApp.omittedReviewIdCount(restored), 1);\n  const replay = Generator.stageHistoricalReviewImport(restored, [older]);\n  assert.equal(replay.missingIdCount, 0);\n  assert.equal(DashboardApp.omittedReviewIdCount(replay.payload), 1);\n  assert.deepEqual(replay.payload.reviews, restored.reviews);\n  const next = capture(\"next.json\", [\n    { ...row, scrapedAt: \"2026-11-27T10:00:00Z\" },\n  ]);\n  const updated = Generator.stageIncrementalReviewUpdate(restored, next);\n  assert.equal(DashboardApp.omittedReviewIdCount(updated.payload), 1);\n});\n\ntest(\"source replay cannot inject historical exclusions after a newer observation\", () => {",
+      "from": "      \"theme.green\": [\"Verde\", \"Green\", \"Vert\", \"Grün\"],",
+      "to": "      \"theme.green\": [\"Verde\", \"Green\", \"Vert\", \"Grün\"],\n      \"theme.warm-orange\": [\"Naranja cálido\", \"Warm orange\", \"Orange chaud\", \"Warmes Orange\"],\n      \"theme.violet\": [\"Violeta\", \"Violet\", \"Violet\", \"Violett\"],",
+      "count": 1
+    },
+    {
+      "from": "Tres temas visuales reutilizables para el dashboard y el ranking JPG.",
+      "to": "Cinco temas visuales reutilizables para el dashboard y el ranking JPG.",
+      "count": 1
+    },
+    {
+      "from": "Three reusable visual themes for the dashboard and JPG ranking.",
+      "to": "Five reusable visual themes for the dashboard and JPG ranking.",
+      "count": 1
+    },
+    {
+      "from": "Trois thèmes visuels réutilisables pour le tableau de bord et le classement JPG.",
+      "to": "Cinq thèmes visuels réutilisables pour le tableau de bord et le classement JPG.",
+      "count": 1
+    },
+    {
+      "from": "Drei wiederverwendbare Designs für das Dashboard und die JPG-Rangliste.",
+      "to": "Fünf wiederverwendbare Designs für das Dashboard und die JPG-Rangliste.",
+      "count": 1
+    },
+    {
+      "from": "Três temas visuais reutilizáveis no painel e no ranking JPG.",
+      "to": "Cinco temas visuais reutilizáveis no painel e no ranking JPG.",
+      "count": 1
+    },
+    {
+      "from": "Tre temi grafici riutilizzabili nella dashboard e nella classifica JPG.",
+      "to": "Cinque temi grafici riutilizzabili nella dashboard e nella classifica JPG.",
       "count": 1
     }
   ],
   "app/assets/releaseMetadata.js": [
     {
-      "from": "revision: \"2026.12.01-r31\"",
-      "to": "revision: \"2026.12.01-r32\"",
-      "count": 1
-    }
-  ],
-  "docs/REVIEW_ACQUISITION_CONTRACT.md": [
-    {
-      "from": "Dedupe por reviewId original; omitir filas sin ID verificable, incluyendo hashes locales legacy.",
-      "to": "Dedupe por reviewId original de la propia fila, nunca de metadatos de tienda; omitir filas sin ID verificable, incluyendo hashes locales legacy.",
+      "from": "Tres temas visuales reutilizables para el dashboard y el ranking JPG.",
+      "to": "Cinco temas visuales reutilizables para el dashboard y el ranking JPG.",
       "count": 1
     },
     {
-      "from": "Cada fuente nueva almacena una huella determinista de observaciones admitidas, independiente del orden, y su recuento de filas omitidas si existe, que se conservan en el respaldo JSON;",
-      "to": "Cada fuente nueva almacena una huella determinista de observaciones admitidas, independiente del orden, y su recuento de filas omitidas si existe, que se conservan en el respaldo JSON. La vista previa del histórico cuenta las omisiones de fuentes nuevas; el resumen conserva el acumulado de las fuentes aplicadas, sin volver a sumar una fuente repetida;",
+      "from": "revision: \"2026.12.01-r32\"",
+      "to": "revision: \"2026.12.01-r33\"",
+      "count": 1
+    }
+  ],
+  "app/templates/storeDashboard.template.html": [
+    {
+      "from": "<option value=\"green\" data-i18n=\"theme.green\">Verde</option></select>",
+      "to": "<option value=\"green\" data-i18n=\"theme.green\">Verde</option><option value=\"warm-orange\" data-i18n=\"theme.warm-orange\">Naranja cálido</option><option value=\"violet\" data-i18n=\"theme.violet\">Violeta</option></select>",
+      "count": 1
+    }
+  ],
+  "tests/configCodec.test.js": [
+    {
+      "from": "for (const theme_id of [\"blue\", \"yellow\", \"green\"])",
+      "to": "for (const theme_id of [\"blue\", \"yellow\", \"green\", \"warm-orange\", \"violet\"])",
+      "count": 1
+    },
+    {
+      "from": "    \"retired-theme\",",
+      "to": "    \"retired-theme\",\n    \"orange\",\n    \"purple\",",
+      "count": 1
+    }
+  ],
+  "tests/storeGenerator.test.js": [
+    {
+      "from": "for (const theme_id of [\"blue\", \"yellow\", \"green\"])",
+      "to": "for (const theme_id of [\"blue\", \"yellow\", \"green\", \"warm-orange\", \"violet\"])",
+      "count": 1
+    }
+  ],
+  "tests/dashboardApp.test.js": [
+    {
+      "from": "  assert.equal(accents.size, 3);",
+      "to": "  assert.equal(accents.size, 5);",
+      "count": 1
+    },
+    {
+      "from": "test(\"ranking image reserves a bounded slot for all four capture labels\", () => {",
+      "to": "test(\"new decorative palettes keep text contrast at least 4.5 to 1\", () => {\n  function luminance(hex) {\n    const channels = [1, 3, 5].map((index) => {\n      const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;\n      return value <= 0.04045\n        ? value / 12.92\n        : ((value + 0.055) / 1.055) ** 2.4;\n    });\n    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;\n  }\n  for (const id of [\"warm-orange\", \"violet\"]) {\n    const p = DashboardApp.themePalette(id);\n    for (const [foreground, background] of [\n      [\"#111111\", p.accent],\n      [p.ink, p.accent],\n      [p.ink, p.gradient],\n      [p.text, p.soft],\n      [p.periodText, p.period],\n      [p.text, p.highlight],\n      [p.stars, \"#ffffff\"],\n    ]) {\n      const a = luminance(foreground);\n      const b = luminance(background);\n      assert.ok(\n        (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,\n        id + \": \" + foreground + \" on \" + background,\n      );\n    }\n  }\n});\n\ntest(\"ranking image reserves a bounded slot for all four capture labels\", () => {",
+      "count": 1
+    }
+  ],
+  "tests/dashboardI18n.test.js": [
+    {
+      "from": "test(\"period labels change only presentation and static translation uses text nodes\", () => {",
+      "to": "test(\"all five themes preserve analysis and have localized labels\", () => {\n  const store = { id: \"demo-theme\", placeId: \"demo-place\" };\n  const config = Generator.createDefaultConfig(store);\n  const reviews = [{ reviewId: \"demo-review\", stars: 5, text: \"Demo\" }];\n  const expected = DashboardAnalytics.analyze({\n    config,\n    periodId: \"all\",\n    reviews,\n  });\n  assert.equal(ConfigCodec.THEME_IDS.length, 5);\n  for (const theme_id of ConfigCodec.THEME_IDS) {\n    assert.deepEqual(\n      DashboardAnalytics.analyze({\n        config: { ...config, theme_id },\n        periodId: \"all\",\n        reviews,\n      }),\n      expected,\n    );\n    for (const locale of ConfigCodec.LOCALES) {\n      const key = \"theme.\" + theme_id;\n      assert.ok(I18n.keys.includes(key));\n      assert.notEqual(I18n.t(locale, key), key);\n    }\n    const restored = Generator.parseDashboardBackup(\n      Generator.exportDashboardBackup({\n        store,\n        config: { ...config, theme_id },\n        capture: { capture_id: \"demo-theme\", consolidation_mode: \"single\" },\n        reviews,\n        source_files: [],\n      }),\n    );\n    assert.equal(restored.config.theme_id, theme_id);\n  }\n});\n\ntest(\"period labels change only presentation and static translation uses text nodes\", () => {",
+      "count": 1
+    }
+  ],
+  "CHANGELOG.md": [
+    {
+      "from": "Tres temas visuales reutilizables (azul, amarillo y verde)",
+      "to": "Cinco temas visuales reutilizables (azul, amarillo, verde, naranja cálido y violeta)",
+      "count": 1
+    }
+  ],
+  "docs/ROADMAP.md": [
+    {
+      "from": "Temas neutros azul, amarillo y verde",
+      "to": "Temas genéricos azul, amarillo, verde, naranja cálido y violeta",
+      "count": 1
+    }
+  ],
+  "docs/SMOKE_TEST.md": [
+    {
+      "from": "Probar al menos dos temas genéricos (azul y verde), comprobar HTML/JPG y que los KPIs no cambian.",
+      "to": "Probar los cinco temas genéricos (azul, amarillo, verde, naranja cálido y violeta), comprobar HTML/JPG, restauración de preferencias y que los KPIs y los colores semánticos no cambian.",
+      "count": 1
+    }
+  ],
+  "docs/manual/ES.md": [
+    {
+      "from": "El tema afecta al HTML y al JPG, no a los cálculos.",
+      "to": "El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.",
+      "count": 1
+    }
+  ],
+  "docs/manual/EN.md": [
+    {
+      "from": "The theme affects the HTML and JPG, not the calculations.",
+      "to": "The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.",
+      "count": 1
+    }
+  ],
+  "docs/manual/FR.md": [
+    {
+      "from": "Le thème concerne le HTML et le JPG, pas les calculs.",
+      "to": "Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.",
+      "count": 1
+    }
+  ],
+  "docs/manual/DE.md": [
+    {
+      "from": "Das Design betrifft HTML und JPG, nicht die Berechnungen.",
+      "to": "Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.",
+      "count": 1
+    }
+  ],
+  "docs/manual/PT.md": [
+    {
+      "from": "O tema afeta o HTML e o JPG, não os cálculos.",
+      "to": "O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.",
+      "count": 1
+    }
+  ],
+  "docs/manual/IT.md": [
+    {
+      "from": "Il tema riguarda l'HTML e il JPG, non i calcoli.",
+      "to": "Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.",
       "count": 1
     }
   ]

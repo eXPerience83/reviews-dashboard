@@ -1,4 +1,4 @@
-name: Review identity candidate preflight
+name: Theme candidate preflight
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from "node:fs";
           const edits = JSON.parse(fs.readFileSync(".github/preflight-review-id.json", "utf8"));
-          const allowed = new Set(["app/assets/apifyReviewImporter.js","app/assets/dashboardApp.js","app/assets/storeGenerator.js","tests/apifyReviewImporter.test.js","tests/auditIntegrity.test.js","app/assets/releaseMetadata.js","docs/REVIEW_ACQUISITION_CONTRACT.md"]);
+          const allowed = new Set(["app/assets/configCodec.js","app/assets/dashboardApp.js","app/assets/dashboardI18n.js","app/assets/releaseMetadata.js","app/templates/storeDashboard.template.html","tests/configCodec.test.js","tests/storeGenerator.test.js","tests/dashboardApp.test.js","tests/dashboardI18n.test.js","CHANGELOG.md","docs/ROADMAP.md","docs/SMOKE_TEST.md","docs/manual/ES.md","docs/manual/EN.md","docs/manual/FR.md","docs/manual/DE.md","docs/manual/PT.md","docs/manual/IT.md"]);
           for (const [path, replacements] of Object.entries(edits)) {
             if (!allowed.has(path)) throw Error("Unexpected candidate path");
             let source = fs.readFileSync(path, "utf8");
@@ -68,5 +68,6 @@ jobs:
           node scripts/check_dependency_licenses.mjs
           npm run js:check
           npm run release:zip
+          git add -- generar_dashboard.html
           bash scripts/verify_release_artifacts.sh
           git diff HEAD --check

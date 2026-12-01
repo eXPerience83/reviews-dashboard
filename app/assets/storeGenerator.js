@@ -1017,6 +1017,7 @@
       let added = 0;
       let updated = 0;
       let repeated = 0;
+      let missingIdCount = 0;
       for (const [index, incoming] of validated.entries()) {
         const raw = ordered[index];
         const file = incoming.source_files[0];
@@ -1102,10 +1103,12 @@
           fileIds.add(file.capture_id);
           codec.assertImportLimit("dashboardSources", sourceFiles.length + 1);
           sourceFiles.push(file);
+          missingIdCount += file.missing_review_id_count || 0;
         }
       }
       return {
         counts: { added, updated, repeated, files: validated.length },
+        missingIdCount,
         payload: assertPayloadLimits({
           ...payload,
           reviews,
