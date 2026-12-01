@@ -28,6 +28,14 @@
     }
 
     function captureSelectionError(captures) {
+      if (
+        captures.some(
+          (capture) =>
+            capture.missing_review_id_count && !capture.reviews.length,
+        )
+      ) {
+        return "La captura no contiene reseñas con identificador original; no se aplican cambios.";
+      }
       if (captures.some((capture) => capture.conflicting_duplicate_count)) {
         return "La captura contiene duplicados con datos incompatibles.";
       }
@@ -299,6 +307,10 @@
         }
       }
 
+      const missingIdCount = ordered.reduce(
+        (total, capture) => total + (capture.missing_review_id_count || 0),
+        0,
+      );
       return {
         capture: {
           capture_finished_at: latest.capture_finished_at,
@@ -306,7 +318,12 @@
           capture_started_at: latest.capture_started_at,
           capture_count: ordered.length,
           consolidation_mode: "consolidated",
-          ...(latest.coverage_unverified ? { coverage_unverified: true } : {}),
+          ...(latest.coverage_unverified || missingIdCount
+            ? { coverage_unverified: true }
+            : {}),
+          ...(missingIdCount
+            ? { missing_review_id_count: missingIdCount }
+            : {}),
           ...(latest.acquisition ? { acquisition: latest.acquisition } : {}),
           needs_review_count: needsReview,
           possible_disappeared_count: possibleDisappeared,
@@ -324,6 +341,9 @@
           row_count: capture.row_count,
           capture_finished_at: capture.capture_finished_at,
           observation_fingerprint: StoreGenerator.sourceFingerprint(capture),
+          ...(capture.missing_review_id_count
+            ? { missing_review_id_count: capture.missing_review_id_count }
+            : {}),
           ...(capture.acquisition ? { acquisition: capture.acquisition } : {}),
         })),
         summary: {
@@ -415,6 +435,9 @@
           capture_started_at: capture.capture_started_at,
           consolidation_mode: "single",
           ...(capture.coverage_unverified ? { coverage_unverified: true } : {}),
+          ...(capture.missing_review_id_count
+            ? { missing_review_id_count: capture.missing_review_id_count }
+            : {}),
           ...(capture.acquisition ? { acquisition: capture.acquisition } : {}),
           row_count: capture.row_count,
           sort_timestamp: capture.sort_timestamp,
@@ -432,6 +455,9 @@
             row_count: capture.row_count,
             capture_finished_at: capture.capture_finished_at,
             observation_fingerprint: StoreGenerator.sourceFingerprint(capture),
+            ...(capture.missing_review_id_count
+              ? { missing_review_id_count: capture.missing_review_id_count }
+              : {}),
             ...(capture.acquisition
               ? { acquisition: capture.acquisition }
               : {}),

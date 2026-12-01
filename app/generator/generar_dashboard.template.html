@@ -242,7 +242,7 @@
       }
       api("start").disabled = busy || apiAttempted || apiUnresolved;
       api("cancel").disabled = !apiBusy || !apiClient?.canCancel() || apiCancelling;
-      api("apply").disabled = busy || !apiStaged;
+      api("apply").disabled = busy || !apiStaged || !apiStaged.captures[0].row_count;
       api("backup").disabled = busy || !apiStaged;
       sourceMode.disabled = busy;
       localeSelector.disabled = busy;
@@ -264,10 +264,15 @@
       };
     }
 
+    function missingIdWarning(captures) {
+      const count = captures.reduce((total, capture) => total + (capture.missing_review_id_count || 0), 0);
+      return count ? " " + tr("identity.omitted", { count: formatCount(count) }) : "";
+    }
+
     function renderApiFeedback() {
       api("status").textContent = apiFeedback ? apiFeedback() : "";
       api("preview").textContent = apiStaged
-        ? DashboardI18n.apiGeneratorPreview(uiLocale, apiStaged.captures[0].store, apiStaged.file)
+        ? DashboardI18n.apiGeneratorPreview(uiLocale, apiStaged.captures[0].store, apiStaged.file) + missingIdWarning(apiStaged.captures)
         : "";
     }
 
@@ -504,7 +509,7 @@
           files: formatCount(state.reviewFiles.length),
           stores: formatCount(selection.store_options.length),
           captures: formatCount(state.captures.length),
-        })
+        }) + missingIdWarning(state.captures)
         : "";
       const invalidConfig = Boolean(configInput.files?.length && !state.config && !configLoading);
       errorMessage.textContent = (state.error ? state.error() : "") || (invalidConfig ? tr("gen.invalidConfig") : "") || DashboardI18n.generatorDiagnostic(uiLocale, selection.blocking_message);

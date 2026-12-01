@@ -386,8 +386,8 @@ MVP:
 - Ordenar capturas por `capture_finished_at`, con fallback a `file.lastModified`.
 - Para una tienda con varias capturas, ofrecer modos consolidado, última y captura elegida; el consolidado es el predeterminado.
 - Conservar nombre de archivo fuente, hora de última modificación y conteo de filas como metadatos de captura.
-- Deducir por `reviewId` dentro de la captura seleccionada.
-- Si falta `reviewId`, usar un hash local solo para esa fila y marcarlo como derivado de hash.
+- Deduplicar por `reviewId` original dentro de la captura seleccionada.
+- Omitir filas sin ID original verificable, incluidos hashes locales de importaciones antiguas. Mostrar el recuento omitido y marcar cobertura no verificada; bloquear capturas sin reseñas admitidas. La copia completa JSON es la vía de restauración de identidades legacy, no una importación de observaciones nuevas.
 
 Nunca dividir una captura de archivo/tienda por el `scrapedAt` exacto a nivel de fila. La captura más nueva define los KPIs actuales. La consolidación conserva su versión de los valores `reviewId` duplicados (texto, fechas y estrellas), salvo que preserva evidencia canónica de edición y exclusiones previas, igual que la actualización autónoma. Retiene las filas solo de la captura anterior estrictamente como registros de auditoría excluidos. Un identificador estable contradictorio bloquea la configuración/consolidación aunque otro coincida. Los duplicados contradictorios dentro de una captura bloquean su selección; los idénticos se deduplican.
 

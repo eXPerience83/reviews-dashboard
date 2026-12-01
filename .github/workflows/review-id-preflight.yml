@@ -31,7 +31,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from "node:fs";
           const edits = JSON.parse(fs.readFileSync(".github/preflight-review-id.json", "utf8"));
-          const allowed = new Set(["app/assets/apifyReviewImporter.js","app/assets/storeCaptureSelector.js","app/assets/storeGenerator.js","app/assets/dashboardApp.js","app/generator/generar_dashboard.template.html","app/assets/dashboardI18n.js","app/assets/releaseMetadata.js","tests/apifyReviewImporter.test.js","tests/auditIntegrity.test.js","tests/storeGenerator.test.js","AGENTS.md","docs/STORE_GENERATOR_CONTRACT.md","docs/REVIEW_ACQUISITION_CONTRACT.md","CHANGELOG.md"]);
+          const allowed = new Set(["app/assets/apifyReviewImporter.js","app/assets/dashboardApp.js","app/assets/storeGenerator.js","tests/apifyReviewImporter.test.js","tests/auditIntegrity.test.js","app/assets/releaseMetadata.js","docs/REVIEW_ACQUISITION_CONTRACT.md"]);
           for (const [path, replacements] of Object.entries(edits)) {
             if (!allowed.has(path)) throw Error("Unexpected candidate path");
             let source = fs.readFileSync(path, "utf8");
