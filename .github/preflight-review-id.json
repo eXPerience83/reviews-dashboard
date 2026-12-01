@@ -1,0 +1,118 @@
+{
+  "app/assets/dashboardI18n.js": [
+    {
+      "from": "Datos de nombres: INE, Censos anuales de población, 01/01/2025; selección y normalización (113 nombres)",
+      "to": "Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)",
+      "count": 1
+    },
+    {
+      "from": "Name data: INE, Censos anuales de población, 01/01/2025; selection and normalization (113 names)",
+      "to": "Name data: INE, Censos anuales de población, 01/01/2025 (published 23/04/2026); selection and normalization (113 names)",
+      "count": 1
+    },
+    {
+      "from": "Données de prénoms : INE, Censos anuales de población, 01/01/2025 ; sélection et normalisation (113 prénoms)",
+      "to": "Données de prénoms : INE, Censos anuales de población, 01/01/2025 (publié le 23/04/2026) ; sélection et normalisation (113 prénoms)",
+      "count": 1
+    },
+    {
+      "from": "Namensdaten: INE, Censos anuales de población, 01/01/2025; Auswahl und Normalisierung (113 Namen)",
+      "to": "Namensdaten: INE, Censos anuales de población, 01/01/2025 (veröffentlicht am 23.04.2026); Auswahl und Normalisierung (113 Namen)",
+      "count": 1
+    },
+    {
+      "from": "Dados de nomes: INE, Censos anuales de población, 01/01/2025; seleção e normalização (113 nomes)",
+      "to": "Dados de nomes: INE, Censos anuales de población, 01/01/2025 (publicado a 23/04/2026); seleção e normalização (113 nomes)",
+      "count": 1
+    },
+    {
+      "from": "Dati sui nomi: INE, Censos anuales de población, 01/01/2025; selezione e normalizzazione (113 nomi)",
+      "to": "Dati sui nomi: INE, Censos anuales de población, 01/01/2025 (pubblicato il 23/04/2026); selezione e normalizzazione (113 nomi)",
+      "count": 1
+    },
+    {
+      "from": "      \"release.change.internationalNames\": [",
+      "to": "      \"release.change.catalogVerification\": [\n        \"Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.\",\n        \"INE and Berlin provenance rechecked; INE publication date in the attribution.\",\n        \"Provenance INE et Berlin revérifiée ; date de publication INE dans l’attribution.\",\n        \"Herkunft der INE- und Berliner Daten erneut geprüft; INE-Veröffentlichungsdatum in der Quellenangabe.\",\n      ],\n      \"release.change.internationalNames\": [",
+      "count": 1
+    },
+    {
+      "from": "        \"release.change.internationalNames\":\n          \"Piloto de nomes internacionais",
+      "to": "        \"release.change.catalogVerification\":\n          \"Proveniência do INE e de Berlim novamente verificada; data de publicação do INE na atribuição.\",\n        \"release.change.internationalNames\":\n          \"Piloto de nomes internacionais",
+      "count": 1
+    },
+    {
+      "from": "        \"release.change.internationalNames\":\n          \"Progetto pilota di nomi internazionali",
+      "to": "        \"release.change.catalogVerification\":\n          \"Provenienza di INE e Berlino verificata di nuovo; data di pubblicazione INE nell’attribuzione.\",\n        \"release.change.internationalNames\":\n          \"Progetto pilota di nomi internazionali",
+      "count": 1
+    }
+  ],
+  "app/generator/generar_dashboard.template.html": [
+    {
+      "from": "Datos de nombres: INE, Censos anuales de población, 01/01/2025; selección y normalización (113 nombres)",
+      "to": "Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)",
+      "count": 1
+    }
+  ],
+  "app/templates/storeDashboard.template.html": [
+    {
+      "from": "Datos de nombres: INE, Censos anuales de población, 01/01/2025; selección y normalización (113 nombres)",
+      "to": "Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)",
+      "count": 1
+    }
+  ],
+  "app/assets/releaseMetadata.js": [
+    {
+      "from": "revision: \"2026.12.01-r33\"",
+      "to": "revision: \"2026.12.01-r34\"",
+      "count": 1
+    },
+    {
+      "from": "      changes: Object.freeze([\n",
+      "to": "      changes: Object.freeze([\n        \"Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.\",\n",
+      "count": 1
+    }
+  ],
+  "docs/NAME_CATALOG_SOURCES.md": [
+    {
+      "from": "Copia de la fuente examinada el 28/11/2026, identificada por contenido y encabezados de ambas hojas; no se pudo verificar identidad byte a byte contra una descarga independiente. SHA-256 de la copia:",
+      "to": "Copia de la fuente examinada el 28/11/2026; verificada byte a byte mediante una descarga independiente del XLSX oficial el 01/12/2026. SHA-256 de ambas copias:",
+      "count": 1
+    },
+    {
+      "from": "La lista anterior no se atribuye retroactivamente al INE; la selección nueva se verificó frente a esta copia.",
+      "to": "La lista anterior no se atribuye retroactivamente al INE; la selección nueva se verificó frente a ambas copias. La comprobación del 01/12/2026 reprodujo exactamente los recuentos por hoja, los 62.423 nombres normalizados y la presencia de los 113 nombres seleccionados, sin ausencias; `maria del mar` tampoco aparece como coincidencia exacta. Evidencia: [ejecución temporal de verificación](https://github.com/eXPerience83/reviews-dashboard/actions/runs/46655826267), código base `1fa051c2b1059cd155a21340acd9e7171fc92488`. La descarga se eliminó al terminar y no se publicó como artefacto.",
+      "count": 1
+    },
+    {
+      "from": "El aviso de fuente, modificaciones y licencia acompaña a los HTML autónomos.",
+      "to": "El aviso de fuente, fecha de publicación (23/04/2026), modificaciones y licencia acompaña a los HTML autónomos. El aviso legal del INE permite en general la reutilización estadística, también comercial, bajo CC BY 4.0 salvo indicación contraria y exige identificar la procedencia y la fecha de actualización cuando conste.",
+      "count": 1
+    },
+    {
+      "from": "El INE se contrastó previamente contra la copia examinada, no contra bytes de una descarga independiente. Fuentes restantes pendientes, sin importación.",
+      "to": "En esa fecha el INE se había contrastado contra la copia examinada. Fuentes restantes pendientes, sin importación.\n\nRevisión de procedencia 01/12/2026: la descarga independiente del INE confirma la huella y la selección arriba descritas. Para Berlín se comprobó de nuevo el árbol Git del commit fijado, el blob indicado y la reproducción exacta de los 60 tokens frente al JSON candidato y al catálogo de runtime (41 habilitados), así como el README y los avisos de atribución. No se amplía ningún catálogo. Evidencia y limitaciones en el issue #11. La revisión de fuentes no sustituye la auditoría independiente de detección ni la aceptación funcional en Chrome.",
+      "count": 1
+    }
+  ],
+  "docs/ROADMAP.md": [
+    {
+      "from": "Integrado con procedencia y pruebas; revisión independiente pendiente; otras fuentes internacionales en evaluación",
+      "to": "Integrado con procedencia de INE/Berlín reproducida y pruebas; aceptación de detección pendiente; otras fuentes internacionales en evaluación",
+      "count": 1
+    }
+  ],
+  "CHANGELOG.md": [
+    {
+      "from": "## Unreleased — candidato v0.2.0\n",
+      "to": "## Unreleased — candidato v0.2.0\n\n- Verificación reproducible de fuentes de nombres del INE y Berlín; fecha de publicación del INE en la atribución de ambos HTML.",
+      "count": 1
+    }
+  ],
+  "tests/dashboardI18n.test.js": [
+    {
+      "from": "test(\"locale preference is optional and survives config and full backup\", () => {",
+      "to": "test(\"INE credit preserves source date and selection across all locales\", () => {\n  for (const locale of ConfigCodec.LOCALES) {\n    const credit = I18n.t(locale, \"release.namesCredit\");\n    assert.match(credit, /INE/);\n    assert.match(credit, /01\\/01\\/2025/);\n    assert.match(credit, /23[/.]04[/.]2026/);\n    assert.match(credit, /113/);\n  }\n  for (const file of [\n    \"generator/generar_dashboard.template.html\",\n    \"templates/storeDashboard.template.html\",\n  ]) {\n    const html = fs.readFileSync(\n      path.resolve(__dirname, \"../app\", file),\n      \"utf8\",\n    );\n    assert.ok(html.includes(I18n.t(\"es-ES\", \"release.namesCredit\")));\n    assert.match(html, /creativecommons\\.org\\/licenses\\/by\\/4\\.0\\//);\n    assert.match(html, /creativecommons\\.org\\/licenses\\/by\\/3\\.0\\/de\\//);\n  }\n});\n\ntest(\"locale preference is optional and survives config and full backup\", () => {",
+      "count": 1
+    }
+  ]
+}
