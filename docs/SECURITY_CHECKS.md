@@ -9,4 +9,4 @@ The application remains a standalone HTML file. Security tooling and the npm dep
 
 CodeQL is not enabled: eligibility under the project's non-OSI license has not been established. Renovate owns dependency updates; Dependabot provides alerts. CodeRabbit complements but does not replace technical validation.
 
-Keep the existing required `test` check. Promote new checks to required only after observing real successful runs and reviewing material findings. Do not suppress findings or weaken checks to obtain green CI. Keep scanner/tool versions under review; coupled checksum changes require separate verification. No real data, secrets or private diagnostics in logs/artifacts.
+The active main ruleset requires `test`, `pr-secrets`, `actionlint`, `zizmor` and `semgrep`, all from GitHub Actions, with up-to-date branches. Do not suppress findings or weaken checks to obtain green CI. Renovate tracks ordinary tool versions; Gitleaks and ShellCheck remain owner-reviewed pins (see [development maintenance](DEVELOPMENT.md#mantenimiento-automático-de-dependencias)). No real data, secrets or private diagnostics in logs/artifacts.

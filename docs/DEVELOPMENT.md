@@ -73,7 +73,13 @@ Renovate gestiona las actualizaciones de `package.json`, las dependencias transi
 
 El preset oficial `customManagers:biomeVersions` mantiene la URL de `$schema` de `biome.json` sincronizada con la versión del paquete `@biomejs/biome`. Al revisar un PR de Biome, comprobar ambos archivos y la ausencia de avisos por versión de esquema.
 
-`js:check` y el smoke `release:zip` son requisitos previos a fusionar actualizaciones. Las acciones de mantenimiento no se deben bloquear por fechas de vigencia del producto.
+El preset `customManagers:githubActionsVersions` permite detectar las variables anotadas de actionlint, zizmor y Semgrep; las Actions, Go y uv se mantienen mediante el gestor nativo. Comprobar el inventario real del Dependency Dashboard después de cada cambio de configuración.
+
+Renovate no fusiona automáticamente y actualiza sus ramas cuando quedan detrás de `main`. Las propuestas ordinarias de versiones npm y PyPI requieren 72 horas de antigüedad y una fecha de publicación verificable. Esta espera no constituye una garantía de seguridad ni limita por sí sola la resolución transitiva de npm. El mantenimiento del lockfile, las actualizaciones sin fecha de publicación y las correcciones urgentes se revisan individualmente (integridad, procedencia, licencias, edad cuando sea verificable y CI). No bloquear correcciones de seguridad urgentes por una espera artificial.
+
+Gitleaks (commit revisado y versión upstream) y ShellCheck (tag y SHA-256 del archivo) se actualizan manualmente en un PR específico cuando proceda; no cambiar una de las referencias acopladas sin verificar la otra. Revisar ambos al preparar cada release y ante avisos de seguridad. Python 3.14 se conserva para Semgrep hasta verificar compatibilidad con una versión posterior; el producto no requiere Python.
+
+Antes de fusionar, verificar que el PR está al día con `main`, revisar su alcance, cambios de lockfile y resultados exactos de los cinco checks obligatorios. Las acciones de mantenimiento no se deben bloquear por fechas de vigencia del producto.
 
 ## Validación de JavaScript y tests
 
@@ -154,3 +160,13 @@ El workflow de CI también ejecuta el empaquetado ZIP y `scripts/verify_release_
 ### Distribución
 
 El código se distribuye bajo una licencia de código fuente disponible, no open source OSI. La aceptación de una release es un gate separado.
+
+#### Publicación de una versión aceptada
+
+1. Obtener autorización explícita del mantenedor para la versión y canal. Un merge o un build verde no autoriza crear tags ni publicar releases. Mantener versión, metadatos, changelog y manuales sincronizados; no incrementar versiones por mantenimiento de CI.
+2. Verificar el commit exacto de `main`, los checks de PR y CI posterior al merge, las revisiones de seguridad y licencias/procedencia. Ejecutar la aceptación real en Chrome `file://` de [SMOKE_TEST.md](SMOKE_TEST.md); documentar alcance, evidencias sintéticas y límites, sin publicar datos reales.
+3. Ejecutar manualmente **Build Store Generator** sobre `main` y comprobar que el SHA del run coincide con el candidato aceptado. Descargar el ZIP y su checksum de ese mismo run; comprobar `sha256sum --check` y contenido único. No reutilizar artefactos de otro SHA.
+4. Sólo tras autorización, crear el tag de versión `v<version>` en ese commit y preparar una release en borrador con el ZIP, checksum, notas y evidencia de aceptación. Mantener una beta como prerelease si procede. Revisar todos los assets antes de publicar: las releases son inmutables una vez publicadas. Una corrección requiere una nueva versión, nunca sustituir assets o mover tags publicados.
+5. Verificar el tag, commit, canal y archivos publicados, comparando el checksum descargado con el aceptado. Conservar evidencia y referencia a la última versión estable conocida. No declarar una release aceptada hasta completar estos controles.
+
+La licencia PolyForm Small Business 1.0.0 y las atribuciones se conservan; los derechos de datos de terceros se revisan por separado. El ZIP de producto no incluye herramientas de desarrollo ni SBOM de npm.
