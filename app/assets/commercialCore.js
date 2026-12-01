@@ -29,14 +29,7 @@
     }
 
     function normalizeSalespersonId(value) {
-      return String(value ?? "")
-        .trim()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
+      return requireCodec().normalizeIdentifier(value);
     }
 
     function tokenize(value) {

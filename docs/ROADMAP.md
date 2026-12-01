@@ -25,15 +25,15 @@ Código v0.1.3, candidato v0.2.0. No se declara release aceptada por un CI verde
 
 1. Revisar privacidad, secretos, licencias, árbol, historial, fixtures, XSS, credenciales, importaciones, integridad de KPIs y recursos. Auditar los resultados de las herramientas sin afirmar ausencia de alertas cuando no hay acceso. No versionar datos reales.
 2. Alinear CI, Renovate, permisos y protección de ramas/tags. Incorporar Gitleaks, Semgrep, Dependabot y secret scanning/push protection según disponibilidad y licencia. CodeRabbit para revisión de PRs; CodeQL sólo si se confirma elegibilidad con la licencia no OSI. Evitar controles redundantes y dependencias runtime.
-3. Ejecutar aceptación conjunta en Chrome `file://` con la demo: seis idiomas, temas, configuración, capturas, actualización, histórico, JPG y copia restaurable. Completar casos de rechazo, recuperación, consola/red y revisión lingüística. Estudiar CSP por hashes sin romper el HTML autónomo.
-4. Comprobar esquema y precio de Apify, preflight y siguiente extracción útil autorizada, sin ejecutar extracciones de pago sólo para probar. Verificar enlace individual de Google cuando exista evidencia compatible. Conservar importación manual.
-5. Revisar fuentes de nombres FR/EN/IT/PT pendientes; obtener ediciones exactas y derechos, no importar datos no verificados. Separar idioma UI, idioma de adquisición y de reseña; no inferir nacionalidad, apellidos ni identidad. Preservar aliases explícitos y KPIs.
-6. Obtener veredicto de auditoría, remediar hallazgos, reproducir ZIP/SHA, comprobar licencia y aceptación. Publicación beta y página de descargas sólo tras aprobación; donaciones opcionales sujetas a decisión y configuración separadas.
+3. Completar la auditoría de código muerto, helpers y duplicidades verificadas (#14), con pruebas de regresión y revisión independiente antes de la aceptación final.
+4. Ejecutar aceptación conjunta en Chrome `file://` con la demo: seis idiomas, temas, configuración, capturas, actualización, histórico, JPG y copia restaurable. Completar casos de rechazo, recuperación, consola/red y revisión lingüística. Estudiar CSP por hashes sin romper el HTML autónomo.
+5. Comprobar esquema y precio de Apify, preflight y siguiente extracción útil autorizada, sin ejecutar extracciones de pago sólo para probar. Verificar enlace individual de Google cuando exista evidencia compatible. Conservar importación manual.
+6. Revisar fuentes de nombres FR/EN/IT/PT pendientes; obtener ediciones exactas y derechos, no importar datos no verificados. Separar idioma UI, idioma de adquisición y de reseña; no inferir nacionalidad, apellidos ni identidad. Preservar aliases explícitos y KPIs.
+7. Obtener veredicto de auditoría, remediar hallazgos, reproducir ZIP/SHA, comprobar licencia y aceptación. Publicación beta y página de descargas sólo tras aprobación; donaciones opcionales sujetas a decisión y configuración separadas.
 
 ## Backlog próximo
 
 - Accesibilidad: limpieza de id/name y semántica de etiquetas de formularios, foco y feedback.
-- Retirar helpers legacy no usados por el producto, con tests.
 - Afinar catálogos y aliases genéricos, mensajes de error y onboarding.
 - CSV robusto si aporta utilidad; lote multi-tienda y ZIP opcional manteniendo dashboard/configuración independientes; paquete de configuración multi-tienda.
 - Mejoras de informes, exportación y presentación de rankings.

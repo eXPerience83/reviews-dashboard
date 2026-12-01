@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 
 const Importer = require("../app/assets/apifyReviewImporter.js");
+const Selector = require("../app/assets/storeCaptureSelector.js");
 
 function jsonl(rows) {
   return rows.map((row) => JSON.stringify(row)).join("\n");
@@ -134,9 +135,12 @@ test("two files for one store remain two captures and latest selects a full capt
   ]);
   assert.equal(captures.length, 2);
 
-  const selection = Importer.selectLatestCapture(
+  const selection = Selector.createSelectionModel(
     captures,
     "placeId:demo-place-a",
+    null,
+    null,
+    "latest",
   );
   assert.equal(selection.selected_capture.source_file_name, "latest.jsonl");
   assert.equal(selection.selected_capture.row_count, 3);
@@ -144,8 +148,21 @@ test("two files for one store remain two captures and latest selects a full capt
     selection.selected_capture.reviews.map((item) => item.reviewId),
     ["new-1", "new-2", "new-3"],
   );
-  assert.equal(selection.ignored_captures.length, 1);
-  assert.match(selection.warning, /captura más reciente/);
+  assert.equal(selection.mode, "latest");
+  assert.equal(selection.capture_options.length, 2);
+  assert.equal(selection.can_generate, true);
+  const payload = Selector.selectedPayloadForCapture(
+    captures,
+    "placeId:demo-place-a",
+    selection.selected_capture_id,
+    null,
+    "latest",
+  );
+  assert.equal(payload.source_files.length, 1);
+  assert.deepEqual(
+    payload.reviews.map((item) => item.reviewId),
+    ["new-1", "new-2", "new-3"],
+  );
 });
 
 test("a mixed-store file creates one complete capture per store", () => {

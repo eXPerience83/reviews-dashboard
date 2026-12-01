@@ -164,6 +164,45 @@
       return value;
     }
 
+    function normalizeIdentifier(value) {
+      return String(value ?? "")
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function validDateKey(value) {
+      if (typeof value !== "string") {
+        return null;
+      }
+      const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        return null;
+      }
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (
+        date.getUTCFullYear() !== year ||
+        date.getUTCMonth() !== month - 1 ||
+        date.getUTCDate() !== day
+      ) {
+        return null;
+      }
+      return `${match[1]}-${match[2]}-${match[3]}`;
+    }
+
+    function reviewDateKey(review) {
+      return (
+        validDateKey(review?.publishedAtDate) || validDateKey(review?.publishAt)
+      );
+    }
+
     function normalizeAlias(value) {
       return value
         .normalize("NFD")
@@ -292,17 +331,8 @@
       ) {
         return false;
       }
-      const normalizeId = (value) =>
-        String(value ?? "")
-          .trim()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase()
-          .replace(/[^a-z0-9_-]+/g, "-")
-          .replace(/-+/g, "-")
-          .replace(/^-|-$/g, "");
-      const id = normalizeId(left.id);
-      return Boolean(id && id === normalizeId(right.id));
+      const id = normalizeIdentifier(left.id);
+      return Boolean(id && id === normalizeIdentifier(right.id));
     }
 
     function normalizeStore(value) {
@@ -587,6 +617,8 @@
       exportConfig,
       normalizeThemeId,
       normalizeAlias,
+      normalizeIdentifier,
+      reviewDateKey,
       parseConfig,
       sameStoreIdentity,
       validateAndNormalizeConfig,

@@ -7,6 +7,8 @@ const {
   ConfigValidationError,
   exportConfig,
   parseConfig,
+  normalizeIdentifier,
+  reviewDateKey,
   validateAndNormalizeConfig,
 } = require("../app/assets/configCodec.js");
 
@@ -284,4 +286,32 @@ test("theme preference is optional, allowlisted and portable", () => {
   ]) {
     assert.equal(parseConfig(validConfig({ theme_id })).theme_id, "blue");
   }
+});
+
+test("shared identifier normalization preserves accent and separator behavior", () => {
+  assert.equal(
+    normalizeIdentifier("  TIENDA Démo / CENTRO  "),
+    "tienda-demo-centro",
+  );
+  assert.equal(normalizeIdentifier(" Ana_María "), "ana_maria");
+  assert.equal(normalizeIdentifier(null), "");
+  assert.equal(normalizeIdentifier(42), "42");
+  assert.equal(normalizeIdentifier(" --- "), "");
+});
+
+test("shared publication date preserves calendar validation and fallback", () => {
+  assert.equal(
+    reviewDateKey({ publishedAtDate: "2024-02-29T23:59:59-05:00" }),
+    "2024-02-29",
+  );
+  assert.equal(
+    reviewDateKey({ publishedAtDate: "2026-02-29", publishAt: "2026-02-28" }),
+    "2026-02-28",
+  );
+  assert.equal(
+    reviewDateKey({ publishedAtDate: "2026-04-31", publishAt: "hace 2 días" }),
+    null,
+  );
+  assert.equal(reviewDateKey({ publishedAtDate: 123 }), null);
+  assert.equal(reviewDateKey(null), null);
 });

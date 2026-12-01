@@ -113,45 +113,31 @@ function assertInlineScriptsCompile(html) {
   }
 }
 
-test("simple JSON fixture shape is parsed", () => {
-  const result = StoreGenerator.parseSkeletonReviewJson(
-    JSON.stringify({
-      store: { id: "store-demo" },
-      reviews: [{ reviewId: "demo-1" }],
-    }),
-    "demo.json",
-  );
-  assert.equal(result.store.id, "store-demo");
-  assert.equal(result.reviews.length, 1);
-});
-
-test("simple JSON reviews keep only allowlisted fields", () => {
-  const result = StoreGenerator.parseSkeletonReviewJson(
-    JSON.stringify({
-      store: { id: "store-demo" },
-      reviews: [
-        {
-          reviewId: " review-1 ",
-          stars: 5,
-          text: " Muy bien ",
-          publishedAtDate: "2026-06-01",
-          reviewerName: "Private Person",
-          profileUrl: "https://example.test/private",
-          unknown: "remove me",
-        },
-      ],
-    }),
-  );
-  assert.deepEqual(result.reviews, [
+test("minimal review is normalized without inventing fields", () => {
+  assert.deepEqual(
+    StoreGenerator.normalizeSkeletonReview({ reviewId: "demo-1" }),
     {
-      reviewId: "review-1",
-      text: "Muy bien",
-      publishedAtDate: "2026-06-01",
-      stars: 5,
+      reviewId: "demo-1",
     },
-  ]);
+  );
 });
-
+test("review normalization keeps only allowlisted fields", () => {
+  const result = StoreGenerator.normalizeSkeletonReview({
+    reviewId: " review-1 ",
+    stars: 5,
+    text: " Muy bien ",
+    publishedAtDate: "2026-06-01",
+    reviewerName: "Private Person",
+    profileUrl: "https://example.test/private",
+    unknown: "remove me",
+  });
+  assert.deepEqual(result, {
+    reviewId: "review-1",
+    text: "Muy bien",
+    publishedAtDate: "2026-06-01",
+    stars: 5,
+  });
+});
 test("reviews are deduplicated by non-empty reviewId and missing ids are kept", () => {
   const reviews = StoreGenerator.dedupeReviewsByReviewId([
     { reviewId: "same", text: "first" },
