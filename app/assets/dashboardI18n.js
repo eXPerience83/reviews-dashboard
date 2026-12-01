@@ -14,6 +14,14 @@
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const ADDITIONAL_MESSAGES = Object.freeze({
       "pt-PT": Object.freeze({
+        "identity.omitted":
+          "Foram omitidas {count} linhas sem identificador original verificável. Não são contabilizadas; cobertura não verificada.",
+        "identity.legacy":
+          "São conservadas {count} avaliações antigas com identidade não verificada. Não são fundidas automaticamente com novos identificadores.",
+        "error.captureNoOriginalIds":
+          "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
+        "release.change.originalReviewIds":
+          "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
         "release.change.internationalNames":
           "Piloto de nomes internacionais com contexto explícito e proveniência separada.",
         "release.berlinNamesCredit":
@@ -723,6 +731,14 @@
           "Interface em português de Portugal e italiano, com paridade do catálogo.",
       }),
       "it-IT": Object.freeze({
+        "identity.omitted":
+          "Sono state omesse {count} righe senza identificativo originale verificabile. Non vengono conteggiate; copertura non verificata.",
+        "identity.legacy":
+          "Sono conservate {count} recensioni precedenti con identità non verificata. Non vengono unite automaticamente a nuovi identificativi.",
+        "error.captureNoOriginalIds":
+          "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
+        "release.change.originalReviewIds":
+          "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
         "release.change.internationalNames":
           "Progetto pilota di nomi internazionali con contesto esplicito e provenienza separata.",
         "release.berlinNamesCredit":
@@ -1447,6 +1463,30 @@
       }),
     });
     const MESSAGES = {
+      "identity.omitted": [
+        "Se han omitido {count} filas sin identificador original verificable. No se computan; cobertura no verificada.",
+        "{count} rows without a verifiable original ID were omitted. They are not counted; coverage is unverified.",
+        "{count} lignes sans identifiant d’origine vérifiable ont été ignorées. Elles ne sont pas comptabilisées ; couverture non vérifiée.",
+        "{count} Zeilen ohne überprüfbare Original-ID wurden ausgelassen. Sie werden nicht gezählt; Abdeckung nicht verifiziert.",
+      ],
+      "identity.legacy": [
+        "Se conservan {count} reseñas antiguas con identidad no verificada. No se fusionan automáticamente con identificadores nuevos.",
+        "{count} older reviews with unverified identity are retained. They are not automatically merged with new IDs.",
+        "{count} anciens avis dont l’identité n’est pas vérifiée sont conservés. Ils ne sont pas fusionnés automatiquement avec de nouveaux identifiants.",
+        "{count} ältere Rezensionen mit nicht verifizierter Identität bleiben erhalten. Sie werden nicht automatisch mit neuen IDs zusammengeführt.",
+      ],
+      "error.captureNoOriginalIds": [
+        "La captura no contiene reseñas con identificador original; no se aplican cambios.",
+        "The snapshot contains no reviews with an original ID; no changes are applied.",
+        "La capture ne contient aucun avis avec un identifiant d’origine ; aucune modification n’est appliquée.",
+        "Die Erfassung enthält keine Rezensionen mit Original-ID; es werden keine Änderungen vorgenommen.",
+      ],
+      "release.change.originalReviewIds": [
+        "Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.",
+        "Original IDs required for new reviews; older backups with unverified identity are preserved.",
+        "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
+        "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
       "release.change.internationalNames": [
         "Piloto de nombres internacionales con contexto explícito y procedencia separada.",
         "International name pilot with explicit context and separate provenance.",

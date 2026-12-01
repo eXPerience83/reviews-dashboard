@@ -25,7 +25,11 @@ function fixture(variant, status, bounded = false) {
     path.join(__dirname, "../..", variant.file),
     "utf8",
   );
-  const start = source.indexOf("function renderApiFeedback(");
+  const start = source.indexOf(
+    variant.handler === "acquireFromApi"
+      ? "function missingIdWarning("
+      : "function renderApiFeedback(",
+  );
   const end = source.indexOf(variant.next, start);
   assert.ok(start >= 0 && end > start);
   let posts = 0;
@@ -91,6 +95,7 @@ function fixture(variant, status, bounded = false) {
     let uiLocale = "en";
     const state = { config: { ui_locale: uiLocale } };
     const tr = (key, parameters) => DashboardI18n.t(uiLocale, key, parameters);
+    const formatCount = value => new Intl.NumberFormat(uiLocale).format(value);
     const updateControls = () => {};
     const apiControls = () => {};
     const collectConfigDraft = () => ({});
@@ -123,7 +128,13 @@ function fixture(variant, status, bounded = false) {
       ConfigCodec: { parseConfig: () => ({}) },
       window: { confirm: () => true },
       ApifyReviewImporter: {
-        importReviewFiles: () => [{ store: { title: "Synthetic" } }],
+        importReviewFiles: () => [
+          {
+            store: { title: "Synthetic" },
+            row_count: 1,
+            missing_review_id_count: 2,
+          },
+        ],
       },
     },
   );
@@ -209,6 +220,7 @@ for (const variant of variants) {
     if (variant.handler === "acquireFromApi") {
       assert.match(f.fields.get("preview").textContent, /Synthetic/);
       assert.match(f.fields.get("preview").textContent, /0\.10000 USD/);
+      assert.match(f.fields.get("preview").textContent, /2 rows without/);
     }
     f.changeLocale("de-DE");
     assert.match(
@@ -218,6 +230,7 @@ for (const variant of variants) {
     if (variant.handler === "acquireFromApi") {
       assert.match(f.fields.get("preview").textContent, /Synthetic/);
       assert.match(f.fields.get("preview").textContent, /0,10000 USD/);
+      assert.match(f.fields.get("preview").textContent, /2 Zeilen ohne/);
     }
     assert.equal(f.state().staged, staged);
     assert.equal(f.state().unresolved, false);

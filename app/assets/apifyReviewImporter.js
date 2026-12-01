@@ -303,7 +303,15 @@
         .padStart(8, "0")}`;
     }
 
-    function normalizeReview(entry, storeIdentity, _sourceName) {
+    function normalizeReview(entry) {
+      const sourceReviewId = textOrEmpty(valueFrom(entry, "reviewId"));
+      if (
+        !sourceReviewId ||
+        valueFrom(entry, "reviewIdSource") === "local_hash" ||
+        /^local-[0-9a-f]{16}$/i.test(sourceReviewId)
+      ) {
+        return null;
+      }
       const rawStars = valueFrom(entry, "stars");
       const validStars =
         Number.isInteger(rawStars) && rawStars >= 1 && rawStars <= 5;
@@ -321,23 +329,7 @@
           review[key] = value;
         }
       }
-      const sourceReviewId = textOrEmpty(valueFrom(entry, "reviewId"));
-      if (sourceReviewId) {
-        review.reviewId = sourceReviewId;
-        if (valueFrom(entry, "reviewIdSource") === "local_hash") {
-          review.reviewIdSource = "local_hash";
-        }
-      } else {
-        const fingerprint = JSON.stringify({
-          language: review.language || "",
-          publishAt: review.publishedAtDate || review.publishAt || "",
-          stars: rawStars,
-          storeIdentity,
-          text: review.text || review.textTranslated || "",
-        });
-        review.reviewId = `local-${hashText(fingerprint)}`;
-        review.reviewIdSource = "local_hash";
-      }
+      review.reviewId = sourceReviewId;
       const isEdited =
         ["isEdited", "is_edited", "edited", "wasEdited"].some((key) =>
           trueFlag(valueFrom(entry, key)),
@@ -440,10 +432,12 @@
       for (const entry of entries) {
         requireReviewObject(entry, sourceName);
         const detected = detectStore(entry, sourceName);
-        const review = normalizeReview(entry, detected.identityKey, sourceName);
+        const review = normalizeReview(entry);
         const scrapedAt = isoDate(valueFrom(entry, "scrapedAt"));
         const current = groups.get(detected.identityKey) || {
           reviews: [],
+          inputRowCount: 0,
+          missingIdCount: 0,
           coverageUnverified: false,
           captureFinishedAtValues: [],
           acquisitionValues: [],
@@ -451,7 +445,13 @@
           store: detected.store,
         };
         current.store = mergeStore(current.store, detected.store);
-        current.reviews.push(review);
+        current.inputRowCount += 1;
+        if (review) {
+          current.reviews.push(review);
+        } else {
+          current.missingIdCount += 1;
+          current.coverageUnverified = true;
+        }
         current.coverageUnverified ||= trueFlag(
           valueFrom(entry, "coverageUnverified"),
         );
@@ -486,10 +486,7 @@
         for (const review of group.reviews) {
           const signature = JSON.stringify(review);
           if (signatures.has(review.reviewId)) {
-            if (
-              review.reviewIdSource === "local_hash" ||
-              signatures.get(review.reviewId) !== signature
-            ) {
+            if (signatures.get(review.reviewId) !== signature) {
               conflictingDuplicates += 1;
             }
           } else {
@@ -501,7 +498,7 @@
         if (
           explicitDates.size > 1 ||
           (explicitDates.size === 1 &&
-            group.captureFinishedAtValues.length !== group.reviews.length)
+            group.captureFinishedAtValues.length !== group.inputRowCount)
         ) {
           throw sourceError(sourceName, "fechas de captura incompatibles");
         }
@@ -511,7 +508,7 @@
         if (
           acquisitionValues.size > 1 ||
           (acquisitionValues.size === 1 &&
-            group.acquisitionValues.length !== group.reviews.length)
+            group.acquisitionValues.length !== group.inputRowCount)
         ) {
           throw sourceError(
             sourceName,
@@ -522,7 +519,10 @@
           capture_id: `${sourceFileId}::${storeId}`,
           capture_started_at: captureStartedAt,
           capture_finished_at: captureFinishedAt,
-          input_row_count: group.reviews.length,
+          input_row_count: group.inputRowCount,
+          ...(group.missingIdCount
+            ? { missing_review_id_count: group.missingIdCount }
+            : {}),
           parse_complete: true,
           ...(conflictingDuplicates
             ? { conflicting_duplicate_count: conflictingDuplicates }

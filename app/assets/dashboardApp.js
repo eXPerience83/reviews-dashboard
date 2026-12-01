@@ -263,26 +263,33 @@
       const tr = (key, parameters) => DashboardI18n.t(locale, key, parameters);
       const format = (value) => number(value, 0, locale);
       const counts = staged.counts;
+      const warning = staged.missingIdCount
+        ? " " + tr("identity.omitted", { count: format(staged.missingIdCount) })
+        : "";
       if (staged.previewKind === "history") {
-        return tr("update.historyPreview", {
-          count: format(counts.files),
-          added: format(counts.added),
-          updated: format(counts.updated),
-          repeated: format(counts.repeated),
-        });
+        return (
+          tr("update.historyPreview", {
+            count: format(counts.files),
+            added: format(counts.added),
+            updated: format(counts.updated),
+            repeated: format(counts.repeated),
+          }) + warning
+        );
       }
-      return tr("update.preview", {
-        added: format(counts.added),
-        changed: format(counts.changed),
-        repeated: format(counts.repeated),
-        retained: format(counts.retained),
-        flagged: format(counts.flagged),
-        diagnostic: auditMessageForDisplay(
-          staged.payload.capture.absence_evaluation,
-          locale,
-        ),
-        date: staged.previewDate || tr("update.unknownDate"),
-      });
+      return (
+        tr("update.preview", {
+          added: format(counts.added),
+          changed: format(counts.changed),
+          repeated: format(counts.repeated),
+          retained: format(counts.retained),
+          flagged: format(counts.flagged),
+          diagnostic: auditMessageForDisplay(
+            staged.payload.capture.absence_evaluation,
+            locale,
+          ),
+          date: staged.previewDate || tr("update.unknownDate"),
+        }) + warning
+      );
     }
 
     function comparisonForDisplay(analysis, locale = "es-ES") {
@@ -845,6 +852,22 @@
           coverageNotice.textContent = tr("coverage.unverified");
           if (invalidDateWarning) {
             coverageNotice.textContent += " " + invalidDateWarning;
+          }
+        }
+        const omittedIds = payload.capture?.missing_review_id_count || 0;
+        const legacyIds = payload.reviews.filter(
+          (review) =>
+            !review.reviewId || review.reviewIdSource === "local_hash",
+        ).length;
+        for (const [count, key] of [
+          [omittedIds, "identity.omitted"],
+          [legacyIds, "identity.legacy"],
+        ]) {
+          if (count) {
+            coverageNotice.className = "notice warn";
+            coverageNotice.textContent +=
+              " " +
+              tr(key, { count: number(count, 0, state.config.ui_locale) });
           }
         }
         const comparison = comparisonForDisplay(
@@ -2090,6 +2113,7 @@
           ...candidate,
           preferences,
           previewKind: "incremental",
+          missingIdCount: captures[0].missing_review_id_count || 0,
           previewDate: captures[0].capture_finished_at,
         };
         byId("update-preview").hidden = false;
@@ -2366,6 +2390,11 @@
             ...candidate,
             preferences: null,
             previewKind: "history",
+            missingIdCount: captures.reduce(
+              (total, capture) =>
+                total + (capture.missing_review_id_count || 0),
+              0,
+            ),
           };
           byId("update-preview").hidden = false;
           setUpdateFeedback("update.historyPending");

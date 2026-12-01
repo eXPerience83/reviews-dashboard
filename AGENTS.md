@@ -12,7 +12,7 @@ Seguir [roadmap](docs/ROADMAP.md) y [contrato de adquisición](docs/REVIEW_ACQUI
 
 - Privacidad: payload mínimo (`reviewId`, fecha, estrellas, texto, respuesta y lengua); nunca versionar datos reales.
 - Captura = archivo/importación + tienda. Diferentes `scrapedAt` dentro del archivo no dividen la captura.
-- Dedupe por `reviewId`; fallback hash local marcado solo si falta, no acredita identidad entre capturas. Rechazar reconciliación ambigua sin mutar datos; huella de observaciones por fuente y rechazo conservador de reimportación incompatible o no verificable.
+- Dedupe por `reviewId` original. Las importaciones nuevas omiten filas sin ID original o con identidad local derivada, cuentan las omisiones y no acreditan cobertura; una captura sin IDs válidos no puede aplicarse. La restauración de copias completas conserva las identidades legacy, su elegibilidad y exclusiones previas, con aviso de identidad no verificada. Rechazar reconciliación ambigua sin mutar datos; huella de observaciones por fuente y rechazo conservador de reimportación incompatible o no verificable.
 - Un dashboard por tienda/captura; nunca mezclar capturas ni rankings de tiendas.
 - Persistencia mediante HTML autónomo actualizado y `config_tienda_<store_id>.json` exportado; copia JSONL de observaciones separada y copia completa JSON restaurable. Sin escritura automática del archivo original.
 - Temas: preferencia opcional `theme_id` validada en ConfigCodec; paleta decorativa compartida por HTML/JPG, sin cambios semánticos de semáforo. Azul neutro por defecto y fallback para cualquier tema ausente o desconocido. Conservar preferencias compatibles. Sin caducidad. PolyForm Small Business 1.0.0; conservar licencia, atribuciones y derechos de terceros.
