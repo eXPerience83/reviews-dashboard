@@ -8,7 +8,9 @@
     "customManagers:githubActionsVersions"
   ],
   "automerge": false,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
