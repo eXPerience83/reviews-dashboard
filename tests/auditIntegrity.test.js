@@ -4,6 +4,7 @@ const test = require("node:test");
 const Importer = require("../app/assets/apifyReviewImporter.js");
 const ConfigCodec = require("../app/assets/configCodec.js");
 const DashboardConfig = require("../app/assets/dashboardConfig.js");
+const DashboardApp = require("../app/assets/dashboardApp.js");
 const Selector = require("../app/assets/storeCaptureSelector.js");
 const Generator = require("../app/assets/storeGenerator.js");
 
@@ -130,19 +131,34 @@ test("consolidation and update agree on canonical edit evidence", () => {
 });
 
 test("relative dates cannot inflate incremental KPIs without original review IDs", () => {
-  const old = capture("old.json", [
-    { ...row, reviewId: undefined, publishAt: "Hace 5 días" },
-  ]);
+  const old = capture("old.json", [{ ...row, publishAt: "Hace 5 días" }]);
   const next = capture("next.json", [
     {
       ...row,
-      reviewId: undefined,
       publishAt: "Hace una semana",
       scrapedAt: "2026-11-27T10:00:00Z",
     },
   ]);
-  assert.equal(old.reviews[0].reviewId, next.reviews[0].reviewId);
-  const payload = Selector.selectedPayloadForCapture([old]);
+  // Explicit legacy observations, not newly admitted raw input.
+  for (const legacy of [old, next]) {
+    legacy.reviews[0].reviewId = "local-0123456789abcdef";
+    legacy.reviews[0].reviewIdSource = "local_hash";
+  }
+  const payload = Selector.selectedPayloadForCapture(
+    [old],
+    old.store_id,
+    old.capture_id,
+    Generator.createDefaultConfig(old.store),
+  );
+  const restored = Generator.parseDashboardBackup(
+    Generator.exportDashboardBackup(payload),
+  );
+  assert.equal(restored.reviews[0].reviewId, old.reviews[0].reviewId);
+  assert.equal(restored.reviews[0].reviewIdSource, "local_hash");
+  assert.equal(
+    restored.reviews[0].excluded_from_kpis,
+    payload.reviews[0].excluded_from_kpis,
+  );
   const before = JSON.stringify(payload);
   for (const incoming of [
     next,
@@ -188,7 +204,82 @@ test("relative dates cannot inflate incremental KPIs without original review IDs
     { ...row, reviewId: undefined },
     { ...row, reviewId: undefined },
   ]);
-  assert.equal(ambiguous.conflicting_duplicate_count, 1);
+  assert.equal(ambiguous.missing_review_id_count, 2);
+  assert.equal(ambiguous.reviews.length, 0);
+  assert.equal(Selector.createSelectionModel([ambiguous]).can_generate, false);
+});
+
+test("missing original ids never inflate new observations or establish coverage", () => {
+  const old = capture("old.json", [row]);
+  const payload = Selector.selectedPayloadForCapture([old]);
+  const before = JSON.stringify(payload);
+  const next = capture("next.json", [
+    { ...row, scrapedAt: "2026-11-27T10:00:00Z" },
+    { ...row, reviewId: undefined, publishAt: "Hace una semana" },
+    { ...row, reviewId: " ", stars: 4, text: "Changed" },
+  ]);
+  assert.equal(next.input_row_count, 3);
+  assert.equal(next.missing_review_id_count, 2);
+  assert.equal(next.coverage_unverified, true);
+  assert.equal(next.reviews.length, 1);
+  const staged = Generator.stageIncrementalReviewUpdate(payload, next);
+  assert.equal(staged.payload.reviews.length, 1);
+  assert.equal(staged.counts.added, 0);
+  assert.equal(staged.counts.flagged, 0);
+  assert.equal(staged.payload.capture.missing_review_id_count, 2);
+  assert.equal(JSON.stringify(payload), before);
+  const invalid = capture("invalid.json", [{ ...row, reviewId: undefined }]);
+  assert.equal(Selector.createSelectionModel([invalid]).can_generate, false);
+  assert.throws(
+    () => Generator.stageIncrementalReviewUpdate(payload, invalid),
+    /identificador original/,
+  );
+  assert.throws(
+    () => Generator.stageHistoricalReviewImport(payload, [invalid]),
+    /identificador original/,
+  );
+  assert.notEqual(
+    Generator.sourceFingerprint(next),
+    Generator.sourceFingerprint({ ...next, missing_review_id_count: 1 }),
+  );
+  assert.equal(JSON.stringify(payload), before);
+});
+
+test("historical omissions remain visible after apply, restore and replay", () => {
+  const latest = capture("latest.json", [row]);
+  const older = capture("older.json", [
+    { ...row, reviewId: "historic", scrapedAt: "2026-11-21T10:00:00Z" },
+    { ...row, reviewId: undefined, scrapedAt: "2026-11-21T10:00:00Z" },
+  ]);
+  const initial = {
+    ...Selector.selectedPayloadForCapture([latest]),
+    config: Generator.createDefaultConfig(latest.store),
+  };
+  const staged = Generator.stageHistoricalReviewImport(initial, [older]);
+  assert.equal(staged.missingIdCount, 1);
+  assert.match(
+    DashboardApp.updatePreviewForDisplay(
+      { ...staged, previewKind: "history" },
+      "en",
+    ),
+    /1 rows without/,
+  );
+  assert.equal(DashboardApp.omittedReviewIdCount(staged.payload), 1);
+  assert.equal(staged.payload.reviews.length, 2);
+  assert.equal(staged.payload.capture.coverage_unverified, true);
+  const restored = Generator.parseDashboardBackup(
+    Generator.exportDashboardBackup(staged.payload),
+  );
+  assert.equal(DashboardApp.omittedReviewIdCount(restored), 1);
+  const replay = Generator.stageHistoricalReviewImport(restored, [older]);
+  assert.equal(replay.missingIdCount, 0);
+  assert.equal(DashboardApp.omittedReviewIdCount(replay.payload), 1);
+  assert.deepEqual(replay.payload.reviews, restored.reviews);
+  const next = capture("next.json", [
+    { ...row, scrapedAt: "2026-11-27T10:00:00Z" },
+  ]);
+  const updated = Generator.stageIncrementalReviewUpdate(restored, next);
+  assert.equal(DashboardApp.omittedReviewIdCount(updated.payload), 1);
 });
 
 test("source replay cannot inject historical exclusions after a newer observation", () => {

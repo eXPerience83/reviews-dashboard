@@ -13,9 +13,10 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.11.29-r30",
+      revision: "2026.12.01-r32",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
+        "Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.",
         "Piloto de nombres internacionales con contexto explícito y procedencia separada.",
         "Contextos comerciales en seis idiomas con catálogo acreditado y textos separados.",
         "Metadatos de edición de reseñas en seis idiomas; conservar fechas y textos originales.",

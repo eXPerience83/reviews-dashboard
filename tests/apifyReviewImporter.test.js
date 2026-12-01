@@ -72,6 +72,32 @@ test("JSON arrays and provisional store/reviews JSON are supported", () => {
   assert.equal(wrapperCaptures[0].reviews[0].reviewId, "wrapped-1");
 });
 
+test("review identity never comes from store metadata", () => {
+  const store = {
+    id: "demo",
+    reviewId: "shared",
+    reviewIdSource: "local_hash",
+  };
+  const rows = [
+    { reviewId: "original-A", stars: 5 },
+    { stars: 5 },
+    { reviewId: "legacy", reviewIdSource: "local_hash", stars: 4 },
+  ];
+  for (const [name, text] of [
+    ["wrapped.json", JSON.stringify({ store, reviews: rows })],
+    ["nested.jsonl", jsonl(rows.map((row) => ({ ...row, store })))],
+  ]) {
+    const [capture] = Importer.importReviewFile(file(name, text));
+    assert.deepEqual(
+      capture.reviews.map((row) => row.reviewId),
+      ["original-A"],
+    );
+    assert.equal(capture.input_row_count, 3);
+    assert.equal(capture.missing_review_id_count, 2);
+    assert.equal(capture.coverage_unverified, true);
+  }
+});
+
 test("malformed JSONL reports its source line", () => {
   assert.throws(
     () =>
@@ -152,21 +178,24 @@ test("a mixed-store file creates one complete capture per store", () => {
   );
 });
 
-test("reviews dedupe by reviewId and missing ids use a marked local hash", () => {
+test("reviews dedupe by reviewId and omit rows without original ids", () => {
   const captures = Importer.importReviewFile(
     file("dedupe.jsonl", [
       review({ reviewId: "duplicate", text: "Primera" }),
       review({ reviewId: "duplicate", text: "Segunda" }),
       review({ reviewId: undefined, text: "Sin ID" }),
       review({ reviewId: undefined, text: "Otra sin ID" }),
+      review({ reviewId: "local-0123456789abcdef" }),
+      review({ reviewId: "legacy", reviewIdSource: "local_hash" }),
     ]),
   );
-  const reviews = captures[0].reviews;
-  assert.equal(reviews.length, 3);
-  assert.equal(reviews[0].text, "Primera");
-  assert.match(reviews[1].reviewId, /^local-[0-9a-f]{16}$/);
-  assert.equal(reviews[1].reviewIdSource, "local_hash");
-  assert.notEqual(reviews[1].reviewId, reviews[2].reviewId);
+  const capture = captures[0];
+  assert.equal(capture.reviews.length, 1);
+  assert.equal(capture.reviews[0].text, "Primera");
+  assert.equal(capture.input_row_count, 6);
+  assert.equal(capture.missing_review_id_count, 4);
+  assert.equal(capture.conflicting_duplicate_count, 1);
+  assert.equal(capture.coverage_unverified, true);
 });
 
 test("sort timestamp falls back to file lastModified without valid scrapedAt", () => {

@@ -2,6 +2,8 @@
 
 ## Unreleased — candidato v0.2.0
 
+- Identificadores originales obligatorios en nuevas observaciones; omisión explícita de filas sin ID, cobertura no verificada y conservación de identidades legacy en copias completas.
+
 - Generación y actualización de dashboards autónomos Chrome-only, un HTML por tienda.
 - Importación de JSONL/JSON, selección y consolidación de capturas, actualización incremental e histórico; rechazo de identidades y duplicados contradictorios.
 - Adquisición Apify opcional con consentimiento, presupuesto solicitado, recuperación de ejecuciones y vista previa antes de aplicar. Sin credenciales persistentes.

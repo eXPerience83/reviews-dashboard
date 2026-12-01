@@ -414,7 +414,12 @@
           ]);
         })
         .sort();
-      const source = JSON.stringify(observations);
+      // Keep fingerprints of previously admitted sources compatible.
+      const source = JSON.stringify(
+        capture.missing_review_id_count
+          ? [observations, capture.missing_review_id_count]
+          : observations,
+      );
       let hash = 0xcbf29ce484222325n;
       for (let index = 0; index < source.length; index += 1) {
         hash = BigInt.asUintN(
@@ -486,6 +491,11 @@
       assertPayloadCounts(payload);
       assertPayloadCounts(capture);
       assertUpdateIdentity(payload.store, capture.store);
+      if (capture.missing_review_id_count && !capture.reviews.length) {
+        throw new Error(
+          "La captura no contiene reseñas con identificador original; no se aplican cambios.",
+        );
+      }
       if (!capture.parse_complete || !capture.reviews.length) {
         throw new Error("La captura está vacía o incompleta");
       }
@@ -641,6 +651,9 @@
         last_modified: capture.source_file_last_modified,
         row_count: currentCount,
         observation_fingerprint: sourceFingerprint(capture),
+        ...(capture.missing_review_id_count
+          ? { missing_review_id_count: capture.missing_review_id_count }
+          : {}),
         ...(capture.acquisition ? { acquisition: capture.acquisition } : {}),
       });
       return {
@@ -663,6 +676,9 @@
             row_count: reviews.length,
             consolidation_mode: "single",
             coverage_unverified: true,
+            ...(capture.missing_review_id_count
+              ? { missing_review_id_count: capture.missing_review_id_count }
+              : {}),
             ...(capture.acquisition
               ? { acquisition: capture.acquisition }
               : {}),
@@ -681,6 +697,9 @@
     // Only comparable, fully downloaded windows can raise a provisional
     // absence alert. They never prove that Google removed a review.
     function comparableWindow(capture) {
+      if (capture.missing_review_id_count) {
+        return { reason: "faltan identificadores originales de Google" };
+      }
       const acquisition = capture.acquisition;
       const start = Date.parse(acquisition?.requestedStartAt || "");
       const end = Date.parse(capture.capture_finished_at || "");
@@ -755,6 +774,11 @@
       assertPayloadCounts(payload);
       assertPayloadCounts(capture);
       assertUpdateIdentity(payload.store, capture.store);
+      if (capture.missing_review_id_count && !capture.reviews.length) {
+        throw new Error(
+          "La captura no contiene reseñas con identificador original; no se aplican cambios.",
+        );
+      }
       if (
         !capture.parse_complete ||
         !capture.reviews.length ||
@@ -936,7 +960,10 @@
       let inputRows = 0;
       for (const capture of captures) {
         assertPayloadCounts(capture);
-        inputRows += capture.reviews.length;
+        inputRows += Math.max(
+          capture.input_row_count || 0,
+          capture.reviews.length,
+        );
         codec.assertImportLimit("reviewRows", inputRows);
       }
       const currentId = payload.capture?.capture_id;
@@ -990,6 +1017,7 @@
       let added = 0;
       let updated = 0;
       let repeated = 0;
+      let missingIdCount = 0;
       for (const [index, incoming] of validated.entries()) {
         const raw = ordered[index];
         const file = incoming.source_files[0];
@@ -1075,10 +1103,12 @@
           fileIds.add(file.capture_id);
           codec.assertImportLimit("dashboardSources", sourceFiles.length + 1);
           sourceFiles.push(file);
+          missingIdCount += file.missing_review_id_count || 0;
         }
       }
       return {
         counts: { added, updated, repeated, files: validated.length },
+        missingIdCount,
         payload: assertPayloadLimits({
           ...payload,
           reviews,
@@ -1197,6 +1227,7 @@
         [
           "capture_count",
           "row_count",
+          "missing_review_id_count",
           "needs_review_count",
           "possible_disappeared_count",
         ],
@@ -1300,7 +1331,7 @@
             "last_modified",
             "observation_fingerprint",
           ],
-          ["row_count"],
+          ["row_count", "missing_review_id_count"],
         );
         if (source.acquisition != null) {
           file.acquisition = backupAcquisition(source.acquisition);

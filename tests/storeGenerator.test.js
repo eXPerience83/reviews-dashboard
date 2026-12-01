@@ -1012,20 +1012,24 @@ test("local snapshot rejects conflicting identities, empty and older captures", 
   );
 });
 
-test("JSONL backup preserves exclusion and hash provenance but omits audit rows", () => {
+test("JSONL export preserves provenance but new imports omit legacy identities", () => {
   const { payload, capture } = localUpdateFixture();
   capture.reviews[0].reviewIdSource = "local_hash";
   capture.reviews[0].excluded_from_kpis = true;
   capture.reviews[0].exclusion_reason = "excluida";
+  capture.reviews[1].excluded_from_kpis = true;
+  capture.reviews[1].exclusion_reason = "excluida";
   const next = StoreGenerator.stageReviewUpdate(payload, capture).payload;
   const text = StoreGenerator.exportCurrentReviews(next);
+  assert.equal(JSON.parse(text.split("\n")[0]).reviewIdSource, "local_hash");
   const [reimported] = ApifyReviewImporter.importReviewFile({
     name: "demo.jsonl",
     text,
   });
   assert.equal(reimported.coverage_unverified, true);
-  assert.equal(reimported.reviews.length, 3);
-  assert.equal(reimported.reviews[0].reviewIdSource, "local_hash");
+  assert.equal(reimported.reviews.length, 2);
+  assert.equal(reimported.missing_review_id_count, 1);
+  assert.equal(reimported.reviews[0].reviewId, "changed");
   assert.equal(reimported.reviews[0].excluded_from_kpis, true);
   assert.equal(
     reimported.reviews.some((row) => row.reviewId === "old"),
