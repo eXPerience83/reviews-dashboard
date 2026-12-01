@@ -84,13 +84,7 @@
     }
 
     function normalizedId(value) {
-      return textOrEmpty(value)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
+      return getCodec().normalizeIdentifier(textOrEmpty(value));
     }
 
     function isoDate(value) {
@@ -560,33 +554,10 @@
       return captures;
     }
 
-    function selectLatestCapture(captures, storeId) {
-      const matching = captures.filter(
-        (capture) => capture.store_id === storeId,
-      );
-      if (matching.length === 0) {
-        throw new Error(`No hay capturas para la tienda ${storeId}`);
-      }
-      const sorted = [...matching].sort((left, right) => {
-        const leftTime = Date.parse(left.sort_timestamp || "") || 0;
-        const rightTime = Date.parse(right.sort_timestamp || "") || 0;
-        return rightTime - leftTime;
-      });
-      return {
-        ignored_captures: sorted.slice(1),
-        selected_capture: sorted[0],
-        warning:
-          sorted.length > 1
-            ? "Se han detectado varias capturas de esta tienda. Para evitar mezclar históricos, se usará la captura más reciente."
-            : null,
-      };
-    }
-
     return Object.freeze({
       importReviewFile,
       importReviewFiles,
       parseReviewText,
-      selectLatestCapture,
     });
   },
 );

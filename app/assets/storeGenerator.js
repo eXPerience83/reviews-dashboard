@@ -148,26 +148,6 @@
       return getCodec().sameStoreIdentity(left, right);
     }
 
-    function parseSkeletonReviewJson(text, sourceName = "archivo JSON") {
-      getCodec().importTextBytes(text, "reviewFileBytes");
-      let parsed;
-      try {
-        parsed = JSON.parse(text);
-      } catch (error) {
-        throw new Error(`${sourceName}: JSON no válido (${error.message})`);
-      }
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        throw new Error(`${sourceName}: el formato simple debe ser un objeto`);
-      }
-      const store = normalizeStore(parsed.store);
-      const reviews = parsed.reviews ?? [];
-      if (!Array.isArray(reviews)) {
-        throw new Error(`${sourceName}: reviews debe ser una lista`);
-      }
-      getCodec().assertImportLimit("reviewRows", reviews.length);
-      return { reviews: reviews.map(normalizeSkeletonReview), store };
-    }
-
     function escapeJsonForHtml(value) {
       return JSON.stringify(value)
         .replace(/</g, "\\u003c")
@@ -1464,7 +1444,6 @@
       escapeJsonForHtml,
       googleReviewUrl,
       normalizeSkeletonReview,
-      parseSkeletonReviewJson,
       preserveReviewExclusion,
       runtimeSourcesFromDocument,
       safeStoreId,

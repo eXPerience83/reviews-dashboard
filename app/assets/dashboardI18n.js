@@ -22,6 +22,8 @@
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
         "release.change.originalReviewIds":
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
+        "release.change.internalCleanup":
+          "Remoção de caminhos internos legados e validação partilhada de identificadores e datas, sem alterações de comportamento.",
         "release.change.catalogVerification":
           "Proveniência do INE e de Berlim novamente verificada; data de publicação do INE na atribuição.",
         "release.change.internationalNames":
@@ -743,6 +745,8 @@
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
         "release.change.originalReviewIds":
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
+        "release.change.internalCleanup":
+          "Rimozione dei percorsi interni obsoleti e convalida condivisa di identificativi e date, senza modifiche al comportamento.",
         "release.change.catalogVerification":
           "Provenienza di INE e Berlino verificata di nuovo; data di pubblicazione INE nell’attribuzione.",
         "release.change.internationalNames":
@@ -1494,6 +1498,12 @@
         "Original IDs required for new reviews; older backups with unverified identity are preserved.",
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
+      "release.change.internalCleanup": [
+        "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
+        "Legacy internal paths removed and identifier and date validation shared, with no behavior changes.",
+        "Suppression des chemins internes obsolètes et validation partagée des identifiants et des dates, sans changement de comportement.",
+        "Veraltete interne Pfade entfernt und Kennungs- und Datumsvalidierung vereinheitlicht, ohne Verhaltensänderungen.",
       ],
       "release.change.catalogVerification": [
         "Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.",

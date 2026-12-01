@@ -19,14 +19,7 @@
     }
 
     function normalizedId(value) {
-      return String(value ?? "")
-        .trim()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
+      return requireCodec().normalizeIdentifier(value);
     }
 
     function storeMatches(configStore, dashboardStore) {
@@ -224,11 +217,6 @@
       });
     }
 
-    function updateGoals(config, goals) {
-      const normalized = requireCodec().parseConfig(config);
-      return requireCodec().parseConfig({ ...normalized, goals });
-    }
-
     return Object.freeze({
       configFileName,
       addAliasToSalesperson,
@@ -241,7 +229,6 @@
       parseForStore,
       reactivateSalesperson,
       storeMatches,
-      updateGoals,
       updateSalesperson,
     });
   },
