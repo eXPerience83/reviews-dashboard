@@ -4,7 +4,31 @@
     "config:recommended",
     ":maintainLockFilesWeekly",
     "customManagers:biomeVersions",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
   ],
-  "automerge": false
+  "automerge": false,
+  "dependencyDashboard": true,
+  "rebaseWhen": "behind-base-branch",
+  "packageRules": [
+    {
+      "description": "Require 72-hour maturity for ordinary npm and PyPI version proposals",
+      "matchDatasources": [
+        "npm",
+        "pypi"
+      ],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-required",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "Keep lockfile maintenance reviewable; the package manager resolves transitive versions",
+      "matchUpdateTypes": [
+        "lockFileMaintenance",
+        "lockfileUpdate",
+        "rollback"
+      ],
+      "minimumReleaseAge": null
+    }
+  ]
 }

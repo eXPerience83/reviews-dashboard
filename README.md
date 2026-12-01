@@ -111,5 +111,6 @@ Desde v0.1.3 no hay fecha de caducidad, aviso de expiración ni bloqueo temporal
 - Contrato: [`docs/STORE_GENERATOR_CONTRACT.md`](docs/STORE_GENERATOR_CONTRACT.md)
 - Desarrollo y release: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
 - Smoke test real: [`docs/SMOKE_TEST.md`](docs/SMOKE_TEST.md)
+- Seguridad: [`SECURITY.md`](SECURITY.md) y [controles de desarrollo](docs/SECURITY_CHECKS.md)
 
 Los datos reales deben permanecer en carpetas locales ignoradas, nunca en Git. Los ejemplos y fixtures versionados son completamente ficticios.
