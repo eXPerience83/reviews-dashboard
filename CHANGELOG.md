@@ -12,7 +12,7 @@
 - Interfaz y manuales en español, inglés, francés, alemán, portugués de Portugal e italiano. Revisión lingüística y visual pendiente.
 - Catálogo de nombres de pila INE CC BY 4.0 y piloto de Berlín CC BY 3.0 DE, procedencia documentada y detección conservadora. Sin inferencia de nacionalidad ni promoción de nombres completos ambiguos.
 - Límites explícitos para importaciones locales, respuestas de red, historial acumulado y complejidad de configuración; pruebas y guarda de privacidad.
-- Tres temas visuales reutilizables (azul, amarillo y verde); azul por defecto y fallback de preferencias desconocidas. Los colores semánticos de KPI no cambian.
+- Cinco temas visuales reutilizables (azul, amarillo, verde, naranja cálido y violeta); azul por defecto y fallback de preferencias desconocidas. Los colores semánticos de KPI no cambian.
 - Metadatos de compilación, versión, revisión y huella reproducible; licencia PolyForm Small Business 1.0.0 y atribuciones de terceros separadas.
 - Demo completamente ficticia, con actualización parcial e histórico, pruebas reproducibles y recorrido de aceptación en Chrome.
 - Candidato CSP experimental basado en hashes; no activado en distribución habitual.

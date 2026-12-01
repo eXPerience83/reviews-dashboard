@@ -36,7 +36,7 @@ Active and in ranking: eligible for individual credit and visible even with zero
 
 Ambiguous compound names require manual review. Explicit configuration takes priority over the catalog. Do not use automated rankings as definitive employee evaluations.
 
-Change the interface language or visual theme in Settings and apply changes. All six interface languages are experimental. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations.
+Change the interface language or visual theme in Settings and apply changes. All six interface languages are experimental. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
 
 ## 5. Update and extend history
 

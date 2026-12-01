@@ -267,7 +267,7 @@ test("export is normalized, stable, and ends with a newline", () => {
 
 test("theme preference is optional, allowlisted and portable", () => {
   assert.equal(parseConfig(validConfig()).theme_id, undefined);
-  for (const theme_id of ["blue", "yellow", "green"]) {
+  for (const theme_id of ["blue", "yellow", "green", "warm-orange", "violet"]) {
     assert.equal(
       parseConfig(exportConfig(validConfig({ theme_id }))).theme_id,
       theme_id,
@@ -275,6 +275,8 @@ test("theme preference is optional, allowlisted and portable", () => {
   }
   for (const theme_id of [
     "retired-theme",
+    "orange",
+    "purple",
     "__proto__",
     "url(https://example.test)",
     3,

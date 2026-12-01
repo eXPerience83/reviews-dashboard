@@ -102,7 +102,7 @@
         "release.change.firstLocale":
           "Primeira fase de idiomas offline: seletores, catálogo, textos estáticos e KPIs (experimental).",
         "release.change.themes":
-          "Três temas visuais reutilizáveis no painel e no ranking JPG.",
+          "Cinco temas visuais reutilizáveis no painel e no ranking JPG.",
         "release.change.identity":
           "Proteção contra identidades de avaliações incertas e capturas contraditórias.",
         "release.change.version":
@@ -641,6 +641,8 @@
         "theme.blue": "Azul",
         "theme.yellow": "Amarelo",
         "theme.green": "Verde",
+        "theme.warm-orange": "Laranja quente",
+        "theme.violet": "Violeta",
         "dash.themeNote":
           "É aplicado ao painel e ao ranking JPG ao clicar em Aplicar todas as alterações.",
         "dash.storeGoal": "Objetivo mensal da loja",
@@ -820,7 +822,7 @@
         "release.change.firstLocale":
           "Prima fase delle lingue offline: selettori, catalogo, testi statici e KPI (sperimentale).",
         "release.change.themes":
-          "Tre temi grafici riutilizzabili nella dashboard e nella classifica JPG.",
+          "Cinque temi grafici riutilizzabili nella dashboard e nella classifica JPG.",
         "release.change.identity":
           "Protezione da identità delle recensioni incerte e snapshot contraddittori.",
         "release.change.version":
@@ -1371,6 +1373,8 @@
         "theme.blue": "Blu",
         "theme.yellow": "Giallo",
         "theme.green": "Verde",
+        "theme.warm-orange": "Arancione caldo",
+        "theme.violet": "Viola",
         "dash.themeNote":
           "Si applica alla dashboard e alla classifica JPG premendo Applica tutte le modifiche.",
         "dash.storeGoal": "Obiettivo mensile del negozio",
@@ -1788,10 +1792,10 @@
         "Erste Offline-Sprachphase: Auswahlfelder, Katalog, statische Texte und KPIs (experimentell).",
       ],
       "release.change.themes": [
-        "Tres temas visuales reutilizables para el dashboard y el ranking JPG.",
-        "Three reusable visual themes for the dashboard and JPG ranking.",
-        "Trois thèmes visuels réutilisables pour le tableau de bord et le classement JPG.",
-        "Drei wiederverwendbare Designs für das Dashboard und die JPG-Rangliste.",
+        "Cinco temas visuales reutilizables para el dashboard y el ranking JPG.",
+        "Five reusable visual themes for the dashboard and JPG ranking.",
+        "Cinq thèmes visuels réutilisables pour le tableau de bord et le classement JPG.",
+        "Fünf wiederverwendbare Designs für das Dashboard und die JPG-Rangliste.",
       ],
       "release.change.identity": [
         "Protección frente a identidades de reseña dudosas y snapshots contradictorios.",
@@ -4076,6 +4080,13 @@
       "theme.blue": ["Azul", "Blue", "Bleu", "Blau"],
       "theme.yellow": ["Amarillo", "Yellow", "Jaune", "Gelb"],
       "theme.green": ["Verde", "Green", "Vert", "Grün"],
+      "theme.warm-orange": [
+        "Naranja cálido",
+        "Warm orange",
+        "Orange chaud",
+        "Warmes Orange",
+      ],
+      "theme.violet": ["Violeta", "Violet", "Violet", "Violett"],
       "dash.themeNote": [
         "Se aplica al dashboard y al ranking JPG al pulsar Aplicar todos los cambios.",
         "Applies to the dashboard and ranking JPG when you select Apply all changes.",

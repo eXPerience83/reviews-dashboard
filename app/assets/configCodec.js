@@ -14,7 +14,13 @@
     const DEFAULT_STORE_GOAL = 200;
     const DEFAULT_SALESPERSON_GOAL = 20;
     const VALID_STATUSES = new Set(["active", "ignored"]);
-    const THEME_IDS = Object.freeze(["blue", "yellow", "green"]);
+    const THEME_IDS = Object.freeze([
+      "blue",
+      "yellow",
+      "green",
+      "warm-orange",
+      "violet",
+    ]);
     const LOCALES = Object.freeze([
       "es-ES",
       "en",

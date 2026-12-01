@@ -15,7 +15,7 @@ Código v0.1.3, candidato v0.2.0. No se declara release aceptada por un CI verde
 | Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementado; preflight de siguiente extracción útil y red real pendientes |
 | Integridad y límites de recursos | Implementado; revisión de seguridad y pruebas de navegador pendientes |
 | UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementado; revisión lingüística y visual pendiente |
-| Temas neutros azul, amarillo y verde | Implementado; azul por defecto y fallback de valores desconocidos; aceptación HTML/JPG pendiente |
+| Temas genéricos azul, amarillo, verde, naranja cálido y violeta | Implementado; azul por defecto y fallback de valores desconocidos; aceptación HTML/JPG pendiente |
 | Catálogo INE y piloto Berlín | Integrado con procedencia y pruebas; revisión independiente pendiente; otras fuentes internacionales en evaluación |
 | Demo válida y recorrido de aceptación | Implementado; ejecutar [smoke test](SMOKE_TEST.md) |
 | CSP por hashes | [Candidato experimental](CSP_CANDIDATE.md), no activado |
