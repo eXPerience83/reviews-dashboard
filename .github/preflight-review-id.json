@@ -1,0 +1,290 @@
+{
+  "app/assets/apifyReviewImporter.js": [
+    {
+      "from": "    function normalizeReview(entry, storeIdentity, _sourceName) {\n      const rawStars",
+      "to": "    function normalizeReview(entry) {\n      const sourceReviewId = textOrEmpty(valueFrom(entry, \"reviewId\"));\n      if (\n        !sourceReviewId ||\n        valueFrom(entry, \"reviewIdSource\") === \"local_hash\" ||\n        /^local-[0-9a-f]{16}$/i.test(sourceReviewId)\n      ) {\n        return null;\n      }\n      const rawStars",
+      "count": 1
+    },
+    {
+      "from": "      const sourceReviewId = textOrEmpty(valueFrom(entry, \"reviewId\"));\n      if (sourceReviewId) {\n        review.reviewId = sourceReviewId;\n        if (valueFrom(entry, \"reviewIdSource\") === \"local_hash\") {\n          review.reviewIdSource = \"local_hash\";\n        }\n      } else {\n        const fingerprint = JSON.stringify({\n          language: review.language || \"\",\n          publishAt: review.publishedAtDate || review.publishAt || \"\",\n          stars: rawStars,\n          storeIdentity,\n          text: review.text || review.textTranslated || \"\",\n        });\n        review.reviewId = `local-${hashText(fingerprint)}`;\n        review.reviewIdSource = \"local_hash\";\n      }",
+      "to": "      review.reviewId = sourceReviewId;",
+      "count": 1
+    },
+    {
+      "from": "const review = normalizeReview(entry, detected.identityKey, sourceName);",
+      "to": "const review = normalizeReview(entry);",
+      "count": 1
+    },
+    {
+      "from": "          reviews: [],\n          coverageUnverified: false,\n          captureFinishedAtValues: [],",
+      "to": "          reviews: [],\n          inputRowCount: 0,\n          missingIdCount: 0,\n          coverageUnverified: false,\n          captureFinishedAtValues: [],",
+      "count": 1
+    },
+    {
+      "from": "        current.reviews.push(review);\n        current.coverageUnverified ||= trueFlag(",
+      "to": "        current.inputRowCount += 1;\n        if (review) {\n          current.reviews.push(review);\n        } else {\n          current.missingIdCount += 1;\n          current.coverageUnverified = true;\n        }\n        current.coverageUnverified ||= trueFlag(",
+      "count": 1
+    },
+    {
+      "from": "            if (\n              review.reviewIdSource === \"local_hash\" ||\n              signatures.get(review.reviewId) !== signature\n            ) {",
+      "to": "            if (signatures.get(review.reviewId) !== signature) {",
+      "count": 1
+    },
+    {
+      "from": "group.captureFinishedAtValues.length !== group.reviews.length",
+      "to": "group.captureFinishedAtValues.length !== group.inputRowCount",
+      "count": 1
+    },
+    {
+      "from": "group.acquisitionValues.length !== group.reviews.length",
+      "to": "group.acquisitionValues.length !== group.inputRowCount",
+      "count": 1
+    },
+    {
+      "from": "          input_row_count: group.reviews.length,\n          parse_complete: true,",
+      "to": "          input_row_count: group.inputRowCount,\n          ...(group.missingIdCount\n            ? { missing_review_id_count: group.missingIdCount }\n            : {}),\n          parse_complete: true,",
+      "count": 1
+    }
+  ],
+  "app/assets/storeCaptureSelector.js": [
+    {
+      "from": "    function captureSelectionError(captures) {\n      if (captures.some((capture) => capture.conflicting_duplicate_count)) {",
+      "to": "    function captureSelectionError(captures) {\n      if (\n        captures.some(\n          (capture) =>\n            capture.missing_review_id_count && !capture.reviews.length,\n        )\n      ) {\n        return \"La captura no contiene reseñas con identificador original; no se aplican cambios.\";\n      }\n      if (captures.some((capture) => capture.conflicting_duplicate_count)) {",
+      "count": 1
+    },
+    {
+      "from": "      return {\n        capture: {\n          capture_finished_at: latest.capture_finished_at,",
+      "to": "      const missingIdCount = ordered.reduce(\n        (total, capture) => total + (capture.missing_review_id_count || 0),\n        0,\n      );\n      return {\n        capture: {\n          capture_finished_at: latest.capture_finished_at,",
+      "count": 1
+    },
+    {
+      "from": "          ...(latest.coverage_unverified ? { coverage_unverified: true } : {}),",
+      "to": "          ...(latest.coverage_unverified || missingIdCount\n            ? { coverage_unverified: true }\n            : {}),\n          ...(missingIdCount\n            ? { missing_review_id_count: missingIdCount }\n            : {}),",
+      "count": 1
+    },
+    {
+      "from": "          ...(capture.coverage_unverified ? { coverage_unverified: true } : {}),",
+      "to": "          ...(capture.coverage_unverified ? { coverage_unverified: true } : {}),\n          ...(capture.missing_review_id_count\n            ? { missing_review_id_count: capture.missing_review_id_count }\n            : {}),",
+      "count": 1
+    },
+    {
+      "from": "\n          observation_fingerprint: StoreGenerator.sourceFingerprint(capture),\n",
+      "to": "\n          observation_fingerprint: StoreGenerator.sourceFingerprint(capture),\n          ...(capture.missing_review_id_count\n            ? { missing_review_id_count: capture.missing_review_id_count }\n            : {}),\n",
+      "count": 1
+    },
+    {
+      "from": "\n            observation_fingerprint: StoreGenerator.sourceFingerprint(capture),\n",
+      "to": "\n            observation_fingerprint: StoreGenerator.sourceFingerprint(capture),\n            ...(capture.missing_review_id_count\n              ? { missing_review_id_count: capture.missing_review_id_count }\n              : {}),\n",
+      "count": 1
+    }
+  ],
+  "app/assets/storeGenerator.js": [
+    {
+      "from": "      const source = JSON.stringify(observations);",
+      "to": "      // Keep fingerprints of previously admitted sources compatible.\n      const source = JSON.stringify(\n        capture.missing_review_id_count\n          ? [observations, capture.missing_review_id_count]\n          : observations,\n      );",
+      "count": 1
+    },
+    {
+      "from": "      assertUpdateIdentity(payload.store, capture.store);\n      if (!capture.parse_complete || !capture.reviews.length) {",
+      "to": "      assertUpdateIdentity(payload.store, capture.store);\n      if (capture.missing_review_id_count && !capture.reviews.length) {\n        throw new Error(\n          \"La captura no contiene reseñas con identificador original; no se aplican cambios.\",\n        );\n      }\n      if (!capture.parse_complete || !capture.reviews.length) {",
+      "count": 1
+    },
+    {
+      "from": "      assertUpdateIdentity(payload.store, capture.store);\n      if (\n        !capture.parse_complete ||",
+      "to": "      assertUpdateIdentity(payload.store, capture.store);\n      if (capture.missing_review_id_count && !capture.reviews.length) {\n        throw new Error(\n          \"La captura no contiene reseñas con identificador original; no se aplican cambios.\",\n        );\n      }\n      if (\n        !capture.parse_complete ||",
+      "count": 1
+    },
+    {
+      "from": "        observation_fingerprint: sourceFingerprint(capture),\n        ...(capture.acquisition",
+      "to": "        observation_fingerprint: sourceFingerprint(capture),\n        ...(capture.missing_review_id_count\n          ? { missing_review_id_count: capture.missing_review_id_count }\n          : {}),\n        ...(capture.acquisition",
+      "count": 1
+    },
+    {
+      "from": "            consolidation_mode: \"single\",\n            coverage_unverified: true,\n            ...(capture.acquisition",
+      "to": "            consolidation_mode: \"single\",\n            coverage_unverified: true,\n            ...(capture.missing_review_id_count\n              ? { missing_review_id_count: capture.missing_review_id_count }\n              : {}),\n            ...(capture.acquisition",
+      "count": 1
+    },
+    {
+      "from": "    function comparableWindow(capture) {\n      const acquisition",
+      "to": "    function comparableWindow(capture) {\n      if (capture.missing_review_id_count) {\n        return { reason: \"faltan identificadores originales de Google\" };\n      }\n      const acquisition",
+      "count": 1
+    },
+    {
+      "from": "        inputRows += capture.reviews.length;",
+      "to": "        inputRows += Math.max(\n          capture.input_row_count || 0,\n          capture.reviews.length,\n        );",
+      "count": 1
+    },
+    {
+      "from": "          \"capture_count\",\n          \"row_count\",\n          \"needs_review_count\",",
+      "to": "          \"capture_count\",\n          \"row_count\",\n          \"missing_review_id_count\",\n          \"needs_review_count\",",
+      "count": 1
+    },
+    {
+      "from": "          [\"row_count\"],\n        );\n        if (source.acquisition",
+      "to": "          [\"row_count\", \"missing_review_id_count\"],\n        );\n        if (source.acquisition",
+      "count": 1
+    }
+  ],
+  "app/assets/dashboardApp.js": [
+    {
+      "from": "      const counts = staged.counts;\n      if (staged.previewKind === \"history\") {",
+      "to": "      const counts = staged.counts;\n      const warning = staged.missingIdCount\n        ? \" \" + tr(\"identity.omitted\", { count: format(staged.missingIdCount) })\n        : \"\";\n      if (staged.previewKind === \"history\") {",
+      "count": 1
+    },
+    {
+      "from": "          repeated: format(counts.repeated),\n        });\n      }\n      return tr(\"update.preview\", {",
+      "to": "          repeated: format(counts.repeated),\n        }) + warning;\n      }\n      return tr(\"update.preview\", {",
+      "count": 1
+    },
+    {
+      "from": "        date: staged.previewDate || tr(\"update.unknownDate\"),\n      });",
+      "to": "        date: staged.previewDate || tr(\"update.unknownDate\"),\n      }) + warning;",
+      "count": 1
+    },
+    {
+      "from": "          previewKind: \"incremental\",\n          previewDate: captures[0].capture_finished_at,",
+      "to": "          previewKind: \"incremental\",\n          missingIdCount: captures[0].missing_review_id_count || 0,\n          previewDate: captures[0].capture_finished_at,",
+      "count": 1
+    },
+    {
+      "from": "            preferences: null,\n            previewKind: \"history\",",
+      "to": "            preferences: null,\n            previewKind: \"history\",\n            missingIdCount: captures.reduce(\n              (total, capture) => total + (capture.missing_review_id_count || 0),\n              0,\n            ),",
+      "count": 1
+    },
+    {
+      "from": "          if (invalidDateWarning) {\n            coverageNotice.textContent += \" \" + invalidDateWarning;\n          }\n        }",
+      "to": "          if (invalidDateWarning) {\n            coverageNotice.textContent += \" \" + invalidDateWarning;\n          }\n        }\n        const omittedIds = payload.capture?.missing_review_id_count || 0;\n        const legacyIds = payload.reviews.filter(\n          (review) => !review.reviewId || review.reviewIdSource === \"local_hash\",\n        ).length;\n        for (const [count, key] of [\n          [omittedIds, \"identity.omitted\"],\n          [legacyIds, \"identity.legacy\"],\n        ]) {\n          if (count) {\n            coverageNotice.className = \"notice warn\";\n            coverageNotice.textContent +=\n              \" \" + tr(key, { count: number(count, 0, state.config.ui_locale) });\n          }\n        }",
+      "count": 1
+    }
+  ],
+  "app/generator/generar_dashboard.template.html": [
+    {
+      "from": "      api(\"apply\").disabled = busy || !apiStaged;",
+      "to": "      api(\"apply\").disabled = busy || !apiStaged || !apiStaged.captures[0].row_count;",
+      "count": 1
+    },
+    {
+      "from": "        ? DashboardI18n.apiGeneratorPreview(uiLocale, apiStaged.captures[0].store, apiStaged.file)\n        : \"\";",
+      "to": "        ? DashboardI18n.apiGeneratorPreview(uiLocale, apiStaged.captures[0].store, apiStaged.file) + missingIdWarning(apiStaged.captures)\n        : \"\";",
+      "count": 1
+    },
+    {
+      "from": "    function renderApiFeedback() {",
+      "to": "    function missingIdWarning(captures) {\n      const count = captures.reduce((total, capture) => total + (capture.missing_review_id_count || 0), 0);\n      return count ? \" \" + tr(\"identity.omitted\", { count: formatCount(count) }) : \"\";\n    }\n\n    function renderApiFeedback() {",
+      "count": 1
+    },
+    {
+      "from": "          captures: formatCount(state.captures.length),\n        })\n        : \"\";",
+      "to": "          captures: formatCount(state.captures.length),\n        }) + missingIdWarning(state.captures)\n        : \"\";",
+      "count": 1
+    }
+  ],
+  "app/assets/dashboardI18n.js": [
+    {
+      "from": "      \"pt-PT\": Object.freeze({\n",
+      "to": "      \"pt-PT\": Object.freeze({\n        \"identity.omitted\":\n          \"Foram omitidas {count} linhas sem identificador original verificável. Não são contabilizadas; cobertura não verificada.\",\n        \"identity.legacy\":\n          \"São conservadas {count} avaliações antigas com identidade não verificada. Não são fundidas automaticamente com novos identificadores.\",\n        \"error.captureNoOriginalIds\":\n          \"A captura não contém avaliações com identificador original; não são aplicadas alterações.\",\n        \"release.change.originalReviewIds\":\n          \"Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.\",\n",
+      "count": 1
+    },
+    {
+      "from": "      \"it-IT\": Object.freeze({\n",
+      "to": "      \"it-IT\": Object.freeze({\n        \"identity.omitted\":\n          \"Sono state omesse {count} righe senza identificativo originale verificabile. Non vengono conteggiate; copertura non verificata.\",\n        \"identity.legacy\":\n          \"Sono conservate {count} recensioni precedenti con identità non verificata. Non vengono unite automaticamente a nuovi identificativi.\",\n        \"error.captureNoOriginalIds\":\n          \"Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.\",\n        \"release.change.originalReviewIds\":\n          \"Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.\",\n",
+      "count": 1
+    },
+    {
+      "from": "      \"release.change.internationalNames\": [\n",
+      "to": "      \"identity.omitted\": [\n        \"Se han omitido {count} filas sin identificador original verificable. No se computan; cobertura no verificada.\",\n        \"{count} rows without a verifiable original ID were omitted. They are not counted; coverage is unverified.\",\n        \"{count} lignes sans identifiant d’origine vérifiable ont été ignorées. Elles ne sont pas comptabilisées ; couverture non vérifiée.\",\n        \"{count} Zeilen ohne überprüfbare Original-ID wurden ausgelassen. Sie werden nicht gezählt; Abdeckung nicht verifiziert.\",\n      ],\n      \"identity.legacy\": [\n        \"Se conservan {count} reseñas antiguas con identidad no verificada. No se fusionan automáticamente con identificadores nuevos.\",\n        \"{count} older reviews with unverified identity are retained. They are not automatically merged with new IDs.\",\n        \"{count} anciens avis dont l’identité n’est pas vérifiée sont conservés. Ils ne sont pas fusionnés automatiquement avec de nouveaux identifiants.\",\n        \"{count} ältere Rezensionen mit nicht verifizierter Identität bleiben erhalten. Sie werden nicht automatisch mit neuen IDs zusammengeführt.\",\n      ],\n      \"error.captureNoOriginalIds\": [\n        \"La captura no contiene reseñas con identificador original; no se aplican cambios.\",\n        \"The snapshot contains no reviews with an original ID; no changes are applied.\",\n        \"La capture ne contient aucun avis avec un identifiant d’origine ; aucune modification n’est appliquée.\",\n        \"Die Erfassung enthält keine Rezensionen mit Original-ID; es werden keine Änderungen vorgenommen.\",\n      ],\n      \"release.change.originalReviewIds\": [\n        \"Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.\",\n        \"Original IDs required for new reviews; older backups with unverified identity are preserved.\",\n        \"Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.\",\n        \"Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.\",\n      ],\n      \"release.change.internationalNames\": [\n",
+      "count": 1
+    }
+  ],
+  "app/assets/releaseMetadata.js": [
+    {
+      "from": "revision: \"2026.11.29-r30\"",
+      "to": "revision: \"2026.12.01-r31\"",
+      "count": 1
+    },
+    {
+      "from": "      changes: Object.freeze([\n",
+      "to": "      changes: Object.freeze([\n        \"Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.\",\n",
+      "count": 1
+    }
+  ],
+  "tests/apifyReviewImporter.test.js": [
+    {
+      "from": "test(\"reviews dedupe by reviewId and missing ids use a marked local hash\", () => {",
+      "to": "test(\"reviews dedupe by reviewId and omit rows without original ids\", () => {",
+      "count": 1
+    },
+    {
+      "from": "      review({ reviewId: undefined, text: \"Otra sin ID\" }),\n    ]),\n  );\n  const reviews = captures[0].reviews;\n  assert.equal(reviews.length, 3);\n  assert.equal(reviews[0].text, \"Primera\");\n  assert.match(reviews[1].reviewId, /^local-[0-9a-f]{16}$/);\n  assert.equal(reviews[1].reviewIdSource, \"local_hash\");\n  assert.notEqual(reviews[1].reviewId, reviews[2].reviewId);",
+      "to": "      review({ reviewId: undefined, text: \"Otra sin ID\" }),\n      review({ reviewId: \"local-0123456789abcdef\" }),\n      review({ reviewId: \"legacy\", reviewIdSource: \"local_hash\" }),\n    ]),\n  );\n  const capture = captures[0];\n  assert.equal(capture.reviews.length, 1);\n  assert.equal(capture.reviews[0].text, \"Primera\");\n  assert.equal(capture.input_row_count, 6);\n  assert.equal(capture.missing_review_id_count, 4);\n  assert.equal(capture.conflicting_duplicate_count, 1);\n  assert.equal(capture.coverage_unverified, true);",
+      "count": 1
+    }
+  ],
+  "tests/auditIntegrity.test.js": [
+    {
+      "from": "  const old = capture(\"old.json\", [\n    { ...row, reviewId: undefined, publishAt: \"Hace 5 días\" },\n  ]);\n  const next = capture(\"next.json\", [\n    {\n      ...row,\n      reviewId: undefined,\n      publishAt: \"Hace una semana\",\n      scrapedAt: \"2026-11-27T10:00:00Z\",\n    },\n  ]);\n  assert.equal(old.reviews[0].reviewId, next.reviews[0].reviewId);\n  const payload = Selector.selectedPayloadForCapture([old]);",
+      "to": "  const old = capture(\"old.json\", [\n    { ...row, publishAt: \"Hace 5 días\" },\n  ]);\n  const next = capture(\"next.json\", [\n    {\n      ...row,\n      publishAt: \"Hace una semana\",\n      scrapedAt: \"2026-11-27T10:00:00Z\",\n    },\n  ]);\n  // Explicit legacy observations, not newly admitted raw input.\n  for (const legacy of [old, next]) {\n    legacy.reviews[0].reviewId = \"local-0123456789abcdef\";\n    legacy.reviews[0].reviewIdSource = \"local_hash\";\n  }\n  const payload = Selector.selectedPayloadForCapture(\n    [old],\n    old.store_id,\n    old.capture_id,\n    Generator.createDefaultConfig(old.store),\n  );\n  const restored = Generator.parseDashboardBackup(\n    Generator.exportDashboardBackup(payload),\n  );\n  assert.equal(restored.reviews[0].reviewId, old.reviews[0].reviewId);\n  assert.equal(restored.reviews[0].reviewIdSource, \"local_hash\");\n  assert.equal(\n    restored.reviews[0].excluded_from_kpis,\n    payload.reviews[0].excluded_from_kpis,\n  );",
+      "count": 1
+    },
+    {
+      "from": "  assert.equal(ambiguous.conflicting_duplicate_count, 1);\n});",
+      "to": "  assert.equal(ambiguous.missing_review_id_count, 2);\n  assert.equal(ambiguous.reviews.length, 0);\n  assert.equal(Selector.createSelectionModel([ambiguous]).can_generate, false);\n});\n\ntest(\"missing original ids never inflate new observations or establish coverage\", () => {\n  const old = capture(\"old.json\", [row]);\n  const payload = Selector.selectedPayloadForCapture([old]);\n  const before = JSON.stringify(payload);\n  const next = capture(\"next.json\", [\n    { ...row, scrapedAt: \"2026-11-27T10:00:00Z\" },\n    { ...row, reviewId: undefined, publishAt: \"Hace una semana\" },\n    { ...row, reviewId: \" \", stars: 4, text: \"Changed\" },\n  ]);\n  assert.equal(next.input_row_count, 3);\n  assert.equal(next.missing_review_id_count, 2);\n  assert.equal(next.coverage_unverified, true);\n  assert.equal(next.reviews.length, 1);\n  const staged = Generator.stageIncrementalReviewUpdate(payload, next);\n  assert.equal(staged.payload.reviews.length, 1);\n  assert.equal(staged.counts.added, 0);\n  assert.equal(staged.counts.flagged, 0);\n  assert.equal(staged.payload.capture.missing_review_id_count, 2);\n  assert.equal(JSON.stringify(payload), before);\n  const invalid = capture(\"invalid.json\", [\n    { ...row, reviewId: undefined },\n  ]);\n  assert.equal(Selector.createSelectionModel([invalid]).can_generate, false);\n  assert.throws(\n    () => Generator.stageIncrementalReviewUpdate(payload, invalid),\n    /identificador original/,\n  );\n  assert.throws(\n    () => Generator.stageHistoricalReviewImport(payload, [invalid]),\n    /identificador original/,\n  );\n  assert.notEqual(\n    Generator.sourceFingerprint(next),\n    Generator.sourceFingerprint({ ...next, missing_review_id_count: 1 }),\n  );\n  assert.equal(JSON.stringify(payload), before);\n});",
+      "count": 1
+    }
+  ],
+  "tests/storeGenerator.test.js": [
+    {
+      "from": "test(\"JSONL backup preserves exclusion and hash provenance but omits audit rows\", () => {",
+      "to": "test(\"JSONL export preserves provenance but new imports omit legacy identities\", () => {",
+      "count": 1
+    },
+    {
+      "from": "  capture.reviews[0].exclusion_reason = \"excluida\";\n  const next = StoreGenerator.stageReviewUpdate(payload, capture).payload;\n  const text = StoreGenerator.exportCurrentReviews(next);",
+      "to": "  capture.reviews[0].exclusion_reason = \"excluida\";\n  capture.reviews[1].excluded_from_kpis = true;\n  capture.reviews[1].exclusion_reason = \"excluida\";\n  const next = StoreGenerator.stageReviewUpdate(payload, capture).payload;\n  const text = StoreGenerator.exportCurrentReviews(next);\n  assert.equal(JSON.parse(text.split(\"\\n\")[0]).reviewIdSource, \"local_hash\");",
+      "count": 1
+    },
+    {
+      "from": "  assert.equal(reimported.reviews.length, 3);\n  assert.equal(reimported.reviews[0].reviewIdSource, \"local_hash\");\n  assert.equal(reimported.reviews[0].excluded_from_kpis, true);",
+      "to": "  assert.equal(reimported.reviews.length, 2);\n  assert.equal(reimported.missing_review_id_count, 1);\n  assert.equal(reimported.reviews[0].reviewId, \"changed\");\n  assert.equal(reimported.reviews[0].excluded_from_kpis, true);",
+      "count": 1
+    }
+  ],
+  "AGENTS.md": [
+    {
+      "from": "- Dedupe por `reviewId`; fallback hash local marcado solo si falta, no acredita identidad entre capturas. Rechazar reconciliación ambigua sin mutar datos; huella de observaciones por fuente y rechazo conservador de reimportación incompatible o no verificable.",
+      "to": "- Dedupe por `reviewId` original. Las importaciones nuevas omiten filas sin ID original o con identidad local derivada, cuentan las omisiones y no acreditan cobertura; una captura sin IDs válidos no puede aplicarse. La restauración de copias completas conserva las identidades legacy, su elegibilidad y exclusiones previas, con aviso de identidad no verificada. Rechazar reconciliación ambigua sin mutar datos; huella de observaciones por fuente y rechazo conservador de reimportación incompatible o no verificable.",
+      "count": 1
+    }
+  ],
+  "docs/STORE_GENERATOR_CONTRACT.md": [
+    {
+      "from": "- Deducir por `reviewId` dentro de la captura seleccionada.\n- Si falta `reviewId`, usar un hash local solo para esa fila y marcarlo como derivado de hash.",
+      "to": "- Deduplicar por `reviewId` original dentro de la captura seleccionada.\n- Omitir filas sin ID original verificable, incluidos hashes locales de importaciones antiguas. Mostrar el recuento omitido y marcar cobertura no verificada; bloquear capturas sin reseñas admitidas. La copia completa JSON es la vía de restauración de identidades legacy, no una importación de observaciones nuevas.",
+      "count": 1
+    }
+  ],
+  "docs/REVIEW_ACQUISITION_CONTRACT.md": [
+    {
+      "from": "Dedupe reviewId; fallback hash marcado solo si falta.",
+      "to": "Dedupe por reviewId original; omitir filas sin ID verificable, incluyendo hashes locales legacy. Contar omisiones, advertir en vista previa, marcar cobertura no verificada y bloquear capturas sin IDs admitidos. No solicitar datos personales para recuperarlos.",
+      "count": 1
+    },
+    {
+      "from": "El hash local prefiere la fecha absoluta de publicación y nunca acredita identidad entre capturas. Si una incorporación incremental o histórica incluye IDs locales, o hay identidades previas inciertas y nuevos IDs, se rechaza atómicamente para evitar inflar KPIs o fusionar personas distintas. Las actualizaciones de IDs originales ya conocidos siguen permitidas. Duplicados locales idénticos en una captura no prueban que sean la misma reseña; se rechaza la captura.",
+      "to": "No se generan hashes locales para nuevas observaciones. Las copias completas legacy mantienen sus identidades marcadas, elegibilidad, exclusiones y procedencia, con aviso de identidad no verificada; el JSONL exportado no es una copia completa y sus filas legacy no se admiten como nuevas observaciones. Si existen identidades previas inciertas y aparecen IDs originales desconocidos, se rechaza atómicamente la reconciliación para evitar inflar KPIs o fusionar reseñas distintas. Las actualizaciones de IDs originales ya conocidos siguen permitidas.",
+      "count": 1
+    },
+    {
+      "from": "Cada fuente nueva almacena una huella determinista de observaciones, independiente del orden, que se conserva en el respaldo JSON;",
+      "to": "Cada fuente nueva almacena una huella determinista de observaciones admitidas, independiente del orden, y su recuento de filas omitidas si existe, que se conservan en el respaldo JSON;",
+      "count": 1
+    }
+  ],
+  "CHANGELOG.md": [
+    {
+      "from": "## Unreleased — candidato v0.2.0\n",
+      "to": "## Unreleased — candidato v0.2.0\n\n- Identificadores originales obligatorios en nuevas observaciones; omisión explícita de filas sin ID, cobertura no verificada y conservación de identidades legacy en copias completas.\n",
+      "count": 1
+    }
+  ]
+}
