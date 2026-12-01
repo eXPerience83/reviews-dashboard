@@ -36,7 +36,7 @@ Ativo e no ranking: pode receber crédito individual e aparece mesmo a zero. Ati
 
 Nomes compostos ambíguos exigem revisão manual. A configuração explícita tem prioridade sobre o catálogo. Não utilize o ranking automático como avaliação laboral definitiva.
 
-Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. Os seis idiomas da interface são experimentais. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos.
+Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. Os seis idiomas da interface são experimentais. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
 
 ## 5. Atualizar dados e ampliar histórico
 

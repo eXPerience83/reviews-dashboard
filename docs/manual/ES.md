@@ -39,7 +39,7 @@ Abre Configuración. Añade un comercial y aliases separados por comas (variante
 
 Los nombres compuestos ambiguos requieren revisión manual; una configuración explícita tiene prioridad sobre el catálogo. No uses el ranking como evaluación laboral definitiva.
 
-Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. Los seis idiomas de interfaz son experimentales. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos.
+Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. Los seis idiomas de interfaz son experimentales. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
 
 ## 5. Actualizar y ampliar histórico
 

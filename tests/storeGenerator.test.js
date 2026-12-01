@@ -1666,7 +1666,7 @@ test("incremental update rejects ambiguous conflicting observations atomically",
 test("new dashboards default to blue and existing configurations retain their theme", () => {
   const payload = demoPayload();
   assert.equal(payload.config.theme_id, "blue");
-  for (const theme_id of ["blue", "yellow", "green"]) {
+  for (const theme_id of ["blue", "yellow", "green", "warm-orange", "violet"]) {
     const config = { ...payload.config, theme_id };
     const html = buildDashboardHtml({ ...payload, config });
     assert.equal(readDashboardPayload(html).config.theme_id, theme_id);

@@ -118,11 +118,42 @@ test("HTML and ranking use one decorative palette with safe fallback", () => {
     assert.equal(palette.danger, undefined);
     accents.add(palette.accent);
   }
-  assert.equal(accents.size, 3);
+  assert.equal(accents.size, 5);
   assert.equal(
     DashboardApp.themePalette("__proto__"),
     DashboardApp.themePalette("blue"),
   );
+});
+
+test("new decorative palettes keep text contrast at least 4.5 to 1", () => {
+  function luminance(hex) {
+    const channels = [1, 3, 5].map((index) => {
+      const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
+      return value <= 0.04045
+        ? value / 12.92
+        : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  }
+  for (const id of ["warm-orange", "violet"]) {
+    const p = DashboardApp.themePalette(id);
+    for (const [foreground, background] of [
+      ["#111111", p.accent],
+      [p.ink, p.accent],
+      [p.ink, p.gradient],
+      [p.text, p.soft],
+      [p.periodText, p.period],
+      [p.text, p.highlight],
+      [p.stars, "#ffffff"],
+    ]) {
+      const a = luminance(foreground);
+      const b = luminance(background);
+      assert.ok(
+        (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+        id + ": " + foreground + " on " + background,
+      );
+    }
+  }
 });
 
 test("ranking image reserves a bounded slot for all four capture labels", () => {
