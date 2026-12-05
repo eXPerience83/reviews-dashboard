@@ -45,10 +45,26 @@
       "vendedor",
       "vendedora",
     ]);
+    const SPANISH_NAME_SPAN =
+      String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+(?:(?:de|del)\s+(?:(?:la|las|los)\s+)?)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}`;
+    const SPANISH_NAME_LIST = String.raw`${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})*`;
     const UNKNOWN_CONTEXT_PATTERNS = [
-      /\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
+      new RegExp(
+        String.raw`\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?(${SPANISH_NAME_LIST})`,
+        "gu",
+      ),
+      new RegExp(
+        String.raw`\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+(${SPANISH_NAME_LIST})`,
+        "gu",
+      ),
+      new RegExp(
+        String.raw`\b(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+(${SPANISH_NAME_LIST})`,
+        "gu",
+      ),
+      new RegExp(
+        String.raw`\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})+)\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)`,
+        "gu",
+      ),
       /\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(?<qualifier>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}))?\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)/dgu,
     ];
     // Explicit service phrases only; no new foreign name dictionary or
@@ -539,8 +555,11 @@
           if (qualifier) {
             const entity = SpanishNameCatalog.normalize(qualifier);
             if (entity !== "apple" && !entity.startsWith("grupo ")) {
-              // Preserve an ambiguous particle span for the existing compound filter.
-              names.add(`${candidate} de ${qualifier}`);
+              // Keep the original particle: known compounds and ambiguous
+              // surname spans must retain their exact token boundaries.
+              const [start] = match.indices.groups.subject;
+              const [, end] = match.indices.groups.qualifier;
+              names.add(text.slice(start, end));
               continue;
             }
             const [start, end] = match.indices.groups.qualifier;
@@ -549,18 +568,27 @@
               tokenize(text.slice(0, end)).length,
             ]);
           }
-          // Cortar en conectores o calificativos sin perder el nombre inicial:
-          // Preserve the span for overlap suppression; eligibility for
-          // automatic identity creation is checked separately.
-          const prefix = [];
-          for (const word of candidate.split(/\s+/)) {
-            if (!isPlausibleUnknownName(word)) {
-              break;
+          for (const part of candidate.split(/\s+(?:y|e)\s+/)) {
+            const normalized = SpanishNameCatalog.normalize(part);
+            if (
+              CATALOG_ALIAS_SET.has(normalized) ||
+              /\b(?:de|del)\b/.test(normalized)
+            ) {
+              names.add(part);
+              continue;
             }
-            prefix.push(word);
-          }
-          if (prefix.length > 0 && prefix.join(" ").length >= 2) {
-            names.add(prefix.join(" "));
+            // Preserve ambiguous spans for overlap suppression; do not
+            // promote generic words or arbitrary full names.
+            const prefix = [];
+            for (const word of part.split(/\s+/)) {
+              if (!isPlausibleUnknownName(word)) {
+                break;
+              }
+              prefix.push(word);
+            }
+            if (prefix.length > 0 && prefix.join(" ").length >= 2) {
+              names.add(prefix.join(" "));
+            }
           }
         }
       }
