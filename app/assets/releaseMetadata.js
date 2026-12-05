@@ -13,9 +13,10 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.05-r36",
+      revision: "2026.12.05-r37",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
+        "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",
         "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
         "Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.",

@@ -353,20 +353,23 @@
         Number.isFinite(value)
           ? (value >= 0 ? "+" : "") + number(value, digits, locale)
           : "—";
+      const detail = tr(
+        previous.total === 1 ? "comparison.detailOne" : "comparison.detail",
+        {
+          count: number(previous.total, 0, locale),
+          delta: delta(previous.total_delta),
+          average: stars(previous.average_stars, locale),
+          averageDelta:
+            previous.average_stars_delta === null
+              ? "—"
+              : delta(previous.average_stars_delta, 2) + "★",
+        },
+      );
       return {
         title: tr("comparison.title", { period }),
-        detail: tr(
-          previous.total === 1 ? "comparison.detailOne" : "comparison.detail",
-          {
-            count: number(previous.total, 0, locale),
-            delta: delta(previous.total_delta),
-            average: stars(previous.average_stars, locale),
-            averageDelta:
-              previous.average_stars_delta === null
-                ? "—"
-                : delta(previous.average_stars_delta, 2) + "★",
-          },
-        ),
+        detail: analysis.period.partial
+          ? detail + " " + tr("comparison.partialMonth")
+          : detail,
       };
     }
 

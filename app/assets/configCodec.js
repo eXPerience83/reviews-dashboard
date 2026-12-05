@@ -175,11 +175,29 @@
         .replace(/^-|-$/g, "");
     }
 
-    function validDateKey(value) {
+    const MADRID_DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Madrid",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+
+    function madridDateKey(date) {
+      const { year, month, day } = Object.fromEntries(
+        MADRID_DATE_FORMAT.formatToParts(date).map(({ type, value }) => [
+          type,
+          value,
+        ]),
+      );
+      return `${year.padStart(4, "0")}-${month}-${day}`;
+    }
+
+    function publicationDateKey(value) {
       if (typeof value !== "string") {
         return null;
       }
-      const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const source = value.trim();
+      const match = source.match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (!match) {
         return null;
       }
@@ -194,12 +212,21 @@
       ) {
         return null;
       }
+      if (
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(
+          source,
+        )
+      ) {
+        const instant = Date.parse(source);
+        return Number.isFinite(instant) ? madridDateKey(instant) : null;
+      }
       return `${match[1]}-${match[2]}-${match[3]}`;
     }
 
     function reviewDateKey(review) {
       return (
-        validDateKey(review?.publishedAtDate) || validDateKey(review?.publishAt)
+        publicationDateKey(review?.publishedAtDate) ||
+        publicationDateKey(review?.publishAt)
       );
     }
 
@@ -618,6 +645,7 @@
       normalizeThemeId,
       normalizeAlias,
       normalizeIdentifier,
+      madridDateKey,
       reviewDateKey,
       parseConfig,
       sameStoreIdentity,
