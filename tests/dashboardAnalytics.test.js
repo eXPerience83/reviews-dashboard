@@ -378,6 +378,81 @@ test("ambiguous catalog names require an explicit mention in a service context",
   assert.deepEqual(repeated.added_ids, []);
 });
 
+test("catalog homographs need nominative context even across multiple reviews", () => {
+  const ordinary = [
+    "La atención fue clara y nos dieron cita en julio.",
+    "Una respuesta clara. Volveré en julio.",
+    "¡Jesús! Hay dolores de espalda al probar esos marcos.",
+    "Los marcos me causan dolores de cabeza. ¡Jesús!",
+  ].map((text, index) => review("r" + index, "2026-06-10", text));
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(ordinary, config()).added_ids,
+    [],
+  );
+
+  const names = ["Clara", "Julio", "Jesús", "Dolores", "Marcos"];
+  for (const name of names) {
+    const rows = [review("r-name", "2026-06-10", `Me atendió ${name}.`)];
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(rows, config()).added_ids,
+      [SpanishNameCatalog.normalize(name)],
+    );
+  }
+});
+
+test("department and brand qualifiers do not turn a single mention into multiple", () => {
+  for (const text of [
+    "Daniela de Apple nos atendió con paciencia.",
+    "Daniela del Grupo Zorvex nos atendió con paciencia.",
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(reviews, config());
+    assert.deepEqual(result.added_ids, ["daniela"], text);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(
+      analysis.classified_reviews[0].classification,
+      "identified",
+      text,
+    );
+    assert.equal(analysis.ranking[0].count, 1, text);
+  }
+  for (const text of [
+    "Gracias a Apple por la atención.",
+    "El equipo de Zorvex nos atendió.",
+    "Daniela de la Vega nos atendió.",
+  ]) {
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(
+        [review("r1", "2026-06-10", text)],
+        config(),
+      ).added_ids,
+      [],
+      text,
+    );
+  }
+});
+
+test("capitalized expressions of thanks and praise do not create staff", () => {
+  for (const text of [
+    "Gracias a Dios que abrieron.",
+    "Atención de Primera.",
+    "Atención de Calidad.",
+    "Atención de Diez.",
+    "Atención de Lujo.",
+    "Gracias a Mis amigos.",
+  ]) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("r1", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, [], text);
+  }
+});
+
 test("fallback never changes configured or ignored non-name identities", () => {
   const saved = config([
     active("agente", { aliases: ["Bien", "agente"] }),

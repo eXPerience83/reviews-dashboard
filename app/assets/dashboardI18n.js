@@ -22,6 +22,8 @@
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
         "release.change.originalReviewIds":
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
+        "release.change.nameFallbackAudit":
+          "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
           "Remoção de caminhos internos legados e validação partilhada de identificadores e datas, sem alterações de comportamento.",
         "release.change.catalogVerification":
@@ -745,6 +747,8 @@
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
         "release.change.originalReviewIds":
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
+        "release.change.nameFallbackAudit":
+          "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
           "Rimozione dei percorsi interni obsoleti e convalida condivisa di identificativi e date, senza modifiche al comportamento.",
         "release.change.catalogVerification":
@@ -1498,6 +1502,12 @@
         "Original IDs required for new reviews; older backups with unverified identity are preserved.",
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
+      "release.change.nameFallbackAudit": [
+        "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
+        "More accurate staff detection around homographs, brands and common expressions.",
+        "Détection automatique du personnel plus précise face aux homographes, aux marques et aux expressions courantes.",
+        "Genauere automatische Mitarbeitererkennung bei Homografen, Marken und gängigen Ausdrücken.",
       ],
       "release.change.internalCleanup": [
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",

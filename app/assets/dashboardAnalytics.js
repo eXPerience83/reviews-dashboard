@@ -49,7 +49,7 @@
       /\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
       /\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
       /\b(?:[Aa]tención\s+de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)/gu,
+      /\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(?<qualifier>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}))?\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)/gu,
     ];
     // Explicit service phrases only; no new foreign name dictionary or
     // automatic promotion of unknown foreign names. UI locale is irrelevant.
@@ -142,6 +142,7 @@
       "lo",
       "los",
       "manana",
+      "mis",
       "muy",
       "nada",
       "nos",
@@ -212,6 +213,7 @@
         "personal",
         "equipo",
         "realmente",
+        "apple",
         "google",
         "maps",
         "fenomenal",
@@ -225,6 +227,11 @@
         "soluciones",
         "compania",
         "operadora",
+        "dios",
+        "primera",
+        "calidad",
+        "diez",
+        "lujo",
       ].map((value) => SpanishNameCatalog?.normalize(value) || value),
     );
 
@@ -414,6 +421,11 @@
 
     const AMBIGUOUS_CATALOG_NAMES = new Set([
       "angel",
+      "clara",
+      "dolores",
+      "jesus",
+      "julio",
+      "marcos",
       "mar",
       "mercedes",
       "paloma",
@@ -512,7 +524,17 @@
       for (const pattern of UNKNOWN_CONTEXT_PATTERNS) {
         pattern.lastIndex = 0;
         for (const match of text.matchAll(pattern)) {
-          const candidate = match[1].trim().replace(/[.,;:!?]+$/g, "");
+          if (match.groups?.afterParticle) continue;
+          const candidate = match.groups?.subject ?? match[1];
+          const qualifier = match.groups?.qualifier;
+          if (qualifier) {
+            const entity = SpanishNameCatalog.normalize(qualifier);
+            if (entity !== "apple" && !entity.startsWith("grupo ")) {
+              // Preserve an ambiguous particle span for the existing compound filter.
+              names.add(`${candidate} de ${qualifier}`);
+              continue;
+            }
+          }
           // Cortar en conectores o calificativos sin perder el nombre inicial:
           // Preserve the span for overlap suppression; eligibility for
           // automatic identity creation is checked separately.
