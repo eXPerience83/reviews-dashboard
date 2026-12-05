@@ -29,3 +29,11 @@ El directorio de destino debe ser nuevo. Contiene un generador experimental y un
 5. Registrar Chrome, plataforma, SHA, huella y resultados sanitizados. Sólo tras éxito y revisión independiente sustituir la política normal en un PR separado, adaptar el checker del contrato a la política exacta de hashes y regenerar ZIP/SHA. No relajar el checker vigente para permitir el candidato experimental.
 
 Mantener la política actual hasta completar la evidencia y revisión independiente.
+
+## Propuesta de activación independiente
+
+La aceptación de la variante experimental de `abed7153eb9e584a57cc5cdcc00c88ec5e1429ab` verificó la huella `919776adbb367dae` y mantuvo la huella normal `d1039241cfbe855e`. La demo ficticia pasó en Chromium 159 Linux y en [Chrome 158 Windows de GitHub Actions](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47537486143). En Chromium se verificaron la recuperación simulada en ambos HTML, la configuración, exportación, guardado y restauración. Un script inline no autorizado quedó bloqueado y el dashboard siguió funcionando.
+
+Se propone revisar la activación cuando esté integrada la base funcional definitiva. El cambio de activación debe limitarse al ensamblado de scripts de confianza, las plantillas y el verificador de contrato. El verificador debe comprobar hashes exactos, rechazar manejadores inline y exigir los permisos de red actuales. Debe conservarse la compilación reproducible y regenerarse el HTML y los metadatos de ZIP y SHA para revisión, sin publicar artefactos en esta fase.
+
+Sobre la base definitiva, repetir los controles CSP de este documento. Conservar la aceptación manual en Chrome del equipo de destino como control separado. Para revertir, revertir el cambio de ensamblado, plantillas y verificador conjuntamente y volver a generar los artefactos.
