@@ -13,7 +13,7 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.05-r39",
+      revision: "2026.12.05-r40",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",
