@@ -45,11 +45,26 @@
       "vendedor",
       "vendedora",
     ]);
+    const SPANISH_NAME_SPAN = String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+(?:(?:de|del)\s+(?:(?:la|las|los)\s+)?)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}`;
+    const SPANISH_NAME_LIST = String.raw`${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})*`;
     const UNKNOWN_CONTEXT_PATTERNS = [
-      /\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b(?:[Aa]tención\s+de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})/gu,
-      /\b([A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)/gu,
+      new RegExp(
+        String.raw`\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?(${SPANISH_NAME_LIST})`,
+        "dgu",
+      ),
+      new RegExp(
+        String.raw`\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+(${SPANISH_NAME_LIST})`,
+        "dgu",
+      ),
+      new RegExp(
+        String.raw`\b(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+(${SPANISH_NAME_LIST})`,
+        "dgu",
+      ),
+      new RegExp(
+        String.raw`\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})+)\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)`,
+        "dgu",
+      ),
+      /\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(?<qualifier>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}))?\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)/dgu,
     ];
     // Explicit service phrases only; no new foreign name dictionary or
     // automatic promotion of unknown foreign names. UI locale is irrelevant.
@@ -106,7 +121,7 @@
     function spanishParticleCompounds(text) {
       const names = [];
       const pattern =
-        /(?<![\p{L}\p{N}])(?:[Aa]tención de|[Gg]racias a|[Pp]reguntar por|[Pp]reguntad por|[Rr]ecomiendo a)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)+\p{Lu}[\p{L}'’-]*)+)/gu;
+        /(?<![\p{L}\p{N}])(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias a|[Pp]reguntar por|[Pp]reguntad por|[Rr]ecomiendo a)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)+\p{Lu}[\p{L}'’-]*)+)/gu;
       for (const match of text.matchAll(pattern)) {
         const name = normalizedContextName(match[1]);
         if (name) names.push(name);
@@ -142,6 +157,7 @@
       "lo",
       "los",
       "manana",
+      "mis",
       "muy",
       "nada",
       "nos",
@@ -212,6 +228,7 @@
         "personal",
         "equipo",
         "realmente",
+        "apple",
         "google",
         "maps",
         "fenomenal",
@@ -225,6 +242,11 @@
         "soluciones",
         "compania",
         "operadora",
+        "dios",
+        "primera",
+        "calidad",
+        "diez",
+        "lujo",
       ].map((value) => SpanishNameCatalog?.normalize(value) || value),
     );
 
@@ -414,6 +436,11 @@
 
     const AMBIGUOUS_CATALOG_NAMES = new Set([
       "angel",
+      "clara",
+      "dolores",
+      "jesus",
+      "julio",
+      "marcos",
       "mar",
       "mercedes",
       "paloma",
@@ -459,13 +486,21 @@
       return starts;
     }
 
-    function catalogMatches(text) {
+    function catalogMatches(text, qualifierRanges) {
       const tokens = tokenize(text);
       const candidates = [];
       for (const { aliasesTokens, entry } of PRECOMPUTED_CATALOG) {
         for (const aliasTokens of aliasesTokens) {
           for (const start of aliasMatches(tokens, aliasTokens)) {
+            if (
+              qualifierRanges.some(
+                ([from, to]) => start < to && start + aliasTokens.length > from,
+              )
+            ) {
+              continue;
+            }
             candidates.push({
+              alias: aliasTokens.join(" "),
               contextual: tokens.some(
                 (token, index) =>
                   CONTEXT_TOKENS.has(token) &&
@@ -507,28 +542,83 @@
       return selected;
     }
 
+    function knownEntityQualifier(value) {
+      if (CATALOG_ALIAS_SET.has(SpanishNameCatalog.normalize(value))) {
+        return null;
+      }
+      const match = /^(.*?)\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(.+)$/u.exec(
+        value,
+      );
+      if (!match) return null;
+      const entity = SpanishNameCatalog.normalize(match[2]);
+      return entity === "apple" || entity.startsWith("grupo ")
+        ? match[1]
+        : null;
+    }
+
     function unknownContextNames(text) {
       const names = new Set();
+      const qualifierRanges = [];
+      let contextText = text;
       for (const pattern of UNKNOWN_CONTEXT_PATTERNS) {
         pattern.lastIndex = 0;
         for (const match of text.matchAll(pattern)) {
-          const candidate = match[1].trim().replace(/[.,;:!?]+$/g, "");
-          // Cortar en conectores o calificativos sin perder el nombre inicial:
-          // Preserve the span for overlap suppression; eligibility for
-          // automatic identity creation is checked separately.
-          const prefix = [];
-          for (const word of candidate.split(/\s+/)) {
-            if (!isPlausibleUnknownName(word)) {
-              break;
+          if (match.groups?.afterParticle) continue;
+          const [start, subjectEnd] =
+            match.indices.groups?.subject ?? match.indices[1];
+          const end = match.indices.groups?.qualifier?.[1] ?? subjectEnd;
+          const candidate = text.slice(start, end);
+          let offset = start;
+          for (const part of candidate.split(/\s+(?:y|e)\s+/)) {
+            const partStart = text.indexOf(part, offset);
+            offset = partStart + part.length;
+            const person = knownEntityQualifier(part);
+            if (person !== null) {
+              const qualifierStart = partStart + person.length;
+              qualifierRanges.push([
+                tokenize(text.slice(0, qualifierStart)).length,
+                tokenize(text.slice(0, offset)).length,
+              ]);
+              // Mask only the recognized entity for the other context
+              // extractors; preserve original text and character offsets.
+              contextText =
+                contextText.slice(0, qualifierStart) +
+                " ".repeat(offset - qualifierStart) +
+                contextText.slice(offset);
             }
-            prefix.push(word);
-          }
-          if (prefix.length > 0 && prefix.join(" ").length >= 2) {
-            names.add(prefix.join(" "));
+            const name = person ?? part;
+            const normalized = SpanishNameCatalog.normalize(name);
+            if (
+              CATALOG_ALIAS_SET.has(normalized) ||
+              /\b(?:de|del)\b/.test(normalized)
+            ) {
+              names.add(name);
+              continue;
+            }
+            // Preserve ambiguous spans for overlap suppression; do not
+            // promote generic words or arbitrary full names.
+            const prefix = [];
+            for (const word of name.split(/\s+/)) {
+              if (!isPlausibleUnknownName(word)) {
+                break;
+              }
+              prefix.push(word);
+            }
+            if (prefix.length > 0 && prefix.join(" ").length >= 2) {
+              names.add(prefix.join(" "));
+            }
           }
         }
       }
-      return names;
+      // Lowercase homographs need a bounded, explicit service construction.
+      // Do not admit arbitrary lowercase words or adjectival continuations.
+      const lowercaseName =
+        /\b(?:[Mm]e|[Nn]os)\s+atendi[oó]\s+([a-záéíóúñ]+)(?=\s*(?:[.!?;]|$))/gu;
+      for (const match of text.matchAll(lowercaseName)) {
+        const name = SpanishNameCatalog.normalize(match[1]);
+        if (AMBIGUOUS_CATALOG_NAMES.has(name)) names.add(name);
+      }
+      return { names, qualifierRanges, contextText };
     }
 
     function withinUnknownCompound(name, compounds) {
@@ -579,13 +669,17 @@
       for (const [index, review] of (reviews ?? []).entries()) {
         const evidenceId = review.reviewId || `review-${index}`;
         const contexts = reviewTexts(review).map((text) => {
-          const strongNames = unknownContextNames(text);
-          const foreignNames = foreignContextNames(text);
-          const internationalNames = internationalContextNames(text);
+          const {
+            names: strongNames,
+            qualifierRanges,
+            contextText,
+          } = unknownContextNames(text);
+          const foreignNames = foreignContextNames(contextText);
+          const internationalNames = internationalContextNames(contextText);
           const contextualNames = new Set([
             ...strongNames,
             ...foreignNames,
-            ...spanishParticleCompounds(text),
+            ...spanishParticleCompounds(contextText),
             ...[...internationalNames].filter((name) =>
               /\b(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\b/.test(
                 name,
@@ -598,6 +692,7 @@
             foreignNames,
             contextualNames,
             internationalNames,
+            qualifierRanges,
           };
         });
         // An ambiguous identity in either version blocks automatic promotion
@@ -625,6 +720,7 @@
           foreignNames,
           contextualNames,
           internationalNames,
+          qualifierRanges,
         } of contexts) {
           for (const name of internationalNames) {
             const entry = INTERNATIONAL_BY_NAME.get(name);
@@ -640,7 +736,10 @@
             item.reviews.add(evidenceId);
             evidence.set(entry.id, item);
           }
-          for (const match of catalogMatches(text)) {
+          for (const match of catalogMatches(text, qualifierRanges)) {
+            const explicitSpanishContext = [...strongNames].some(
+              (name) => SpanishNameCatalog.normalize(name) === match.alias,
+            );
             const explicitForeignContext = match.entry.aliases.some((alias) =>
               foreignNames.has(SpanishNameCatalog.normalize(alias)),
             );
@@ -648,13 +747,9 @@
               match.entry.aliases.some((alias) =>
                 withinUnknownCompound(alias, compoundNames),
               ) ||
-              (AMBIGUOUS_CATALOG_NAMES.has(match.entry.id) &&
-                !match.entry.aliases.some((alias) =>
-                  [...contextualNames].some(
-                    (name) =>
-                      SpanishNameCatalog.normalize(name) ===
-                      SpanishNameCatalog.normalize(alias),
-                  ),
+              (AMBIGUOUS_CATALOG_NAMES.has(match.alias) &&
+                ![...contextualNames].some(
+                  (name) => SpanishNameCatalog.normalize(name) === match.alias,
                 ))
             ) {
               continue;
@@ -665,7 +760,11 @@
               reviews: new Set(),
             };
             item.reviews.add(evidenceId);
-            if (match.contextual || explicitForeignContext) {
+            if (
+              match.contextual ||
+              explicitSpanishContext ||
+              explicitForeignContext
+            ) {
               item.contextual.add(evidenceId);
             }
             evidence.set(match.entry.id, item);
