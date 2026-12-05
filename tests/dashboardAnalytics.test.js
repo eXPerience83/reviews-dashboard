@@ -390,6 +390,14 @@ test("catalog homographs need nominative context even across multiple reviews", 
     [],
   );
 
+  const lola = ["Lola fue genial.", "Muy amable Lola."].map((text, index) =>
+    review("lola-" + index, "2026-06-10", text),
+  );
+  assert.deepEqual(
+    Analytics.enrichConfigWithFallback(lola, config()).added_ids,
+    ["dolores"],
+  );
+
   const names = ["Clara", "Julio", "Jesús", "Dolores", "Marcos"];
   for (const name of names) {
     const rows = [review("r-name", "2026-06-10", `Me atendió ${name}.`)];

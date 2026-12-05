@@ -478,6 +478,7 @@
         for (const aliasTokens of aliasesTokens) {
           for (const start of aliasMatches(tokens, aliasTokens)) {
             candidates.push({
+              alias: aliasTokens.join(" "),
               contextual: tokens.some(
                 (token, index) =>
                   CONTEXT_TOKENS.has(token) &&
@@ -670,13 +671,9 @@
               match.entry.aliases.some((alias) =>
                 withinUnknownCompound(alias, compoundNames),
               ) ||
-              (AMBIGUOUS_CATALOG_NAMES.has(match.entry.id) &&
-                !match.entry.aliases.some((alias) =>
-                  [...contextualNames].some(
-                    (name) =>
-                      SpanishNameCatalog.normalize(name) ===
-                      SpanishNameCatalog.normalize(alias),
-                  ),
+              (AMBIGUOUS_CATALOG_NAMES.has(match.alias) &&
+                ![...contextualNames].some(
+                  (name) => SpanishNameCatalog.normalize(name) === match.alias,
                 ))
             ) {
               continue;
