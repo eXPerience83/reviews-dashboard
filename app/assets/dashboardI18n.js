@@ -22,6 +22,8 @@
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
         "release.change.originalReviewIds":
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
+        "release.change.madridCalendar":
+          "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
@@ -386,6 +388,8 @@
           "{count} avaliações ({delta}) e média de {average} ({averageDelta}).",
         "comparison.detailOne":
           "{count} avaliação ({delta}) e média de {average} ({averageDelta}).",
+        "comparison.partialMonth":
+          "Mês em curso até hoje face ao mês anterior completo.",
         "comparison.none": "Comparação indisponível",
         "comparison.noneDetail":
           "não existem avaliações no período anterior equivalente.",
@@ -747,6 +751,8 @@
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
         "release.change.originalReviewIds":
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
+        "release.change.madridCalendar":
+          "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
@@ -1127,6 +1133,8 @@
           "{count} recensioni ({delta}) e media di {average} ({averageDelta}).",
         "comparison.detailOne":
           "{count} recensione ({delta}) e media di {average} ({averageDelta}).",
+        "comparison.partialMonth":
+          "Mese in corso fino a oggi a confronto con l’intero mese precedente.",
         "comparison.none": "Confronto non disponibile",
         "comparison.noneDetail":
           "non ci sono recensioni nel periodo precedente equivalente.",
@@ -1502,6 +1510,12 @@
         "Original IDs required for new reviews; older backups with unverified identity are preserved.",
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
+      "release.change.madridCalendar": [
+        "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",
+        "Analytics dates in Europe/Madrid and a notice when comparing month to date with the full previous month.",
+        "Dates d’analyse en Europe/Madrid et indication lors de la comparaison du mois en cours avec le mois précédent complet.",
+        "Analysedaten in Europe/Madrid und Hinweis beim Vergleich des laufenden Monats mit dem vollständigen Vormonat.",
       ],
       "release.change.nameFallbackAudit": [
         "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
@@ -3010,6 +3024,12 @@
         "{count} review ({delta}) and {average} average ({averageDelta}).",
         "{count} avis ({delta}) et {average} de moyenne ({averageDelta}).",
         "{count} Rezension ({delta}) und {average} im Durchschnitt ({averageDelta}).",
+      ],
+      "comparison.partialMonth": [
+        "Mes en curso hasta hoy frente al mes anterior completo.",
+        "Month to date compared with the full previous month.",
+        "Mois en cours jusqu’à aujourd’hui comparé au mois précédent complet.",
+        "Laufender Monat bis heute im Vergleich zum vollständigen Vormonat.",
       ],
       "comparison.none": [
         "Comparación no disponible",

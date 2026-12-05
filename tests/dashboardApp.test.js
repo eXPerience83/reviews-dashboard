@@ -276,6 +276,34 @@ test("comparison presentation localizes months and preserves unavailable states"
   );
 });
 
+test("partial current-month comparisons state that the previous month is complete", () => {
+  const analysis = {
+    period: { id: "current-month", start: "2026-12-01", partial: true },
+    previous: {
+      available: true,
+      total: 3,
+      total_delta: -2,
+      average_stars: 5,
+      average_stars_delta: 0,
+    },
+  };
+  assert.match(
+    DashboardApp.comparisonForDisplay(analysis, "en").detail,
+    /Month to date compared with the full previous month\.$/,
+  );
+  assert.match(
+    DashboardApp.comparisonForDisplay(analysis, "es-ES").detail,
+    /Mes en curso hasta hoy frente al mes anterior completo\.$/,
+  );
+  assert.doesNotMatch(
+    DashboardApp.comparisonForDisplay(
+      { ...analysis, period: { ...analysis.period, partial: false } },
+      "en",
+    ).detail,
+    /Month to date/,
+  );
+});
+
 test("audit display translates only recognized diagnostics and leaves originals intact", () => {
   const value = "No observada en la nueva captura; cobertura no verificada.";
   assert.equal(DashboardApp.auditMessageForDisplay(value), value);
