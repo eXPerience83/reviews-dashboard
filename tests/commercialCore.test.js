@@ -274,6 +274,51 @@ test("simple alias outside a compound alias range is still detected", () => {
   );
 });
 
+test("ignored compound blocks only contained shorter aliases", () => {
+  const index = CommercialCore.buildCommercialIndex([
+    active("jose", { aliases: ["José"] }),
+    active("jose-luis", { aliases: ["José Luis"] }),
+    ignored("manual", { aliases: ["José Luis de Apple"] }),
+  ]);
+  assert.equal(
+    CommercialCore.resolveCommercialIdentity("José Luis de Apple", index),
+    null,
+  );
+  assert.deepEqual(
+    CommercialCore.detectCommercials("Me atendió José Luis de Apple.", index),
+    [],
+  );
+  assert.deepEqual(
+    CommercialCore.detectCommercials(
+      "Me atendió José Luis de Apple. Luego José Luis.",
+      index,
+    ),
+    ["jose-luis"],
+  );
+  assert.deepEqual(
+    CommercialCore.detectCommercials("Me atendió José.", index),
+    ["jose"],
+  );
+});
+
+test("ignored merged compounds block short aliases until the destination is active", () => {
+  const people = [
+    active("jose", { aliases: ["José"] }),
+    ignored("manual", { aliases: ["José Luis"], merged_into: "destino" }),
+  ];
+  for (const destination of [active("destino"), ignored("destino")]) {
+    const index = CommercialCore.buildCommercialIndex([...people, destination]);
+    assert.deepEqual(
+      CommercialCore.detectCommercials("José Luis nos atendió.", index),
+      destination.status === "active" ? ["destino"] : [],
+    );
+    assert.deepEqual(
+      CommercialCore.detectCommercials("José nos atendió.", index),
+      ["jose"],
+    );
+  }
+});
+
 test("detection returns several distinct active salespeople", () => {
   const index = CommercialCore.buildCommercialIndex([
     active("ana"),
@@ -309,4 +354,41 @@ test("salesperson id normalization is deterministic", () => {
     CommercialCore.normalizeSalespersonId("  José Luís / Centro  "),
     "jose-luis-centro",
   );
+});
+
+test("configured internal dots do not join unrelated sentences", () => {
+  const people = [
+    active("manual", { aliases: ["J. Luis"] }),
+    active("luis"),
+    active("ana"),
+    active("clara"),
+    ignored("compound", { aliases: ["Ana Clara"] }),
+  ];
+  const index = CommercialCore.buildCommercialIndex(people);
+  assert.deepEqual(CommercialCore.detectCommercials("J. Luis.", index), [
+    "manual",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("J! Luis.", index), [
+    "luis",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("Ana. Clara.", index), [
+    "ana",
+    "clara",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("Ana Clara.", index), []);
+});
+
+test("configured aliases respect their internal punctuation and ranking settings", () => {
+  for (const separator of [",", ";", "!", "?", "…"]) {
+    const alias = `Ana${separator} Clara`;
+    const people = [
+      active("manual", { aliases: [alias], show_in_ranking: false }),
+    ];
+    const index = CommercialCore.buildCommercialIndex(people);
+    assert.deepEqual(CommercialCore.detectCommercials(alias, index), [
+      "manual",
+    ]);
+    assert.deepEqual(CommercialCore.detectCommercials("Ana Clara", index), []);
+    assert.deepEqual(CommercialCore.getRankingEligibleSalespeople(people), []);
+  }
 });

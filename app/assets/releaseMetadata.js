@@ -13,9 +13,12 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.01-r35",
+      revision: "2026.12.06-r45",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
+        "Coincidencia de aliases configurados con sus separadores y atribución conservadora en listas y traducciones.",
+        "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",
+        "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
         "Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.",
         "Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.",

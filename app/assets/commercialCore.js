@@ -33,11 +33,76 @@
     }
 
     function tokenize(value) {
-      return normalizeAlias(value)
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
+      const text = String(value ?? "");
+      const tokens = [];
+      let end = 0;
+      let sentence = 0;
+      for (const match of text.matchAll(/[\p{L}\p{N}\p{M}]+/gu)) {
+        const surface = match[0];
+        const gap = text.slice(end, match.index);
+        if (/[.!?;\r\n…]/u.test(gap)) sentence += 1;
+        end = match.index + surface.length;
+        tokens.push({ gap, key: normalizeAlias(surface), sentence, surface });
+      }
+      return tokens;
+    }
+
+    function indexAliases(entries) {
+      const index = new Map();
+      for (const entry of entries) {
+        const first = entry.tokens[0];
+        if (!first) continue;
+        if (!index.has(first)) index.set(first, []);
+        index.get(first).push(entry);
+      }
+      for (const entries of index.values()) {
+        entries.sort(
+          (left, right) =>
+            right.tokens.length - left.tokens.length ||
+            Number(Boolean(right.blocked)) - Number(Boolean(left.blocked)),
+        );
+      }
+      return index;
+    }
+
+    function* aliasMatches(tokens, index) {
+      for (const [start, token] of tokens.entries()) {
+        for (const entry of index.get(token.key) ?? []) {
+          const end = start + entry.tokens.length;
+          if (end > tokens.length) continue;
+          if (!entry.gaps && tokens[end - 1].sentence !== token.sentence)
+            continue;
+          if (
+            entry.tokens.every(
+              (key, offset) =>
+                tokens[start + offset].key === key &&
+                (!offset ||
+                  (entry.gaps
+                    ? tokens[start + offset].gap
+                        .trim()
+                        .replace(/\s+/gu, " ") === entry.gaps[offset] &&
+                      (!/[\r\n]/u.test(tokens[start + offset].gap) ||
+                        Boolean(entry.gaps[offset]))
+                    : tokens[start + offset].sentence ===
+                      tokens[start + offset - 1].sentence)),
+            )
+          ) {
+            yield { ...entry, end, start };
+          }
+        }
+      }
+    }
+
+    function aliasTokens(value) {
+      return tokenize(value).map(({ key }) => key);
+    }
+
+    function configuredAlias(value) {
+      const tokens = tokenize(value);
+      return {
+        gaps: tokens.map(({ gap }) => gap.trim().replace(/\s+/gu, " ")),
+        tokens: tokens.map(({ key }) => key),
+      };
     }
 
     function asConfigInput(configOrSalespeople, goals) {
@@ -122,68 +187,46 @@
         : requireCodec().DEFAULT_SALESPERSON_GOAL;
     }
 
-    function addAlias(aliasToIds, aliasEntries, value, salespersonId) {
-      const alias = normalizeAlias(value);
-      if (!alias) {
-        return;
-      }
-      let ids = aliasToIds.get(alias);
-      if (!ids) {
-        ids = new Set();
-        aliasToIds.set(alias, ids);
-        aliasEntries.push({
-          alias,
-          salesperson_id: salespersonId,
-          tokens: tokenize(alias),
-        });
-      }
-      ids.add(salespersonId);
-    }
-
     function buildCommercialIndex(configOrSalespeople, goals) {
       const config = normalizeCommercialConfig(configOrSalespeople, goals);
       const byId = new Map(
         config.salespeople.map((person) => [person.id, person]),
       );
       const aliasToIds = new Map();
-      const aliasEntries = [];
+      const blockedAliases = new Set();
 
       for (const person of config.salespeople) {
-        if (person.status !== "active") {
-          continue;
-        }
-        for (const value of [
-          person.id,
-          person.name,
-          ...(person.aliases ?? []),
-        ]) {
-          addAlias(aliasToIds, aliasEntries, value, person.id);
+        const target = byId.get(person.merged_into);
+        const id =
+          person.status === "active"
+            ? person.id
+            : target?.status === "active"
+              ? target.id
+              : null;
+        // ConfigCodec already copies aliases of merged sources to the target.
+        const aliases = id && target ? [] : (person.aliases ?? []);
+        for (const value of [person.id, person.name, ...aliases]) {
+          const alias = normalizeAlias(value);
+          if (!id) {
+            blockedAliases.add(alias);
+            continue;
+          }
+          if (!aliasToIds.has(alias)) aliasToIds.set(alias, new Set());
+          aliasToIds.get(alias).add(id);
         }
       }
 
-      for (const source of config.salespeople) {
-        if (
-          !source.merged_into ||
-          byId.get(source.merged_into)?.status !== "active"
-        ) {
-          continue;
-        }
-        addAlias(aliasToIds, aliasEntries, source.id, source.merged_into);
-        addAlias(aliasToIds, aliasEntries, source.name, source.merged_into);
+      const entries = [];
+      for (const [alias, ids] of aliasToIds) {
+        entries.push({
+          id: ids.size === 1 ? ids.values().next().value : null,
+          ...configuredAlias(alias),
+        });
       }
-
-      aliasEntries.sort(
-        (left, right) =>
-          right.tokens.length - left.tokens.length ||
-          right.alias.length - left.alias.length,
-      );
-
-      return {
-        aliasEntries,
-        aliasToIds,
-        byId,
-        config,
-      };
+      for (const alias of blockedAliases) {
+        entries.push({ blocked: true, ...configuredAlias(alias) });
+      }
+      return { aliases: indexAliases(entries), aliasToIds, byId, config };
     }
 
     function resolveCommercialIdentity(value, configOrIndex, goals) {
@@ -194,71 +237,68 @@
       return ids?.size === 1 ? Array.from(ids)[0] : null;
     }
 
-    function findAliasMatches(tokens, index) {
-      const matches = [];
-      for (const entry of index.aliasEntries) {
-        if (entry.tokens.length === 0 || entry.tokens.length > tokens.length) {
-          continue;
-        }
-        const ids = index.aliasToIds.get(entry.alias);
-        const unique = ids?.size === 1;
-        const salespersonId = unique ? Array.from(ids)[0] : null;
-        const lastStart = tokens.length - entry.tokens.length;
-        for (let start = 0; start <= lastStart; start += 1) {
-          const isMatch = entry.tokens.every(
-            (token, offset) => tokens[start + offset] === token,
-          );
-          if (isMatch) {
-            matches.push({
-              alias: entry.alias,
-              end: start + entry.tokens.length,
-              salesperson_id: salespersonId,
-              start,
-              tokens: entry.tokens,
-              unique,
-            });
+    function detectReviewCommercials(texts, index) {
+      const versions = texts.map((text) => {
+        const detected = new Set();
+        const blocked = new Set();
+        let compoundEnd = 0;
+        let blockedEnd = 0;
+        let blockedStart = 0;
+        for (const match of aliasMatches(tokenize(text), index.aliases)) {
+          if (match.blocked) {
+            // An ignored compound only shadows strictly shorter occurrences.
+            if (match.tokens.length > 1) {
+              if (match.end > blockedEnd) {
+                blockedStart = match.start;
+                blockedEnd = match.end;
+              }
+              compoundEnd = Math.max(compoundEnd, match.end);
+            }
+            continue;
           }
+          if (match.id) {
+            if (
+              match.end <= blockedEnd &&
+              (match.start > blockedStart || match.end < blockedEnd)
+            ) {
+              blocked.add(match.id);
+            } else if (match.tokens.length > 1 || match.end > compoundEnd) {
+              detected.add(match.id);
+            }
+          }
+          if (match.tokens.length > 1)
+            compoundEnd = Math.max(compoundEnd, match.end);
         }
-      }
-      return matches.sort(
-        (left, right) =>
-          left.start - right.start ||
-          right.tokens.length - left.tokens.length ||
-          (left.alias < right.alias ? -1 : left.alias > right.alias ? 1 : 0),
+        return { blocked, detected };
+      });
+      // A short translation of an ignored compound cannot restore credit.
+      // An independent occurrence in the version with the compound still can.
+      return [
+        ...new Set(versions.flatMap(({ detected }) => [...detected])),
+      ].filter(
+        (id) =>
+          !versions.some(
+            (version) => version.blocked.has(id) && !version.detected.has(id),
+          ),
       );
     }
 
     function detectCommercials(text, configOrIndex, goals) {
-      const index = configOrIndex?.aliasEntries
+      const index = configOrIndex?.aliases
         ? configOrIndex
         : buildCommercialIndex(configOrIndex, goals);
-      const matches = findAliasMatches(tokenize(text), index);
-      const compoundRanges = matches.filter((match) => match.tokens.length > 1);
-      const detected = [];
-      for (const match of matches) {
-        if (!match.unique) {
-          continue;
-        }
-        if (
-          match.tokens.length === 1 &&
-          compoundRanges.some(
-            (range) => range.start <= match.start && range.end >= match.end,
-          )
-        ) {
-          continue;
-        }
-        if (!detected.includes(match.salesperson_id)) {
-          detected.push(match.salesperson_id);
-        }
-      }
-      return detected;
+      return detectReviewCommercials([text], index);
     }
 
     return Object.freeze({
+      aliasMatches,
+      aliasTokens,
       applyCommercialMerges,
       buildCommercialIndex,
       detectCommercials,
+      detectReviewCommercials,
       getRankingEligibleSalespeople,
+      indexAliases,
       isRankingEligible,
       normalizeAlias,
       normalizeCommercialConfig,

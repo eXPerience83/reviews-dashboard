@@ -42,6 +42,11 @@ reviews:
         identidad de tienda/reseña, fusiones, exclusiones y conservación de snapshots.
         La interfaz no debe alterar KPIs ni atribución. No incorporar personas reales
         al catálogo de nombres; nombres compuestos legítimos no son apellidos.
+        Para autodetección comercial, exige un ejemplo mínimo, resultado esperado
+        y observado e impacto contractual. Agrupa variantes de una misma causa.
+        No exijas cobertura lingüística exhaustiva ni bloquees por falsos negativos
+        documentados sin impacto material; no omitas regresiones de configuración,
+        crédito, identidad, datos, KPIs, seguridad, privacidad o rendimiento.
     - path: "app/**/*.html"
       instructions: |
         Revisa CSP, inyección HTML/JS, recursos externos, descarga Blob y accesibilidad.
