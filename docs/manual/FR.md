@@ -16,6 +16,8 @@ Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fich
 4. La consolidation des captures est le mode par défaut. Vous pouvez choisir la dernière capture ou une capture complète précise. Les observations ayant le même identifiant sont rapprochées ; les observations anciennes absentes de la dernière capture peuvent devenir des enregistrements d'audit. Les doublons contradictoires dans une capture sont bloqués.
 5. Vérifiez le résumé, cliquez sur **Générer le tableau de bord**, enregistrez et ouvrez `dashboard_tienda_<store_id>.html`.
 
+![Générateur avec fichiers de démonstration fictifs](../images/generator-files.webp)
+
 Sans configuration, les objectifs mensuels sont de 200 avis par magasin et 20 par membre du personnel commercial. La détection automatique des prénoms est indicative ; vérifiez toujours les personnes et leurs alias.
 
 Les nouveaux imports exigent le `reviewId` d’origine de chaque avis. Les lignes sans identifiant vérifiable sont omises et signalées ; elles ne permettent pas d’établir une couverture complète. Une capture sans identifiant valide est refusée. Les anciennes sauvegardes complètes conservent les identifiants locaux comme non vérifiés, sans les promouvoir automatiquement.
@@ -32,6 +34,10 @@ Pour le calcul des périodes, les dates et heures avec fuseau sont interprétée
 - Alertes : avis comptabilisés de 3 étoiles ou moins et alertes de session. Les avis modifiés ou exclus restent visibles mais ne comptent pas. Une absence possible ne confirme pas une suppression par Google. Lors d'une consolidation, les anciens enregistrements d'audit ne comptent pas ; lors d'une mise à jour incrémentale, la seule absence d'une observation ne retire pas automatiquement son crédit antérieur.
 - Les comparaisons dépendent de la couverture. Une capture partielle ou inconnue ne prouve pas une baisse du nombre d'avis.
 
+![Résumé et indicateurs de la démonstration fictive](../images/dashboard-summary.webp)
+
+![Classement commercial de la démonstration fictive](../images/dashboard-ranking.webp)
+
 ## 4. Configuration du personnel
 
 Ouvrez la configuration. Ajoutez des membres du personnel et des alias séparés par des virgules (variantes, surnoms ou formes convenues). Réglez les objectifs du magasin et des personnes. Cliquez sur **Appliquer toutes les modifications** avant de vérifier les résultats. Vous pouvez également corriger une attribution depuis l'explorateur d'avis.
@@ -42,11 +48,15 @@ Les noms composés ambigus nécessitent une vérification manuelle. La configura
 
 Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. Les six langues de l'interface sont expérimentales. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
 
+![Configuration du personnel, de la langue et du thème](../images/dashboard-config.webp)
+
 ## 5. Actualiser les données et étendre l'historique
 
 Dans **Actualiser les données**, choisissez **Importer JSON/JSONL** pour une nouvelle capture du même magasin. Vérifiez l'aperçu puis cliquez sur **Appliquer la mise à jour** ou abandonnez. Le rapport ne change pas avant confirmation. Les mises à jour par identifiant conservent les anciennes observations non reçues et les exclusions établies ; ne supposez pas une couverture complète.
 
 Pour les fichiers plus anciens, utilisez **Étendre l’historique (plusieurs JSON/JSONL)**. Le lot est validé et appliqué en bloc. Une ancienne observation ne remplace pas une observation plus récente et ne change pas les métriques globales de la dernière capture. Les dates et identités doivent être fiables. Des identifiants locaux ambigus, des identités incompatibles ou des doublons contradictoires peuvent entraîner le rejet du lot afin de protéger les indicateurs. Ne modifiez pas les identifiants pour forcer l'import.
+
+![Aperçu de la mise à jour incrémentale des données](../images/dashboard-update.webp)
 
 ## 6. Acquisition facultative via Apify (en ligne)
 
@@ -73,6 +83,10 @@ Dans le générateur, cliquez sur **Confirmer le magasin et utiliser les avis** 
 Appliquez les changements puis enregistrez le HTML actualisé. Chrome utilise son système de téléchargement habituel ; aucun fichier n'est écrasé automatiquement. Pour remplacer un ancien fichier, activez la demande d'emplacement d'enregistrement dans Chrome et vérifiez le nom. Rouvrez le fichier téléchargé avant de supprimer une ancienne copie. Le navigateur ne conserve pas seul les changements de session.
 
 Pour restaurer, ouvrez le générateur actualisé, sélectionnez la sauvegarde JSON dans la section de restauration complète, cliquez sur **Restaurer et générer le tableau de bord**, confirmez le résumé puis ouvrez le nouveau HTML. N'importez pas une sauvegarde comme capture d'avis. Conservez des copies privées et vérifiez identité, compteurs et configuration.
+
+![Export JPG du classement](../images/ranking-export-jpg.webp)
+
+![Restauration d'une sauvegarde JSON complète dans le générateur](../images/generator-restore.webp)
 
 ## 8. Dépannage et confidentialité
 

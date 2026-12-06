@@ -16,6 +16,8 @@ Start with the [fictional demo](../demo/README.md). Download the two example fil
 4. Consolidation is the default capture mode. You can instead choose the latest or a specific complete capture. Duplicate observations by ID are reconciled; older observations missing from the newest capture may become audit records. Contradictory duplicates within a capture are blocked.
 5. Review the summary, select **Generate dashboard**, and save and open `dashboard_tienda_<store_id>.html`.
 
+![Generator with fictional demo files](../images/generator-files.webp)
+
 Without a configuration, monthly targets are 200 reviews per store and 20 per staff member. Automatic name detection is approximate; always review the staff list and aliases.
 
 New imports require the original `reviewId` of each review. Rows without a verifiable ID are omitted and reported, and do not establish complete coverage; a capture with no valid IDs is rejected. Older full backups retain local IDs as unverified, without automatically promoting them.
@@ -32,6 +34,10 @@ For period calculations, timestamps with a time zone are interpreted in Europe/M
 - Alerts: counted reviews rated 3 stars or below and session alerts. Edited and otherwise excluded reviews remain visible but do not count. A possible absence does not confirm removal by Google. In consolidation, older audit records do not count; incremental updates do not remove existing credit solely because a review was not observed.
 - Comparisons depend on coverage. Partial or unknown captures do not prove a decline in reviews.
 
+![Fictional demo summary and KPIs](../images/dashboard-summary.webp)
+
+![Fictional demo staff ranking](../images/dashboard-ranking.webp)
+
 ## 4. Staff settings
 
 Open Settings. Add staff members and comma-separated aliases (agreed names, nicknames or variants). Set store and individual targets. Select **Apply all changes** before checking the results. Attribution can also be corrected from the review explorer.
@@ -42,11 +48,15 @@ Ambiguous compound names require manual review. Explicit configuration takes pri
 
 Change the interface language or visual theme in Settings and apply changes. All six interface languages are experimental. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
 
+![Staff, language, and theme settings](../images/dashboard-config.webp)
+
 ## 5. Update and extend history
 
 In Update data, use the JSON/JSONL import for a new capture of the same store. Review the preview and select **Apply update** or discard. The report is not changed before confirmation. Updates by ID preserve older unobserved records and canonical exclusions; do not assume full coverage.
 
 For older files, use **Extend history (multiple JSON/JSONL files)**. The batch is validated and applied together. Older observations do not overwrite newer ones and do not change the latest snapshot's global metrics. Reliable dates and identities are required. Ambiguous local IDs, identity conflicts or contradictory duplicates may block the batch to protect KPIs. Do not alter IDs to force an import.
+
+![Incremental data update preview](../images/dashboard-update.webp)
 
 ## 6. Optional Apify acquisition (online)
 
@@ -73,6 +83,10 @@ In the generator, select **Confirm store and use reviews** before generating. In
 Apply changes and save the updated HTML. Chrome uses normal file downloads; files are not automatically overwritten. To replace an older file, enable Chrome's option to ask where to save and check the filename. Reopen the downloaded file before deleting an older copy. The browser does not preserve session changes on its own.
 
 To restore, open the updated generator, select the dashboard JSON backup in the full backup restoration section, choose **Restore and generate dashboard**, confirm the summary and open the new HTML. Do not import a backup as a review capture. Keep private backups and verify identity, counts and settings.
+
+![Ranking JPG export](../images/ranking-export-jpg.webp)
+
+![Full JSON backup restoration in the generator](../images/generator-restore.webp)
 
 ## 8. Troubleshooting and privacy
 

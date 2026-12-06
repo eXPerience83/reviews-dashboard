@@ -16,6 +16,8 @@ Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archi
 4. En Uso de capturas, la consolidación es el modo predeterminado; también puedes seleccionar la última captura o una captura completa concreta. Las observaciones duplicadas por ID se reconcilian, y los registros de capturas anteriores no observados en la más reciente pueden quedar en auditoría. Los duplicados contradictorios dentro de una captura se bloquean.
 5. Comprueba el resumen y pulsa **Generar dashboard**. Guarda y abre `dashboard_tienda_<store_id>.html`.
 
+![Generador con archivos de la demo ficticia](../images/generator-files.webp)
+
 Sin configuración se usan los objetivos mensuales de 200 reseñas para la tienda y 20 por comercial. La detección automática de nombres es orientativa: revisa siempre los comerciales y aliases.
 
 Las importaciones nuevas necesitan el `reviewId` original de cada reseña. Las filas sin ID verificable se omiten, se notifican y no acreditan cobertura completa; una captura sin IDs válidos se rechaza. Las copias completas antiguas conservan los IDs locales como no verificados, sin promocionarlos automáticamente.
@@ -32,6 +34,10 @@ Las fechas con hora y zona se interpretan en Europe/Madrid para el cálculo de p
 - Alertas: reseñas computables de hasta 3 estrellas y avisos de sesión. Las editadas y otras excluidas permanecen visibles, pero no computan. Una posible ausencia no confirma que Google haya eliminado una reseña. En consolidaciones, las filas antiguas de auditoría no computan; en actualizaciones incrementales una mera ausencia no elimina automáticamente el conteo anterior.
 - Comparativas: dependen de la cobertura; no interpretes una captura parcial o desconocida como una caída confirmada de reseñas.
 
+![Resumen y KPIs de la demo ficticia](../images/dashboard-summary.webp)
+
+![Ranking comercial de la demo ficticia](../images/dashboard-ranking.webp)
+
 ## 4. Configuración de comerciales
 
 Abre Configuración. Añade un comercial y aliases separados por comas (variantes, apodos o formas acordadas). Ajusta los objetivos de tienda y de comerciales. Usa **Aplicar todos los cambios** antes de comprobar resultados. Puedes corregir atribuciones desde el explorador de reseñas.
@@ -45,11 +51,15 @@ Los nombres compuestos ambiguos requieren revisión manual; una configuración e
 
 Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. Los seis idiomas de interfaz son experimentales. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
 
+![Configuración de comerciales, idioma y tema](../images/dashboard-config.webp)
+
 ## 5. Actualizar y ampliar histórico
 
 En **Actualizar datos**, utiliza **Importar JSON/JSONL** para una captura nueva de la misma tienda. Revisa la vista previa y pulsa **Aplicar actualización** o Descartar. No se modifica el informe hasta confirmar. Una actualización por ID conserva observaciones anteriores no recibidas y las exclusiones canónicas; no presupongas cobertura total.
 
 Para archivos anteriores, usa **Ampliar histórico (varios JSON/JSONL)**. Se valida y aplica el lote conjuntamente. Una observación antigua no sustituye otra más reciente, y no cambia las métricas globales del último snapshot. Las fechas e identidades deben ser fiables. Si hay IDs locales ambiguos, conflicto de identidad o duplicados contradictorios, el lote puede rechazarse para proteger los KPIs. No edites IDs para forzar la importación.
+
+![Actualización incremental de datos](../images/dashboard-update.webp)
 
 ## 6. Apify opcional (online)
 
@@ -76,6 +86,10 @@ En el generador, **Confirmar tienda y usar reseñas** antes de generar. En el da
 Tras aplicar cambios, guarda el HTML actualizado. Chrome descarga archivos mediante su diálogo habitual; no se sobrescribe automáticamente. Si quieres reemplazar el anterior, habilita la opción de preguntar dónde guardar y comprueba el nombre. Reabre el archivo descargado antes de borrar una copia anterior. El navegador no conserva los cambios de sesión por sí solo.
 
 Para restaurar, abre el generador actualizado, selecciona Copia JSON del dashboard en Restaurar copia completa y pulsa **Restaurar y generar dashboard**; confirma el resumen y abre el nuevo HTML. No importes el backup como captura JSONL/JSON. Conserva copias privadas y verifica identidad, conteos y configuración.
+
+![Exportación JPG del ranking](../images/ranking-export-jpg.webp)
+
+![Restauración de copia completa JSON en el generador](../images/generator-restore.webp)
 
 ## 8. Solución de problemas y privacidad
 

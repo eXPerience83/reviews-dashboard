@@ -36,6 +36,13 @@ exports/
 *.jpeg
 *.png
 *.webp
+!docs/images/generator-files.webp
+!docs/images/dashboard-summary.webp
+!docs/images/dashboard-ranking.webp
+!docs/images/ranking-export-jpg.webp
+!docs/images/dashboard-config.webp
+!docs/images/dashboard-update.webp
+!docs/images/generator-restore.webp
 
 # CSV (except test fixtures)
 *.csv

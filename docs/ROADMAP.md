@@ -30,9 +30,9 @@ La fase actual es documentación y validación, no ampliación funcional. Los si
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
 - [x] Primera alineación de README, seis manuales, guía CSP y checklist: IDs originales, fechas Madrid, comparativas parciales y evidencia r47 (#37).
-- [ ] Completar revisión de demo, textos de configuración, adquisición opcional, costes, recuperación, cobertura y persistencia; comprobar coherencia de los manuales con el candidato final.
-- [ ] Revisar texto y legibilidad de las seis traducciones; no traducir reseñas ni identidades. Capturas auténticas exclusivamente de la demo ficticia: selección/importación del generador, resumen/KPIs, ranking/JPG, configuración, actualización y guardado/restauración. Identificar revisión y huella; evitar capturas redundantes, datos reales, credenciales y metadatos sensibles.
-- [ ] Documentar limitaciones, instrucciones de descarga y uso local sin servidor. No declarar disponible una release que todavía no existe.
+- [x] Completar revisión de demo, textos de configuración, adquisición opcional, costes, recuperación, cobertura y persistencia; comprobar coherencia de los manuales con el candidato final (r47, huella `c6f2f866b8f16763`).
+- [x] Revisar visualmente las seis traducciones y cinco temas en Playwright `file://` (sin desbordamientos ni errores de consola; la revisión lingüística nativa sigue en #10); añadir 7 capturas WebP compartidas exclusivamente de la demo ficticia (`docs/images/`, allowlist exacta en `check_no_real_data.mjs`).
+- [x] Documentar limitaciones, instrucciones de descarga y uso local sin servidor, manteniendo v0.1.3 sin declarar una release que todavía no existe.
 
 ### 2. Decisión y revisión de licencia (#2/#11/#12)
 

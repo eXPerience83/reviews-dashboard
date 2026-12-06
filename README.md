@@ -34,6 +34,16 @@ Documentación del candidato v0.2.0 (código v0.1.3), pendiente de revisión y a
 
 Prueba el flujo offline con la [demo reproducible y sus resultados esperados](docs/demo/README.md). Descarga el JSONL y la configuración de ejemplo por separado. Selecciona Todo el rango importado para comprobar sus fechas fijas. No contiene datos reales ni requiere una cuenta de Apify.
 
+#### Capturas de la demo ficticia (candidato v0.2.0, r47 · huella `c6f2f866b8f16763`)
+
+| Generador y selección | Resumen y KPIs |
+| --- | --- |
+| ![Generador con archivos de demo](docs/images/generator-files.webp) | ![Resumen y KPIs del dashboard](docs/images/dashboard-summary.webp) |
+
+| Ranking comercial | Exportación JPG |
+| --- | --- |
+| ![Ranking comercial](docs/images/dashboard-ranking.webp) | ![Exportación JPG del ranking](docs/images/ranking-export-jpg.webp) |
+
 ## Funcionalidad MVP
 
 - Captura completa agrupada por archivo/importación + tienda, nunca por cada `scrapedAt`.
