@@ -16,6 +16,8 @@ Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispie
 4. Standardmäßig werden Erfassungen konsolidiert. Alternativ können Sie die neueste oder eine bestimmte vollständige Erfassung wählen. Beobachtungen mit gleicher ID werden abgeglichen; ältere, in der neuesten Erfassung fehlende Beobachtungen können zu Prüfdatensätzen werden. Widersprüchliche Duplikate innerhalb einer Erfassung werden blockiert.
 5. Prüfen Sie die Zusammenfassung, klicken Sie auf **Dashboard erstellen**, speichern und öffnen Sie `dashboard_tienda_<store_id>.html`.
 
+![Generator mit fiktiven Beispieldateien](../images/generator-files.webp)
+
 Ohne Konfiguration gelten monatlich 200 Rezensionen pro Geschäft und 20 je Vertriebsmitarbeiter als Ziele. Die automatische Namenserkennung dient als Anhaltspunkt. Prüfen Sie Personen und Aliasse stets manuell.
 
 Neue Importe benötigen die ursprüngliche `reviewId` jeder Rezension. Zeilen ohne überprüfbare ID werden ausgelassen und gemeldet; sie belegen keine vollständige Abdeckung. Eine Erfassung ohne gültige IDs wird abgelehnt. Ältere vollständige Sicherungen behalten lokale IDs als ungeprüft bei, ohne sie automatisch aufzuwerten.
@@ -32,6 +34,10 @@ Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid inter
 - Warnungen: gewertete Rezensionen mit höchstens 3 Sternen sowie Sitzungswarnungen. Bearbeitete und andere ausgeschlossene Rezensionen bleiben sichtbar, zählen aber nicht. Ein mögliches Fehlen beweist keine Löschung durch Google. Bei Konsolidierung zählen alte Prüfdatensätze nicht; bei inkrementellen Aktualisierungen führt bloßes Fehlen nicht automatisch zum Verlust der bisherigen Anrechnung.
 - Vergleiche hängen von der Abdeckung ab. Eine teilweise oder unbekannte Erfassung belegt keinen Rückgang der Rezensionen.
 
+![Übersicht und Kennzahlen der fiktiven Demo](../images/dashboard-summary.webp)
+
+![Mitarbeiter-Rangliste der fiktiven Demo](../images/dashboard-ranking.webp)
+
 ## 4. Personaleinstellungen
 
 Öffnen Sie die Einstellungen. Fügen Sie Mitarbeitende und kommagetrennte Aliasse hinzu (vereinbarte Varianten oder Spitznamen). Legen Sie Geschäfts- und Einzelziele fest. Klicken Sie auf **Alle Änderungen anwenden**, bevor Sie die Ergebnisse prüfen. Zuordnungen lassen sich auch in der Rezensionsübersicht korrigieren.
@@ -42,11 +48,15 @@ Mehrdeutige zusammengesetzte Namen erfordern eine manuelle Prüfung. Eine ausdr�
 
 Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. Alle sechs Oberflächensprachen sind experimentell. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
 
+![Personal-, Sprach- und Designeinstellungen](../images/dashboard-config.webp)
+
 ## 5. Daten aktualisieren und Verlauf erweitern
 
 Unter **Daten aktualisieren** wählen Sie **JSON/JSONL importieren** für eine neue Erfassung desselben Geschäfts. Prüfen Sie die Vorschau und klicken Sie auf **Aktualisierung anwenden** oder verwerfen Sie sie. Vor Bestätigung ändert sich der Bericht nicht. Aktualisierungen anhand der ID erhalten ältere, nicht erneut beobachtete Datensätze sowie feststehende Ausschlüsse; gehen Sie nicht von vollständiger Abdeckung aus.
 
 Für ältere Dateien verwenden Sie **Verlauf erweitern (mehrere JSON/JSONL)**. Der Stapel wird gemeinsam geprüft und angewendet. Alte Beobachtungen überschreiben keine neueren und ändern nicht die globalen Kennzahlen der neuesten Erfassung. Verlässliche Daten und Identitäten sind erforderlich. Mehrdeutige lokale IDs, Identitätskonflikte oder widersprüchliche Duplikate können zur Ablehnung des Stapels führen, um Kennzahlen zu schützen. Ändern Sie keine IDs, um den Import zu erzwingen.
+
+![Vorschau der inkrementellen Datenaktualisierung](../images/dashboard-update.webp)
 
 ## 6. Optionale Erfassung mit Apify (online)
 
@@ -73,6 +83,10 @@ Klicken Sie im Generator vor dem Erstellen auf **Geschäft bestätigen und Rezen
 Wenden Sie Änderungen an und speichern Sie das aktualisierte HTML. Chrome nutzt den normalen Download; Dateien werden nicht automatisch überschrieben. Zum Ersetzen einer älteren Datei aktivieren Sie die Abfrage des Speicherorts und prüfen den Dateinamen. Öffnen Sie die heruntergeladene Datei erneut, bevor Sie eine ältere Kopie löschen. Der Browser speichert Sitzungsänderungen nicht selbstständig.
 
 Zur Wiederherstellung öffnen Sie den aktualisierten Generator, wählen die Dashboard-JSON-Sicherung im Bereich für vollständige Sicherungen, klicken auf **Wiederherstellen und Dashboard erstellen**, bestätigen die Zusammenfassung und öffnen das neue HTML. Importieren Sie eine Sicherung nicht als Rezensionserfassung. Bewahren Sie private Sicherungen auf und prüfen Sie Identität, Zählwerte und Konfiguration.
+
+![JPG-Export der Rangliste](../images/ranking-export-jpg.webp)
+
+![Wiederherstellung einer vollständigen JSON-Sicherung im Generator](../images/generator-restore.webp)
 
 ## 8. Fehlerbehebung und Datenschutz
 

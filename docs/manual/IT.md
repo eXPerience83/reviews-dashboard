@@ -16,6 +16,8 @@ Inizia con la [demo fittizia](../demo/README.md). Scarica i due file di esempio 
 4. Il consolidamento delle acquisizioni è la modalità predefinita. Puoi scegliere l'ultima acquisizione o una specifica acquisizione completa. Le osservazioni con lo stesso ID vengono riconciliate; quelle precedenti non presenti nell'ultima acquisizione possono diventare registrazioni di audit. I duplicati contraddittori all'interno di un'acquisizione vengono bloccati.
 5. Controlla il riepilogo, premi **Genera dashboard**, salva e apri `dashboard_tienda_<store_id>.html`.
 
+![Generatore con file demo fittizi](../images/generator-files.webp)
+
 Senza configurazione, gli obiettivi mensili sono 200 recensioni per il negozio e 20 per ogni addetto alle vendite. Il riconoscimento automatico dei nomi è indicativo: verifica sempre gli addetti e i relativi alias.
 
 Le nuove importazioni richiedono il `reviewId` originale di ogni recensione. Le righe senza ID verificabile vengono omesse e segnalate; non attestano una copertura completa. Un’acquisizione senza ID validi viene rifiutata. I backup completi precedenti conservano gli ID locali come non verificati, senza promuoverli automaticamente.
@@ -32,6 +34,10 @@ Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in E
 - Avvisi: recensioni conteggiate fino a 3 stelle e avvisi di sessione. Le recensioni modificate o altrimenti escluse rimangono visibili, ma non contano. Una possibile assenza non conferma la rimozione da parte di Google. Nel consolidamento i record precedenti di audit non contano; nell'aggiornamento incrementale la sola assenza non elimina automaticamente il credito precedente.
 - I confronti dipendono dalla copertura. Un'acquisizione parziale o sconosciuta non dimostra un calo delle recensioni.
 
+![Riepilogo e indicatori della demo fittizia](../images/dashboard-summary.webp)
+
+![Classifica addetti della demo fittizia](../images/dashboard-ranking.webp)
+
 ## 4. Configurazione degli addetti
 
 Apri la configurazione. Aggiungi addetti e alias separati da virgole (varianti, soprannomi o forme concordate). Imposta gli obiettivi del negozio e individuali. Premi **Applica tutte le modifiche** prima di verificare i risultati. Puoi correggere l'attribuzione anche dall'esploratore delle recensioni.
@@ -42,11 +48,15 @@ I nomi composti ambigui richiedono verifica manuale. La configurazione esplicita
 
 Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. Le sei lingue dell'interfaccia sono sperimentali. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
 
+![Configurazione addetti, lingua e tema](../images/dashboard-config.webp)
+
 ## 5. Aggiornare i dati ed estendere lo storico
 
 In **Aggiorna dati**, usa **Importa JSON/JSONL** per una nuova acquisizione dello stesso negozio. Controlla l'anteprima e premi **Applica aggiornamento** oppure scarta. Il report non cambia prima della conferma. Gli aggiornamenti per ID conservano le osservazioni precedenti non ricevute e le esclusioni stabilite; non presumere una copertura completa.
 
 Per i file precedenti, usa **Estendi storico (più JSON/JSONL)**. Il lotto viene validato e applicato insieme. Un'osservazione precedente non sovrascrive una più recente né modifica le metriche globali dell'ultima acquisizione. Sono necessarie date e identità affidabili. ID locali ambigui, conflitti di identità o duplicati contraddittori possono bloccare il lotto per proteggere gli indicatori. Non modificare gli ID per forzare l'importazione.
+
+![Anteprima dell'aggiornamento incrementale dei dati](../images/dashboard-update.webp)
 
 ## 6. Acquisizione facoltativa tramite Apify (online)
 
@@ -73,6 +83,10 @@ Nel generatore premi **Conferma negozio e usa recensioni** prima di generare. Ne
 Applica le modifiche e salva l'HTML aggiornato. Chrome usa il normale download; i file non vengono sovrascritti automaticamente. Per sostituire un file precedente, attiva la richiesta della destinazione di salvataggio e verifica il nome. Riapri il file scaricato prima di eliminare una copia precedente. Il browser non conserva autonomamente le modifiche della sessione.
 
 Per ripristinare, apri il generatore aggiornato, seleziona il backup JSON della dashboard nella sezione di ripristino completo, premi **Ripristina e genera dashboard**, conferma il riepilogo e apri il nuovo HTML. Non importare un backup come acquisizione di recensioni. Conserva copie private e verifica identità, conteggi e configurazione.
+
+![Esportazione JPG della classifica](../images/ranking-export-jpg.webp)
+
+![Ripristino del backup completo JSON nel generatore](../images/generator-restore.webp)
 
 ## 8. Risoluzione dei problemi e privacy
 

@@ -61,10 +61,17 @@ const FORBIDDEN_BINARY_EXTENSIONS = [
 
 const FORBIDDEN_BINARY_IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 
-// Intentionally empty by default. If a fictional/product binary asset is ever
-// required, approve its exact repository path here and add the matching exact
-// .gitignore exception in the same reviewed change.
-export const APPROVED_BINARY_IMAGE_PATHS = new Set();
+// Approved fictional demo documentation screenshots (exact paths only).
+// Keep matching exact .gitignore exceptions in sync.
+export const APPROVED_BINARY_IMAGE_PATHS = new Set([
+  "docs/images/generator-files.webp",
+  "docs/images/dashboard-summary.webp",
+  "docs/images/dashboard-ranking.webp",
+  "docs/images/ranking-export-jpg.webp",
+  "docs/images/dashboard-config.webp",
+  "docs/images/dashboard-update.webp",
+  "docs/images/generator-restore.webp",
+]);
 
 function git(args, cwd = process.cwd()) {
   try {

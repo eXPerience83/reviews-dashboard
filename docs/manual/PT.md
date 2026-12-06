@@ -16,6 +16,8 @@ Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois fic
 4. A consolidação das capturas é o modo predefinido. Pode escolher a captura mais recente ou uma captura completa específica. As observações com o mesmo ID são reconciliadas; observações antigas ausentes da última captura podem tornar-se registos de auditoria. Duplicados contraditórios dentro de uma captura são bloqueados.
 5. Verifique o resumo, prima **Gerar painel**, guarde e abra `dashboard_tienda_<store_id>.html`.
 
+![Gerador com ficheiros da demonstração fictícia](../images/generator-files.webp)
+
 Sem configuração, os objetivos mensais são de 200 avaliações por loja e 20 por comercial. A deteção automática de nomes é indicativa; reveja sempre os comerciais e respetivos aliases.
 
 As novas importações exigem o `reviewId` original de cada avaliação. As linhas sem ID verificável são omitidas e assinaladas; não comprovam cobertura completa. Uma captura sem IDs válidos é rejeitada. As cópias completas antigas mantêm os IDs locais como não verificados, sem os promover automaticamente.
@@ -32,6 +34,10 @@ No cálculo dos períodos, as datas e horas com fuso horário são interpretadas
 - Alertas: avaliações contabilizadas até 3 estrelas e avisos de sessão. As editadas e outras excluídas continuam visíveis, mas não contam. Uma possível ausência não confirma uma eliminação pelo Google. Na consolidação, os registos antigos de auditoria não contam; numa atualização incremental, a mera ausência não retira automaticamente o crédito anterior.
 - Comparações dependem da cobertura. Uma captura parcial ou desconhecida não comprova uma diminuição das avaliações.
 
+![Resumo e indicadores da demonstração fictícia](../images/dashboard-summary.webp)
+
+![Ranking comercial da demonstração fictícia](../images/dashboard-ranking.webp)
+
 ## 4. Configuração dos comerciais
 
 Abra a configuração. Adicione comerciais e aliases separados por vírgulas (variantes, alcunhas ou formas acordadas). Defina os objetivos da loja e individuais. Prima **Aplicar todas as alterações** antes de verificar os resultados. Também pode corrigir a atribuição no explorador de avaliações.
@@ -42,11 +48,15 @@ Nomes compostos ambíguos exigem revisão manual. A configuração explícita te
 
 Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. Os seis idiomas da interface são experimentais. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
 
+![Configuração de comerciais, idioma e tema](../images/dashboard-config.webp)
+
 ## 5. Atualizar dados e ampliar histórico
 
 Em **Atualizar dados**, utilize **Importar JSON/JSONL** para uma nova captura da mesma loja. Reveja a pré-visualização e prima **Aplicar atualização** ou descarte. O relatório não muda antes da confirmação. As atualizações por ID preservam observações antigas não recebidas e exclusões estabelecidas; não presuma uma cobertura completa.
 
 Para ficheiros anteriores, utilize **Ampliar histórico (vários JSON/JSONL)**. O lote é validado e aplicado em conjunto. Uma observação antiga não substitui outra mais recente nem altera as métricas globais da última captura. As datas e identidades têm de ser fiáveis. IDs locais ambíguos, conflitos de identidade ou duplicados contraditórios podem bloquear o lote para proteger os indicadores. Não altere IDs para forçar uma importação.
+
+![Pré-visualização da atualização incremental de dados](../images/dashboard-update.webp)
 
 ## 6. Aquisição opcional através do Apify (online)
 
@@ -73,6 +83,10 @@ No gerador, prima **Confirmar loja e usar avaliações** antes de gerar. No pain
 Aplique as alterações e guarde o HTML atualizado. O Chrome utiliza o mecanismo habitual de transferência; não substitui ficheiros automaticamente. Para substituir um ficheiro anterior, ative a opção de perguntar onde guardar e verifique o nome. Reabra o ficheiro transferido antes de eliminar a cópia anterior. O navegador não conserva as alterações de sessão por si só.
 
 Para restaurar, abra o gerador atualizado, selecione a cópia JSON do painel na secção de restauro completo, prima **Restaurar e gerar painel**, confirme o resumo e abra o novo HTML. Não importe uma cópia completa como captura de avaliações. Mantenha cópias privadas e verifique identidade, contagens e configuração.
+
+![Exportação JPG do ranking](../images/ranking-export-jpg.webp)
+
+![Restauro de cópia completa JSON no gerador](../images/generator-restore.webp)
 
 ## 8. Resolução de problemas e privacidade
 
