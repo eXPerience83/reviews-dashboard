@@ -8,7 +8,9 @@ tone_instructions: >-
 
 reviews:
   profile: "chill"
-  request_changes_workflow: true
+  auto_approvals:
+    enabled: true
+    min_blocking_severity: "major"
   high_level_summary: true
   review_status: true
   review_details: true
