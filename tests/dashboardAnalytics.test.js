@@ -522,6 +522,54 @@ test("explicit resolution of doubts preserves multiple attribution and store cre
   }
 });
 
+test("coordinated explicit service names retain store-only credit", () => {
+  for (const [text, expected] of [
+    [
+      "La atención recibida por parte de Xiana y Marcos fue excelente.",
+      ["marcos", "xiana"],
+    ],
+    ["Me atendieron Ana y Marcos.", ["ana", "marcos"]],
+    ["Atendida por Clara y Marcos.", ["clara", "marcos"]],
+    ["Ana y Marcos nos han resuelto nuestras dudas.", ["ana", "marcos"]],
+    [
+      "María del Mar y Marcos nos han resuelto nuestras dudas.",
+      ["marcos", "maria-del-mar"],
+    ],
+    ["Me atendieron José Luis y Clara.", ["clara", "jose-luis"]],
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(reviews, config());
+    assert.deepEqual(result.added_ids, expected, text);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(analysis.classified_reviews[0].classification, "multiple");
+    assert.equal(analysis.total, 1);
+    assert.ok(analysis.ranking.every((person) => person.count === 0));
+  }
+});
+
+test("explicit service preserves catalog compounds with original particles", () => {
+  for (const text of [
+    "María del Mar nos ha resuelto nuestras dudas.",
+    "Me atendió María del Mar.",
+    "La atención recibida por parte de María del Mar fue excelente.",
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(reviews, config());
+    assert.deepEqual(result.added_ids, ["maria-del-mar"], text);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(analysis.classified_reviews[0].classification, "identified");
+    assert.equal(analysis.ranking[0].count, 1);
+  }
+});
+
 test("qualifier suppression does not hide a genuine separate service mention", () => {
   const reviews = [
     review(
