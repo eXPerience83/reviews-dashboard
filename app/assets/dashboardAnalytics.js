@@ -516,7 +516,10 @@
         ({ tokens: words }) =>
           words.length > 1 && phraseAt(tokens, start, words),
       );
-      if (lower && (foreign || (!compound && !CATALOG_ALIAS_SET.has(first.key))))
+      if (
+        lower &&
+        (foreign || (!compound && !CATALOG_ALIAS_SET.has(first.key)))
+      )
         return null;
       let end = start + (compound?.tokens.length ?? 1);
       let personEnd = 0;
@@ -784,7 +787,9 @@
                 other.tokens,
                 candidates,
               )) {
-                if (!other.shadowed.subarray(match.start, match.end).includes(1))
+                if (
+                  !other.shadowed.subarray(match.start, match.end).includes(1)
+                )
                   return false;
               }
               return true;
