@@ -13,13 +13,13 @@ Este checklist es la aceptación final del producto Chrome-only. Debe ejecutarse
 ## Flujo obligatorio
 
 1. Abrir `generar_dashboard.html` directamente con Chrome (`file://`).
-2. Seleccionar el JSONL/JSON real.
+2. Seleccionar los JSONL/JSON de la demo; usar datos reales sólo en la comprobación privada autorizada.
 3. Confirmar que detecta todas las tiendas del archivo y conserva la captura completa.
 4. Elegir tienda; con varias capturas, verificar consolidación predeterminada, conteos de auditoría y los modos de última/captura elegida.
 5. Importar config opcional y confirmar que una config de otra tienda queda bloqueada.
 6. Generar y descargar `dashboard_tienda_<store_id>.html`.
 7. Abrir el dashboard descargado mediante `file://`.
-8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos.
+8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos. Para la demo con fechas fijas, seleccionar Todo el rango importado al contrastar sus resultados esperados.
 9. Confirmar comerciales a cero, multi-menciones sin duplicar ranking y editadas/excluidas fuera del cómputo.
 10. Revisar “A revisar / posibles ausentes” sin afirmaciones confirmadas de borrado.
 11. Corregir una reseña sin identificar añadiendo alias o creando comercial; exportar después la configuración.
@@ -61,7 +61,7 @@ Usar un único candidato identificado por SHA, revisión y huella; anotar versi�
 - [ ] Probar aliases, ignorar/reactivar, fusión y comercial activo fuera de ranking; hacerlo después de comprobar la tabla base para no confundir cambios de configuración con fallos de histórico. Exportar/reimportar y confirmar preferencias. Rechazar una config de otra tienda y una captura inválida sin perder datos vigentes.
 - [ ] Revisar consola y Network: sin peticiones externas automáticas. Registrar sólo resultado, conteos y errores saneados, nunca datos reales o credenciales.
 
-No repetir recuperación de Apify sólo para recrear evidencia existente: aprovechar la siguiente operación útil para verificar lo pendiente, con presupuesto y consentimiento explícitos. La prueba offline no acredita red del entorno de destino, preflight POST, enlaces individuales reales, aceptación lingüística independiente. Registrar estos pendientes por separado.
+No repetir recuperación de Apify sólo para recrear evidencia existente: aprovechar la siguiente operación útil para verificar lo pendiente, con presupuesto y consentimiento explícitos. La prueba offline no acredita red del entorno de destino, preflight POST, enlaces individuales reales ni aceptación lingüística independiente. Registrar estos pendientes por separado.
 
 ### Registro mínimo de resultado
 

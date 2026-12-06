@@ -29,7 +29,8 @@ La fase actual es documentación y validación, no ampliación funcional. Los si
 
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
-- [ ] Alinear README, seis manuales, demo, guía CSP y checklist de aceptación con el contrato integrado: IDs originales, fechas Madrid, comparativas parciales, configuración, adquisición opcional, costes, recuperación, cobertura y persistencia.
+- [x] Primera alineación de README, seis manuales, guía CSP y checklist: IDs originales, fechas Madrid, comparativas parciales y evidencia r47 (#37).
+- [ ] Completar revisión de demo, textos de configuración, adquisición opcional, costes, recuperación, cobertura y persistencia; comprobar coherencia de los manuales con el candidato final.
 - [ ] Revisar texto y legibilidad de las seis traducciones; no traducir reseñas ni identidades. Capturas auténticas exclusivamente de la demo ficticia: selección/importación del generador, resumen/KPIs, ranking/JPG, configuración, actualización y guardado/restauración. Identificar revisión y huella; evitar capturas redundantes, datos reales, credenciales y metadatos sensibles.
 - [ ] Documentar limitaciones, instrucciones de descarga y uso local sin servidor. No declarar disponible una release que todavía no existe.
 
