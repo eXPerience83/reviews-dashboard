@@ -730,7 +730,11 @@ test("explicit lists preserve coordinated people, including catalog lowercase an
       periodId: "all",
       reviews,
     });
-    assert.equal(analysis.classified_reviews[0].classification, "multiple", text);
+    assert.equal(
+      analysis.classified_reviews[0].classification,
+      "multiple",
+      text,
+    );
     assert.equal(analysis.total, 1);
     assert.ok(analysis.ranking.every((person) => person.count === 0));
   }

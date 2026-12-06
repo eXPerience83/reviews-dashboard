@@ -48,7 +48,7 @@
     const SPANISH_NAME_SPAN = String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,3})?`;
     const NAME_SEPARATOR = String.raw`(?:\s*,\s*(?:(?:y|e)\s+)?|\s+(?:y|e)\s+)`;
     const NAME_SPLIT = new RegExp(NAME_SEPARATOR, "u");
-    const SPANISH_NAME_LIST = String.raw`${SPANISH_NAME_SPAN}(?:${NAME_SEPARATOR}${SPANISH_NAME_SPAN})*`;
+    const SPANISH_NAME_LIST = `${SPANISH_NAME_SPAN}(?:${NAME_SEPARATOR}${SPANISH_NAME_SPAN})*`;
     const UNKNOWN_CONTEXT_PATTERNS = [
       new RegExp(
         String.raw`(?<![\p{L}\p{N}])(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?(${SPANISH_NAME_LIST})`,
@@ -603,7 +603,10 @@
           tokenIndex += count;
         }
       }
-      for (const [patternIndex, pattern] of UNKNOWN_CONTEXT_PATTERNS.entries()) {
+      for (const [
+        patternIndex,
+        pattern,
+      ] of UNKNOWN_CONTEXT_PATTERNS.entries()) {
         pattern.lastIndex = 0;
         for (const match of text.matchAll(pattern)) {
           if (match.groups?.afterParticle) continue;
@@ -626,7 +629,8 @@
             const partTo = tokenize(text.slice(0, offset)).length;
             if (
               configuredRanges.some(
-                ([from, to]) => partFrom >= from && partFrom < to && partTo <= to,
+                ([from, to]) =>
+                  partFrom >= from && partFrom < to && partTo <= to,
               )
             ) {
               continue;
@@ -834,7 +838,10 @@
           const tokens = tokenize(text);
           for (const name of internationalNames) {
             const entry = INTERNATIONAL_BY_NAME.get(name);
-            if (!entry || withinUnknownCompound(name, internationalCompounds, tokens)) {
+            if (
+              !entry ||
+              withinUnknownCompound(name, internationalCompounds, tokens)
+            ) {
               continue;
             }
             const item = evidence.get(entry.id) || {
