@@ -22,6 +22,8 @@
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
         "release.change.originalReviewIds":
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
+        "release.change.explicitServiceAttribution":
+          "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
@@ -747,6 +749,8 @@
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
         "release.change.originalReviewIds":
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
+        "release.change.explicitServiceAttribution":
+          "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
@@ -1502,6 +1506,12 @@
         "Original IDs required for new reviews; older backups with unverified identity are preserved.",
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
+      "release.change.explicitServiceAttribution": [
+        "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",
+        "Automatic detection of explicit mentions of the person who provided service.",
+        "Détection automatique des mentions explicites de la personne ayant assuré le service.",
+        "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
       ],
       "release.change.nameFallbackAudit": [
         "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
