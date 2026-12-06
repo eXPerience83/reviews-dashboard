@@ -45,8 +45,7 @@
       "vendedor",
       "vendedora",
     ]);
-    const SPANISH_NAME_SPAN =
-      String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+(?:(?:de|del)\s+(?:(?:la|las|los)\s+)?)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}`;
+    const SPANISH_NAME_SPAN = String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+(?:(?:de|del)\s+(?:(?:la|las|los)\s+)?)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}`;
     const SPANISH_NAME_LIST = String.raw`${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})*`;
     const UNKNOWN_CONTEXT_PATTERNS = [
       new RegExp(
