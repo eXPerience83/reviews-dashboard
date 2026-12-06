@@ -709,6 +709,136 @@ test("ignored qualified aliases never credit an independently detected short nam
   assert.equal(analysis.ranking[0].count, 1);
 });
 
+test("explicit lists preserve coordinated people, including catalog lowercase and pilot names", () => {
+  for (const [text, expected] of [
+    ["Me atendieron Ana, Clara y Marcos.", ["ana", "clara", "marcos"]],
+    ["Ana, Clara y Marcos nos atendieron.", ["ana", "clara", "marcos"]],
+    ["Me atendieron Ana y marcos.", ["ana", "marcos"]],
+    ["Me atendieron ana, clara y marcos.", ["ana", "clara", "marcos"]],
+    ["Me atendieron José Luis, Ana y Marcos.", ["ana", "jose-luis", "marcos"]],
+    ["Ana y Felix nos han resuelto nuestras dudas.", ["ana", "felix"]],
+    ["Óscar y Felix nos han resuelto nuestras dudas.", ["felix", "oscar"]],
+    ["Me atendieron Ana y Felix.", ["ana", "felix"]],
+    ["Ana María y Ana nos atendieron.", ["ana", "ana-maria"]],
+    ["Me atendieron Ana María y Ana.", ["ana", "ana-maria"]],
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(reviews, config());
+    assert.deepEqual([...result.added_ids].sort(), expected, text);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(analysis.classified_reviews[0].classification, "multiple", text);
+    assert.equal(analysis.total, 1);
+    assert.ok(analysis.ranking.every((person) => person.count === 0));
+  }
+});
+
+test("explicit service preserves accents, qualifiers and complete given names", () => {
+  for (const [text, expected] of [
+    ["Óscar nos ha resuelto nuestras dudas.", ["oscar"]],
+    ["Oscar nos ha resuelto nuestras dudas.", ["oscar"]],
+    ["Me atendió José Luis del Grupo Nube.", ["jose-luis"]],
+    ["José Luis del Grupo Nube nos atendió.", ["jose-luis"]],
+    ["Me atendió José Luis de Apple.", ["jose-luis"]],
+    ["Ana María nos atendió.", ["ana-maria"]],
+    ["Me atendió Ana, Compré dos móviles.", ["ana"]],
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const result = Analytics.enrichConfigWithFallback(reviews, config());
+    assert.deepEqual(result.added_ids, expected, text);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(analysis.classified_reviews[0].classification, "identified");
+    assert.equal(analysis.ranking[0].count, 1);
+  }
+  for (const text of [
+    "Ellos nos han resuelto nuestras dudas.",
+    "Ellas nos han resuelto nuestras dudas.",
+    "Nosotros nos han resuelto nuestras dudas.",
+    "Me atendió clara y directamente.",
+    "Gracias a Felix.",
+    "Me atendió José Luis del Lago.",
+    "Me atendió Felix de la Zorvex.",
+    "1Óscar nos ha resuelto nuestras dudas.",
+  ]) {
+    const result = Analytics.enrichConfigWithFallback(
+      [review("r1", "2026-06-10", text)],
+      config(),
+    );
+    assert.deepEqual(result.added_ids, [], text);
+  }
+});
+
+test("configured long aliases block only their own spans", () => {
+  for (const alias of [
+    "Daniela del Grupo Zorvex Central",
+    "Daniela del Grupo Zorvex Central Levante Norte Especial",
+  ]) {
+    const saved = config([active("manual", { aliases: [alias] })]);
+    const merged = DashboardConfig.mergeSalesperson(
+      config([active("manual", { aliases: [alias] }), active("destino")]),
+      "manual",
+      "destino",
+    );
+    for (const [current, detected] of [
+      [saved, "manual"],
+      [DashboardConfig.ignoreSalesperson(saved, "manual"), null],
+      [merged, "destino"],
+      [DashboardConfig.ignoreSalesperson(merged, "destino"), null],
+    ]) {
+      const reviews = [review("r1", "2026-06-10", `Me atendió ${alias}.`)];
+      const result = Analytics.enrichConfigWithFallback(reviews, current);
+      assert.deepEqual(result.added_ids, [], alias);
+      assert.deepEqual(result.config, current);
+      const analysis = Analytics.analyze({
+        config: result.config,
+        periodId: "all",
+        reviews,
+      });
+      assert.deepEqual(
+        analysis.classified_reviews[0].detected_ids,
+        detected ? [detected] : [],
+      );
+      const separate = [
+        ...reviews,
+        review("r2", "2026-06-11", "Me atendió Daniela."),
+      ];
+      const next = Analytics.enrichConfigWithFallback(separate, current);
+      assert.deepEqual(next.added_ids, ["daniela"]);
+      const combined = Analytics.analyze({
+        config: next.config,
+        periodId: "all",
+        reviews: separate,
+      });
+      assert.equal(combined.total, 2);
+      assert.equal(
+        combined.ranking.find((person) => person.id === "daniela").count,
+        1,
+      );
+    }
+    const reviews = [
+      review(
+        "r1",
+        "2026-06-10",
+        `Me atendió ${alias}. Daniela me atendió después.`,
+      ),
+    ];
+    const result = Analytics.enrichConfigWithFallback(reviews, saved);
+    assert.deepEqual(result.added_ids, ["daniela"]);
+    assert.equal(
+      Analytics.analyze({ config: result.config, periodId: "all", reviews })
+        .classified_reviews[0].classification,
+      "multiple",
+    );
+  }
+});
+
 test("explicit service preserves catalog compounds with original particles", () => {
   for (const text of [
     "María del Mar nos ha resuelto nuestras dudas.",
