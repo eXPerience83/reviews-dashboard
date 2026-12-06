@@ -1519,3 +1519,111 @@ test("international context does not erase unsupported alphabet suffixes", () =>
     );
   }
 });
+
+test("commercial occurrences preserve clause boundaries, compounds and individual credit", () => {
+  const ignored = (alias) => ({
+    aliases: [alias],
+    id: "ignored",
+    name: "Ignorado",
+    status: "ignored",
+  });
+  const fixtures = [
+    {
+      text: "Me atendió Ana. Clara me asesoró.",
+      salespeople: [active("ana"), active("clara"), ignored("Ana Clara")],
+      added: [],
+      detected: ["ana", "clara"],
+      classification: "multiple",
+    },
+    {
+      text: "Me atendió Daniela del Grupo Zorvex Central.",
+      salespeople: [ignored("Daniela del Grupo Zorvex")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió Ana, Rosa es el color que elegí.",
+      added: ["ana"],
+      detected: ["ana"],
+      classification: "identified",
+      credited: "ana",
+    },
+    {
+      text: "Me atendieron José Luis y marcos.",
+      added: ["jose-luis", "marcos"],
+      detected: ["jose-luis", "marcos"],
+      classification: "multiple",
+    },
+    {
+      text: "Después de Clara, Marcos nos atendió.",
+      added: ["marcos"],
+      detected: ["marcos"],
+      classification: "identified",
+      credited: "marcos",
+    },
+    {
+      text: "Helped by Carlos Zorvex.",
+      translation: "Me atendió Carlos.",
+      salespeople: [ignored("Carlos Zorvex")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió Carlos.",
+      translation: "Helped by Carlos Zorvex.",
+      salespeople: [ignored("Carlos Zorvex"), active("carlos")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Helped by Carlos Zorvex. Carlos me atendió después.",
+      translation: "Me atendió Ana.",
+      salespeople: [ignored("Carlos Zorvex")],
+      added: ["ana", "carlos"],
+      detected: ["ana", "carlos"],
+      classification: "multiple",
+    },
+  ];
+
+  for (const fixture of fixtures) {
+    const reviews = [
+      {
+        ...review("r1", "2026-06-10", fixture.text),
+        textTranslated: fixture.translation,
+      },
+    ];
+    const enriched = Analytics.enrichConfigWithFallback(
+      reviews,
+      config(fixture.salespeople),
+    );
+    assert.deepEqual(enriched.added_ids, fixture.added, fixture.text);
+    const analysis = Analytics.analyze({
+      config: enriched.config,
+      periodId: "all",
+      reviews,
+    });
+    const row = analysis.classified_reviews[0];
+    assert.deepEqual(
+      [...row.detected_ids].sort(),
+      fixture.detected,
+      fixture.text,
+    );
+    assert.equal(row.classification, fixture.classification, fixture.text);
+    assert.equal(analysis.total, 1, fixture.text);
+    assert.deepEqual(
+      analysis.ranking
+        .filter(({ count }) => count > 0)
+        .map(({ id, count }) => [id, count]),
+      fixture.credited ? [[fixture.credited, 1]] : [],
+      fixture.text,
+    );
+    assert.deepEqual(
+      Analytics.enrichConfigWithFallback(reviews, enriched.config).added_ids,
+      [],
+      fixture.text,
+    );
+  }
+});

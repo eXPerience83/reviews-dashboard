@@ -45,90 +45,71 @@
       "vendedor",
       "vendedora",
     ]);
-    const SPANISH_NAME_SPAN = String.raw`[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,3})?`;
-    const NAME_SEPARATOR = String.raw`(?:\s*,\s*(?:(?:y|e)\s+)?|\s+(?:y|e)\s+)`;
-    const NAME_SPLIT = new RegExp(NAME_SEPARATOR, "u");
-    const SPANISH_NAME_LIST = `${SPANISH_NAME_SPAN}(?:${NAME_SEPARATOR}${SPANISH_NAME_SPAN})*`;
-    const UNKNOWN_CONTEXT_PATTERNS = [
-      new RegExp(
-        String.raw`(?<![\p{L}\p{N}])(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?(${SPANISH_NAME_LIST})`,
-        "dgu",
+    const SERVICE_VERB =
+      /^(?:atend(?:io|ieron|ido|ida)|asesor(?:o|aron|ado|ada)|ayud(?:o|aron|ado|ada))$/u;
+    const PARTICLES = new Set(
+      "de del da di du des do dos das von van den der la las le les los della dello delle".split(
+        " ",
       ),
-      new RegExp(
-        String.raw`(?<![\p{L}\p{N}])(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+(${SPANISH_NAME_LIST})`,
-        "dgu",
-      ),
-      new RegExp(
-        String.raw`(?<![\p{L}\p{N}])(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+(${SPANISH_NAME_LIST})`,
-        "dgu",
-      ),
-      new RegExp(
-        String.raw`(?<![\p{L}\p{N}])(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>${SPANISH_NAME_LIST})\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)`,
-        "dgu",
-      ),
+    );
+    const PREFIX_CONTEXTS = [
+      ["attention", "atencion recibida por parte de", "atencion de"],
+      [
+        "service",
+        "atendido por",
+        "atendida por",
+        "atendidos por",
+        "atendidas por",
+      ],
+      [
+        "spanishThanks",
+        "gracias a",
+        "preguntar por",
+        "preguntad por",
+        "recomiendo a",
+      ],
+      [
+        "foreignService",
+        "helped by",
+        "assisted by",
+        "served by",
+        "accueilli par",
+        "accueillie par",
+        "conseille par",
+        "conseillee par",
+        "aide par",
+        "aidee par",
+        "beraten von",
+        "bedient von",
+        "unterstutzt von",
+        "ajudado por",
+        "ajudada por",
+        "aconselhado por",
+        "aconselhada por",
+        "assistito da",
+        "assistita da",
+        "aiutato da",
+        "aiutata da",
+        "consigliato da",
+        "consigliata da",
+      ],
+      [
+        "foreignThanks",
+        "thanks to",
+        "merci a",
+        "vielen dank an",
+        "obrigado a",
+        "obrigada a",
+        "agradeco a",
+        "grazie a",
+      ],
     ];
-    // Explicit service phrases only; no new foreign name dictionary or
-    // automatic promotion of unknown foreign names. UI locale is irrelevant.
-    const FOREIGN_CONTEXT_PATTERNS = [
-      /(?<![\p{L}\p{N}])(?:[Hh]elped by|[Aa]ssisted by|[Ss]erved by|[Tt]hanks to)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu,
-      /(?<![\p{L}\p{N}])(?:[Mm]erci à|[Aa]ccueillie? par|[Cc]onseillée? par|[Aa]idée? par)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu,
-      /(?<![\p{L}\p{N}])(?:[Bb]eraten von|[Bb]edient von|[Uu]nterstützt von|[Vv]ielen [Dd]ank an)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu,
-      /(?<![\p{L}\p{N}])(?:[Oo]brigad[oa] a|[Aa]gradeço a|[Aa]judad[oa] por|[Aa]conselhad[oa] por)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu,
-      /(?<![\p{L}\p{N}])(?:[Gg]razie a|[Aa]ssistit[oa] da|[Aa]iutat[oa] da|[Cc]onsigliat[oa] da)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu,
+    const DOUBT_PHRASES = [
+      "resuelto",
+      "resolvio",
+      "hecho un gran trabajo resolviendo",
+      "hecho un buen trabajo resolviendo",
     ];
-
-    function normalizedContextName(value) {
-      const folded = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      // Reject unsupported letters, rather than turning them into boundaries.
-      if (!/^[a-z\s'’-]+$/i.test(folded)) {
-        return null;
-      }
-      return SpanishNameCatalog.normalize(folded);
-    }
-
-    function foreignContextNames(text, serviceOnly = false) {
-      const names = new Set();
-      for (const pattern of FOREIGN_CONTEXT_PATTERNS) {
-        pattern.lastIndex = 0;
-        for (const match of text.matchAll(pattern)) {
-          if (
-            serviceOnly &&
-            /^(?:thanks to|merci à|vielen dank an|obrigad[oa] a|agradeço a|grazie a)\s/iu.test(
-              match[0],
-            )
-          ) {
-            continue;
-          }
-          const name = normalizedContextName(match[1]);
-          if (name) names.add(name);
-        }
-      }
-      return names;
-    }
-
-    // New international candidates need direct service wording, not mere
-    // gratitude, nearby context words, or repeated isolated mentions.
-    function internationalContextNames(text) {
-      const names = foreignContextNames(text, true);
-      const pattern =
-        /(?<![\p{L}\p{N}])(?:(?:[Mm]e|[Nn]os)\s+(?:ha\s+|han\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)|[Aa]tendid[oa]s?\s+por)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)*\p{Lu}[\p{L}'’-]*)*)/gu;
-      for (const match of text.matchAll(pattern)) {
-        const name = normalizedContextName(match[1]);
-        if (name) names.add(name);
-      }
-      return names;
-    }
-
-    function spanishParticleCompounds(text) {
-      const names = [];
-      const pattern =
-        /(?<![\p{L}\p{N}])(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias a|[Pp]reguntar por|[Pp]reguntad por|[Rr]ecomiendo a)\s+(\p{Lu}[\p{L}'’-]*(?:\s+(?:(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\s+)+\p{Lu}[\p{L}'’-]*)+)/gu;
-      for (const match of text.matchAll(pattern)) {
-        const name = normalizedContextName(match[1]);
-        if (name) names.push(name);
-      }
-      return names;
-    }
 
     const UNKNOWN_STOP_WORDS = new Set([
       "ahora",
@@ -414,23 +395,18 @@
       return Boolean(key && key >= range.start && key <= range.end);
     }
 
-    function tokenize(value) {
-      return SpanishNameCatalog.normalize(value).split(" ").filter(Boolean);
-    }
-
-    const PRECOMPUTED_CATALOG = (SpanishNameCatalog?.entries ?? []).map(
-      (entry) => ({
-        aliasesTokens: entry.aliases.map((alias) => tokenize(alias)),
-        entry,
-      }),
+    const CATALOG_ENTRIES = (SpanishNameCatalog?.entries ?? []).flatMap(
+      (entry) =>
+        entry.aliases.map((alias) => ({
+          entry,
+          key: SpanishNameCatalog.normalize(alias),
+          tokens: CommercialCore.aliasTokens(alias),
+        })),
     );
-
-    const CATALOG_ALIAS_SET = new Set(
-      (SpanishNameCatalog?.entries ?? []).flatMap((entry) =>
-        entry.aliases.map(
-          (alias) => SpanishNameCatalog?.normalize(alias) ?? "",
-        ),
-      ),
+    const CATALOG_ALIAS_SET = new Set(CATALOG_ENTRIES.map(({ key }) => key));
+    const MAX_CANDIDATE_WORDS = Math.max(
+      2,
+      ...CATALOG_ENTRIES.map(({ tokens }) => tokens.length),
     );
 
     const INTERNATIONAL_BY_NAME = new Map(
@@ -466,276 +442,259 @@
       return FALLBACK_BLOCKLIST.has(SpanishNameCatalog.normalize(value));
     }
 
-    function isPlausibleUnknownName(value) {
-      const words = tokenize(value);
+    const PREFIX_INDEX = CommercialCore?.indexAliases(
+      PREFIX_CONTEXTS.flatMap(([kind, ...phrases]) =>
+        phrases.map((phrase) => ({ kind, tokens: phrase.split(" ") })),
+      ),
+    );
+    const CATALOG_INDEX = CommercialCore?.indexAliases(CATALOG_ENTRIES);
+    const DOUBT_WORDS = DOUBT_PHRASES.map((phrase) => phrase.split(" "));
+
+    function spaced(tokens, at) {
       return (
-        words.length > 0 &&
-        words.every(
-          (word) =>
-            !UNKNOWN_STOP_WORDS.has(word) &&
-            !isFallbackBlocked(word) &&
-            // La mayoría de palabras en -mente son adverbios; Clemente sí es nombre.
-            (word === "clemente" || !word.endsWith("mente")),
-        )
+        !!tokens[at] &&
+        /^\s+$/u.test(tokens[at].gap) &&
+        tokens[at].sentence === tokens[at - 1]?.sentence
       );
     }
 
-    function aliasMatches(tokens, aliasTokens) {
-      if (aliasTokens.length === 0) {
-        return [];
+    function phraseAt(tokens, start, words) {
+      return words.every(
+        (word, offset) =>
+          tokens[start + offset]?.key === word &&
+          (!offset || spaced(tokens, start + offset)),
+      );
+    }
+
+    function serviceAt(tokens, start, subject = false) {
+      if (!/^(?:me|nos)$/u.test(tokens[start]?.key ?? "")) return null;
+      let verb = start + 1;
+      if (!spaced(tokens, verb)) return null;
+      const auxiliary = tokens[verb].key;
+      if (auxiliary === "ha" || auxiliary === "han") verb += 1;
+      if (!spaced(tokens, verb)) return null;
+      if (SERVICE_VERB.test(tokens[verb].key)) {
+        return {
+          end: verb + 1,
+          plural: auxiliary === "han" || /ron$/u.test(tokens[verb].key),
+        };
       }
-      const starts = [];
+      if (!subject) return null;
+      for (const words of DOUBT_WORDS) {
+        const end = verb + words.length;
+        if (
+          phraseAt(tokens, verb, words) &&
+          (phraseAt(tokens, end, ["mis", "dudas"]) ||
+            phraseAt(tokens, end, ["nuestras", "dudas"])) &&
+          spaced(tokens, end)
+        ) {
+          return { end: end + 2, plural: auxiliary === "han" };
+        }
+      }
+      return null;
+    }
+
+    function titleName(token) {
+      return (
+        !!token && /^\p{Lu}/u.test(token.surface) && /^[a-z]+$/u.test(token.key)
+      );
+    }
+
+    function plausible(token) {
+      return (
+        !UNKNOWN_STOP_WORDS.has(token.key) &&
+        !FALLBACK_BLOCKLIST.has(token.key) &&
+        (token.key === "clemente" || !token.key.endsWith("mente"))
+      );
+    }
+
+    function nameAt(tokens, start, foreign) {
+      const first = tokens[start];
+      if (!first || (!foreign && !plausible(first))) return null;
+      const lower = !titleName(first);
+      if (lower && (foreign || !CATALOG_ALIAS_SET.has(first.key))) return null;
+      let end = start + 1;
+      let personEnd = 0;
+      while (spaced(tokens, end) || /^['’-]$/u.test(tokens[end]?.gap ?? "")) {
+        const next = tokens[end];
+        if (titleName(next) && (foreign || plausible(next))) {
+          end += 1;
+          continue;
+        }
+        let after = end;
+        while (spaced(tokens, after) && PARTICLES.has(tokens[after].key))
+          after += 1;
+        if (
+          after === end ||
+          !spaced(tokens, after) ||
+          !titleName(tokens[after])
+        )
+          break;
+        // A known brand or department qualifier does not become part of the name.
+        if (
+          !foreign &&
+          ["de", "del"].includes(next.key) &&
+          (tokens[after].key === "apple" ||
+            (tokens[after].key === "grupo" &&
+              titleName(tokens[after + 1]) &&
+              spaced(tokens, after + 1)))
+        ) {
+          personEnd ||= end;
+        }
+        end = after + 1;
+      }
+      const to = personEnd || end;
+      return {
+        end,
+        key: tokens
+          .slice(start, to)
+          .map(({ key }) => key)
+          .join(" "),
+        lower,
+        start,
+        to,
+      };
+    }
+
+    function readList(tokens, first, foreign) {
+      const parts = [];
+      let at = first;
+      let commas = false;
+      let coordinated = false;
+      while (at < tokens.length) {
+        const part = nameAt(tokens, at, foreign);
+        if (!part) break;
+        parts.push({ ...part, comma: commas });
+        at = part.end;
+        const next = tokens[at];
+        if (!next || next.sentence !== tokens[at - 1].sentence || foreign)
+          break;
+        commas = /^\s*,\s*$/u.test(next.gap);
+        if (
+          (commas || spaced(tokens, at)) &&
+          (next.key === "y" || next.key === "e") &&
+          spaced(tokens, at + 1) &&
+          nameAt(tokens, at + 1, false)
+        ) {
+          at += 1;
+          commas = false;
+          coordinated = true;
+        } else if (!commas) {
+          break;
+        }
+      }
+      return { coordinated, parts };
+    }
+
+    function contextFor(text, index) {
+      const tokens = CommercialCore.tokenize(text);
+      const explicit = new Map();
+      const shadowed = new Uint8Array(tokens.length);
+      const compoundTerms = new Set();
+
+      function shadow(start, end, crossVersion = false) {
+        shadowed.fill(1, start, end);
+        if (!crossVersion) return;
+        for (let at = start; at < end; at += 1) {
+          let key = "";
+          for (
+            let to = at;
+            to < Math.min(end, at + MAX_CANDIDATE_WORDS);
+            to += 1
+          ) {
+            key = key ? `${key} ${tokens[to].key}` : tokens[to].key;
+            if (at !== start || to + 1 !== end) compoundTerms.add(key);
+          }
+        }
+      }
+
+      for (const match of CommercialCore.aliasMatches(tokens, index.aliases)) {
+        shadow(match.start, match.end, match.tokens.length > 1);
+      }
+
+      function record(list, kind, plural, subject = false) {
+        const foreign = kind.startsWith("foreign");
+        const end = list.parts.at(-1)?.end;
+        const boundary =
+          !tokens[end] || tokens[end].sentence !== tokens[end - 1].sentence;
+        for (const part of list.parts) {
+          // A one-person phrase followed by a comma gives no evidence about the next clause.
+          if (part.comma && !plural && !list.coordinated && !subject) break;
+          if (part.lower && !subject && !boundary) continue;
+          if (shadowed.subarray(part.start, part.to).includes(1)) continue;
+          if (part.to < part.end) shadow(part.to, part.end);
+          if (part.to - part.start > 1 && !CATALOG_ALIAS_SET.has(part.key)) {
+            shadow(part.start, part.to, true);
+            if (!LOCAL_GIVEN_COMPOUNDS.has(part.key)) continue;
+          }
+          explicit.set(part.start, {
+            ...part,
+            foreign,
+            service:
+              kind === "service" ||
+              kind === "attention" ||
+              kind === "foreignService",
+          });
+        }
+      }
+
+      for (const { start, end, kind } of CommercialCore.aliasMatches(
+        tokens,
+        PREFIX_INDEX,
+      )) {
+        if (
+          spaced(tokens, end) &&
+          tokens
+            .slice(start + 1, end)
+            .every((_, offset) => spaced(tokens, start + 1 + offset))
+        ) {
+          record(
+            readList(tokens, end, kind.startsWith("foreign")),
+            kind,
+            false,
+          );
+        }
+      }
+
+      // Each subject list is read once. Service markers use bounded lookahead.
+      let subjectEnd = 0;
+      for (let at = 0; at < tokens.length; at += 1) {
+        const service = serviceAt(tokens, at);
+        if (service && spaced(tokens, service.end)) {
+          const start =
+            phraseAt(tokens, service.end, ["muy", "bien"]) &&
+            spaced(tokens, service.end + 2)
+              ? service.end + 2
+              : service.end;
+          record(readList(tokens, start, false), "service", service.plural);
+        }
+        if (at < subjectEnd) continue;
+        const list = readList(tokens, at, false);
+        if (list.parts.length === 0) continue;
+        subjectEnd = list.parts.at(-1).end;
+        const suffix = serviceAt(tokens, subjectEnd, true);
+        if (!suffix || !spaced(tokens, subjectEnd)) continue;
+        // A prepositional phrase before the subject is not a service name.
+        if (spaced(tokens, at) && PARTICLES.has(tokens[at - 1].key))
+          list.parts.shift();
+        record(list, "service", suffix.plural, true);
+      }
+      return { compoundTerms, explicit, shadowed, tokens };
+    }
+
+    function hasNearbyContext(tokens, start, end) {
       for (
-        let start = 0;
-        start <= tokens.length - aliasTokens.length;
-        start += 1
+        let at = Math.max(0, start - 5);
+        at < Math.min(tokens.length, end + 5);
+        at += 1
       ) {
         if (
-          aliasTokens.every((token, offset) => tokens[start + offset] === token)
-        ) {
-          starts.push(start);
-        }
-      }
-      return starts;
-    }
-
-    function catalogMatches(text, qualifierRanges) {
-      const tokens = tokenize(text);
-      const candidates = [];
-      for (const { aliasesTokens, entry } of PRECOMPUTED_CATALOG) {
-        for (const aliasTokens of aliasesTokens) {
-          for (const start of aliasMatches(tokens, aliasTokens)) {
-            if (
-              qualifierRanges.some(
-                ([from, to]) => start < to && start + aliasTokens.length > from,
-              )
-            ) {
-              continue;
-            }
-            candidates.push({
-              alias: aliasTokens.join(" "),
-              contextual: tokens.some(
-                (token, index) =>
-                  CONTEXT_TOKENS.has(token) &&
-                  index >= start - 5 &&
-                  index <= start + aliasTokens.length + 4,
-              ),
-              end: start + aliasTokens.length,
-              entry,
-              start,
-              token_count: aliasTokens.length,
-            });
-          }
-        }
-      }
-      candidates.sort(
-        (left, right) =>
-          left.start - right.start ||
-          right.token_count - left.token_count ||
-          left.entry.id.localeCompare(right.entry.id),
-      );
-      const covered = new Set();
-      const selected = [];
-      for (const candidate of candidates) {
-        let overlaps = false;
-        for (let index = candidate.start; index < candidate.end; index += 1) {
-          if (covered.has(index)) {
-            overlaps = true;
-            break;
-          }
-        }
-        if (overlaps) {
-          continue;
-        }
-        selected.push(candidate);
-        for (let index = candidate.start; index < candidate.end; index += 1) {
-          covered.add(index);
-        }
-      }
-      return selected;
-    }
-
-    function knownEntityQualifier(value) {
-      if (CATALOG_ALIAS_SET.has(SpanishNameCatalog.normalize(value))) {
-        return null;
-      }
-      const match = /^(.*?)\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(.+)$/u.exec(
-        value,
-      );
-      if (!match) return null;
-      const entity = SpanishNameCatalog.normalize(match[2]);
-      return entity === "apple" || entity.startsWith("grupo ")
-        ? match[1]
-        : null;
-    }
-
-    function unknownContextNames(text, configuredCompounds) {
-      const names = new Set();
-      const serviceNames = new Set();
-      const tokens = tokenize(text);
-      const configuredRanges = configuredCompounds.flatMap((compound) =>
-        aliasMatches(tokens, compound).map((start) => [
-          start,
-          start + compound.length,
-        ]),
-      );
-      const qualifierRanges = [...configuredRanges];
-      let contextText = text;
-      // Preserve character positions while hiding configured compounds from
-      // the auxiliary foreign/particle extractors.
-      if (configuredRanges.length > 0) {
-        let tokenIndex = 0;
-        for (const match of text.matchAll(/[\p{L}\p{N}\p{M}]+/gu)) {
-          const count = tokenize(match[0]).length;
-          if (
-            count &&
-            configuredRanges.some(
-              ([from, to]) => tokenIndex < to && tokenIndex + count > from,
-            )
-          ) {
-            const start = match.index;
-            const end = start + match[0].length;
-            contextText =
-              contextText.slice(0, start) +
-              ".".repeat(end - start) +
-              contextText.slice(end);
-          }
-          tokenIndex += count;
-        }
-      }
-      for (const [
-        patternIndex,
-        pattern,
-      ] of UNKNOWN_CONTEXT_PATTERNS.entries()) {
-        pattern.lastIndex = 0;
-        for (const match of text.matchAll(pattern)) {
-          if (match.groups?.afterParticle) continue;
-          const [start, subjectEnd] =
-            match.indices.groups?.subject ?? match.indices[1];
-          const candidate = text.slice(start, subjectEnd);
-          const directService =
-            patternIndex !== 2 || /^[Aa]tención/u.test(match[0]);
-          let offset = start;
-          const parts = candidate.split(NAME_SPLIT);
-          // A comma alone after a singular service phrase may introduce an
-          // unrelated sentence fragment, not another person.
-          const coordinated =
-            /\s+(?:y|e)\s+/u.test(candidate) ||
-            /\b(?:atendieron|asesoraron|ayudaron|han)\b/u.test(match[0]);
-          for (const [partIndex, part] of parts.entries()) {
-            const partStart = text.indexOf(part, offset);
-            offset = partStart + part.length;
-            const partFrom = tokenize(text.slice(0, partStart)).length;
-            const partTo = tokenize(text.slice(0, offset)).length;
-            if (
-              configuredRanges.some(
-                ([from, to]) =>
-                  partFrom >= from && partFrom < to && partTo <= to,
-              )
-            ) {
-              continue;
-            }
-            const person = knownEntityQualifier(part);
-            if (person !== null) {
-              const qualifierStart = partStart + person.length;
-              qualifierRanges.push([
-                tokenize(text.slice(0, qualifierStart)).length,
-                tokenize(text.slice(0, offset)).length,
-              ]);
-              // Mask only the recognized qualifier in auxiliary context text.
-              contextText =
-                contextText.slice(0, qualifierStart) +
-                " ".repeat(offset - qualifierStart) +
-                contextText.slice(offset);
-            }
-            const name = person ?? part;
-            const normalized = SpanishNameCatalog.normalize(name);
-            if (
-              partIndex > 0 &&
-              !coordinated &&
-              !CATALOG_ALIAS_SET.has(normalized)
-            ) {
-              continue;
-            }
-            if (
-              directService &&
-              normalizedContextName(name) &&
-              INTERNATIONAL_BY_NAME.has(normalized)
-            ) {
-              serviceNames.add(normalized);
-            }
-            if (
-              CATALOG_ALIAS_SET.has(normalized) ||
-              /\b(?:de|del)\b/.test(normalized)
-            ) {
-              names.add(name);
-              continue;
-            }
-            // Preserve ambiguous spans for overlap suppression; do not
-            // promote generic words or arbitrary full names.
-            const prefix = [];
-            for (const word of name.split(/\s+/)) {
-              if (!isPlausibleUnknownName(word)) {
-                break;
-              }
-              prefix.push(word);
-            }
-            if (prefix.length > 0 && prefix.join(" ").length >= 2) {
-              names.add(prefix.join(" "));
-            }
-          }
-        }
-      }
-      // Lowercase homographs need a bounded, explicit service construction.
-      // Do not admit arbitrary lowercase words or adjectival continuations.
-      const lowercaseName =
-        /\b(?:[Mm]e|[Nn]os)\s+atendi[oó]\s+([a-záéíóúñ]+)(?=\s*(?:[.!?;]|$))/gu;
-      for (const match of text.matchAll(lowercaseName)) {
-        const name = SpanishNameCatalog.normalize(match[1]);
-        if (AMBIGUOUS_CATALOG_NAMES.has(name)) names.add(name);
-      }
-      const pluralList =
-        /(?<![\p{L}\p{N}])(?:[Mm]e|[Nn]os)\s+(?:atendieron|asesoraron|ayudaron|han\s+(?:atendido|asesorado|ayudado))\s+([\p{L}]+(?:(?:\s*,\s*(?:(?:y|e)\s+)?|\s+(?:y|e)\s+)[\p{L}]+)+)(?=\s*(?:[.!?;]|$))/gu;
-      for (const match of contextText.matchAll(pluralList)) {
-        const parts = match[1]
-          .split(NAME_SPLIT)
-          .map((part) => SpanishNameCatalog.normalize(part));
-        if (parts.every((part) => CATALOG_ALIAS_SET.has(part))) {
-          for (const part of parts) names.add(part);
-        }
-      }
-      return { names, serviceNames, qualifierRanges, contextText };
-    }
-
-    function withinUnknownCompound(name, compounds, tokens, occurrence) {
-      const aliasTokens = tokenize(name);
-      const ranges = [];
-      for (const compound of compounds) {
-        if (
-          compound.length <= aliasTokens.length ||
-          aliasMatches(compound, aliasTokens).length === 0
-        ) {
-          continue;
-        }
-        const starts = aliasMatches(tokens, compound);
-        // Keep the existing conservative original/translation rule.
-        if (starts.length === 0) return true;
-        for (const start of starts) {
-          ranges.push([start, start + compound.length]);
-        }
-      }
-      const starts =
-        occurrence === undefined
-          ? aliasMatches(tokens, aliasTokens)
-          : [occurrence];
-      return (
-        starts.length > 0 &&
-        starts.every((start) =>
-          ranges.some(
-            ([from, to]) => from <= start && start + aliasTokens.length <= to,
-          ),
+          tokens[at].sentence === tokens[start].sentence &&
+          CONTEXT_TOKENS.has(tokens[at].key)
         )
-      );
+          return true;
+      }
+      return false;
     }
 
     function existingIdentitySet(config) {
@@ -770,141 +729,81 @@
       requireDependencies();
       const config = ConfigCodec.parseConfig(inputConfig);
       const existing = existingIdentitySet(config);
-      const configuredCompounds = [...existing]
-        .map(tokenize)
-        .filter((tokens) => tokens.length > 1);
+      const index = CommercialCore.buildCommercialIndex(config);
       const usedIds = new Set(config.salespeople.map((person) => person.id));
       const evidence = new Map();
       const unknown = new Map();
 
-      for (const [index, review] of (reviews ?? []).entries()) {
-        const evidenceId = review.reviewId || `review-${index}`;
-        const contexts = reviewTexts(review).map((text) => {
-          const {
-            names: strongNames,
-            serviceNames,
-            qualifierRanges,
-            contextText,
-          } = unknownContextNames(text, configuredCompounds);
-          const foreignNames = foreignContextNames(contextText);
-          const internationalNames = internationalContextNames(contextText);
-          for (const name of serviceNames) internationalNames.add(name);
-          const contextualNames = new Set([
-            ...strongNames,
-            ...foreignNames,
-            ...spanishParticleCompounds(contextText),
-            ...[...internationalNames].filter((name) =>
-              /\b(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\b/.test(
-                name,
-              ),
-            ),
-          ]);
-          return {
-            text,
-            strongNames,
-            foreignNames,
-            contextualNames,
-            internationalNames,
-            qualifierRanges,
-          };
-        });
-        // An ambiguous identity in either version blocks automatic promotion
-        // from the other version of the same review, not configured aliases.
-        const compoundNames = contexts.flatMap(({ contextualNames }) =>
-          [...contextualNames]
-            .filter(
-              (name) =>
-                tokenize(name).length > 1 &&
-                !CATALOG_ALIAS_SET.has(SpanishNameCatalog.normalize(name)),
-            )
-            .map(tokenize),
+      function recordEvidence(entry, reviewId, contextual) {
+        if (!evidence.has(entry.id)) {
+          evidence.set(entry.id, {
+            contextual: new Set(),
+            entry,
+            reviews: new Set(),
+          });
+        }
+        const item = evidence.get(entry.id);
+        item.reviews.add(reviewId);
+        if (contextual) item.contextual.add(reviewId);
+      }
+
+      for (const [ordinal, review] of (reviews ?? []).entries()) {
+        const evidenceId = review.reviewId || `review-${ordinal}`;
+        const contexts = reviewTexts(review).map((text) =>
+          contextFor(text, index),
         );
-        const internationalCompounds = [
-          ...compoundNames,
-          ...contexts.flatMap(({ internationalNames }) =>
-            [...internationalNames]
-              .filter((name) => tokenize(name).length > 1)
-              .map(tokenize),
-          ),
-        ];
-        for (const {
-          text,
-          strongNames,
-          foreignNames,
-          contextualNames,
-          internationalNames,
-          qualifierRanges,
-        } of contexts) {
-          const tokens = tokenize(text);
-          for (const name of internationalNames) {
-            const entry = INTERNATIONAL_BY_NAME.get(name);
+        for (const [version, context] of contexts.entries()) {
+          const { explicit, shadowed, tokens } = context;
+          const otherTerms = contexts[1 - version]?.compoundTerms;
+          // Keep an independent appearance in a version that also contains
+          // the full compound. Only unresolved overlaps between versions block it.
+          const blocked = (key) =>
+            otherTerms?.has(key) && !context.compoundTerms.has(key);
+          let catalogEnd = 0;
+          for (const match of CommercialCore.aliasMatches(
+            tokens,
+            CATALOG_INDEX,
+          )) {
+            const { end, entry, key, start } = match;
+            if (start < catalogEnd) continue;
+            catalogEnd = end;
+            const nominative = explicit.get(start)?.key === key;
             if (
-              !entry ||
-              withinUnknownCompound(name, internationalCompounds, tokens)
-            ) {
+              shadowed.subarray(start, end).includes(1) ||
+              blocked(key) ||
+              (AMBIGUOUS_CATALOG_NAMES.has(key) && !nominative)
+            )
               continue;
-            }
-            const item = evidence.get(entry.id) || {
-              contextual: new Set(),
+            recordEvidence(
               entry,
-              reviews: new Set(),
-            };
-            item.contextual.add(evidenceId);
-            item.reviews.add(evidenceId);
-            evidence.set(entry.id, item);
-          }
-          for (const match of catalogMatches(text, qualifierRanges)) {
-            const explicitSpanishContext = [...strongNames].some(
-              (name) => SpanishNameCatalog.normalize(name) === match.alias,
+              evidenceId,
+              nominative || hasNearbyContext(tokens, start, end),
             );
-            const explicitForeignContext = match.entry.aliases.some((alias) =>
-              foreignNames.has(SpanishNameCatalog.normalize(alias)),
-            );
-            if (
-              withinUnknownCompound(
-                match.alias,
-                compoundNames,
-                tokens,
-                match.start,
-              ) ||
-              (AMBIGUOUS_CATALOG_NAMES.has(match.alias) &&
-                ![...contextualNames].some(
-                  (name) => SpanishNameCatalog.normalize(name) === match.alias,
-                ))
-            ) {
-              continue;
-            }
-            const item = evidence.get(match.entry.id) || {
-              contextual: new Set(),
-              entry: match.entry,
-              reviews: new Set(),
-            };
-            item.reviews.add(evidenceId);
-            if (
-              match.contextual ||
-              explicitSpanishContext ||
-              explicitForeignContext
-            ) {
-              item.contextual.add(evidenceId);
-            }
-            evidence.set(match.entry.id, item);
           }
-          for (const name of strongNames) {
-            const normalized = SpanishNameCatalog.normalize(name);
-            // A contextual multi-word span may contain a surname. Do not
-            // persist it as a name, alias or ID unless it is a known compound.
-            // Catalog matches inside the ambiguous span were suppressed above.
-            if (
-              withinUnknownCompound(name, compoundNames, tokens) ||
-              (tokenize(name).length > 1 &&
-                !LOCAL_GIVEN_COMPOUNDS.has(normalized))
+
+          for (const {
+            key,
+            start,
+            to,
+            foreign,
+            service,
+          } of explicit.values()) {
+            if (blocked(key)) continue;
+            const international = INTERNATIONAL_BY_NAME.get(key);
+            if (international && service) {
+              recordEvidence(international, evidenceId, true);
+            } else if (
+              !foreign &&
+              !CATALOG_ALIAS_SET.has(key) &&
+              !INTERNATIONAL_NAMES.has(key) &&
+              !unknown.has(key)
             ) {
-              continue;
+              let name = tokens[start].surface;
+              for (let at = start + 1; at < to; at += 1) {
+                name += tokens[at].gap + tokens[at].surface;
+              }
+              unknown.set(key, name);
             }
-            if (!unknown.has(normalized)) {
-              unknown.set(normalized, { name, reviews: new Set() });
-            }
-            unknown.get(normalized).reviews.add(evidenceId);
           }
         }
       }
@@ -937,12 +836,8 @@
         });
       }
 
-      for (const [normalized, item] of [...unknown.entries()].sort()) {
+      for (const [normalized, name] of [...unknown.entries()].sort()) {
         if (existing.has(normalized) || isFallbackBlocked(normalized)) {
-          continue;
-        }
-        const catalogAlias = CATALOG_ALIAS_SET.has(normalized);
-        if (catalogAlias || INTERNATIONAL_NAMES.has(normalized)) {
           continue;
         }
         const baseId = SpanishNameCatalog.idFromName(normalized);
@@ -950,9 +845,9 @@
         usedIds.add(id);
         existing.add(normalized);
         additions.push({
-          aliases: [item.name],
+          aliases: [name],
           id,
-          name: item.name,
+          name,
           show_in_ranking: true,
           status: "active",
         });
@@ -1069,13 +964,10 @@
             reason: "estrellas inválidas",
           };
         }
-        const detectedIds = [
-          ...new Set(
-            reviewTexts(review).flatMap((text) =>
-              CommercialCore.detectCommercials(text, index),
-            ),
-          ),
-        ];
+        const detectedIds = CommercialCore.detectReviewCommercials(
+          reviewTexts(review),
+          index,
+        );
         const eligibleDetected = detectedIds.filter((id) =>
           eligibleIds.has(id),
         );

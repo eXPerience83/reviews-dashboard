@@ -24,6 +24,8 @@
           "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
         "release.change.explicitServiceAttribution":
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
+        "release.change.commercialOccurrences":
+          "Menções de comerciais por frase, com prioridade para aliases configurados e tratamento conservador de listas e traduções.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
@@ -751,6 +753,8 @@
           "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
         "release.change.explicitServiceAttribution":
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
+        "release.change.commercialOccurrences":
+          "Menzioni degli addetti per frase, con priorità agli alias configurati e trattamento prudente di elenchi e traduzioni.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
@@ -1506,6 +1510,12 @@
         "Original IDs required for new reviews; older backups with unverified identity are preserved.",
         "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
+      ],
+      "release.change.commercialOccurrences": [
+        "Apariciones comerciales por frase y prioridad de aliases configurados, con listas y traducciones conservadoras.",
+        "Staff mentions matched within sentences, with priority for configured aliases and conservative handling of lists and translations.",
+        "Mentions du personnel par phrase, avec priorité aux alias configurés et traitement prudent des listes et des traductions.",
+        "Mitarbeiternennungen innerhalb von Sätzen, mit Vorrang für konfigurierte Aliasse und vorsichtiger Behandlung von Listen und Übersetzungen.",
       ],
       "release.change.explicitServiceAttribution": [
         "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",
