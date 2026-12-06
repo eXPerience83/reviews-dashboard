@@ -115,11 +115,7 @@ test("ignored and configured aliases are never re-added by fallback", () => {
   assert.equal(result.config.salespeople.length, 2);
 });
 
-test("periods default to last 30 days and date parsing avoids timezone shifts", () => {
-  assert.equal(
-    Analytics.reviewDate({ publishedAtDate: "2026-06-01T23:30:00-07:00" }),
-    "2026-06-01",
-  );
+test("periods default to last 30 days", () => {
   const periods = Analytics.availablePeriods(
     [review("r1", "2026-04-03", "Sin nombre")],
     new Date(2026, 5, 21),
@@ -129,6 +125,32 @@ test("periods default to last 30 days and date parsing avoids timezone shifts", 
   assert.equal(
     Analytics.periodRange("last-30-days", new Date(2026, 5, 21)).start,
     "2026-05-23",
+  );
+});
+
+test("current month uses Madrid for today and review dates at midnight", () => {
+  const result = Analytics.analyze({
+    config: config(),
+    periodId: "current-month",
+    today: new Date("2026-06-30T22:15:00Z"),
+    reviews: [
+      review("previous", "2026-06-30T21:59:59Z", "Compra"),
+      review("current", "2026-06-30T22:00:00Z", "Compra"),
+    ],
+  });
+  assert.equal(result.period.start, "2026-07-01");
+  assert.equal(result.period.end, "2026-07-01");
+  assert.equal(result.period.partial, true);
+  assert.deepEqual(
+    result.classified_reviews.map((row) => row.reviewId),
+    ["current"],
+  );
+  assert.equal(result.previous.total, 1);
+  assert.equal(result.previous.total_delta, 0);
+  assert.equal(
+    Analytics.periodRange("current-month", new Date("2026-07-31T12:00:00Z"))
+      .partial,
+    false,
   );
 });
 

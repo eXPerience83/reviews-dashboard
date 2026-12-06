@@ -265,13 +265,6 @@
       return ConfigCodec.reviewDateKey(review);
     }
 
-    function localTodayKey(today = new Date()) {
-      const year = today.getFullYear();
-      const month = String(today.getMonth() + 1).padStart(2, "0");
-      const day = String(today.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
-    }
-
     function keyFromUtcDate(date) {
       return date.toISOString().slice(0, 10);
     }
@@ -309,7 +302,7 @@
     }
 
     function availablePeriods(reviews, today = new Date()) {
-      const todayKey = localTodayKey(today);
+      const todayKey = ConfigCodec.madridDateKey(today);
       const currentMonth = todayKey.slice(0, 7);
       const months = [
         ...new Set(
@@ -333,7 +326,7 @@
     }
 
     function periodRange(periodId, today = new Date()) {
-      const todayKey = localTodayKey(today);
+      const todayKey = ConfigCodec.madridDateKey(today);
       if (periodId === DEFAULT_PERIOD_ID) {
         return {
           end: todayKey,
@@ -347,6 +340,7 @@
           end: todayKey,
           id: periodId,
           label: "Mes en curso",
+          partial: todayKey < addDays(nextMonthStart(todayKey), -1),
           start: monthStart(todayKey),
         };
       }
@@ -1118,7 +1112,7 @@
 
     function recommendedCoverage(reviews, today = new Date()) {
       const dates = reviews.map(reviewDate).filter(Boolean).sort();
-      const todayKey = localTodayKey(today);
+      const todayKey = ConfigCodec.madridDateKey(today);
       const recommendedStart = previousMonthStart(previousMonthStart(todayKey));
       const currentMonthStart = monthStart(todayKey);
       const covered = Boolean(
