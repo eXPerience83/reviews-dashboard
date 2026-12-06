@@ -129,7 +129,7 @@ jobs:
         shell: bash
         env:
           # renovate: datasource=pypi depName=semgrep versioning=pep440
-          SEMGREP_VERSION: "1.187.0"
+          SEMGREP_VERSION: "1.188.0"
           UV_EXCLUDE_NEWER: "3 days"
           SEMGREP_SEND_METRICS: "off"
           SEMGREP_ENABLE_VERSION_CHECK: "0"
