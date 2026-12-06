@@ -555,11 +555,7 @@ test("known entity qualifiers preserve all coordinated service names", () => {
   for (const [text, saved, expected] of [
     ["Ana y Daniela de Apple nos atendieron.", [active("ana")], ["daniela"]],
     ["Me atendieron Daniela de Apple y Marcos.", [], ["daniela", "marcos"]],
-    [
-      "Ana y Daniela del Grupo Carlos nos atendieron.",
-      [],
-      ["ana", "daniela"],
-    ],
+    ["Ana y Daniela del Grupo Carlos nos atendieron.", [], ["ana", "daniela"]],
     [
       "La atención recibida por parte de Daniela de Apple y Marcos fue excelente.",
       [],
