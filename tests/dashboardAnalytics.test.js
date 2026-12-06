@@ -123,10 +123,7 @@ test("periods default to last 30 days", () => {
   );
   assert.equal(periods[0].id, "last-30-days");
   assert.ok(periods.some((period) => period.id === "month:2026-04"));
-  assert.equal(
-    Analytics.periodRange("last-30-days", today).start,
-    "2026-05-23",
-  );
+  assert.equal(Analytics.periodRange("last-30-days", today).start, "2026-05-23");
 });
 
 test("current month uses Madrid for today and review dates at midnight", () => {
