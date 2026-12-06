@@ -172,6 +172,35 @@
         addAlias(aliasToIds, aliasEntries, source.name, source.merged_into);
       }
 
+      // Ignored compounds still block shorter aliases inside their ranges,
+      // but never resolve to an active commercial.
+      const blockedAliases = new Set();
+      for (const person of config.salespeople) {
+        if (
+          person.status !== "ignored" ||
+          byId.get(person.merged_into)?.status === "active"
+        ) {
+          continue;
+        }
+        for (const value of [
+          person.id,
+          person.name,
+          ...(person.aliases ?? []),
+        ]) {
+          const alias = normalizeAlias(value);
+          const tokens = tokenize(alias);
+          if (tokens.length > 1 && !blockedAliases.has(alias)) {
+            blockedAliases.add(alias);
+            aliasEntries.push({
+              alias,
+              blocked: true,
+              salesperson_id: null,
+              tokens,
+            });
+          }
+        }
+      }
+
       aliasEntries.sort(
         (left, right) =>
           right.tokens.length - left.tokens.length ||
@@ -201,7 +230,7 @@
           continue;
         }
         const ids = index.aliasToIds.get(entry.alias);
-        const unique = ids?.size === 1;
+        const unique = !entry.blocked && ids?.size === 1;
         const salespersonId = unique ? Array.from(ids)[0] : null;
         const lastStart = tokens.length - entry.tokens.length;
         for (let start = 0; start <= lastStart; start += 1) {
@@ -211,6 +240,7 @@
           if (isMatch) {
             matches.push({
               alias: entry.alias,
+              blocked: entry.blocked === true,
               end: start + entry.tokens.length,
               salesperson_id: salespersonId,
               start,
@@ -240,9 +270,12 @@
           continue;
         }
         if (
-          match.tokens.length === 1 &&
           compoundRanges.some(
-            (range) => range.start <= match.start && range.end >= match.end,
+            (range) =>
+              (match.tokens.length === 1 ||
+                (range.blocked && range.tokens.length > match.tokens.length)) &&
+              range.start <= match.start &&
+              range.end >= match.end,
           )
         ) {
           continue;

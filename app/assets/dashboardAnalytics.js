@@ -556,7 +556,7 @@
         : null;
     }
 
-    function unknownContextNames(text) {
+    function unknownContextNames(text, existing) {
       const names = new Set();
       const qualifierRanges = [];
       let contextText = text;
@@ -574,17 +574,19 @@
             offset = partStart + part.length;
             const person = knownEntityQualifier(part);
             if (person !== null) {
-              const qualifierStart = partStart + person.length;
+              const saved = existing.has(SpanishNameCatalog.normalize(part));
+              const qualifierStart = partStart + (saved ? 0 : person.length);
               qualifierRanges.push([
                 tokenize(text.slice(0, qualifierStart)).length,
                 tokenize(text.slice(0, offset)).length,
               ]);
-              // Mask only the recognized entity for the other context
-              // extractors; preserve original text and character offsets.
+              // Protect a configured full alias, otherwise just its qualifier.
+              // This is auxiliary text; the original review remains unchanged.
               contextText =
                 contextText.slice(0, qualifierStart) +
                 " ".repeat(offset - qualifierStart) +
                 contextText.slice(offset);
+              if (saved) continue;
             }
             const name = person ?? part;
             const normalized = SpanishNameCatalog.normalize(name);
@@ -673,7 +675,7 @@
             names: strongNames,
             qualifierRanges,
             contextText,
-          } = unknownContextNames(text);
+          } = unknownContextNames(text, existing);
           const foreignNames = foreignContextNames(contextText);
           const internationalNames = internationalContextNames(contextText);
           const contextualNames = new Set([
