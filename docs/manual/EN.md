@@ -18,9 +18,13 @@ Start with the [fictional demo](../demo/README.md). Download the two example fil
 
 Without a configuration, monthly targets are 200 reviews per store and 20 per staff member. Automatic name detection is approximate; always review the staff list and aliases.
 
+New imports require the original `reviewId` of each review. Rows without a verifiable ID are omitted and reported, and do not establish complete coverage; a capture with no valid IDs is rejected. Older full backups retain local IDs as unverified, without automatically promoting them.
+
 ## 3. Read the report
 
 The initial period is the last 30 calendar days including today. Select the current month, a month covered by the data, or Entire imported range. Monthly targets are not prorated; the full range has no monthly target comparison. Missing or invalid dates may appear in the full range but not in bounded periods.
+
+For period calculations, timestamps with a time zone are interpreted in Europe/Madrid; civil dates without a zone are preserved. When comparing the current month in progress with the previous month, the latter is the full month, not the same number of days.
 
 - Summary: counted reviews, average rating, distribution and period targets. Global Google metrics, when available, belong to the capture and are not period calculations.
 - Ranking: exactly one detected ranking-eligible staff member receives individual credit. Multiple eligible mentions count for the store without duplicate individual credit. Eligible staff with zero reviews remain visible.

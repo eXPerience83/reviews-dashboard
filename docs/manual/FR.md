@@ -18,9 +18,13 @@ Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fich
 
 Sans configuration, les objectifs mensuels sont de 200 avis par magasin et 20 par membre du personnel commercial. La détection automatique des prénoms est indicative ; vérifiez toujours les personnes et leurs alias.
 
+Les nouveaux imports exigent le `reviewId` d’origine de chaque avis. Les lignes sans identifiant vérifiable sont omises et signalées ; elles ne permettent pas d’établir une couverture complète. Une capture sans identifiant valide est refusée. Les anciennes sauvegardes complètes conservent les identifiants locaux comme non vérifiés, sans les promouvoir automatiquement.
+
 ## 3. Lire le rapport
 
 La période initiale couvre les 30 derniers jours calendaires, aujourd'hui inclus. Choisissez le mois en cours, un mois présent dans les données ou Toute la période importée. Les objectifs mensuels ne sont pas calculés au prorata ; la période complète n'a pas de comparaison avec un objectif mensuel. Les dates absentes ou invalides peuvent apparaître dans la période complète, mais pas dans une période délimitée.
+
+Pour le calcul des périodes, les dates et heures avec fuseau sont interprétées dans Europe/Madrid ; les dates civiles sans fuseau sont conservées. Si le mois en cours est comparé au mois précédent, celui-ci est pris en entier, et non sur le même nombre de jours.
 
 - Résumé : avis comptabilisés, note moyenne, répartition et objectifs. Les métriques globales Google, si disponibles, proviennent de la capture et ne correspondent pas aux calculs de la période.
 - Classement : un seul membre du personnel éligible détecté reçoit un crédit individuel. Plusieurs mentions éligibles comptent pour le magasin sans crédit individuel multiple. Les personnes éligibles à zéro avis restent visibles.

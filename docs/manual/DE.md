@@ -18,9 +18,13 @@ Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispie
 
 Ohne Konfiguration gelten monatlich 200 Rezensionen pro Geschäft und 20 je Vertriebsmitarbeiter als Ziele. Die automatische Namenserkennung dient als Anhaltspunkt. Prüfen Sie Personen und Aliasse stets manuell.
 
+Neue Importe benötigen die ursprüngliche `reviewId` jeder Rezension. Zeilen ohne überprüfbare ID werden ausgelassen und gemeldet; sie belegen keine vollständige Abdeckung. Eine Erfassung ohne gültige IDs wird abgelehnt. Ältere vollständige Sicherungen behalten lokale IDs als ungeprüft bei, ohne sie automatisch aufzuwerten.
+
 ## 3. Bericht lesen
 
 Der Anfangszeitraum umfasst die letzten 30 Kalendertage einschließlich heute. Sie können den aktuellen Monat, einen Monat aus den Daten oder Gesamter importierter Zeitraum wählen. Monatsziele werden nicht anteilig berechnet; für den Gesamtzeitraum gibt es keinen Vergleich mit einem Monatsziel. Fehlende oder ungültige Datumswerte können im Gesamtzeitraum erscheinen, jedoch nicht in zeitlich begrenzten Ansichten.
+
+Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid interpretiert; Kalenderdaten ohne Zeitzone bleiben erhalten. Beim Vergleich des laufenden Monats mit dem Vormonat wird der vollständige Vormonat verwendet, nicht die gleiche Anzahl von Tagen.
 
 - Übersicht: gewertete Rezensionen, Durchschnittsbewertung, Verteilung und Ziele. Globale Google-Kennzahlen gehören, sofern vorhanden, zur Erfassung und nicht zur Berechnung für den gewählten Zeitraum.
 - Rangliste: Genau eine erkannte ranglistenberechtigte Person erhält individuelle Anrechnung. Mehrere berechtigte Nennungen zählen nur für das Geschäft, ohne individuelle Doppelzählung. Berechtigte Personen ohne Rezensionen bleiben sichtbar.

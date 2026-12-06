@@ -18,9 +18,13 @@ Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois fic
 
 Sem configuração, os objetivos mensais são de 200 avaliações por loja e 20 por comercial. A deteção automática de nomes é indicativa; reveja sempre os comerciais e respetivos aliases.
 
+As novas importações exigem o `reviewId` original de cada avaliação. As linhas sem ID verificável são omitidas e assinaladas; não comprovam cobertura completa. Uma captura sem IDs válidos é rejeitada. As cópias completas antigas mantêm os IDs locais como não verificados, sem os promover automaticamente.
+
 ## 3. Ler o relatório
 
 O período inicial corresponde aos últimos 30 dias de calendário, incluindo hoje. Pode selecionar o mês atual, um mês presente nos dados ou Todo o intervalo importado. Os objetivos mensais não são proporcionais ao número de dias; o intervalo completo não tem comparação com um objetivo mensal. Datas ausentes ou inválidas podem aparecer no intervalo completo, mas não nos períodos delimitados.
+
+No cálculo dos períodos, as datas e horas com fuso horário são interpretadas em Europe/Madrid; as datas civis sem fuso são preservadas. Ao comparar o mês em curso com o anterior, considera-se o mês anterior completo, e não o mesmo número de dias.
 
 - Resumo: avaliações contabilizadas, média, distribuição e objetivos do período. As métricas globais do Google, quando disponíveis, pertencem à captura e não aos cálculos do período.
 - Ranking: exatamente um comercial elegível detetado recebe crédito individual. Várias menções elegíveis contam para a loja sem duplicar crédito individual. Os comerciais elegíveis com zero avaliações continuam visíveis.

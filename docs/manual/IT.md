@@ -18,9 +18,13 @@ Inizia con la [demo fittizia](../demo/README.md). Scarica i due file di esempio 
 
 Senza configurazione, gli obiettivi mensili sono 200 recensioni per il negozio e 20 per ogni addetto alle vendite. Il riconoscimento automatico dei nomi è indicativo: verifica sempre gli addetti e i relativi alias.
 
+Le nuove importazioni richiedono il `reviewId` originale di ogni recensione. Le righe senza ID verificabile vengono omesse e segnalate; non attestano una copertura completa. Un’acquisizione senza ID validi viene rifiutata. I backup completi precedenti conservano gli ID locali come non verificati, senza promuoverli automaticamente.
+
 ## 3. Leggere il report
 
 Il periodo iniziale comprende gli ultimi 30 giorni di calendario, oggi incluso. Puoi scegliere il mese corrente, un mese presente nei dati o Intero intervallo importato. Gli obiettivi mensili non vengono riproporzionati; per l'intero intervallo non c'è confronto con un obiettivo mensile. Le date mancanti o non valide possono apparire nell'intero intervallo, ma non nei periodi delimitati.
+
+Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in Europe/Madrid; le date civili senza fuso vengono conservate. Se si confronta il mese in corso con quello precedente, si considera l’intero mese precedente, non lo stesso numero di giorni.
 
 - Riepilogo: recensioni conteggiate, valutazione media, distribuzione e obiettivi del periodo. Le metriche globali di Google, se disponibili, appartengono all'acquisizione e non al calcolo del periodo.
 - Classifica: esattamente un addetto idoneo rilevato riceve credito individuale. Più menzioni idonee contano per il negozio senza duplicare il credito individuale. Gli addetti idonei con zero recensioni restano visibili.
