@@ -26,6 +26,10 @@ test("checker rejects external scripts, browser persistence, and folder APIs", a
     /File System Access/,
   );
   assert.match(inspectText("bad", "fetch('/api')")[0], /dependencia de red/);
+  assert.match(
+    inspectText("bad", '<button onclick="doSomething()">x</button>')[0],
+    /manejador inline/,
+  );
 });
 
 test("checker rejects mandatory remote subresources and CSS dependencies", async () => {
@@ -117,16 +121,19 @@ test("assembled generator and fictional dashboard satisfy the contract", async (
 
 test("Apify exception matches the exact assembled provider and restricted CSP", async () => {
   const { inspectApifyHtml } = await import(checkerUrl);
+  const { scriptHashes } = await import(buildScriptUrl);
   const provider = "const transport = globalThis.fetch, other = 1;\n";
-  const policy =
-    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'\">";
   const block = `<script id="runtime-apify-provider">${provider.trim()}</script>`;
+  const hashes = scriptHashes(block).join(" ");
+  const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hashes}; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'">`;
   const html = policy + block;
   assert.deepEqual(inspectApifyHtml("safe", html, provider, true), []);
   for (const invalid of [
     html + block,
     html.replace("other = 1", "other = 2"),
     html.replace("connect-src https://api.apify.com;", "connect-src *;"),
+    html.replace(`script-src ${hashes};`, "script-src 'unsafe-inline';"),
+    html.replace("script-src-attr 'none'; ", ""),
     html + '<script>fetch("https://example.test")</script>',
     html + policy,
   ]) {

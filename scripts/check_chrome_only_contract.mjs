@@ -4,6 +4,11 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import {
+  buildArtifacts,
+  scriptHashes,
+  verifyHashedScripts,
+} from "./build_store_generator.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -13,6 +18,7 @@ const require = createRequire(import.meta.url);
 
 const FORBIDDEN = [
   [/<script\b[^>]*\bsrc\s*=/i, "script externo"],
+  [/<[a-z][^>]*\son[a-z]+\s*=/i, "manejador inline"],
   [/<link\b[^>]*\brel\s*=\s*["']?(?:stylesheet|preload)/i, "recurso externo"],
   [
     /<[a-z][^>]*\b(?:src|srcset|poster)\s*=\s*["']?\s*(?:https?:)?\/\//i,
@@ -64,20 +70,7 @@ function dashboardFixture() {
   const StoreGenerator = require(
     path.join(repoRoot, "app", "assets", "storeGenerator.js"),
   );
-  const sources = {
-    commercialCoreSource: read("app/assets/commercialCore.js"),
-    configCodecSource: read("app/assets/configCodec.js"),
-    dashboardAnalyticsSource: read("app/assets/dashboardAnalytics.js"),
-    dashboardAppSource: read("app/assets/dashboardApp.js"),
-    dashboardConfigSource: read("app/assets/dashboardConfig.js"),
-    dashboardTemplate: read("app/templates/storeDashboard.template.html"),
-    spanishNameCatalogSource: read("app/assets/spanishNameCatalog.js"),
-    dashboardI18nSource: read("app/assets/dashboardI18n.js"),
-    releaseMetadataSource: read("app/assets/releaseMetadata.js"),
-    storeGeneratorSource: read("app/assets/storeGenerator.js"),
-    apifyReviewImporterSource: read("app/assets/apifyReviewImporter.js"),
-    apifyProviderSource: read("app/assets/apifyProvider.js"),
-  };
+  const { runtimeSources } = buildArtifacts();
   const store = { id: "store-demo-contract", title: "Tienda Demo Contract" };
   return StoreGenerator.buildDashboardHtml(
     {
@@ -93,7 +86,7 @@ function dashboardFixture() {
       source_files: [{ name: "demo_contract.jsonl", row_count: 1 }],
       store,
     },
-    sources,
+    runtimeSources,
   );
 }
 
@@ -104,11 +97,18 @@ export function inspectApifyHtml(name, html, provider, dashboard = false) {
   const id = dashboard ? "runtime-apify-provider" : "apify-provider";
   const source = dashboard ? provider.trim() : provider;
   const block = `<script id="${id}">${source}</script>`;
-  const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; ${dashboard ? "img-src data: blob:; " : ""}connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'">`;
   const violations = inspectText(name, html.replace(block, ""));
+  let policyValid = false;
+  try {
+    const hashes = scriptHashes(html).join(" ");
+    const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hashes}; script-src-attr 'none'; style-src 'unsafe-inline'; ${dashboard ? "img-src data: blob:; " : ""}connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'">`;
+    policyValid = verifyHashedScripts(html) && html.split(policy).length === 2;
+  } catch {
+    policyValid = false;
+  }
   if (
     html.split(block).length !== 2 ||
-    html.split(policy).length !== 2 ||
+    !policyValid ||
     (html.match(/http-equiv\s*=\s*["']Content-Security-Policy["']/gi) || [])
       .length !== 1
   ) {

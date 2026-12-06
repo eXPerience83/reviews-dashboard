@@ -22,17 +22,14 @@ function policy(html) {
   )[1];
 }
 
-test("experimental CSP hashes cover all executable scripts, reproducibly", async () => {
-  const { buildHashedCandidate, scriptHashes, verifyHashedScripts } =
-    await import("../scripts/build_csp_candidate.mjs");
-  const { build } = await import("../scripts/build_store_generator.mjs");
-  const original = build();
-  const candidate = buildHashedCandidate();
-  const again = buildHashedCandidate();
+test("CSP hashes cover all executable scripts, reproducibly", async () => {
+  const { buildArtifacts, scriptHashes, verifyHashedScripts } = await import(
+    "../scripts/build_store_generator.mjs"
+  );
+  const candidate = buildArtifacts();
+  const again = buildArtifacts();
   assert.equal(candidate.generator, again.generator);
   assert.equal(candidate.fingerprint, again.fingerprint);
-  assert.notEqual(candidate.generator, original);
-  assert.match(policy(original), /script-src 'unsafe-inline'/);
   for (const html of [candidate.generator, candidate.dashboard]) {
     assert.equal(verifyHashedScripts(html), true);
     assert.doesNotMatch(policy(html), /script-src 'unsafe-inline'/);
@@ -55,9 +52,10 @@ test("experimental CSP hashes cover all executable scripts, reproducibly", async
 });
 
 test("hashed dashboard saves repeatedly without trusting JSON data as scripts", async () => {
-  const { buildHashedCandidate, scriptHashes, verifyHashedScripts } =
-    await import("../scripts/build_csp_candidate.mjs");
-  const candidate = buildHashedCandidate();
+  const { buildArtifacts, scriptHashes, verifyHashedScripts } = await import(
+    "../scripts/build_store_generator.mjs"
+  );
+  const candidate = buildArtifacts();
   const store = { id: "synthetic-updated" };
   const payload = {
     store,
