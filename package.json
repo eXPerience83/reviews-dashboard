@@ -20,7 +20,7 @@
     "js:coverage": "node --test --experimental-test-coverage --test-coverage-include=app/assets/*.js --test-coverage-include-all"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "html-validate": "11.25.0"
   }
 }
