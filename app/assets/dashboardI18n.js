@@ -26,6 +26,8 @@
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.commercialOccurrences":
           "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
+        "release.change.cspHashes":
+          "Política CSP com hashes SHA-256 para scripts e bloqueio de manipuladores inline em ambos os HTML autónomos.",
         "release.change.madridCalendar":
           "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
@@ -759,6 +761,8 @@
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.commercialOccurrences":
           "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
+        "release.change.cspHashes":
+          "Politica CSP con hash SHA-256 per gli script e blocco dei gestori inline in entrambi gli HTML autonomi.",
         "release.change.madridCalendar":
           "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
@@ -1530,6 +1534,12 @@
         "Automatic detection of explicit mentions of the person who provided service.",
         "Détection automatique des mentions explicites de la personne ayant assuré le service.",
         "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
+      ],
+      "release.change.cspHashes": [
+        "Política CSP con hashes SHA-256 para scripts y bloqueo de manejadores inline en ambos HTML autónomos.",
+        "CSP policy with SHA-256 script hashes and inline handler blocking in both standalone HTML files.",
+        "Politique CSP avec hachages SHA-256 pour les scripts et blocage des gestionnaires inline dans les deux HTML autonomes.",
+        "CSP-Richtlinie mit SHA-256-Skript-Hashes und Blockierung von Inline-Handlern in beiden eigenständigen HTML-Dateien.",
       ],
       "release.change.madridCalendar": [
         "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",
