@@ -444,7 +444,12 @@
 
     const PREFIX_INDEX = CommercialCore?.indexAliases(
       PREFIX_CONTEXTS.flatMap(([kind, ...phrases]) =>
-        phrases.map((phrase) => ({ kind, tokens: phrase.split(" ") })),
+        phrases.map((phrase) => ({
+          kind,
+          plural:
+            kind === "service" ? /^atendid[oa]s /u.test(phrase) : undefined,
+          tokens: phrase.split(" "),
+        })),
       ),
     );
     const CATALOG_INDEX = CommercialCore?.indexAliases(CATALOG_ENTRIES);
@@ -585,7 +590,6 @@
           nameAt(tokens, at + 1, false)
         ) {
           at += 1;
-          commas = false;
           coordinated = true;
         } else if (!commas) {
           break;
@@ -600,6 +604,18 @@
       const shadowed = new Uint8Array(tokens.length);
       const compoundTerms = new Set();
       const ignoredTerms = new Set();
+      const catalogMatches = [];
+      const catalogCompounds = new Map();
+      let catalogEnd = 0;
+      for (const match of CommercialCore.aliasMatches(tokens, CATALOG_INDEX)) {
+        if (match.start < catalogEnd) continue;
+        catalogEnd = match.end;
+        catalogMatches.push(match);
+        if (match.end - match.start > 1) {
+          for (let at = match.start; at < match.end; at += 1)
+            catalogCompounds.set(at, match);
+        }
+      }
 
       function shadow(start, end, crossVersion = false, ignored = false) {
         shadowed.fill(1, start, end);
@@ -629,22 +645,25 @@
         const end = list.parts.at(-1)?.end;
         const boundary =
           !tokens[end] || tokens[end].sentence !== tokens[end - 1].sentence;
-        for (const part of list.parts) {
-          // A one-person phrase followed by a comma gives no evidence about the next clause.
+        const qualified =
+          plural && list.coordinated && phraseAt(tokens, end, ["muy", "bien"]);
+        for (const [position, part] of list.parts.entries()) {
           if (
-            part.comma &&
-            !plural &&
             !subject &&
-            (!list.coordinated || !boundary)
+            !plural &&
+            position > 0 &&
+            (((plural === false || part.comma) && !boundary) ||
+              (part.comma && !list.coordinated))
           )
             break;
-          if (part.lower && !subject && !boundary) continue;
-          if (shadowed.subarray(part.start, part.to).includes(1)) continue;
+          if (part.lower && !subject && !boundary && !qualified) continue;
+          const overlaps = shadowed.subarray(part.start, part.to).includes(1);
           if (part.to < part.end) shadow(part.to, part.end);
           if (part.to - part.start > 1 && !CATALOG_ALIAS_SET.has(part.key)) {
             shadow(part.start, part.to, true);
             if (!LOCAL_GIVEN_COMPOUNDS.has(part.key)) continue;
           }
+          if (overlaps) continue;
           explicit.set(part.start, {
             ...part,
             foreign,
@@ -656,7 +675,7 @@
         }
       }
 
-      for (const { start, end, kind } of CommercialCore.aliasMatches(
+      for (const { start, end, kind, plural } of CommercialCore.aliasMatches(
         tokens,
         PREFIX_INDEX,
       )) {
@@ -669,7 +688,7 @@
           record(
             readList(tokens, end, kind.startsWith("foreign")),
             kind,
-            false,
+            plural,
           );
         }
       }
@@ -695,9 +714,21 @@
         // A prepositional phrase before the subject is not a service name.
         if (spaced(tokens, at) && PARTICLES.has(tokens[at - 1].key))
           list.parts.shift();
+        if (!suffix.plural) {
+          const lastComma = list.parts.findLastIndex(({ comma }) => comma);
+          if (lastComma > 0) list.parts = list.parts.slice(lastComma);
+        }
         record(list, "service", suffix.plural, true);
       }
-      return { compoundTerms, explicit, ignoredTerms, shadowed, tokens };
+      return {
+        catalogMatches,
+        catalogCompounds,
+        compoundTerms,
+        explicit,
+        ignoredTerms,
+        shadowed,
+        tokens,
+      };
     }
 
     function hasNearbyContext(tokens, start, end) {
@@ -787,6 +818,13 @@
                 other.tokens,
                 candidates,
               )) {
+                const compound = other.catalogCompounds.get(match.start);
+                if (
+                  compound &&
+                  match.end <= compound.end &&
+                  (match.start > compound.start || match.end < compound.end)
+                )
+                  continue;
                 if (
                   !other.shadowed.subarray(match.start, match.end).includes(1)
                 )
@@ -798,14 +836,7 @@
               other.compoundTerms.has(key) && !context.compoundTerms.has(key)
             );
           };
-          let catalogEnd = 0;
-          for (const match of CommercialCore.aliasMatches(
-            tokens,
-            CATALOG_INDEX,
-          )) {
-            const { end, entry, key, start } = match;
-            if (start < catalogEnd) continue;
-            catalogEnd = end;
+          for (const { end, entry, key, start } of context.catalogMatches) {
             const nominative = explicit.get(start)?.key === key;
             if (
               shadowed.subarray(start, end).includes(1) ||

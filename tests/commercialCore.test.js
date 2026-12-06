@@ -377,3 +377,18 @@ test("configured internal dots do not join unrelated sentences", () => {
   ]);
   assert.deepEqual(CommercialCore.detectCommercials("Ana Clara.", index), []);
 });
+
+test("configured aliases respect their internal punctuation and ranking settings", () => {
+  for (const separator of [",", ";", "!", "?", "…"]) {
+    const alias = `Ana${separator} Clara`;
+    const people = [
+      active("manual", { aliases: [alias], show_in_ranking: false }),
+    ];
+    const index = CommercialCore.buildCommercialIndex(people);
+    assert.deepEqual(CommercialCore.detectCommercials(alias, index), [
+      "manual",
+    ]);
+    assert.deepEqual(CommercialCore.detectCommercials("Ana Clara", index), []);
+    assert.deepEqual(CommercialCore.getRankingEligibleSalespeople(people), []);
+  }
+});

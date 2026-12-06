@@ -25,7 +25,7 @@
         "release.change.explicitServiceAttribution":
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.commercialOccurrences":
-          "Menções de comerciais por frase, com prioridade para aliases configurados e tratamento conservador de listas e traduções.",
+          "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
@@ -754,7 +754,7 @@
         "release.change.explicitServiceAttribution":
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.commercialOccurrences":
-          "Menzioni degli addetti per frase, con priorità agli alias configurati e trattamento prudente di elenchi e traduzioni.",
+          "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
@@ -1512,10 +1512,10 @@
         "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
       ],
       "release.change.commercialOccurrences": [
-        "Apariciones comerciales por frase y prioridad de aliases configurados, con listas y traducciones conservadoras.",
-        "Staff mentions matched within sentences, with priority for configured aliases and conservative handling of lists and translations.",
-        "Mentions du personnel par phrase, avec priorité aux alias configurés et traitement prudent des listes et des traductions.",
-        "Mitarbeiternennungen innerhalb von Sätzen, mit Vorrang für konfigurierte Aliasse und vorsichtiger Behandlung von Listen und Übersetzungen.",
+        "Coincidencia de aliases configurados con sus separadores y atribución conservadora en listas y traducciones.",
+        "Configured aliases match their separators, with conservative attribution in lists and translations.",
+        "Respect des séparateurs des alias configurés et attribution prudente dans les listes et les traductions.",
+        "Konfigurierte Aliasse berücksichtigen ihre Trennzeichen. Zuordnungen in Listen und Übersetzungen erfolgen zurückhaltend.",
       ],
       "release.change.explicitServiceAttribution": [
         "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",

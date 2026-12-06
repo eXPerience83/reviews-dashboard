@@ -69,21 +69,22 @@
       for (const [start, token] of tokens.entries()) {
         for (const entry of index.get(token.key) ?? []) {
           const end = start + entry.tokens.length;
-          if (
-            end > tokens.length ||
-            (tokens[end - 1].sentence !== token.sentence && !entry.dots?.length)
-          ) {
+          if (end > tokens.length) continue;
+          if (!entry.gaps && tokens[end - 1].sentence !== token.sentence)
             continue;
-          }
           if (
             entry.tokens.every(
               (key, offset) =>
                 tokens[start + offset].key === key &&
                 (!offset ||
-                  tokens[start + offset].sentence ===
-                    tokens[start + offset - 1].sentence ||
-                  (entry.dots?.includes(offset) &&
-                    tokens[start + offset].gap.trim() === ".")),
+                  (entry.gaps
+                    ? tokens[start + offset].gap
+                        .trim()
+                        .replace(/\s+/gu, " ") === entry.gaps[offset] &&
+                      (!/[\r\n]/u.test(tokens[start + offset].gap) ||
+                        Boolean(entry.gaps[offset]))
+                    : tokens[start + offset].sentence ===
+                      tokens[start + offset - 1].sentence)),
             )
           ) {
             yield { ...entry, end, start };
@@ -99,9 +100,7 @@
     function configuredAlias(value) {
       const tokens = tokenize(value);
       return {
-        dots: tokens.flatMap(({ gap }, at) =>
-          at > 0 && gap.trim() === "." ? [at] : [],
-        ),
+        gaps: tokens.map(({ gap }) => gap.trim().replace(/\s+/gu, " ")),
         tokens: tokens.map(({ key }) => key),
       };
     }
