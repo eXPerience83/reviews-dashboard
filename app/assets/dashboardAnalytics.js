@@ -50,19 +50,19 @@
     const UNKNOWN_CONTEXT_PATTERNS = [
       new RegExp(
         String.raw`\b(?:[Mm]e|[Nn]os)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada)\s+(?:muy\s+bien\s+)?(${SPANISH_NAME_LIST})`,
-        "gu",
+        "dgu",
       ),
       new RegExp(
         String.raw`\b(?:[Aa]tendido|[Aa]tendida|[Aa]tendidos|[Aa]tendidas)\s+por\s+(${SPANISH_NAME_LIST})`,
-        "gu",
+        "dgu",
       ),
       new RegExp(
         String.raw`\b(?:[Aa]tención\s+(?:recibida\s+por\s+parte\s+)?de|[Gg]racias\s+a|[Pp]reguntar\s+por|[Pp]reguntad\s+por|[Rr]ecomiendo\s+a)\s+(${SPANISH_NAME_LIST})`,
-        "gu",
+        "dgu",
       ),
       new RegExp(
         String.raw`\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>${SPANISH_NAME_SPAN}(?:\s+(?:y|e)\s+${SPANISH_NAME_SPAN})+)\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)`,
-        "gu",
+        "dgu",
       ),
       /\b(?<afterParticle>(?:[Dd]e|[Dd]el)\s+(?:(?:la|las|los)\s+)?)?(?<subject>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2})(?:\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(?<qualifier>[A-ZÁÉÍÓÚÑ][\p{L}'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\p{L}'-]*){0,2}))?\s+(?:me|nos)\s+(?:(?:ha|han)\s+)?(?:atendi[oó]|atendieron|asesor[oó]|asesoraron|ayud[oó]|ayudaron|atendido|atendida|asesorado|asesorada|ayudado|ayudada|(?:hecho\s+un\s+(?:gran|buen)\s+trabajo\s+resolviendo|resuelto)\s+(?:mis|nuestras)\s+dudas\b|resolvi[oó]\s+(?:mis|nuestras)\s+dudas\b)/dgu,
     ];
@@ -542,44 +542,63 @@
       return selected;
     }
 
+    function knownEntityQualifier(value) {
+      if (CATALOG_ALIAS_SET.has(SpanishNameCatalog.normalize(value))) {
+        return null;
+      }
+      const match = /^(.*?)\s+(?:de|del)\s+(?:(?:la|las|los)\s+)?(.+)$/u.exec(
+        value,
+      );
+      if (!match) return null;
+      const entity = SpanishNameCatalog.normalize(match[2]);
+      return entity === "apple" || entity.startsWith("grupo ")
+        ? match[1]
+        : null;
+    }
+
     function unknownContextNames(text) {
       const names = new Set();
       const qualifierRanges = [];
+      let contextText = text;
       for (const pattern of UNKNOWN_CONTEXT_PATTERNS) {
         pattern.lastIndex = 0;
         for (const match of text.matchAll(pattern)) {
           if (match.groups?.afterParticle) continue;
-          const candidate = match.groups?.subject ?? match[1];
-          const qualifier = match.groups?.qualifier;
-          if (qualifier) {
-            const entity = SpanishNameCatalog.normalize(qualifier);
-            if (entity !== "apple" && !entity.startsWith("grupo ")) {
-              // Keep the original particle: known compounds and ambiguous
-              // surname spans must retain their exact token boundaries.
-              const [start] = match.indices.groups.subject;
-              const [, end] = match.indices.groups.qualifier;
-              names.add(text.slice(start, end));
-              continue;
-            }
-            const [start, end] = match.indices.groups.qualifier;
-            qualifierRanges.push([
-              tokenize(text.slice(0, start)).length,
-              tokenize(text.slice(0, end)).length,
-            ]);
-          }
+          const [start, subjectEnd] =
+            match.indices.groups?.subject ?? match.indices[1];
+          const end = match.indices.groups?.qualifier?.[1] ?? subjectEnd;
+          const candidate = text.slice(start, end);
+          let offset = start;
           for (const part of candidate.split(/\s+(?:y|e)\s+/)) {
-            const normalized = SpanishNameCatalog.normalize(part);
+            const partStart = text.indexOf(part, offset);
+            offset = partStart + part.length;
+            const person = knownEntityQualifier(part);
+            if (person !== null) {
+              const qualifierStart = partStart + person.length;
+              qualifierRanges.push([
+                tokenize(text.slice(0, qualifierStart)).length,
+                tokenize(text.slice(0, offset)).length,
+              ]);
+              // Mask only the recognized entity for the other context
+              // extractors; preserve original text and character offsets.
+              contextText =
+                contextText.slice(0, qualifierStart) +
+                " ".repeat(offset - qualifierStart) +
+                contextText.slice(offset);
+            }
+            const name = person ?? part;
+            const normalized = SpanishNameCatalog.normalize(name);
             if (
               CATALOG_ALIAS_SET.has(normalized) ||
               /\b(?:de|del)\b/.test(normalized)
             ) {
-              names.add(part);
+              names.add(name);
               continue;
             }
             // Preserve ambiguous spans for overlap suppression; do not
             // promote generic words or arbitrary full names.
             const prefix = [];
-            for (const word of part.split(/\s+/)) {
+            for (const word of name.split(/\s+/)) {
               if (!isPlausibleUnknownName(word)) {
                 break;
               }
@@ -599,7 +618,7 @@
         const name = SpanishNameCatalog.normalize(match[1]);
         if (AMBIGUOUS_CATALOG_NAMES.has(name)) names.add(name);
       }
-      return { names, qualifierRanges };
+      return { names, qualifierRanges, contextText };
     }
 
     function withinUnknownCompound(name, compounds) {
@@ -650,14 +669,17 @@
       for (const [index, review] of (reviews ?? []).entries()) {
         const evidenceId = review.reviewId || `review-${index}`;
         const contexts = reviewTexts(review).map((text) => {
-          const { names: strongNames, qualifierRanges } =
-            unknownContextNames(text);
-          const foreignNames = foreignContextNames(text);
-          const internationalNames = internationalContextNames(text);
+          const {
+            names: strongNames,
+            qualifierRanges,
+            contextText,
+          } = unknownContextNames(text);
+          const foreignNames = foreignContextNames(contextText);
+          const internationalNames = internationalContextNames(contextText);
           const contextualNames = new Set([
             ...strongNames,
             ...foreignNames,
-            ...spanishParticleCompounds(text),
+            ...spanishParticleCompounds(contextText),
             ...[...internationalNames].filter((name) =>
               /\b(?:de|del|da|di|du|des|do|dos|das|von|van|den|der|la|las|le|les|los|della|dello|delle)\b/.test(
                 name,

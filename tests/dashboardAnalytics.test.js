@@ -551,6 +551,43 @@ test("coordinated explicit service names retain store-only credit", () => {
   }
 });
 
+test("known entity qualifiers preserve all coordinated service names", () => {
+  for (const [text, saved, expected] of [
+    ["Ana y Daniela de Apple nos atendieron.", [active("ana")], ["daniela"]],
+    ["Me atendieron Daniela de Apple y Marcos.", [], ["daniela", "marcos"]],
+    [
+      "Ana y Daniela del Grupo Carlos nos atendieron.",
+      [],
+      ["ana", "daniela"],
+    ],
+    [
+      "La atención recibida por parte de Daniela de Apple y Marcos fue excelente.",
+      [],
+      ["daniela", "marcos"],
+    ],
+    [
+      "Me atendieron Daniela del Grupo Carlos y Marcos.",
+      [],
+      ["daniela", "marcos"],
+    ],
+  ]) {
+    const reviews = [review("r1", "2026-06-10", text)];
+    const original = config(saved);
+    const before = JSON.stringify(reviews);
+    const result = Analytics.enrichConfigWithFallback(reviews, original);
+    assert.deepEqual([...result.added_ids].sort(), expected, text);
+    assert.equal(JSON.stringify(reviews), before);
+    const analysis = Analytics.analyze({
+      config: result.config,
+      periodId: "all",
+      reviews,
+    });
+    assert.equal(analysis.classified_reviews[0].classification, "multiple");
+    assert.equal(analysis.total, 1);
+    assert.ok(analysis.ranking.every((person) => person.count === 0));
+  }
+});
+
 test("explicit service preserves catalog compounds with original particles", () => {
   for (const text of [
     "María del Mar nos ha resuelto nuestras dudas.",
