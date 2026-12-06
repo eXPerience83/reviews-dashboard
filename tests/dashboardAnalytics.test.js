@@ -1556,6 +1556,101 @@ test("commercial occurrences preserve clause boundaries, compounds and individua
       classification: "multiple",
     },
     {
+      text: "Me atendió J. Luis.",
+      salespeople: [active("manual", { aliases: ["J. Luis"] })],
+      added: [],
+      detected: ["manual"],
+      classification: "identified",
+      credited: "manual",
+    },
+    {
+      text: "Me atendió J. Luis.",
+      salespeople: [ignored("J. Luis"), active("luis")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió J. Luis.",
+      salespeople: [
+        active("destino"),
+        {
+          id: "origen",
+          name: "J. Luis",
+          status: "ignored",
+          merged_into: "destino",
+        },
+      ],
+      added: [],
+      detected: ["destino"],
+      classification: "identified",
+      credited: "destino",
+    },
+    {
+      text: "Me atendió J. Luis. Luis me atendió después.",
+      salespeople: [active("manual", { aliases: ["J. Luis"] })],
+      added: ["luis"],
+      detected: ["luis", "manual"],
+      classification: "multiple",
+    },
+    {
+      text: "Me atendió X.",
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió X.",
+      salespeople: [active("manual", { aliases: ["X"] })],
+      added: [],
+      detected: ["manual"],
+      classification: "identified",
+      credited: "manual",
+    },
+    {
+      text: "Me atendieron josé luis y marcos.",
+      added: ["jose-luis", "marcos"],
+      detected: ["jose-luis", "marcos"],
+      classification: "multiple",
+    },
+    {
+      text: "Me atendió Ana, Rosa y Azul son los colores que elegí.",
+      added: ["ana"],
+      detected: ["ana"],
+      classification: "identified",
+      credited: "ana",
+    },
+    {
+      text: "Me atendieron Ana, Rosa y Marcos.",
+      added: ["ana", "marcos", "rosa"],
+      detected: ["ana", "marcos", "rosa"],
+      classification: "multiple",
+    },
+    {
+      text: "Helped by Carlos Zorvex.",
+      translation: "Me atendió Carlos Zorvex. Carlos me atendió después.",
+      salespeople: [ignored("Carlos Zorvex")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió Carlos Zorvex. Carlos me atendió después.",
+      translation: "Helped by Carlos Zorvex.",
+      salespeople: [ignored("Carlos Zorvex")],
+      added: [],
+      detected: [],
+      classification: "unidentified",
+    },
+    {
+      text: "Me atendió Carlos Zorvex. Carlos me atendió después.",
+      salespeople: [ignored("Carlos Zorvex")],
+      added: ["carlos"],
+      detected: ["carlos"],
+      classification: "identified",
+      credited: "carlos",
+    },
+    {
       text: "Después de Clara, Marcos nos atendió.",
       added: ["marcos"],
       detected: ["marcos"],
@@ -1626,4 +1721,35 @@ test("commercial occurrences preserve clause boundaries, compounds and individua
       fixture.text,
     );
   }
+});
+
+test("ignored compound veto is local to one review, not the next review", () => {
+  const saved = config([
+    {
+      aliases: ["Carlos Zorvex"],
+      id: "ignored",
+      name: "Ignorado",
+      status: "ignored",
+    },
+  ]);
+  const reviews = [
+    {
+      ...review("r1", "2026-06-10", "Helped by Carlos Zorvex."),
+      textTranslated: "Me atendió Carlos Zorvex. Carlos me atendió después.",
+    },
+    review("r2", "2026-06-11", "Me atendió Carlos."),
+  ];
+  const enriched = Analytics.enrichConfigWithFallback(reviews, saved);
+  assert.deepEqual(enriched.added_ids, ["carlos"]);
+  const analysis = Analytics.analyze({
+    config: enriched.config,
+    periodId: "all",
+    reviews,
+  });
+  assert.equal(analysis.total, 2);
+  assert.deepEqual(
+    analysis.classified_reviews.map(({ classification }) => classification),
+    ["unidentified", "identified"],
+  );
+  assert.equal(analysis.ranking.find(({ id }) => id === "carlos").count, 1);
 });

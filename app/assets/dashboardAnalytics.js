@@ -512,8 +512,13 @@
       const first = tokens[start];
       if (!first || (!foreign && !plausible(first))) return null;
       const lower = !titleName(first);
-      if (lower && (foreign || !CATALOG_ALIAS_SET.has(first.key))) return null;
-      let end = start + 1;
+      const compound = CATALOG_INDEX.get(first.key)?.find(
+        ({ tokens: words }) =>
+          words.length > 1 && phraseAt(tokens, start, words),
+      );
+      if (lower && (foreign || (!compound && !CATALOG_ALIAS_SET.has(first.key))))
+        return null;
+      let end = start + (compound?.tokens.length ?? 1);
       let personEnd = 0;
       while (spaced(tokens, end) || /^['’-]$/u.test(tokens[end]?.gap ?? "")) {
         const next = tokens[end];
@@ -591,8 +596,9 @@
       const explicit = new Map();
       const shadowed = new Uint8Array(tokens.length);
       const compoundTerms = new Set();
+      const ignoredTerms = new Set();
 
-      function shadow(start, end, crossVersion = false) {
+      function shadow(start, end, crossVersion = false, ignored = false) {
         shadowed.fill(1, start, end);
         if (!crossVersion) return;
         for (let at = start; at < end; at += 1) {
@@ -603,13 +609,16 @@
             to += 1
           ) {
             key = key ? `${key} ${tokens[to].key}` : tokens[to].key;
-            if (at !== start || to + 1 !== end) compoundTerms.add(key);
+            if (at !== start || to + 1 !== end) {
+              compoundTerms.add(key);
+              if (ignored) ignoredTerms.add(key);
+            }
           }
         }
       }
 
       for (const match of CommercialCore.aliasMatches(tokens, index.aliases)) {
-        shadow(match.start, match.end, match.tokens.length > 1);
+        shadow(match.start, match.end, match.tokens.length > 1, match.blocked);
       }
 
       function record(list, kind, plural, subject = false) {
@@ -619,7 +628,13 @@
           !tokens[end] || tokens[end].sentence !== tokens[end - 1].sentence;
         for (const part of list.parts) {
           // A one-person phrase followed by a comma gives no evidence about the next clause.
-          if (part.comma && !plural && !list.coordinated && !subject) break;
+          if (
+            part.comma &&
+            !plural &&
+            !subject &&
+            (!list.coordinated || !boundary)
+          )
+            break;
           if (part.lower && !subject && !boundary) continue;
           if (shadowed.subarray(part.start, part.to).includes(1)) continue;
           if (part.to < part.end) shadow(part.to, part.end);
@@ -679,7 +694,7 @@
           list.parts.shift();
         record(list, "service", suffix.plural, true);
       }
-      return { compoundTerms, explicit, shadowed, tokens };
+      return { compoundTerms, explicit, ignoredTerms, shadowed, tokens };
     }
 
     function hasNearbyContext(tokens, start, end) {
@@ -754,11 +769,30 @@
         );
         for (const [version, context] of contexts.entries()) {
           const { explicit, shadowed, tokens } = context;
-          const otherTerms = contexts[1 - version]?.compoundTerms;
-          // Keep an independent appearance in a version that also contains
-          // the full compound. Only unresolved overlaps between versions block it.
-          const blocked = (key) =>
-            otherTerms?.has(key) && !context.compoundTerms.has(key);
+          const other = contexts[1 - version];
+          // A configured ignored compound also vetoes discovery through
+          // another version unless its own version contains a free alias.
+          const blocked = (key, aliases = [key]) => {
+            if (!other) return false;
+            if (aliases.some((alias) => other.ignoredTerms.has(alias))) {
+              const candidates = CommercialCore.indexAliases(
+                aliases.map((alias) => ({
+                  tokens: CommercialCore.aliasTokens(alias),
+                })),
+              );
+              for (const match of CommercialCore.aliasMatches(
+                other.tokens,
+                candidates,
+              )) {
+                if (!other.shadowed.subarray(match.start, match.end).includes(1))
+                  return false;
+              }
+              return true;
+            }
+            return (
+              other.compoundTerms.has(key) && !context.compoundTerms.has(key)
+            );
+          };
           let catalogEnd = 0;
           for (const match of CommercialCore.aliasMatches(
             tokens,
@@ -770,7 +804,7 @@
             const nominative = explicit.get(start)?.key === key;
             if (
               shadowed.subarray(start, end).includes(1) ||
-              blocked(key) ||
+              blocked(key, entry.aliases) ||
               (AMBIGUOUS_CATALOG_NAMES.has(key) && !nominative)
             )
               continue;
@@ -794,6 +828,7 @@
               recordEvidence(international, evidenceId, true);
             } else if (
               !foreign &&
+              key.length >= 2 &&
               !CATALOG_ALIAS_SET.has(key) &&
               !INTERNATIONAL_NAMES.has(key) &&
               !unknown.has(key)

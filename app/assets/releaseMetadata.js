@@ -13,7 +13,7 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.06-r43",
+      revision: "2026.12.06-r44",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Apariciones comerciales por frase y prioridad de aliases configurados, con listas y traducciones conservadoras.",

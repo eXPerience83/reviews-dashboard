@@ -355,3 +355,25 @@ test("salesperson id normalization is deterministic", () => {
     "jose-luis-centro",
   );
 });
+
+test("configured internal dots do not join unrelated sentences", () => {
+  const people = [
+    active("manual", { aliases: ["J. Luis"] }),
+    active("luis"),
+    active("ana"),
+    active("clara"),
+    ignored("compound", { aliases: ["Ana Clara"] }),
+  ];
+  const index = CommercialCore.buildCommercialIndex(people);
+  assert.deepEqual(CommercialCore.detectCommercials("J. Luis.", index), [
+    "manual",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("J! Luis.", index), [
+    "luis",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("Ana. Clara.", index), [
+    "ana",
+    "clara",
+  ]);
+  assert.deepEqual(CommercialCore.detectCommercials("Ana Clara.", index), []);
+});

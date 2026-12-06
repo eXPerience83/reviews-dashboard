@@ -71,13 +71,19 @@
           const end = start + entry.tokens.length;
           if (
             end > tokens.length ||
-            tokens[end - 1].sentence !== token.sentence
+            (tokens[end - 1].sentence !== token.sentence && !entry.dots?.length)
           ) {
             continue;
           }
           if (
             entry.tokens.every(
-              (key, offset) => tokens[start + offset].key === key,
+              (key, offset) =>
+                tokens[start + offset].key === key &&
+                (!offset ||
+                  tokens[start + offset].sentence ===
+                    tokens[start + offset - 1].sentence ||
+                  (entry.dots?.includes(offset) &&
+                    tokens[start + offset].gap.trim() === ".")),
             )
           ) {
             yield { ...entry, end, start };
@@ -88,6 +94,16 @@
 
     function aliasTokens(value) {
       return tokenize(value).map(({ key }) => key);
+    }
+
+    function configuredAlias(value) {
+      const tokens = tokenize(value);
+      return {
+        dots: tokens.flatMap(({ gap }, at) =>
+          at > 0 && gap.trim() === "." ? [at] : [],
+        ),
+        tokens: tokens.map(({ key }) => key),
+      };
     }
 
     function asConfigInput(configOrSalespeople, goals) {
@@ -205,11 +221,11 @@
       for (const [alias, ids] of aliasToIds) {
         entries.push({
           id: ids.size === 1 ? ids.values().next().value : null,
-          tokens: aliasTokens(alias),
+          ...configuredAlias(alias),
         });
       }
       for (const alias of blockedAliases) {
-        entries.push({ blocked: true, tokens: aliasTokens(alias) });
+        entries.push({ blocked: true, ...configuredAlias(alias) });
       }
       return { aliases: indexAliases(entries), aliasToIds, byId, config };
     }
