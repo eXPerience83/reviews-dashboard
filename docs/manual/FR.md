@@ -16,6 +16,8 @@ Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fich
 4. La consolidation des captures est le mode par défaut. Vous pouvez choisir la dernière capture ou une capture complète précise. Les observations ayant le même identifiant sont rapprochées ; les observations anciennes absentes de la dernière capture peuvent devenir des enregistrements d'audit. Les doublons contradictoires dans une capture sont bloqués.
 5. Vérifiez le résumé, cliquez sur **Générer le tableau de bord**, enregistrez et ouvrez `dashboard_tienda_<store_id>.html`.
 
+Les captures communes montrent r47 et peuvent conserver l'ancienne mention Small Business. Pour le logiciel de ce candidat, consultez [LICENSE](../../LICENSE) ; les données CC BY ont des conditions distinctes.
+
 ![Générateur avec fichiers de démonstration fictifs](../images/generator-files.webp)
 
 Sans configuration, les objectifs mensuels sont de 200 avis par magasin et 20 par membre du personnel commercial. La détection automatique des prénoms est indicative ; vérifiez toujours les personnes et leurs alias.

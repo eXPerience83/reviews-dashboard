@@ -16,6 +16,8 @@ Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispie
 4. Standardmäßig werden Erfassungen konsolidiert. Alternativ können Sie die neueste oder eine bestimmte vollständige Erfassung wählen. Beobachtungen mit gleicher ID werden abgeglichen; ältere, in der neuesten Erfassung fehlende Beobachtungen können zu Prüfdatensätzen werden. Widersprüchliche Duplikate innerhalb einer Erfassung werden blockiert.
 5. Prüfen Sie die Zusammenfassung, klicken Sie auf **Dashboard erstellen**, speichern und öffnen Sie `dashboard_tienda_<store_id>.html`.
 
+Die gemeinsamen Screenshots zeigen r47 und können den früheren Small-Business-Hinweis enthalten. Für die Software dieses Kandidaten gilt [LICENSE](../../LICENSE); CC-BY-Daten haben separate Bedingungen.
+
 ![Generator mit fiktiven Beispieldateien](../images/generator-files.webp)
 
 Ohne Konfiguration gelten monatlich 200 Rezensionen pro Geschäft und 20 je Vertriebsmitarbeiter als Ziele. Die automatische Namenserkennung dient als Anhaltspunkt. Prüfen Sie Personen und Aliasse stets manuell.

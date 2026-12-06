@@ -61,13 +61,13 @@ CSV, ZIP multi-tienda, histórico persistente, confirmación fiable de desaparic
 
 ## Licencia
 
-El núcleo general se ofrece bajo [PolyForm Small Business License 1.0.0](LICENSE), una licencia de código fuente disponible que no es open source OSI. El texto oficial sin modificar prevalece. Para uso en beneficio de una empresa, se aplican ambos límites definidos por la licencia (personal y facturación, incluidos grupos bajo control común). No presupone autorización para grandes empresas. Las dependencias de desarrollo conservan sus propias licencias.
+El software propio se ofrece bajo [PolyForm Noncommercial License 1.0.0](LICENSE), una licencia de código fuente disponible que no es open source OSI. Se permite el uso para los fines previstos en su texto oficial, incluidas las excepciones expresas de organizaciones allí enumeradas. El uso comercial ordinario requiere una autorización independiente del titular de derechos; no se concede por abrir el repositorio ni por descargar el HTML. Las versiones anteriores bajo Small Business conservan sus condiciones originales. Las dependencias de desarrollo y datos de terceros conservan sus propias licencias. Véase [licencias y distribución](docs/LICENSING.md).
 
 El proyecto está en desarrollo; la apertura del código no equivale a una versión estable aceptada. El HTML autónomo incluye la referencia a la licencia y la atribución del proyecto. No se otorgan derechos sobre datos de terceros, marcas, reseñas ni servicios externos. No confundir el uso de Apify con autorización de adquisición o redistribución de datos.
 
 Los 113 nombres de pila seleccionados y normalizados de las estadísticas del INE (Censos anuales de población, 01/01/2025) se mantienen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sin las restricciones PolyForm del software. Los complementos lingüísticos se documentan por separado. El piloto de Berlín 2023 utiliza 60 nombres seleccionados y normalizados, con atribución a BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO), [repositorio fuente](https://github.com/berlin/haeufige-vornamen-berlin) y [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/), sin restricciones adicionales de PolyForm sobre los datos. Véase [procedencia y condiciones de los datos](docs/NAME_CATALOG_SOURCES.md).
 
-Ver [roadmap](docs/ROADMAP.md) y [condiciones oficiales](https://polyformproject.org/licenses/small-business/1.0.0).
+Ver [roadmap](docs/ROADMAP.md) y [condiciones oficiales](https://polyformproject.org/licenses/noncommercial/1.0.0).
 
 ## Desarrollo
 

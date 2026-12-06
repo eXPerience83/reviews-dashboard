@@ -2,7 +2,7 @@
 
 ## Alcance y baseline
 
-Aplicación local Chrome-only, un dashboard HTML autónomo por tienda, sin instalación ni servidor. Archivos JSONL/JSON compatibles con Apify; adquisición online opcional y explícita. Licencia vigente del software: PolyForm Small Business 1.0.0. Los derechos de los datos de terceros se conservan por separado.
+Aplicación local Chrome-only, un dashboard HTML autónomo por tienda, sin instalación ni servidor. Archivos JSONL/JSON compatibles con Apify; adquisición online opcional y explícita. Licencia del software propio: PolyForm Noncommercial 1.0.0 (r48); conservar los permisos de versiones anteriores. Los derechos de los datos de terceros se conservan por separado.
 
 Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026): [PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35), squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`, huella del HTML `c6f2f866b8f16763`. [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) y [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) verdes. No se declara release aceptada por un CI verde. Los contratos de [generación](STORE_GENERATOR_CONTRACT.md), [adquisición](REVIEW_ACQUISITION_CONTRACT.md) y [procedencia](NAME_CATALOG_SOURCES.md) prevalecen para los detalles técnicos.
 
@@ -21,7 +21,7 @@ Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026):
 | Limpieza de código y helpers | #22 integrado; regresiones y revisión superadas; no ampliar refactor sin defecto material (#14) |
 | CSP por hashes | #30 documentado y #35 integrado; SHA-256, script-src-attr 'none', bloqueo de script no autorizado en ambos HTML, demo r47 Chrome file:// PASS; [evidencia y límites](CSP_CANDIDATE.md) |
 | CI, seguridad y gobierno de dependencias | Controles activos descritos en [SECURITY_CHECKS.md](SECURITY_CHECKS.md); revisión final #2, sin relajar controles |
-| Licencia y build reproducible | ZIP/ SHA verificados en CI; licencia vigente Small Business; decisión de licencia alternativa y auditoría de distribución pendientes (#12) |
+| Licencia y build reproducible | ZIP/ SHA verificados en CI; cambio a Noncommercial preparado en #39; confirmar titularidad, revisión y aceptación antes de distribución (#12) |
 
 ## Cierre v0.2.0 — orden de trabajo
 
@@ -39,7 +39,7 @@ La fase actual es documentación y validación, no ampliación funcional. Los si
 - [x] Evaluación técnica inicial de PolyForm Noncommercial y distribución: [LICENSING.md](LICENSING.md), 24 entradas npm sólo de desarrollo, datos CC BY separados, derechos anteriores conservados.
 - [ ] Confirmar titularidad y permisos de relicenciamiento, completar revisión de distribución y validar la implementación en PR independiente.
 - [ ] Conservar atribuciones y licencias CC BY de INE/Berlín sin restricciones adicionales; comprobar notices y derechos de cada componente incorporado. No archivar masivamente fuentes de herramientas de desarrollo si no hay obligación concreta de distribución.
-- [ ] Obtener decisión expresa del titular antes de sustituir LICENSE; realizar cualquier cambio en PR independiente, coherente en metadatos, HTML, contratos, manuales y condiciones de uso. No modificar la licencia en esta consolidación.
+- [ ] Validar el PR independiente #39: texto oficial, metadatos y HTML, atribuciones, hashes CSP, ZIP/SHA y revisión independiente; confirmar titularidad y aprobación expresa antes de fusionar.
 
 ### 3. Auditoría final acotada (#2/#9/#11/#14)
 

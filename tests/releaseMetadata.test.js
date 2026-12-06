@@ -12,7 +12,7 @@ const EXPECTED_FOOTER =
 
 test("metadata version matches package.json", () => {
   assert.equal(ReleaseMetadata.METADATA.version, pkg.version);
-  assert.equal(pkg.license, "PolyForm-Small-Business-1.0.0");
+  assert.equal(pkg.license, "PolyForm-Noncommercial-1.0.0");
   assert.equal(pkg.private, true);
 });
 
@@ -101,8 +101,10 @@ test("generated dashboard retains footer and has no expiry controls", () => {
   assert.match(html, /release-footer/);
   assert.ok(html.includes("CC BY 4.0"));
   assert.ok(html.includes("https://creativecommons.org/licenses/by/4.0/"));
+  assert.ok(html.includes("https://creativecommons.org/licenses/by/3.0/de/"));
+  assert.ok(html.includes("Software · PolyForm Noncommercial License 1.0.0"));
   assert.ok(
-    html.includes("https://polyformproject.org/licenses/small-business/1.0.0"),
+    html.includes("https://polyformproject.org/licenses/noncommercial/1.0.0"),
   );
   assert.match(html, /formatDashboardFooter/);
   assert.match(html, /data-tab="info"/);
@@ -123,8 +125,10 @@ test("assembled generator has footer and no expiry controls", () => {
   assert.match(html, /release-footer/);
   assert.ok(html.includes("CC BY 4.0"));
   assert.ok(html.includes("https://creativecommons.org/licenses/by/4.0/"));
+  assert.ok(html.includes("https://creativecommons.org/licenses/by/3.0/de/"));
+  assert.ok(html.includes("Software · PolyForm Noncommercial License 1.0.0"));
   assert.ok(
-    html.includes("https://polyformproject.org/licenses/small-business/1.0.0"),
+    html.includes("https://polyformproject.org/licenses/noncommercial/1.0.0"),
   );
   assert.match(html, /formatFooter/);
   assert.doesNotMatch(

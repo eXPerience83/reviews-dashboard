@@ -2,7 +2,7 @@
 
 ## Decisión propuesta (07/12/2026)
 
-Base revisada: `0ba1a11d508fbcaaf97d56ba404bd9a724c7792c`, r47 (HTML blob `ef697eaa3123c5d97ca769b27ec99492ac0163f9`, huella `c6f2f866b8f16763`). El software propio se ofrece actualmente bajo PolyForm Small Business 1.0.0. Se propone cambiar a **PolyForm Noncommercial 1.0.0** en un PR independiente, sin cambio de versión de producto ni publicación.
+Base revisada: `0ba1a11d508fbcaaf97d56ba404bd9a724c7792c`, r47 (HTML blob `ef697eaa3123c5d97ca769b27ec99492ac0163f9`, huella `c6f2f866b8f16763`). El software propio se ofrece actualmente bajo PolyForm Small Business 1.0.0. El PR #39 prepara el cambio a **PolyForm Noncommercial 1.0.0** (r48), sin cambio de versión de producto ni publicación.
 
 - Texto oficial: https://polyformproject.org/licenses/noncommercial/1.0.0 y [fuente Markdown oficial, tag 1.0.0](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Noncommercial-1.0.0.md). Identificador [SPDX](https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html): `PolyForm-Noncommercial-1.0.0`.
 - El nuevo régimen permite estudio, uso, cambios y redistribución para fines permitidos por el texto, incluida la excepción expresa para las organizaciones enumeradas. No es una licencia de código abierto aprobada por OSI. No exige cobrar por licencias adicionales; no autoriza en general explotación comercial, incluida la utilización interna ordinaria en beneficio de una empresa comercial. Prevalece LICENSE, no esta explicación.
@@ -35,9 +35,9 @@ Lockfile v3, 24 entradas no raíz, todas `dev: true`; `@biomejs/biome` 2.6.10 y 
 
 Aplicar el criterio uso/distribución del [borrador de política compartida eXPerience-DEV #14](https://github.com/eXPerience83/eXPerience-DEV/pull/14), aún no fusionado en la consulta. Mantener notices originales cuando realmente se incorporen terceros, sin inventar obligaciones de redistribución ni nuevas herramientas. No se modifica Shift Manager ni la política compartida en este PR.
 
-## Implementación y controles pendientes
+## Implementación y controles de aceptación
 
-- Sustituir LICENSE por el Markdown oficial íntegro, package/lock SPDX y avisos actuales de ambos HTML. Mantener notas históricas inequívocas y URL/atribuciones CC separadas.
+- Cambio preparado: LICENSE por el Markdown oficial íntegro, package/lock SPDX y avisos actuales de ambos HTML. Mantener notas históricas inequívocas y URL/atribuciones CC separadas.
 - Sin cambios en lógica, datos, dependencias, límites ni reglas comerciales; actualizar revisión y cambios localizados en seis idiomas, regenerar HTML y sus hashes CSP por el build oficial. Adaptar expectativas de tests de licencia sin reducir cobertura.
 - Alinear README, AGENTS, documentación de desarrollo/catálogos, changelog, roadmap y configuración de revisión; no sustituir capturas r47 históricas como si fueran r48, identificar el candidato mostrado y regenerar las afectadas para distribución.
 - Node 26, Biome, js:check, ZIP/SHA y revisión independiente exact-head; comprobar pie de generador/dashboard, derechos de datos y preservación de avisos. Revalidar aceptación Chrome en el candidato integrado según #10/#12.

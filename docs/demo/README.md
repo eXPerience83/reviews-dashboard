@@ -7,6 +7,8 @@ Esta muestra no procede de Google ni Apify. Tienda, identificadores, fechas, tex
 3. Abre el dashboard y selecciona **Todo el rango importado**. Las fechas están fijadas en noviembre de 2026 para que la prueba sea reproducible; el periodo predeterminado de 30 días puede no mostrar filas si se ejecuta posteriormente.
 4. Comprueba los resultados, cambia un tema genérico y un idioma, exporta el JPG y la configuración, guarda el dashboard y vuelve a abrirlo sin conexión.
 
+Capturas históricas r47; el software del candidato actual utiliza los términos de [LICENSE](../../LICENSE), sin cambios en los datos CC BY.
+
 ![Generador con archivos de la demo ficticia](../images/generator-files.webp)
 
 ![Resumen y KPIs de la demo ficticia](../images/dashboard-summary.webp)

@@ -2,7 +2,7 @@
   "name": "google-reviews-dashboard",
   "version": "0.1.3",
   "private": true,
-  "license": "PolyForm-Small-Business-1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Dashboard JS tooling for Google Reviews Dashboard",
   "scripts": {
     "generator:build": "node scripts/build_store_generator.mjs",
