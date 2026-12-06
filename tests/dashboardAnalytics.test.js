@@ -116,14 +116,15 @@ test("ignored and configured aliases are never re-added by fallback", () => {
 });
 
 test("periods default to last 30 days", () => {
+  const today = new Date("2026-06-21T12:00:00Z");
   const periods = Analytics.availablePeriods(
     [review("r1", "2026-04-03", "Sin nombre")],
-    new Date(2026, 5, 21),
+    today,
   );
   assert.equal(periods[0].id, "last-30-days");
   assert.ok(periods.some((period) => period.id === "month:2026-04"));
   assert.equal(
-    Analytics.periodRange("last-30-days", new Date(2026, 5, 21)).start,
+    Analytics.periodRange("last-30-days", today).start,
     "2026-05-23",
   );
 });
@@ -163,7 +164,7 @@ test("ranking keeps zero rows and multi mentions count only for the store", () =
       review("r2", "2026-06-04", "Ana y Bea fueron geniales", 4),
       review("r3", "2026-06-05", "Sin nombre", 2),
     ],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(result.total, 3);
   assert.equal(result.low_star_count, 1);
@@ -186,7 +187,7 @@ test("outside-ranking mentions remain identified but never rank", () => {
     config: config([active("ana", { show_in_ranking: false })]),
     periodId: "month:2026-06",
     reviews: [review("r1", "2026-06-03", "Ana fue genial")],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(result.ranking.length, 0);
   assert.equal(result.classified_reviews[0].classification, "outside_ranking");
@@ -199,14 +200,14 @@ test("coverage warning requires current month plus two previous months", () => {
       review("r1", "2026-04-01", "Sin nombre"),
       review("r2", "2026-06-20", "Sin nombre"),
     ],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(result.coverage.covered, true);
 
   const partial = Analytics.analyze({
     config: config(),
     reviews: [review("r1", "2026-05-01", "Sin nombre")],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(partial.coverage.covered, false);
 });
@@ -222,7 +223,7 @@ test("analytics excludes invalid stars instead of corrupting KPIs", () => {
       config: config([active("ana")]),
       periodId: "all",
       reviews: [badReview],
-      today: new Date(2026, 5, 21),
+      today: new Date("2026-06-21T12:00:00Z"),
     });
     assert.equal(result.total, 0, badReview.reviewId);
     assert.equal(result.low_star_count, 0, badReview.reviewId);
@@ -245,7 +246,7 @@ test("analytics excludes invalid stars instead of corrupting KPIs", () => {
     config: config([active("ana")]),
     periodId: "all",
     reviews: [{ reviewId: "valid", stars: 5, text: "Ana genial" }],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(validResult.total, 1);
   assert.equal(validResult.average_stars, 5);
@@ -960,7 +961,7 @@ test("edited and excluded reviews stay visible but never compute", () => {
         exclusion_reason: "excluida",
       },
     ],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(result.total, 1);
   assert.equal(result.average_stars, 5);
@@ -984,7 +985,7 @@ test("previous-period comparison uses the same multi-commercial and exclusion ru
       { ...review("previous-edited", "2026-05-04", "Ana", 1), is_edited: true },
       review("current-ana", "2026-06-03", "Ana", 5),
     ],
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(result.previous.total, 1);
   assert.equal(result.previous.total_delta, 0);
@@ -1132,7 +1133,7 @@ test("invalid and missing publication dates stay in all but not bounded periods"
     config: config(),
     periodId: "all",
     reviews,
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(all.total, 4);
   assert.equal(all.invalid_date_count, 3);
@@ -1147,7 +1148,7 @@ test("invalid and missing publication dates stay in all but not bounded periods"
     config: config(),
     periodId: "month:2026-06",
     reviews,
-    today: new Date(2026, 5, 21),
+    today: new Date("2026-06-21T12:00:00Z"),
   });
   assert.equal(bounded.total, 1);
   assert.equal(bounded.invalid_date_count, 3);
@@ -1178,7 +1179,7 @@ test("ignored merged group stays out of ranking and fallback until reactivated",
       config: current,
       periodId: "all",
       reviews,
-      today: new Date(2026, 5, 21),
+      today: new Date("2026-06-21T12:00:00Z"),
     });
   const inactive = analyze(enriched.config);
   assert.equal(inactive.total, 4);
