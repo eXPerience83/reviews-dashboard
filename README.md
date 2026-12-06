@@ -37,9 +37,9 @@ Prueba el flujo offline con la [demo reproducible y sus resultados esperados](do
 ## Funcionalidad MVP
 
 - Captura completa agrupada por archivo/importación + tienda, nunca por cada `scrapedAt`.
-- Dedupe por `reviewId`, con hash local marcado cuando falta.
+- Dedupe por `reviewId` original. Las importaciones nuevas omiten filas sin ID original verificable; las copias completas antiguas conservan identidades locales como no verificadas, sin promoverlas automáticamente.
 - Un dashboard por tienda, con consolidación segura de capturas solapadas y auditoría conservadora de ausencias.
-- Periodo predeterminado de últimos 30 días, meses naturales y rango completo.
+- Periodo predeterminado de últimos 30 días, meses naturales en Europe/Madrid y rango completo; aviso al comparar un mes en curso con el anterior completo.
 - KPIs, comparación con periodo anterior, ranking, objetivos con semáforo, multi-mención y alertas ≤3★.
 - Reseñas editadas/excluidas fuera del cómputo y posibles ausencias separadas como auditoría.
 - Corrección de reseñas sin identificar mediante aliases/configuración y exportación de ranking JPG.

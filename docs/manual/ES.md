@@ -18,9 +18,13 @@ Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archi
 
 Sin configuración se usan los objetivos mensuales de 200 reseñas para la tienda y 20 por comercial. La detección automática de nombres es orientativa: revisa siempre los comerciales y aliases.
 
+Las importaciones nuevas necesitan el `reviewId` original de cada reseña. Las filas sin ID verificable se omiten, se notifican y no acreditan cobertura completa; una captura sin IDs válidos se rechaza. Las copias completas antiguas conservan los IDs locales como no verificados, sin promocionarlos automáticamente.
+
 ## 3. Leer el informe
 
 El periodo inicial es Últimos 30 días naturales, incluido hoy. Puedes elegir mes actual, meses de los datos o Todo el rango importado. Los objetivos mensuales no se prorratean; el rango completo no tiene comparación con objetivo mensual. Las fechas ausentes o inválidas pueden aparecer en el rango completo pero no en los periodos acotados.
+
+Las fechas con hora y zona se interpretan en Europe/Madrid para el cálculo de periodos; las fechas civiles sin zona se conservan. Si comparas el mes actual en curso con el anterior, el anterior es un mes completo, no el mismo número de días.
 
 - Resumen: reseñas computables, valoración, distribución y objetivos del periodo. Las métricas globales de Google, si están disponibles, pertenecen a la captura y no equivalen al cálculo del periodo.
 - Ranking: exactamente un comercial elegible detectado recibe una reseña individual; si se detectan varios elegibles, cuenta para la tienda pero no se duplica en ranking. Los elegibles a cero siguen visibles.

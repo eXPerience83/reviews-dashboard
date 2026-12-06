@@ -29,12 +29,19 @@ El build ordinario genera el HTML con hashes. `buildArtifacts()` permite obtener
 4. Revisar adquisición y recuperación Apify con mock o ejecución ya autorizada; no iniciar extracciones sólo para esta comprobación. La CSP no reemplaza validación de datos, escape de HTML, autorización de gasto ni controles de recuperación.
 5. Registrar Chrome, plataforma, SHA, huella y resultados sanitizados. Antes de fusionar el PR de activación, comprobar el candidato exacto en Chrome y obtener revisión independiente. Verificar el checker de contrato y ZIP/SHA sin relajar los controles.
 
-El PR #35 integra la política con hashes; no se considera aceptado ni autorizado para distribución hasta completar la evidencia y revisión independiente.
+El PR #35 integra la política con hashes. Integración aprobada en r47; la aceptación de distribución sigue pendiente.
 
 ## Evidencia experimental anterior y propuesta de activación
 
 La aceptación de la variante experimental de `abed7153eb9e584a57cc5cdcc00c88ec5e1429ab` verificó la huella `919776adbb367dae` y mantuvo la huella normal `d1039241cfbe855e`. La demo ficticia pasó en Chromium 159 Linux y en [Chrome 158 Windows de GitHub Actions](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47537486143). En Chromium se verificaron la recuperación simulada en ambos HTML, la configuración, exportación, guardado y restauración. Un script inline no autorizado quedó bloqueado y el dashboard siguió funcionando.
 
-La activación se propone en el PR #35 sobre r46. El cambio de activación debe limitarse al ensamblado de scripts de confianza, las plantillas y el verificador de contrato. El verificador debe comprobar hashes exactos, rechazar manejadores inline y exigir los permisos de red actuales. Debe conservarse la compilación reproducible y regenerarse el HTML y los metadatos de ZIP y SHA para revisión, sin publicar artefactos en esta fase.
+La activación se integró en el PR #35 sobre r46. El cambio de activación debe limitarse al ensamblado de scripts de confianza, las plantillas y el verificador de contrato. El verificador debe comprobar hashes exactos, rechazar manejadores inline y exigir los permisos de red actuales. Debe conservarse la compilación reproducible y regenerarse el HTML y los metadatos de ZIP y SHA para revisión, sin publicar artefactos en esta fase.
 
 Sobre la base definitiva, repetir los controles CSP de este documento. Conservar la aceptación manual en Chrome del equipo de destino como control separado. Para revertir, revertir el cambio de ensamblado, plantillas y verificador conjuntamente y volver a generar los artefactos.
+
+## Evidencia de integración r47 (06/12/2026)
+
+- Candidato revisado `d62b4a6bbb6f73844651f32846f8e64364806341`, CodeRabbit aprobado sin hallazgos accionables, [CI](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709314502) verde, ZIP y SHA verificados.
+- [Chrome Windows file:// automatizado](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789): PASS, árbol candidato verificado, huella `c6f2f866b8f16763`. Demo ficticia: generación, actualización/descartado, histórico, seis idiomas, cinco temas, seis JPG, exportaciones, guardado/reapertura, restauración y bloqueo de script no autorizado en ambos HTML. Sin solicitudes externas automáticas en los puntos de control offline.
+- Integrado por squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`; [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) verde. El arnés de prueba aislado no se incorporó a main.
+- Pendientes de v0.2.0: recuperación Apify simulada en navegador sobre candidato integrado, revisión visual/lingüística y aceptación manual de Chrome del equipo de destino. No se ha ejecutado una extracción de pago ni se autoriza distribución.

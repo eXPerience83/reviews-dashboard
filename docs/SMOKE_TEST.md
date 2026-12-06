@@ -8,18 +8,18 @@ Este checklist es la aceptación final del producto Chrome-only. Debe ejecutarse
 - Internet desconectado durante la prueba.
 - Sin depender de Node, Python, servidor local ni instalación.
 - Copia local de `generar_dashboard.html`.
-- JSONL real y `config_tienda.json` opcional fuera del repositorio.
+- Primero usar la [demo ficticia](demo/README.md); cualquier prueba autorizada con JSONL real y `config_tienda.json` debe mantenerse fuera del repositorio y de la evidencia compartida.
 
 ## Flujo obligatorio
 
 1. Abrir `generar_dashboard.html` directamente con Chrome (`file://`).
-2. Seleccionar el JSONL/JSON real.
+2. Seleccionar los JSONL/JSON de la demo; usar datos reales sólo en la comprobación privada autorizada.
 3. Confirmar que detecta todas las tiendas del archivo y conserva la captura completa.
 4. Elegir tienda; con varias capturas, verificar consolidación predeterminada, conteos de auditoría y los modos de última/captura elegida.
 5. Importar config opcional y confirmar que una config de otra tienda queda bloqueada.
 6. Generar y descargar `dashboard_tienda_<store_id>.html`.
 7. Abrir el dashboard descargado mediante `file://`.
-8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos.
+8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos. Para la demo con fechas fijas, seleccionar Todo el rango importado al contrastar sus resultados esperados.
 9. Confirmar comerciales a cero, multi-menciones sin duplicar ranking y editadas/excluidas fuera del cómputo.
 10. Revisar “A revisar / posibles ausentes” sin afirmaciones confirmadas de borrado.
 11. Corregir una reseña sin identificar añadiendo alias o creando comercial; exportar después la configuración.
@@ -61,7 +61,7 @@ Usar un único candidato identificado por SHA, revisión y huella; anotar versi�
 - [ ] Probar aliases, ignorar/reactivar, fusión y comercial activo fuera de ranking; hacerlo después de comprobar la tabla base para no confundir cambios de configuración con fallos de histórico. Exportar/reimportar y confirmar preferencias. Rechazar una config de otra tienda y una captura inválida sin perder datos vigentes.
 - [ ] Revisar consola y Network: sin peticiones externas automáticas. Registrar sólo resultado, conteos y errores saneados, nunca datos reales o credenciales.
 
-No repetir recuperación de Apify sólo para recrear evidencia existente: aprovechar la siguiente operación útil para verificar lo pendiente, con presupuesto y consentimiento explícitos. La prueba offline no acredita red del entorno de destino, preflight POST, enlaces individuales reales, CSP experimental ni aceptación lingüística independiente. Registrar estos pendientes por separado.
+No repetir recuperación de Apify sólo para recrear evidencia existente: aprovechar la siguiente operación útil para verificar lo pendiente, con presupuesto y consentimiento explícitos. La prueba offline no acredita red del entorno de destino, preflight POST, enlaces individuales reales ni aceptación lingüística independiente. Registrar estos pendientes por separado.
 
 ### Registro mínimo de resultado
 
@@ -75,6 +75,6 @@ No repetir recuperación de Apify sólo para recrear evidencia existente: aprove
 | Consola / red offline | OK / fallo / no probado |
 | Incidencias y pendientes | Sólo descripción saneada |
 
-## Candidato CSP experimental
+## CSP con hashes integrada (r47)
 
-Antes de sustituir la política actual, seguir [CSP_CANDIDATE.md](CSP_CANDIDATE.md). Probar ambos HTML experimentales en Chrome `file://` con datos exclusivamente ficticios, exportar y reabrir, verificar huella y hashes, y confirmar que una inyección de prueba sin hash queda bloqueada. No abrir el repositorio ni publicar el candidato por mero CI verde.
+[PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35) activa la política de scripts por hashes SHA-256. [Chrome Windows automatizado](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) superó el recorrido ficticio y el bloqueo de un script sin hash en ambos HTML (huella `c6f2f866b8f16763`). Véase [CSP_CANDIDATE.md](CSP_CANDIDATE.md). En el candidato final comprobar arranque, consola, persistencia y ausencia de regresiones; conservar pendiente la recuperación simulada en navegador y la aceptación manual del equipo de destino. No publicar por mero CI verde.
