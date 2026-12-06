@@ -36,7 +36,8 @@ La fase actual es documentación y validación, no ampliación funcional. Los si
 
 ### 2. Decisión y revisión de licencia (#2/#11/#12)
 
-- [ ] Evaluar PolyForm Noncommercial 1.0.0 como licencia futura del software propio, con licencias comerciales separadas autorizadas por el titular. Revisar titularidad, contribuciones, permisos previamente concedidos, dependencias de desarrollo y contenido real de ambos HTML distribuidos; el cambio no revoca retroactivamente licencias anteriores.
+- [x] Evaluación técnica inicial de PolyForm Noncommercial y distribución: [LICENSING.md](LICENSING.md), 24 entradas npm sólo de desarrollo, datos CC BY separados, derechos anteriores conservados.
+- [ ] Confirmar titularidad y permisos de relicenciamiento, completar revisión de distribución y validar la implementación en PR independiente.
 - [ ] Conservar atribuciones y licencias CC BY de INE/Berlín sin restricciones adicionales; comprobar notices y derechos de cada componente incorporado. No archivar masivamente fuentes de herramientas de desarrollo si no hay obligación concreta de distribución.
 - [ ] Obtener decisión expresa del titular antes de sustituir LICENSE; realizar cualquier cambio en PR independiente, coherente en metadatos, HTML, contratos, manuales y condiciones de uso. No modificar la licencia en esta consolidación.
 
