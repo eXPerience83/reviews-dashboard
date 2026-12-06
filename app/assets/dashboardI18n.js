@@ -26,6 +26,8 @@
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.commercialOccurrences":
           "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
+        "release.change.madridCalendar":
+          "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
         "release.change.internalCleanup":
@@ -390,6 +392,8 @@
           "{count} avaliações ({delta}) e média de {average} ({averageDelta}).",
         "comparison.detailOne":
           "{count} avaliação ({delta}) e média de {average} ({averageDelta}).",
+        "comparison.partialMonth":
+          "Mês em curso até hoje face ao mês anterior completo.",
         "comparison.none": "Comparação indisponível",
         "comparison.noneDetail":
           "não existem avaliações no período anterior equivalente.",
@@ -755,6 +759,8 @@
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.commercialOccurrences":
           "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
+        "release.change.madridCalendar":
+          "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
         "release.change.internalCleanup":
@@ -1135,6 +1141,8 @@
           "{count} recensioni ({delta}) e media di {average} ({averageDelta}).",
         "comparison.detailOne":
           "{count} recensione ({delta}) e media di {average} ({averageDelta}).",
+        "comparison.partialMonth":
+          "Mese in corso fino a oggi a confronto con l’intero mese precedente.",
         "comparison.none": "Confronto non disponibile",
         "comparison.noneDetail":
           "non ci sono recensioni nel periodo precedente equivalente.",
@@ -1522,6 +1530,12 @@
         "Automatic detection of explicit mentions of the person who provided service.",
         "Détection automatique des mentions explicites de la personne ayant assuré le service.",
         "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
+      ],
+      "release.change.madridCalendar": [
+        "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",
+        "Analytics dates in Europe/Madrid and a notice when comparing month to date with the full previous month.",
+        "Dates d’analyse en Europe/Madrid et indication lors de la comparaison du mois en cours avec le mois précédent complet.",
+        "Analysedaten in Europe/Madrid und Hinweis beim Vergleich des laufenden Monats mit dem vollständigen Vormonat.",
       ],
       "release.change.nameFallbackAudit": [
         "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
@@ -3030,6 +3044,12 @@
         "{count} review ({delta}) and {average} average ({averageDelta}).",
         "{count} avis ({delta}) et {average} de moyenne ({averageDelta}).",
         "{count} Rezension ({delta}) und {average} im Durchschnitt ({averageDelta}).",
+      ],
+      "comparison.partialMonth": [
+        "Mes en curso hasta hoy frente al mes anterior completo.",
+        "Month to date compared with the full previous month.",
+        "Mois en cours jusqu’à aujourd’hui comparé au mois précédent complet.",
+        "Laufender Monat bis heute im Vergleich zum vollständigen Vormonat.",
       ],
       "comparison.none": [
         "Comparación no disponible",
