@@ -282,7 +282,7 @@ test("generator is standalone and uses Blob plus anchor download", () => {
       [
         "https://api.apify.com;",
         "https://api.apify.com/v2/",
-        "https://polyformproject.org/licenses/small-business/1.0.0",
+        "https://polyformproject.org/licenses/noncommercial/1.0.0",
         "https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://github.com/berlin/haeufige-vornamen-berlin",

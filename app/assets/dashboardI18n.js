@@ -26,6 +26,8 @@
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.commercialOccurrences":
           "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
+        "release.change.noncommercialLicense":
+          "Licença do software PolyForm Noncommercial 1.0.0; mantidas as licenças de dados independentes.",
         "release.change.cspHashes":
           "Política CSP com hashes SHA-256 para scripts e bloqueio de manipuladores inline em ambos os HTML autónomos.",
         "release.change.madridCalendar":
@@ -761,6 +763,8 @@
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.commercialOccurrences":
           "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
+        "release.change.noncommercialLicense":
+          "Licenza del software PolyForm Noncommercial 1.0.0; mantenute le licenze indipendenti dei dati.",
         "release.change.cspHashes":
           "Politica CSP con hash SHA-256 per gli script e blocco dei gestori inline in entrambi gli HTML autonomi.",
         "release.change.madridCalendar":
@@ -1534,6 +1538,12 @@
         "Automatic detection of explicit mentions of the person who provided service.",
         "Détection automatique des mentions explicites de la personne ayant assuré le service.",
         "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
+      ],
+      "release.change.noncommercialLicense": [
+        "Licencia del software PolyForm Noncommercial 1.0.0; licencias de datos independientes conservadas.",
+        "Software license PolyForm Noncommercial 1.0.0; independent data licenses preserved.",
+        "Licence du logiciel PolyForm Noncommercial 1.0.0 ; licences de données indépendantes conservées.",
+        "Softwarelizenz PolyForm Noncommercial 1.0.0; unabhängige Datenlizenzen bleiben erhalten.",
       ],
       "release.change.cspHashes": [
         "Política CSP con hashes SHA-256 para scripts y bloqueo de manejadores inline en ambos HTML autónomos.",

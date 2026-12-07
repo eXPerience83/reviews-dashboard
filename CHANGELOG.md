@@ -2,6 +2,7 @@
 
 ## Unreleased — candidato v0.2.0
 
+- Licencia del software propio PolyForm Noncommercial 1.0.0; derechos anteriores y licencias CC BY de catálogos conservados. Avisos actualizados en ambos HTML.
 - Retirada de rutas heredadas sin consumidores de producto; validación compartida de identificadores y fechas, manteniendo el comportamiento.
 
 - Verificación reproducible de fuentes de nombres del INE y Berlín; fecha de publicación del INE en la atribución de ambos HTML.
@@ -16,9 +17,9 @@
 - Catálogo de nombres de pila INE CC BY 4.0 y piloto de Berlín CC BY 3.0 DE, procedencia documentada y detección conservadora. Sin inferencia de nacionalidad ni promoción de nombres completos ambiguos.
 - Límites explícitos para importaciones locales, respuestas de red, historial acumulado y complejidad de configuración; pruebas y guarda de privacidad.
 - Cinco temas visuales reutilizables (azul, amarillo, verde, naranja cálido y violeta); azul por defecto y fallback de preferencias desconocidas. Los colores semánticos de KPI no cambian.
-- Metadatos de compilación, versión, revisión y huella reproducible; licencia PolyForm Small Business 1.0.0 y atribuciones de terceros separadas.
+- Metadatos de compilación, versión, revisión y huella reproducible; licencia anterior PolyForm Small Business 1.0.0 y atribuciones de terceros separadas.
 - Demo completamente ficticia, con actualización parcial e histórico, pruebas reproducibles y recorrido de aceptación en Chrome.
-- Candidato CSP experimental basado en hashes; no activado en distribución habitual.
+- CSP por hashes activada en ambos HTML autónomos desde r47.
 
 ## Estado de la versión
 

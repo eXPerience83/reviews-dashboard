@@ -72,8 +72,8 @@ reviews:
         Mantén el CI obligatorio sin filtros por rutas y valida ZIP/SHA.
     - path: "**/*.md"
       instructions: |
-        Distingue desarrollo, apertura pública y release aceptada. PolyForm Small
-        Business no es licencia OSI. No prometer cobertura total de auditoría.
+        Distingue desarrollo, apertura pública y release aceptada. PolyForm Noncommercial
+        no es licencia OSI. No prometer cobertura total de auditoría.
         Conserva el roadmap y el contrato de funcionamiento offline.
 
 chat:
