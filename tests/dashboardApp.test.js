@@ -334,8 +334,42 @@ test("comparison notices and available deltas are localized in every interface l
         { ...analysis, previous: null },
         locale,
       ),
-      I18n.t(locale, "comparison.noneDetail"),
+      I18n.t(locale, "comparison.noneDetail") +
+        " " +
+        I18n.t(locale, "jpg.unverified"),
     );
+  }
+});
+
+test("coverage warnings remain independent of comparison availability in all locales", () => {
+  const I18n = require("../app/assets/dashboardI18n.js");
+  const ConfigCodec = require("../app/assets/configCodec.js");
+  for (const locale of ConfigCodec.LOCALES) {
+    for (const [coverage, key] of [
+      [{ covered: false, unverified: true }, "jpg.unverified"],
+      [{ covered: false }, "coverage.partial"],
+      [{ covered: true }, null],
+    ]) {
+      const warning = key ? I18n.t(locale, key) : "";
+      const analysis = {
+        period: { id: "current-month" },
+        previous: null,
+        coverage,
+      };
+      assert.equal(
+        DashboardApp.comparisonNoticeForDisplay(analysis, locale),
+        [I18n.t(locale, "comparison.noneDetail"), warning]
+          .filter(Boolean)
+          .join(" "),
+      );
+      assert.equal(
+        DashboardApp.comparisonNoticeForDisplay(
+          { ...analysis, period: { id: "all" } },
+          locale,
+        ),
+        warning,
+      );
+    }
   }
 });
 

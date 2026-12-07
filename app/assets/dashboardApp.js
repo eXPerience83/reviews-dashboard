@@ -327,15 +327,24 @@
       );
     }
 
-    function comparisonNoticeForDisplay(analysis, locale = "es-ES") {
-      if (analysis.period.id === "all") return "";
-      if (!analysis.previous?.available) {
-        return DashboardI18n.t(locale, "comparison.noneDetail");
+    function coverageNoticeForDisplay(analysis, locale) {
+      if (analysis.coverage?.unverified) {
+        return DashboardI18n.t(locale, "jpg.unverified");
       }
-      return analysis.coverage?.unverified ||
-        analysis.coverage?.covered === false
-        ? DashboardI18n.t(locale, "comparison.unverified")
+      return analysis.coverage?.covered === false
+        ? DashboardI18n.t(locale, "coverage.partial")
         : "";
+    }
+
+    function comparisonNoticeForDisplay(analysis, locale = "es-ES") {
+      const coverage = coverageNoticeForDisplay(analysis, locale);
+      if (analysis.period.id === "all") return coverage;
+      if (!analysis.previous?.available) {
+        return [DashboardI18n.t(locale, "comparison.noneDetail"), coverage]
+          .filter(Boolean)
+          .join(" ");
+      }
+      return coverage ? DashboardI18n.t(locale, "comparison.unverified") : "";
     }
 
     function comparisonForDisplay(analysis, locale = "es-ES") {
@@ -1678,9 +1687,8 @@
           captureLabel,
           snapshotLabel,
           sourceLabel,
-          payload.capture?.coverage_unverified
-            ? tr("jpg.unverified")
-            : tr("jpg.localSession"),
+          coverageNoticeForDisplay(state.analysis, state.config.ui_locale) ||
+            tr("jpg.localSession"),
         ];
         chipLabels.forEach((chipLabel, index) => {
           drawChip(chipLabel, layout.chips[index]);
@@ -1734,13 +1742,14 @@
         context.fillStyle = colors.gray;
         context.font = "14px Arial";
         context.fillText(
-          state.analysis.period.id !== "all" &&
-            !state.analysis.previous?.available
-            ? tr("jpg.noComparison")
-            : comparisonNoticeForDisplay(
-                state.analysis,
-                state.config.ui_locale,
-              ) || tr("period.goals"),
+          state.analysis.period.id === "all"
+            ? tr("period.goals")
+            : !state.analysis.previous?.available
+              ? tr("jpg.noComparison")
+              : comparisonNoticeForDisplay(
+                  state.analysis,
+                  state.config.ui_locale,
+                ) || tr("period.goals"),
           canvas.width - layout.margin - 340,
           layout.periodY + 47,
           340,
