@@ -255,12 +255,31 @@ test("comparison presentation localizes months and preserves unavailable states"
     result.detail,
     "1 Rezension (-1) und 4,50★ im Durchschnitt (—).",
   );
+  const uncertain = { ...analysis, coverage: { unverified: true } };
+  const comparison = DashboardApp.comparisonForDisplay(uncertain, "en");
+  assert.equal(comparison.title, "Comparison with December 2025");
+  assert.match(comparison.detail, /1 review \(-1\)/);
+  assert.match(
+    comparison.detail,
+    /Comparison of available data; coverage unverified\.$/,
+  );
   assert.equal(
-    DashboardApp.comparisonForDisplay(
-      { ...analysis, coverage: { unverified: true } },
+    DashboardApp.comparisonNoticeForDisplay(uncertain, "en"),
+    "Comparison of available data; coverage unverified.",
+  );
+  assert.equal(
+    DashboardApp.comparisonNoticeForDisplay(
+      { ...analysis, previous: null },
       "en",
-    ).detail,
-    "Comparison unavailable: snapshot coverage is unverified.",
+    ),
+    "No eligible previous data to compare; this does not establish zero reviews.",
+  );
+  assert.equal(
+    DashboardApp.comparisonNoticeForDisplay(
+      { ...analysis, period: { id: "all" }, previous: null },
+      "en",
+    ),
+    "",
   );
   assert.equal(
     DashboardApp.comparisonForDisplay({ ...analysis, previous: null }, "en")
@@ -274,6 +293,84 @@ test("comparison presentation localizes months and preserves unavailable states"
     ).title,
     "Comparison with Previous 30 days",
   );
+});
+
+test("comparison notices and available deltas are localized in every interface language", () => {
+  const I18n = require("../app/assets/dashboardI18n.js");
+  const ConfigCodec = require("../app/assets/configCodec.js");
+  const analysis = {
+    period: { id: "current-month", start: "2026-12-01", partial: true },
+    coverage: { unverified: true, covered: false },
+    previous: {
+      available: true,
+      total: 2,
+      total_delta: 0,
+      average_stars: 5,
+      average_stars_delta: 0,
+    },
+  };
+  for (const locale of ConfigCodec.LOCALES) {
+    const warning = I18n.t(locale, "comparison.unverified");
+    assert.notEqual(warning, "comparison.unverified");
+    const display = DashboardApp.comparisonForDisplay(analysis, locale);
+    assert.ok(display.title);
+    assert.ok(display.detail.includes(warning));
+    assert.ok(
+      display.detail.includes(I18n.t(locale, "comparison.partialMonth")),
+    );
+    assert.equal(
+      DashboardApp.comparisonNoticeForDisplay(analysis, locale),
+      warning,
+    );
+    assert.equal(
+      DashboardApp.comparisonNoticeForDisplay(
+        { ...analysis, coverage: { covered: false } },
+        locale,
+      ),
+      warning,
+    );
+    assert.equal(
+      DashboardApp.comparisonNoticeForDisplay(
+        { ...analysis, previous: null },
+        locale,
+      ),
+      I18n.t(locale, "comparison.noneDetail") +
+        " " +
+        I18n.t(locale, "jpg.unverified"),
+    );
+  }
+});
+
+test("coverage warnings remain independent of comparison availability in all locales", () => {
+  const I18n = require("../app/assets/dashboardI18n.js");
+  const ConfigCodec = require("../app/assets/configCodec.js");
+  for (const locale of ConfigCodec.LOCALES) {
+    for (const [coverage, key] of [
+      [{ covered: false, unverified: true }, "jpg.unverified"],
+      [{ covered: false }, "coverage.partial"],
+      [{ covered: true }, null],
+    ]) {
+      const warning = key ? I18n.t(locale, key) : "";
+      const analysis = {
+        period: { id: "current-month" },
+        previous: null,
+        coverage,
+      };
+      assert.equal(
+        DashboardApp.comparisonNoticeForDisplay(analysis, locale),
+        [I18n.t(locale, "comparison.noneDetail"), warning]
+          .filter(Boolean)
+          .join(" "),
+      );
+      assert.equal(
+        DashboardApp.comparisonNoticeForDisplay(
+          { ...analysis, period: { id: "all" } },
+          locale,
+        ),
+        warning,
+      );
+    }
+  }
 });
 
 test("partial current-month comparisons state that the previous month is complete", () => {

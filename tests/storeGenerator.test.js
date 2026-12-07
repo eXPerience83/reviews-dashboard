@@ -1023,7 +1023,7 @@ test("JSONL export preserves provenance but new imports omit legacy identities",
   );
 });
 
-test("unverified coverage disables period comparisons in the shared analysis", () => {
+test("unverified coverage retains comparisons of eligible previous observations", () => {
   const { config } = demoPayload();
   const withAna = DashboardConfig.createSalespersonFromAlias(config, {
     name: "Ana",
@@ -1038,11 +1038,151 @@ test("unverified coverage disables period comparisons in the shared analysis", (
       { reviewId: "may", publishedAtDate: "2026-05-10", stars: 5, text: "Ana" },
     ],
   });
-  assert.equal(analysis.previous, null);
+  assert.equal(analysis.previous.total, 1);
+  assert.equal(analysis.previous.total_delta, 0);
   assert.equal(analysis.coverage.covered, false);
   assert.equal(analysis.coverage.unverified, true);
-  assert.equal(analysis.ranking[0].previous_count, null);
-  assert.equal(analysis.ranking[0].count_delta, null);
+  assert.equal(analysis.ranking[0].previous_count, 1);
+  assert.equal(analysis.ranking[0].count_delta, 0);
+});
+
+test("partial refresh preserves comparisons through importer, update, HTML and backup", () => {
+  function capture(name, date, rows) {
+    return ApifyReviewImporter.importReviewFile({
+      name,
+      text: rows
+        .map(([reviewId, publishedAtDate]) =>
+          JSON.stringify({
+            placeId: "demo-comparison-place",
+            title: "Tienda Demo",
+            reviewId,
+            publishedAtDate,
+            scrapedAt: date,
+            stars: 5,
+            text: "Ana nos atendió",
+          }),
+        )
+        .join("\n"),
+    })[0];
+  }
+  const initial = capture("initial.jsonl", "2026-11-18T12:00:00Z", [
+    ["demo-oct", "2026-10-19"],
+    ["demo-nov1", "2026-11-01"],
+    ["demo-nov17", "2026-11-17"],
+  ]);
+  const config = DashboardConfig.createSalespersonFromAlias(
+    StoreGenerator.createDefaultConfig(initial.store),
+    { name: "Ana" },
+  );
+  const payload = StoreCaptureSelector.selectedPayloadForCapture(
+    [initial],
+    initial.store_id,
+    initial.capture_id,
+    config,
+  );
+  const update = capture("partial.jsonl", "2026-11-28T12:00:00Z", [
+    ["demo-nov17", "2026-11-17"],
+    ["demo-nov17", "2026-11-17"],
+    ["demo-nov27", "2026-11-27"],
+  ]);
+  const before = JSON.stringify(payload);
+  const staged = StoreGenerator.stageIncrementalReviewUpdate(payload, update);
+  assert.equal(JSON.stringify(payload), before);
+  assert.equal(staged.payload.reviews.length, 4);
+  assert.equal(staged.counts.repeated, 1);
+  assert.equal(staged.counts.added, 1);
+  const reopened = readDashboardPayload(buildDashboardHtml(staged.payload));
+  const restored = StoreGenerator.parseDashboardBackup(
+    StoreGenerator.exportDashboardBackup(reopened),
+  );
+  for (const candidate of [staged.payload, reopened, restored]) {
+    assert.equal(candidate.capture.coverage_unverified, true);
+    assert.equal(candidate.reviews.length, 4);
+    for (const [periodId, total, previous, delta] of [
+      ["last-30-days", 2, 2, 0],
+      ["month:2026-11", 3, 1, 2],
+      ["current-month", 0, 3, -3],
+      ["all", 4, null, null],
+    ]) {
+      const result = DashboardAnalytics.analyze({
+        config: candidate.config,
+        reviews: candidate.reviews,
+        periodId,
+        today: new Date("2026-12-01T12:00:00Z"),
+        coverageUnverified: candidate.capture.coverage_unverified,
+      });
+      assert.equal(result.total, total, periodId);
+      assert.equal(result.previous?.total ?? null, previous, periodId);
+      assert.equal(result.previous?.total_delta ?? null, delta, periodId);
+      assert.equal(result.ranking[0].previous_count, previous, periodId);
+      assert.equal(result.ranking[0].count_delta, delta, periodId);
+      assert.equal(result.coverage.unverified, true);
+    }
+    assert.equal(
+      candidate.reviews.find((row) => row.reviewId === "demo-oct").text,
+      "Ana nos atendió",
+    );
+  }
+  const replay = StoreGenerator.stageIncrementalReviewUpdate(
+    staged.payload,
+    update,
+  );
+  assert.equal(replay.replay, true);
+  assert.deepEqual(replay.payload, staged.payload);
+});
+
+test("no eligible previous observations do not imply a verified zero", () => {
+  const { config } = demoPayload();
+  const withAna = DashboardConfig.createSalespersonFromAlias(config, {
+    name: "Ana",
+  });
+  const current = {
+    reviewId: "demo-current",
+    publishedAtDate: "2026-06-10",
+    stars: 5,
+    text: "Ana",
+  };
+  const ineligible = [
+    {
+      ...current,
+      reviewId: "demo-edited",
+      publishedAtDate: "2026-05-10",
+      is_edited: true,
+    },
+    {
+      ...current,
+      reviewId: "demo-excluded",
+      publishedAtDate: "2026-05-11",
+      excluded_from_kpis: true,
+    },
+    {
+      ...current,
+      reviewId: "demo-audit",
+      publishedAtDate: "2026-05-12",
+      audit_status: "needs_review",
+    },
+    {
+      ...current,
+      reviewId: "demo-invalid",
+      publishedAtDate: "2026-05-13",
+      stars: 0,
+    },
+  ];
+  for (const coverageUnverified of [true, false]) {
+    for (const reviews of [[current], [current, ...ineligible]]) {
+      const analysis = DashboardAnalytics.analyze({
+        config: withAna,
+        coverageUnverified,
+        periodId: "month:2026-06",
+        today: new Date("2026-06-25T12:00:00Z"),
+        reviews,
+      });
+      assert.equal(analysis.total, 1);
+      assert.equal(analysis.previous, null);
+      assert.equal(analysis.ranking[0].previous_count, null);
+      assert.equal(analysis.ranking[0].count_delta, null);
+    }
+  }
 });
 
 test("excluded review stays excluded after absence, HTML roundtrip and reappearance", () => {

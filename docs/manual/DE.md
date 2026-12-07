@@ -34,7 +34,7 @@ Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid inter
 - Rangliste: Genau eine erkannte ranglistenberechtigte Person erhält individuelle Anrechnung. Mehrere berechtigte Nennungen zählen nur für das Geschäft, ohne individuelle Doppelzählung. Berechtigte Personen ohne Rezensionen bleiben sichtbar.
 - Rezensionen: Filtern Sie identifizierte, nicht identifizierte, mehrfache Nennungen, Einträge außerhalb der Rangliste und Prüfdatensätze. Prüfen Sie den Text vor einer Korrektur der Zuordnung. Automatische Treffer beweisen weder Identität noch Leistung.
 - Warnungen: gewertete Rezensionen mit höchstens 3 Sternen sowie Sitzungswarnungen. Bearbeitete und andere ausgeschlossene Rezensionen bleiben sichtbar, zählen aber nicht. Ein mögliches Fehlen beweist keine Löschung durch Google. Bei Konsolidierung zählen alte Prüfdatensätze nicht; bei inkrementellen Aktualisierungen führt bloßes Fehlen nicht automatisch zum Verlust der bisherigen Anrechnung.
-- Vergleiche hängen von der Abdeckung ab. Eine teilweise oder unbekannte Erfassung belegt keinen Rückgang der Rezensionen.
+- Vergleiche nutzen verfügbare anrechenbare Rezensionen einschließlich des erhaltenen Verlaufs. Unsichere Abdeckung wird in Übersicht, Rangliste und JPG angezeigt; ohne anrechenbare Vordaten werden weder null noch Differenz abgeleitet. Eine Teilerfassung belegt keinen Rückgang.
 
 ![Übersicht und Kennzahlen der fiktiven Demo](../images/dashboard-summary.webp)
 

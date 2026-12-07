@@ -34,7 +34,7 @@ Pour le calcul des périodes, les dates et heures avec fuseau sont interprétée
 - Classement : un seul membre du personnel éligible détecté reçoit un crédit individuel. Plusieurs mentions éligibles comptent pour le magasin sans crédit individuel multiple. Les personnes éligibles à zéro avis restent visibles.
 - Avis : filtrez les avis identifiés, non identifiés, à mentions multiples, hors classement et les enregistrements d'audit. Vérifiez le texte avant de corriger l'attribution. Une correspondance automatique ne prouve ni identité ni performance.
 - Alertes : avis comptabilisés de 3 étoiles ou moins et alertes de session. Les avis modifiés ou exclus restent visibles mais ne comptent pas. Une absence possible ne confirme pas une suppression par Google. Lors d'une consolidation, les anciens enregistrements d'audit ne comptent pas ; lors d'une mise à jour incrémentale, la seule absence d'une observation ne retire pas automatiquement son crédit antérieur.
-- Les comparaisons dépendent de la couverture. Une capture partielle ou inconnue ne prouve pas une baisse du nombre d'avis.
+- Les comparaisons utilisent les avis comptabilisables disponibles, y compris l’historique conservé. Une couverture incertaine est signalée dans le résumé, le classement et le JPG ; sans données antérieures comptabilisables, aucun zéro ni écart n’est déduit. Une capture partielle ne prouve pas une baisse.
 
 ![Résumé et indicateurs de la démonstration fictive](../images/dashboard-summary.webp)
 

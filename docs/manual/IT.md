@@ -34,7 +34,7 @@ Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in E
 - Classifica: esattamente un addetto idoneo rilevato riceve credito individuale. Più menzioni idonee contano per il negozio senza duplicare il credito individuale. Gli addetti idonei con zero recensioni restano visibili.
 - Recensioni: filtra quelle identificate, non identificate, con più menzioni, fuori classifica e i record di audit. Leggi il testo prima di correggere l'attribuzione. Una corrispondenza automatica non dimostra identità né prestazioni.
 - Avvisi: recensioni conteggiate fino a 3 stelle e avvisi di sessione. Le recensioni modificate o altrimenti escluse rimangono visibili, ma non contano. Una possibile assenza non conferma la rimozione da parte di Google. Nel consolidamento i record precedenti di audit non contano; nell'aggiornamento incrementale la sola assenza non elimina automaticamente il credito precedente.
-- I confronti dipendono dalla copertura. Un'acquisizione parziale o sconosciuta non dimostra un calo delle recensioni.
+- I confronti utilizzano le recensioni conteggiabili disponibili, incluso lo storico conservato. La copertura incerta è indicata nel riepilogo, nella classifica e nel JPG; senza dati precedenti conteggiabili non si deducono zero né differenza. Un'acquisizione parziale non dimostra un calo.
 
 ![Riepilogo e indicatori della demo fittizia](../images/dashboard-summary.webp)
 

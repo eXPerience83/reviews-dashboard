@@ -26,6 +26,8 @@
           "Deteção automática de menções explícitas a quem prestou o atendimento.",
         "release.change.commercialOccurrences":
           "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
+        "release.change.observedComparison":
+          "Comparações dos dados disponíveis após atualização parcial, mantendo o aviso de cobertura.",
         "release.change.noncommercialLicense":
           "Licença do software PolyForm Noncommercial 1.0.0; mantidas as licenças de dados independentes.",
         "release.change.cspHashes":
@@ -390,7 +392,7 @@
         "status.detected":
           "Comerciais detetados automaticamente: {count}. Exporta a configuração para os conservar.",
         "comparison.unverified":
-          "Comparação indisponível: cobertura da captura não verificada.",
+          "Comparação dos dados disponíveis; cobertura não verificada.",
         "comparison.title": "Comparação com {period}",
         "comparison.detail":
           "{count} avaliações ({delta}) e média de {average} ({averageDelta}).",
@@ -400,7 +402,7 @@
           "Mês em curso até hoje face ao mês anterior completo.",
         "comparison.none": "Comparação indisponível",
         "comparison.noneDetail":
-          "não existem avaliações no período anterior equivalente.",
+          "Não há dados anteriores contabilizáveis para comparar; não equivale a zero avaliações.",
         "comparison.last30": "30 dias anteriores",
         "audit.edited": "editada",
         "audit.excluded": "excluída",
@@ -491,7 +493,7 @@
         "coverage.invalidMany":
           "{count} avaliações têm uma data de publicação ausente ou inválida. São conservadas em «Todo o intervalo importado», mas não são incluídas em períodos delimitados por data. Este aviso não bloqueia o relatório.",
         "coverage.unverified":
-          "Cobertura não verificada: os indicadores refletem as avaliações observadas na última captura, não um censo completo.",
+          "Cobertura não verificada: os indicadores refletem as avaliações contabilizáveis disponíveis, incluindo o histórico conservado, não um censo completo.",
         "rank.person": "Comercial",
         "rank.previous": "Período ant.",
         "rank.trend": "Tendência",
@@ -515,7 +517,7 @@
         "rank.countOne": "{count} comercial no ranking",
         "jpg.summary": "Resumo do período",
         "jpg.unverified": "Cobertura não verificada",
-        "jpg.noComparison": "Cobertura não verificada · sem comparação",
+        "jpg.noComparison": "Sem dados anteriores contabilizáveis",
         "jpg.snapshotMissing": "Captura: data indisponível",
         "jpg.snapshot": "Captura: {date}",
         "jpg.localSource": "Fonte: importação local",
@@ -763,6 +765,8 @@
           "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
         "release.change.commercialOccurrences":
           "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
+        "release.change.observedComparison":
+          "Confronti dei dati disponibili dopo aggiornamenti parziali, mantenendo l’avviso di copertura.",
         "release.change.noncommercialLicense":
           "Licenza del software PolyForm Noncommercial 1.0.0; mantenute le licenze indipendenti dei dati.",
         "release.change.cspHashes":
@@ -1143,7 +1147,7 @@
         "status.detected":
           "Addetti rilevati automaticamente: {count}. Esporta la configurazione per conservarli.",
         "comparison.unverified":
-          "Confronto non disponibile: copertura dello snapshot non verificata.",
+          "Confronto dei dati disponibili; copertura non verificata.",
         "comparison.title": "Confronto con {period}",
         "comparison.detail":
           "{count} recensioni ({delta}) e media di {average} ({averageDelta}).",
@@ -1153,7 +1157,7 @@
           "Mese in corso fino a oggi a confronto con l’intero mese precedente.",
         "comparison.none": "Confronto non disponibile",
         "comparison.noneDetail":
-          "non ci sono recensioni nel periodo precedente equivalente.",
+          "Nessun dato precedente conteggiabile per il confronto; non equivale a zero recensioni.",
         "comparison.last30": "30 giorni precedenti",
         "audit.edited": "modificata",
         "audit.excluded": "esclusa",
@@ -1244,7 +1248,7 @@
         "coverage.invalidMany":
           "{count} recensioni hanno una data di pubblicazione mancante o non valida. Sono conservate in «Intero intervallo importato», ma non sono incluse nei periodi delimitati per data. Questo avviso non blocca il report.",
         "coverage.unverified":
-          "Copertura non verificata: gli indicatori riflettono le recensioni osservate nell’ultimo snapshot, non un censimento completo.",
+          "Copertura non verificata: gli indicatori riflettono le recensioni conteggiabili disponibili, incluso lo storico conservato, non un censimento completo.",
         "rank.person": "Addetto",
         "rank.previous": "Periodo prec.",
         "rank.trend": "Tendenza",
@@ -1268,7 +1272,7 @@
         "rank.countOne": "{count} addetto in classifica",
         "jpg.summary": "Riepilogo del periodo",
         "jpg.unverified": "Copertura non verificata",
-        "jpg.noComparison": "Copertura non verificata · nessun confronto",
+        "jpg.noComparison": "Nessun dato precedente conteggiabile",
         "jpg.snapshotMissing": "Snapshot: data non disponibile",
         "jpg.snapshot": "Snapshot: {date}",
         "jpg.localSource": "Fonte: importazione locale",
@@ -1538,6 +1542,12 @@
         "Automatic detection of explicit mentions of the person who provided service.",
         "Détection automatique des mentions explicites de la personne ayant assuré le service.",
         "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
+      ],
+      "release.change.observedComparison": [
+        "Comparativas de datos disponibles tras actualización parcial, sin ocultar la incertidumbre de cobertura.",
+        "Comparisons of available data after partial updates, retaining the coverage warning.",
+        "Comparaisons des données disponibles après une mise à jour partielle, avec maintien de l’avertissement de couverture.",
+        "Vergleiche verfügbarer Daten nach Teilaktualisierungen bei weiterhin sichtbarem Abdeckungshinweis.",
       ],
       "release.change.noncommercialLicense": [
         "Licencia del software PolyForm Noncommercial 1.0.0; licencias de datos independientes conservadas.",
@@ -3042,10 +3052,10 @@
         "Automatisch erkannte Mitarbeiter: {count}. Konfiguration exportieren, um sie zu behalten.",
       ],
       "comparison.unverified": [
-        "Comparación no disponible: cobertura de la captura no verificada.",
-        "Comparison unavailable: snapshot coverage is unverified.",
-        "Comparaison indisponible : couverture de la capture non vérifiée.",
-        "Vergleich nicht verfügbar: Abdeckung der Momentaufnahme nicht verifiziert.",
+        "Comparativa de datos disponibles; cobertura no verificada.",
+        "Comparison of available data; coverage unverified.",
+        "Comparaison des données disponibles ; couverture non vérifiée.",
+        "Vergleich verfügbarer Daten; Abdeckung nicht verifiziert.",
       ],
       "comparison.title": [
         "Comparación con {period}",
@@ -3078,10 +3088,10 @@
         "Vergleich nicht verfügbar",
       ],
       "comparison.noneDetail": [
-        "no hay reseñas en el periodo anterior equivalente.",
-        "no reviews in the equivalent previous period.",
-        "aucun avis sur la période précédente équivalente.",
-        "keine Rezensionen im entsprechenden Vorzeitraum.",
+        "No hay datos anteriores computables para comparar; no equivale a cero reseñas.",
+        "No eligible previous data to compare; this does not establish zero reviews.",
+        "Pas de données antérieures comptabilisables pour comparer ; cela ne signifie pas zéro avis.",
+        "Keine anrechenbaren Vordaten zum Vergleich; dies belegt nicht null Rezensionen.",
       ],
       "comparison.last30": [
         "30 días anteriores",
@@ -3430,10 +3440,10 @@
         "{count} Rezensionen haben fehlende oder ungültige Veröffentlichungsdaten. Sie bleiben im gesamten Importzeitraum erhalten, nicht aber in zeitlich begrenzten Zeiträumen. Diese Warnung blockiert den Bericht nicht.",
       ],
       "coverage.unverified": [
-        "Cobertura no verificada: los indicadores reflejan las reseñas observadas en la última captura, no un censo completo.",
-        "Unverified coverage: indicators reflect reviews observed in the latest snapshot, not a complete census.",
-        "Couverture non vérifiée : les indicateurs reflètent les avis observés dans la dernière capture, pas un recensement complet.",
-        "Abdeckung nicht verifiziert: Die Kennzahlen spiegeln die in der letzten Momentaufnahme beobachteten Rezensionen wider, keine vollständige Erhebung.",
+        "Cobertura no verificada: los indicadores reflejan las reseñas computables disponibles, incluido el histórico conservado, no un censo completo.",
+        "Unverified coverage: indicators reflect available eligible reviews, including retained history, not a complete census.",
+        "Couverture non vérifiée : les indicateurs reflètent les avis comptabilisables disponibles, y compris l’historique conservé, pas un recensement complet.",
+        "Abdeckung nicht verifiziert: Die Kennzahlen beruhen auf verfügbaren anrechenbaren Rezensionen einschließlich des erhaltenen Verlaufs, nicht auf einer vollständigen Erhebung.",
       ],
       "rank.person": ["Comercial", "Staff member", "Conseiller", "Mitarbeiter"],
       "rank.previous": [
@@ -3522,10 +3532,10 @@
         "Abdeckung nicht verifiziert",
       ],
       "jpg.noComparison": [
-        "Cobertura no verificada · sin comparativa",
-        "Unverified coverage · no comparison",
-        "Couverture non vérifiée · sans comparaison",
-        "Abdeckung nicht verifiziert · kein Vergleich",
+        "Sin datos anteriores computables",
+        "No eligible previous data",
+        "Pas de données antérieures comptabilisables",
+        "Keine anrechenbaren Vordaten",
       ],
       "jpg.snapshotMissing": [
         "Snapshot: fecha no disponible",
