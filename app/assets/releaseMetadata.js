@@ -13,9 +13,10 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.07-r48",
+      revision: "2026.12.07-r49",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
+        "Comparativas de datos disponibles tras actualización parcial, sin ocultar la incertidumbre de cobertura.",
         "Licencia del software PolyForm Noncommercial 1.0.0; licencias de datos independientes conservadas.",
         "Política CSP con hashes SHA-256 para scripts y bloqueo de manejadores inline en ambos HTML autónomos.",
         "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",

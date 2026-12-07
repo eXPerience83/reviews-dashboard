@@ -327,11 +327,19 @@
       );
     }
 
+    function comparisonNoticeForDisplay(analysis, locale = "es-ES") {
+      if (analysis.period.id === "all") return "";
+      if (!analysis.previous?.available) {
+        return DashboardI18n.t(locale, "comparison.noneDetail");
+      }
+      return analysis.coverage?.unverified ||
+        analysis.coverage?.covered === false
+        ? DashboardI18n.t(locale, "comparison.unverified")
+        : "";
+    }
+
     function comparisonForDisplay(analysis, locale = "es-ES") {
       const tr = (key, parameters) => DashboardI18n.t(locale, key, parameters);
-      if (analysis.coverage?.unverified) {
-        return { title: "", detail: tr("comparison.unverified") };
-      }
       const previous = analysis.previous;
       if (!previous?.available) {
         return {
@@ -367,9 +375,13 @@
       );
       return {
         title: tr("comparison.title", { period }),
-        detail: analysis.period.partial
-          ? detail + " " + tr("comparison.partialMonth")
-          : detail,
+        detail: [
+          detail,
+          comparisonNoticeForDisplay(analysis, locale),
+          analysis.period.partial ? tr("comparison.partialMonth") : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
       };
     }
 
@@ -956,8 +968,12 @@
               `<span class="pill ${item.band}">${escapeHtml(item.label)}</span> ${escapeHtml(item.range)}`,
           )
           .join(" · ");
+        const comparisonNotice = comparisonNoticeForDisplay(
+          state.analysis,
+          state.config.ui_locale,
+        );
         byId("ranking-legend").innerHTML =
-          `<span>${htmlTr("rank.legend")}: ${legend}</span>`;
+          `<span>${htmlTr("rank.legend")}: ${legend}</span>${comparisonNotice ? `<br><span>${escapeHtml(comparisonNotice)}</span>` : ""}`;
       }
 
       function classificationLabel(review) {
@@ -1718,9 +1734,13 @@
         context.fillStyle = colors.gray;
         context.font = "14px Arial";
         context.fillText(
-          payload.capture?.coverage_unverified
+          state.analysis.period.id !== "all" &&
+            !state.analysis.previous?.available
             ? tr("jpg.noComparison")
-            : tr("period.goals"),
+            : comparisonNoticeForDisplay(
+                state.analysis,
+                state.config.ui_locale,
+              ) || tr("period.goals"),
           canvas.width - layout.margin - 340,
           layout.periodY + 47,
           340,
@@ -2716,6 +2736,7 @@
       auditMessageForDisplay,
       captureBadgesForDisplay,
       comparisonForDisplay,
+      comparisonNoticeForDisplay,
       displayDate,
       invalidPublicationDateWarning,
       omittedReviewIdCount,

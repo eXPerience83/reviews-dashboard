@@ -2,6 +2,8 @@
 
 ## Unreleased — candidato v0.2.0
 
+- Comparativas de periodos disponibles tras actualización parcial (#41), con aviso de cobertura y sin inferir ceros sin datos computables.
+
 - Licencia del software propio PolyForm Noncommercial 1.0.0; derechos anteriores y licencias CC BY de catálogos conservados. Avisos actualizados en ambos HTML.
 - Retirada de rutas heredadas sin consumidores de producto; validación compartida de identificadores y fechas, manteniendo el comportamiento.
 

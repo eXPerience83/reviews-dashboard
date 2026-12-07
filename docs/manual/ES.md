@@ -34,7 +34,7 @@ Las fechas con hora y zona se interpretan en Europe/Madrid para el cálculo de p
 - Ranking: exactamente un comercial elegible detectado recibe una reseña individual; si se detectan varios elegibles, cuenta para la tienda pero no se duplica en ranking. Los elegibles a cero siguen visibles.
 - Reseñas: filtra las identificadas, sin identificar, multimenciones, fuera de ranking y registros de auditoría. Revisa el texto antes de corregir la atribución. Una coincidencia automática no demuestra identidad ni desempeño individual.
 - Alertas: reseñas computables de hasta 3 estrellas y avisos de sesión. Las editadas y otras excluidas permanecen visibles, pero no computan. Una posible ausencia no confirma que Google haya eliminado una reseña. En consolidaciones, las filas antiguas de auditoría no computan; en actualizaciones incrementales una mera ausencia no elimina automáticamente el conteo anterior.
-- Comparativas: dependen de la cobertura; no interpretes una captura parcial o desconocida como una caída confirmada de reseñas.
+- Comparativas: se calculan con las reseñas computables disponibles, incluido el histórico conservado. Si la cobertura es incierta, el resumen, ranking y JPG lo indican; sin datos anteriores computables no se muestra cero ni diferencia. Una captura parcial no demuestra una caída.
 
 ![Resumen y KPIs de la demo ficticia](../images/dashboard-summary.webp)
 

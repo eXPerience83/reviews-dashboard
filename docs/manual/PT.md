@@ -34,7 +34,7 @@ No cálculo dos períodos, as datas e horas com fuso horário são interpretadas
 - Ranking: exatamente um comercial elegível detetado recebe crédito individual. Várias menções elegíveis contam para a loja sem duplicar crédito individual. Os comerciais elegíveis com zero avaliações continuam visíveis.
 - Avaliações: filtre identificadas, não identificadas, menções múltiplas, fora do ranking e registos de auditoria. Leia o texto antes de corrigir a atribuição. Uma correspondência automática não comprova identidade nem desempenho.
 - Alertas: avaliações contabilizadas até 3 estrelas e avisos de sessão. As editadas e outras excluídas continuam visíveis, mas não contam. Uma possível ausência não confirma uma eliminação pelo Google. Na consolidação, os registos antigos de auditoria não contam; numa atualização incremental, a mera ausência não retira automaticamente o crédito anterior.
-- Comparações dependem da cobertura. Uma captura parcial ou desconhecida não comprova uma diminuição das avaliações.
+- As comparações utilizam avaliações contabilizáveis disponíveis, incluindo o histórico conservado. A cobertura incerta é indicada no resumo, ranking e JPG; sem dados anteriores contabilizáveis, não se deduz zero nem diferença. Uma captura parcial não comprova uma diminuição.
 
 ![Resumo e indicadores da demonstração fictícia](../images/dashboard-summary.webp)
 

@@ -391,6 +391,8 @@ MVP:
 
 Nunca dividir una captura de archivo/tienda por el `scrapedAt` exacto a nivel de fila. La captura más nueva define los KPIs actuales. La consolidación conserva su versión de los valores `reviewId` duplicados (texto, fechas y estrellas), salvo que preserva evidencia canónica de edición y exclusiones previas, igual que la actualización autónoma. Retiene las filas solo de la captura anterior estrictamente como registros de auditoría excluidos. Un identificador estable contradictorio bloquea la configuración/consolidación aunque otro coincida. Los duplicados contradictorios dentro de una captura bloquean su selección; los idénticos se deduplican.
 
+Las comparativas por periodos usan las observaciones computables disponibles, incluidas las retenidas por actualización incremental. Cobertura no verificada no implica ausencia de datos: mantener el aviso en resumen, ranking y JPG. Si no existen observaciones anteriores computables, no inferir cero ni diferencia. El rango completo no tiene periodo anterior. No cambiar las reglas de identidad ni elegibilidad.
+
 Una fila solo de la captura anterior es `possible_disappeared` solo cuando se cumplen todas las condiciones: misma tienda, capturas comparables válidas, timestamp estrictamente más reciente, análisis completo, cobertura de fecha de publicación suficiente, proporción nueva/antigua al menos 80%, `reviewId` estable no hash y ausencia de la captura más nueva. De lo contrario es `needs_review`. Ninguno de los dos estados computa. La UI nunca debe afirmar la eliminación como confirmada.
 
 El historial largo persistente y la confirmación fiable de desapariciones permanecen en backlog.

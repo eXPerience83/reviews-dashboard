@@ -34,7 +34,7 @@ For period calculations, timestamps with a time zone are interpreted in Europe/M
 - Ranking: exactly one detected ranking-eligible staff member receives individual credit. Multiple eligible mentions count for the store without duplicate individual credit. Eligible staff with zero reviews remain visible.
 - Reviews: filter identified, unidentified, multiple mentions, outside ranking and audit records. Review the text before correcting attribution. An automatic match is not proof of identity or performance.
 - Alerts: counted reviews rated 3 stars or below and session alerts. Edited and otherwise excluded reviews remain visible but do not count. A possible absence does not confirm removal by Google. In consolidation, older audit records do not count; incremental updates do not remove existing credit solely because a review was not observed.
-- Comparisons depend on coverage. Partial or unknown captures do not prove a decline in reviews.
+- Comparisons use available eligible reviews, including retained history. Uncertain coverage is indicated in the summary, ranking and JPG; without eligible previous data, no zero or delta is inferred. Partial captures do not prove a decline.
 
 ![Fictional demo summary and KPIs](../images/dashboard-summary.webp)
 

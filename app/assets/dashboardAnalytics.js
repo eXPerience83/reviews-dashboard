@@ -1142,16 +1142,19 @@
         reviewInRange(review, range),
       );
       const current = summarize(selectedReviews, normalizedConfig);
-      const previous = coverageUnverified ? null : previousRange(range);
+      const previous = previousRange(range);
       const previousReviews = previous
         ? (reviews ?? []).filter((review) => {
             const key = reviewDate(review);
             return Boolean(key && key >= previous.start && key <= previous.end);
           })
         : [];
-      const previousSummary = previous
+      const observedPrevious = previous
         ? summarize(previousReviews, normalizedConfig)
         : null;
+      // Coverage and availability are independent. An empty eligible sample
+      // does not establish zero reviews in the previous period.
+      const previousSummary = observedPrevious?.total ? observedPrevious : null;
       const storeGoal =
         range.id === "all"
           ? null
