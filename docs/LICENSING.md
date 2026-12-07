@@ -2,7 +2,7 @@
 
 ## Decisión propuesta (07/12/2026)
 
-Base revisada: `0ba1a11d508fbcaaf97d56ba404bd9a724c7792c`, r47 (HTML blob `ef697eaa3123c5d97ca769b27ec99492ac0163f9`, huella `c6f2f866b8f16763`). El software propio se ofrece actualmente bajo PolyForm Small Business 1.0.0. El PR #39 prepara el cambio a **PolyForm Noncommercial 1.0.0** (r48), sin cambio de versión de producto ni publicación.
+Base revisada: `0ba1a11d508fbcaaf97d56ba404bd9a724c7792c`, r47 (HTML blob `ef697eaa3123c5d97ca769b27ec99492ac0163f9`, huella `c6f2f866b8f16763`). En esa base, el software propio se ofrecía bajo PolyForm Small Business 1.0.0. El PR #39 integró **PolyForm Noncommercial 1.0.0** (r48) en `f01ea5ed09f16d900335c2a1d088c1a486a4b8fb`, sin cambio de versión de producto ni publicación.
 
 - Texto oficial: https://polyformproject.org/licenses/noncommercial/1.0.0 y [fuente Markdown oficial, tag 1.0.0](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Noncommercial-1.0.0.md). Identificador [SPDX](https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html): `PolyForm-Noncommercial-1.0.0`.
 - El nuevo régimen permite estudio, uso, cambios y redistribución para fines permitidos por el texto, incluida la excepción expresa para las organizaciones enumeradas. No es una licencia de código abierto aprobada por OSI. No exige cobrar por licencias adicionales; no autoriza en general explotación comercial, incluida la utilización interna ordinaria en beneficio de una empresa comercial. Prevalece LICENSE, no esta explicación.
@@ -44,3 +44,9 @@ Aplicar el criterio uso/distribución del [borrador de política compartida eXPe
 - No fusionar mientras falte cualquiera de estos requisitos: confirmación de la facultad de relicenciar todo el software propio, decisión expresa del titular de adoptar PolyForm Noncommercial 1.0.0 y validación técnica del cambio. El titular comunica su decisión y el mantenedor la registra explícitamente en el PR #39 (o el titular comenta directamente allí), sin publicar contratos ni datos laborales. No confundir la confirmación de derechos con la decisión de adoptar la licencia. No autorizar distribución ni conceder permiso comercial por este documento.
 
 Revisión técnica/documental, no dictamen jurídico. Antes de firmar una licencia comercial o entregar una edición empresarial, revisar alcance, entidad jurídica beneficiaria, duración, uso interno y redistribución, soporte, responsabilidad y datos con asesoramiento apropiado.
+
+## Resolución de #39 (07/12/2026)
+
+- Declaración de titularidad y decisión de adopción registradas en [#39](https://github.com/eXPerience83/reviews-dashboard/pull/39#issuecomment-7474150331). No constituye certificación jurídica independiente.
+- Texto oficial íntegro, 24 entradas dev-only, atribuciones independientes, compilación CSP y ZIP/SHA validados en [preflight](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47716749049). CodeRabbit aprobó el candidato final y se resolvieron ambos hilos.
+- r48, huella `65d82b36e872a8c3`; [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47766056820) y [seguridad](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47766056806) correctos. Aceptación integrada, capturas afectadas y publicación siguen en #10/#12. No se conceden permisos empresariales.
