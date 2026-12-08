@@ -16,7 +16,7 @@ Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archi
 4. En Uso de capturas, la consolidación es el modo predeterminado; también puedes seleccionar la última captura o una captura completa concreta. Las observaciones duplicadas por ID se reconcilian, y los registros de capturas anteriores no observados en la más reciente pueden quedar en auditoría. Los duplicados contradictorios dentro de una captura se bloquean.
 5. Comprueba el resumen y pulsa **Generar dashboard**. Guarda y abre `dashboard_tienda_<store_id>.html`.
 
-Las capturas compartidas muestran r47 y pueden conservar el aviso Small Business anterior. Para el software de este candidato, consulta [LICENSE](../../LICENSE); los datos CC BY tienen condiciones independientes.
+Las capturas compartidas muestran r51 (`f5e0d64634fe24bb`) con la demo ficticia en español. Para el software de este candidato, consulta [LICENSE](../../LICENSE); los datos CC BY tienen condiciones independientes.
 
 ![Generador con archivos de la demo ficticia](../images/generator-files.webp)
 

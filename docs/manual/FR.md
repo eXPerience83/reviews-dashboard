@@ -16,7 +16,7 @@ Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fich
 4. La consolidation des captures est le mode par défaut. Vous pouvez choisir la dernière capture ou une capture complète précise. Les observations ayant le même identifiant sont rapprochées ; les observations anciennes absentes de la dernière capture peuvent devenir des enregistrements d'audit. Les doublons contradictoires dans une capture sont bloqués.
 5. Vérifiez le résumé, cliquez sur **Générer le tableau de bord**, enregistrez et ouvrez `dashboard_tienda_<store_id>.html`.
 
-Les captures communes montrent r47 et peuvent conserver l'ancienne mention Small Business. Pour le logiciel de ce candidat, consultez [LICENSE](../../LICENSE) ; les données CC BY ont des conditions distinctes.
+Les captures communes montrent r51 (`f5e0d64634fe24bb`) avec la démonstration fictive en espagnol. Pour le logiciel de ce candidat, consultez [LICENSE](../../LICENSE) ; les données CC BY ont des conditions distinctes.
 
 ![Générateur avec fichiers de démonstration fictifs](../images/generator-files.webp)
 
