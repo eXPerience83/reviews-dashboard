@@ -12,11 +12,11 @@ Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026):
 | --- | --- |
 | Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; demo r47 superada en Chrome Windows automatizado; aceptación manual pendiente |
 | Capturas, reconciliación incremental, histórico, ausencias conservadoras, enlace individual Google | Implementados; demo r47 con actualización/descartado e histórico; validar IDs y destino real, cobertura y casos de rechazo restantes (#9/#10) |
-| Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; mocks Node y recuperación Chromium anterior r37; repetir recuperación simulada sobre candidato integrado y comprobar proveedor real (#10) |
-| Integridad y límites de recursos | Implementados; CI y revisión por PR; auditoría final y prueba focalizada de rendimiento de autodetección pendientes (#2) |
+| Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; recuperación simulada en ambos HTML r49 Chrome Windows PASS; proveedor real pendiente (#10) |
+| Integridad y límites de recursos | Implementados; rendimiento y auditoría focalizada de historial público superados en r49; revisión residual #2 |
 | UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; recorrido automatizado de seis idiomas r47; revisión lingüística/visual y documentación pendientes (#10/#12) |
-| Temas azul, amarillo, verde, naranja cálido y violeta | Implementados (#20); azul por defecto y fallback desconocido; cinco temas y seis JPG automatizados r47; legibilidad y fallback manual pendientes (#3/#10) |
-| Catálogo INE y piloto Berlín | Procedencia reproducida y atribuciones documentadas (#21/#11); autodetección corregida #28; revisión final de cobertura/limitaciones y rendimiento |
+| Temas azul, amarillo, verde, naranja cálido y violeta | #3 cerrado por #20; cinco temas y seis JPG automatizados r47; legibilidad y fallback manual en #10 |
+| Catálogo INE y piloto Berlín | #11 cerrado: procedencia #21, autodetección #28 y rendimiento r49; aceptación residual #2/#10 |
 | Calendario y comparativas | #29: calendario Madrid y mes parcial frente al anterior completo; #42: comparativas de observaciones disponibles y avisos de cobertura independientes (r49), sin modificar objetivos |
 | Limpieza de código y helpers | #22 integrado; regresiones y revisión superadas; no ampliar refactor sin defecto material (#14) |
 | CSP por hashes | #30 documentado y #35 integrado; SHA-256, script-src-attr 'none', bloqueo de script no autorizado en ambos HTML, demo r47 Chrome file:// PASS; [evidencia y límites](CSP_CANDIDATE.md) |
@@ -25,7 +25,7 @@ Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026):
 
 ## Cierre v0.2.0 — orden de trabajo
 
-La fase actual es auditoría final acotada (fase 3), no ampliación funcional. Los siguientes bloques son el plan de cierre; pueden adelantarse verificaciones independientes que no obliguen a rehacer artefactos. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
+La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fase 4), no ampliación funcional. Gates abiertos para v0.2.0: #2, #10 y #12. Los siguientes bloques son el plan de cierre; pueden adelantarse verificaciones independientes que no obliguen a rehacer artefactos. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
 
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
@@ -41,19 +41,21 @@ La fase actual es auditoría final acotada (fase 3), no ampliación funcional. L
 - [x] Conservar atribuciones y licencias CC BY de las selecciones incorporadas de INE/Berlín sin restricciones adicionales; revisar frontera de distribución y notices en ambos HTML. Sin dependencias runtime declaradas ni obligación concreta de distribuir herramientas de desarrollo con el ZIP.
 - [x] #39 fusionado en `f01ea5ed09f16d900335c2a1d088c1a486a4b8fb`; revisión r48, huella `65d82b36e872a8c3`, 356 pruebas en preflight, CodeRabbit APPROVED y [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47766056820) / [seguridad](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47766056806) verdes. No se autoriza publicación ni se concede permiso comercial a terceros.
 
-### 3. Auditoría final acotada (#2/#9/#11/#14)
+### 3. Auditoría final acotada (#2)
 
-- [x] [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) resuelto por #42 (r49, `d1aad57e732a0469c96f62f45327efc98c84263c`, huella `83ed6633b56cad9f`). Comparativas disponibles tras actualización parcial, cobertura independiente y avisos en resumen/ranking/JPG, sin inventar ceros cuando faltan observaciones anteriores elegibles. 360/360, [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47918368525) y [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47920940051) / [seguridad](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47920940074) verdes. Se retoma la prueba focalizada de rendimiento.
+- [x] [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) resuelto por #42 (r49, `d1aad57e732a0469c96f62f45327efc98c84263c`, huella `83ed6633b56cad9f`). Comparativas disponibles tras actualización parcial, cobertura independiente y avisos en resumen/ranking/JPG, sin inventar ceros cuando faltan observaciones anteriores elegibles. 360/360, [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47918368525) y [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47920940051) / [seguridad](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47920940074) verdes. Se completó la comprobación focalizada de rendimiento indicada abajo.
 
-- [ ] Revisar árbol, historial, refs, metadatos, issues/PRs, artefactos, fixtures, secretos y privacidad; registrar sólo evidencia saneada. Revisar XSS/CSP, importación de datos hostiles, credenciales, identidad, elegibilidad, límites y reglas comerciales. Los checks verdes no acreditan ausencia total de vulnerabilidades.
+- [x] Auditoría focalizada del historial Git público [PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47931824253): 94 commits, 358 blobs, 8 ramas y 30 refs de PR anunciadas; Gitleaks y patrones ChIJ/CID sin hallazgos. No acredita ausencia universal de secretos ni cubre refs no anunciadas/eliminadas, adjuntos o artefactos.
+- [x] Revisión focalizada del código de importación/renderizado, límites, identidad, proveedor y token; ensayo de HTML hostil y exportaciones sin credenciales sintéticas en [r49 PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47938638122). Sin defecto material confirmado en el alcance probado.
+- [ ] Completar auditoría residual de metadatos, issues/PRs, adjuntos, artefactos, imágenes y privacidad; revisar los límites y fronteras restantes, alertas accesibles y controles de seguridad. Registrar únicamente evidencia saneada y declarar restricciones de acceso. Los checks verdes no acreditan ausencia total de vulnerabilidades.
 - [x] Rendimiento de autodetección validado en candidato integrado r49 (`d1aad57`, huella `83ed6633b56cad9f`), [Chrome Windows file:// PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47930704070): 15 casos sintéticos, 7 mediciones por caso, mediana 5,1 ms para autodetección de lista coordinada sin servicio de 28.807 caracteres (8,3 ms incluyendo análisis); hasta 11,8 ms combinado con atribución coordinada explícita. Todos los cocientes al duplicar longitud <2,4. No se reproduce el riesgo cuadrático histórico en casos probados; aliases, atribución, KPIs y texto conservados. Medición de funciones embebidas, no tiempo completo de importación/render ni garantía universal. Evidencia en [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2#issuecomment-7497686980) y [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11#issuecomment-7497687905). Sin cambio de código ni ampliación de gramática.
 - [x] Reconciliar alcance propio de #14 con #22: limpieza aprobada, CI 332/332 y Chrome Windows sintético r35; aceptación final del candidato en #10/#12, sin duplicar ni ampliar refactor.
-- [ ] Revisar #9 y #11 sin repetir implementaciones: identidad original de proveedor y fuentes ya verificadas, límites de detección y preservación de aliases explícitos.
+- [x] Cerrados #3, #9 y #11 tras revisar evidencias de implementación, fuentes y regresiones. Los requisitos residuales de temas/JPG, IDs originales, atribuciones y autodetección se trasladaron explícitamente a #10, coordinado con #2; no se eliminan requisitos ni se da por aceptada la release.
 - [ ] Comprobar gobierno de dependencias, permisos, protección ramas/tags, alertas accesibles y controles existentes (Gitleaks, Semgrep, Dependabot, secret scanning/push protection según disponibilidad). CodeRabbit cuando proceda, CodeQL sólo si hay elegibilidad confirmada. Remediar únicamente hallazgos materiales verificados y obtener revisión independiente.
 
-### 4. Aceptación final integrada (#3/#9/#10/#11/#12)
+### 4. Aceptación final integrada (#10, coordinado con #2/#12)
 
-- [ ] Recuperación Apify simulada en ambos HTML, con red interceptada, errores/Run ID corregido, vista previa y aplicación sin POST repetido. Aprovechar evidencia r47 y pruebas previas; repetir sólo controles que correspondan a cambios y aceptación final.
+- [x] Recuperación Apify simulada en ambos HTML, r49 `e3addb5`, huella `83ed6633b56cad9f`, [Chrome Windows file:// PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47938638122): transporte fetch simulado, consentimiento, POST ambiguo, Run ID incorrecto/corregido, preview/apply, histórico, exportaciones/restore sin sentinelas de credenciales, nueve checkpoints sin errores graves ni HTTP real. No acredita CORS/precio/esquema reales.
 - [ ] En un único candidato identificado por SHA/huella, ejecutar [SMOKE_TEST.md](SMOKE_TEST.md) en Chrome Windows real del equipo de destino vía file://: seis idiomas, cinco temas, JPG legible, fallback azul, objetivos, aliases, ignorados/fusiones, rechazos, histórico, copia completa, guardado/reapertura y consola/red. Usar demo para toda evidencia compartida.
 - [ ] Comprobar esquema/precio actuales de Apify, preflight/CORS, token y Run ID previo autorizado. Verificar identidad y enlace individual Google con evidencia compatible y autorizada. Siguiente extracción útil sólo con consentimiento y presupuesto explícitos; no provocar gastos para probar. Mantener alternativa manual. Si una comprobación real queda pendiente, declararla y someter su disposición al titular antes de publicación.
 
@@ -68,10 +70,10 @@ La fase actual es auditoría final acotada (fase 3), no ampliación funcional. L
 | Issue | Disposición |
 | --- | --- |
 | [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) | Gate de seguridad y auditoría final; visibilidad histórica no equivale a autorización de release |
-| [#3](https://github.com/eXPerience83/reviews-dashboard/issues/3) | Implementación hecha; aceptación visual residual |
-| [#9](https://github.com/eXPerience83/reviews-dashboard/issues/9) | Implementación #19 hecha; verificación de IDs de proveedor pendiente |
-| [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10) | Gate de Chrome, proveedor y revisión lingüística |
-| [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11) | Procedencia acreditada; detección/limitaciones y aceptación final |
+| [#3](https://github.com/eXPerience83/reviews-dashboard/issues/3) | Cerrado: temas #20; aceptación visual residual #10 |
+| [#9](https://github.com/eXPerience83/reviews-dashboard/issues/9) | Cerrado: implementación #19; IDs de proveedor y aceptación residual #10 |
+| [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10) | Gate único de aceptación integrada Chrome, proveedor, temas/JPG, IDs, catálogos y revisión lingüística |
+| [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11) | Cerrado: procedencia #21, detección #28 y rendimiento r49; aceptación residual #2/#10 |
 | [#14](https://github.com/eXPerience83/reviews-dashboard/issues/14) | Alcance propio resuelto por #22; aceptación integrada permanece en #10/#12 |
 | [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) | Cerrado: #42 integrado, pruebas automatizadas r49; aceptación manual final en #10/#12 |
 | [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12) | Gate coordinador de release; no autorización de publicación |
