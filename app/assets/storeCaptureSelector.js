@@ -305,18 +305,7 @@
           store_id: latest.store_id,
         },
         reviews,
-        source_files: ordered.map((capture) => ({
-          capture_id: capture.capture_id,
-          last_modified: capture.source_file_last_modified,
-          name: capture.source_file_name,
-          row_count: capture.row_count,
-          capture_finished_at: capture.capture_finished_at,
-          observation_fingerprint: StoreGenerator.sourceFingerprint(capture),
-          ...(capture.missing_review_id_count
-            ? { missing_review_id_count: capture.missing_review_id_count }
-            : {}),
-          ...(capture.acquisition ? { acquisition: capture.acquisition } : {}),
-        })),
+        source_files: ordered.map(sourceFileForCapture),
         summary: {
           capture_count: ordered.length,
           current_review_count: latest.row_count,
@@ -398,6 +387,21 @@
       };
     }
 
+    function sourceFileForCapture(capture) {
+      return {
+        capture_id: capture.capture_id,
+        last_modified: capture.source_file_last_modified,
+        name: capture.source_file_name,
+        row_count: capture.row_count,
+        capture_finished_at: capture.capture_finished_at,
+        observation_fingerprint: StoreGenerator.sourceFingerprint(capture),
+        ...(capture.missing_review_id_count
+          ? { missing_review_id_count: capture.missing_review_id_count }
+          : {}),
+        ...(capture.acquisition ? { acquisition: capture.acquisition } : {}),
+      };
+    }
+
     function capturePayload(capture, config) {
       return {
         capture: {
@@ -418,22 +422,7 @@
         },
         config,
         reviews: capture.reviews,
-        source_files: [
-          {
-            capture_id: capture.capture_id,
-            last_modified: capture.source_file_last_modified,
-            name: capture.source_file_name,
-            row_count: capture.row_count,
-            capture_finished_at: capture.capture_finished_at,
-            observation_fingerprint: StoreGenerator.sourceFingerprint(capture),
-            ...(capture.missing_review_id_count
-              ? { missing_review_id_count: capture.missing_review_id_count }
-              : {}),
-            ...(capture.acquisition
-              ? { acquisition: capture.acquisition }
-              : {}),
-          },
-        ],
+        source_files: [sourceFileForCapture(capture)],
         store: capture.store,
       };
     }

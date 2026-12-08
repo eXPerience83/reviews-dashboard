@@ -4,6 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 const ReleaseMetadata = require("../app/assets/releaseMetadata.js");
+const DashboardI18n = require("../app/assets/dashboardI18n.js");
 const StoreGenerator = require("../app/assets/storeGenerator.js");
 const pkg = require("../package.json");
 
@@ -39,8 +40,12 @@ test("build metadata exposes a reproducible fingerprint and candidate changes", 
 });
 
 test("generator and dashboard footers retain attribution without expiry", () => {
-  assert.equal(ReleaseMetadata.formatFooter(), EXPECTED_FOOTER);
-  assert.equal(ReleaseMetadata.formatDashboardFooter(), EXPECTED_FOOTER);
+  const metadata = ReleaseMetadata.METADATA;
+  assert.equal(DashboardI18n.releaseFooter("es-ES", metadata), EXPECTED_FOOTER);
+  assert.equal(
+    DashboardI18n.releaseInfo("es-ES", metadata, "demo").footer,
+    EXPECTED_FOOTER,
+  );
   assert.doesNotMatch(EXPECTED_FOOTER, /válido hasta|caduca/i);
 });
 
@@ -106,7 +111,8 @@ test("generated dashboard retains footer and has no expiry controls", () => {
   assert.ok(
     html.includes("https://polyformproject.org/licenses/noncommercial/1.0.0"),
   );
-  assert.match(html, /formatDashboardFooter/);
+  assert.match(html, /DashboardI18n\.releaseInfo\(/);
+  assert.match(html, /DashboardI18n\.releaseFooter\(/);
   assert.match(html, /data-tab="info"/);
   assert.match(html, /data-panel="info"/);
   assert.match(html, /info-fingerprint/);
@@ -130,7 +136,10 @@ test("assembled generator has footer and no expiry controls", () => {
   assert.ok(
     html.includes("https://polyformproject.org/licenses/noncommercial/1.0.0"),
   );
-  assert.match(html, /formatFooter/);
+  assert.match(
+    html,
+    /DashboardI18n\.releaseInfo\(uiLocale, ReleaseMetadata\.METADATA/,
+  );
   assert.doesNotMatch(
     html,
     /release-expiry|getReleaseStatus|isOperationalUseBlocked|Válido hasta/,

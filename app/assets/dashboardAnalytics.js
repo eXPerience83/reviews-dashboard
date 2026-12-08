@@ -257,10 +257,6 @@
       return [...new Set(values)];
     }
 
-    function reviewText(review) {
-      return reviewTexts(review).join(" ");
-    }
-
     function reviewDate(review) {
       return ConfigCodec.reviewDateKey(review);
     }
@@ -1222,7 +1218,6 @@
       isFallbackBlocked,
       periodRange,
       reviewDate,
-      reviewText,
     });
   },
 );

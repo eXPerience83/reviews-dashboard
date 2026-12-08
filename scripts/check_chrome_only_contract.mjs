@@ -98,7 +98,7 @@ export function inspectApifyHtml(name, html, provider, dashboard = false) {
   const source = dashboard ? provider.trim() : provider;
   const block = `<script id="${id}">${source}</script>`;
   const violations = inspectText(name, html.replace(block, ""));
-  let policyValid = false;
+  let policyValid;
   try {
     const hashes = scriptHashes(html).join(" ");
     const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hashes}; script-src-attr 'none'; style-src 'unsafe-inline'; ${dashboard ? "img-src data: blob:; " : ""}connect-src https://api.apify.com; base-uri 'none'; form-action 'none'; object-src 'none'">`;
