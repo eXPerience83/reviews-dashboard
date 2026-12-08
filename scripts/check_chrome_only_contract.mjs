@@ -67,9 +67,7 @@ function read(relativePath) {
 }
 
 function dashboardFixture() {
-  const StoreGenerator = require(
-    path.join(repoRoot, "app", "assets", "storeGenerator.js"),
-  );
+  const StoreGenerator = require("../app/assets/storeGenerator.js");
   const { runtimeSources } = buildArtifacts();
   const store = { id: "store-demo-contract", title: "Tienda Demo Contract" };
   return StoreGenerator.buildDashboardHtml(
