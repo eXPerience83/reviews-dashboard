@@ -82,6 +82,8 @@ Dans le générateur, cliquez sur **Confirmer le magasin et utiliser les avis** 
 | Sauvegarde complète JSON | Historique, provenance, alertes et configuration ; à restaurer uniquement dans le générateur actualisé. |
 | Classement JPG | Image de la période et du thème ; pas une sauvegarde. Peut contenir des prénoms et indicateurs du personnel : partage autorisé uniquement. |
 
+Exporter la configuration applique d’abord les modifications de configuration en attente. Cela ne remplace pas l’enregistrement du HTML actualisé ni une sauvegarde JSON complète pour conserver les avis et l’historique.
+
 Appliquez les changements puis enregistrez le HTML actualisé. Chrome utilise son système de téléchargement habituel ; aucun fichier n'est écrasé automatiquement. Pour remplacer un ancien fichier, activez la demande d'emplacement d'enregistrement dans Chrome et vérifiez le nom. Rouvrez le fichier téléchargé avant de supprimer une ancienne copie. Le navigateur ne conserve pas seul les changements de session.
 
 Pour restaurer, ouvrez le générateur actualisé, sélectionnez la sauvegarde JSON dans la section de restauration complète, cliquez sur **Restaurer et générer le tableau de bord**, confirmez le résumé puis ouvrez le nouveau HTML. N'importez pas une sauvegarde comme capture d'avis. Conservez des copies privées et vérifiez identité, compteurs et configuration.

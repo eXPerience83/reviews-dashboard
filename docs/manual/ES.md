@@ -85,6 +85,8 @@ En el generador, **Confirmar tienda y usar reseñas** antes de generar. En el da
 | Copia completa JSON | Conserva histórico, procedencia, avisos y configuración; restaurar exclusivamente en el generador actualizado. |
 | Ranking JPG | Imagen de ranking del periodo/tema; no es una copia de datos ni de configuración. Puede contener nombres y métricas de comerciales: compartir sólo con autorización. |
 
+Exportar la configuración aplica primero los cambios pendientes de configuración. No sustituye a guardar el HTML actualizado ni a la copia completa JSON si necesitas conservar reseñas e histórico.
+
 Tras aplicar cambios, guarda el HTML actualizado. Chrome descarga archivos mediante su diálogo habitual; no se sobrescribe automáticamente. Si quieres reemplazar el anterior, habilita la opción de preguntar dónde guardar y comprueba el nombre. Reabre el archivo descargado antes de borrar una copia anterior. El navegador no conserva los cambios de sesión por sí solo.
 
 Para restaurar, abre el generador actualizado, selecciona Copia JSON del dashboard en Restaurar copia completa y pulsa **Restaurar y generar dashboard**; confirma el resumen y abre el nuevo HTML. No importes el backup como captura JSONL/JSON. Conserva copias privadas y verifica identidad, conteos y configuración.
