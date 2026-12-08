@@ -1,4 +1,4 @@
-# Project-owned rule; covered by the repository LICENSE.
+# Project-owned rules; covered by the repository LICENSE.
 rules:
   - id: reviews-dashboard-imported-data-dom
     languages: [javascript]
@@ -21,3 +21,15 @@ rules:
               - pattern: $ELEMENT.insertAdjacentHTML($POSITION, $VALUE)
               - pattern: document.write($VALUE)
           - focus-metavariable: $VALUE
+
+  - id: reviews-dashboard-dynamic-code
+    languages: [javascript]
+    severity: ERROR
+    message: Dynamic JavaScript execution is not needed by the standalone dashboard or its build tools.
+    metadata:
+      category: security
+      cwe: "CWE-95"
+    pattern-either:
+      - pattern: new Function(...)
+      - pattern: Function(...)
+      - pattern: eval(...)
