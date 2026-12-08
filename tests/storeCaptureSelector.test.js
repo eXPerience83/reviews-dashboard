@@ -5,6 +5,8 @@ const test = require("node:test");
 
 const Importer = require("../app/assets/apifyReviewImporter.js");
 const Selector = require("../app/assets/storeCaptureSelector.js");
+const I18n = require("../app/assets/dashboardI18n.js");
+const Codec = require("../app/assets/configCodec.js");
 const StoreGenerator = require("../app/assets/storeGenerator.js");
 
 function read(relativePath) {
@@ -68,9 +70,15 @@ test("store labels remain distinguishable when titles match", () => {
   const options = Selector.summarizeStoreOptions(captures);
   assert.equal(options[0].store.title, options[1].store.title);
   assert.notEqual(options[0].store.id, options[1].store.id);
-  assert.notEqual(options[0].label, options[1].label);
-  assert.match(options[0].label, /Calle Ficticia 1/);
-  assert.match(options[1].label, /Avenida Inventada 2/);
+  for (const locale of Codec.LOCALES) {
+    const labels = options.map((option) =>
+      I18n.generatorStoreLabel(locale, option),
+    );
+    assert.notEqual(labels[0], labels[1]);
+    assert.match(labels[0], /Calle Ficticia 1/);
+    assert.match(labels[1], /Avenida Inventada 2/);
+  }
+  assert.ok(options.every((option) => !Object.hasOwn(option, "label")));
 });
 
 test("a single store is selected automatically", () => {
