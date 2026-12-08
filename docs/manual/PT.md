@@ -16,7 +16,7 @@ Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois fic
 4. A consolidação das capturas é o modo predefinido. Pode escolher a captura mais recente ou uma captura completa específica. As observações com o mesmo ID são reconciliadas; observações antigas ausentes da última captura podem tornar-se registos de auditoria. Duplicados contraditórios dentro de uma captura são bloqueados.
 5. Verifique o resumo, prima **Gerar painel**, guarde e abra `dashboard_tienda_<store_id>.html`.
 
-As capturas partilhadas mostram r47 e podem conservar o aviso Small Business anterior. Para o software deste candidato, consulte [LICENSE](../../LICENSE); os dados CC BY têm condições independentes.
+As capturas partilhadas mostram r51 (`f5e0d64634fe24bb`) com a demonstração fictícia em espanhol. Para o software deste candidato, consulte [LICENSE](../../LICENSE); os dados CC BY têm condições independentes.
 
 ![Gerador com ficheiros da demonstração fictícia](../images/generator-files.webp)
 

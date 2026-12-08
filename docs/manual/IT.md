@@ -16,7 +16,7 @@ Inizia con la [demo fittizia](../demo/README.md). Scarica i due file di esempio 
 4. Il consolidamento delle acquisizioni è la modalità predefinita. Puoi scegliere l'ultima acquisizione o una specifica acquisizione completa. Le osservazioni con lo stesso ID vengono riconciliate; quelle precedenti non presenti nell'ultima acquisizione possono diventare registrazioni di audit. I duplicati contraddittori all'interno di un'acquisizione vengono bloccati.
 5. Controlla il riepilogo, premi **Genera dashboard**, salva e apri `dashboard_tienda_<store_id>.html`.
 
-Le schermate condivise mostrano r47 e possono conservare il precedente avviso Small Business. Per il software di questo candidato, consulta [LICENSE](../../LICENSE); i dati CC BY hanno condizioni separate.
+Le schermate condivise mostrano r51 (`f5e0d64634fe24bb`) con la demo fittizia in spagnolo. Per il software di questo candidato, consulta [LICENSE](../../LICENSE); i dati CC BY hanno condizioni separate.
 
 ![Generatore con file demo fittizi](../images/generator-files.webp)
 

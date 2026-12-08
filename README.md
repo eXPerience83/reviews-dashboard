@@ -34,7 +34,7 @@ Documentación del candidato v0.2.0 (código v0.1.3), pendiente de revisión y a
 
 Prueba el flujo offline con la [demo reproducible y sus resultados esperados](docs/demo/README.md). Descarga el JSONL y la configuración de ejemplo por separado. Selecciona Todo el rango importado para comprobar sus fechas fijas. No contiene datos reales ni requiere una cuenta de Apify.
 
-#### Capturas de la demo ficticia (candidato v0.2.0, r47 · huella `c6f2f866b8f16763`)
+#### Capturas de la demo ficticia (candidato v0.2.0, r51 · huella `f5e0d64634fe24bb`)
 
 | Generador y selección | Resumen y KPIs |
 | --- | --- |

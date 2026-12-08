@@ -16,7 +16,7 @@ Start with the [fictional demo](../demo/README.md). Download the two example fil
 4. Consolidation is the default capture mode. You can instead choose the latest or a specific complete capture. Duplicate observations by ID are reconciled; older observations missing from the newest capture may become audit records. Contradictory duplicates within a capture are blocked.
 5. Review the summary, select **Generate dashboard**, and save and open `dashboard_tienda_<store_id>.html`.
 
-The shared screenshots show r47 and may retain the former Small Business notice. For this candidate's software, see [LICENSE](../../LICENSE); CC BY data has separate terms.
+The shared screenshots show r51 (`f5e0d64634fe24bb`) with the fictional demo in Spanish. For this candidate's software, see [LICENSE](../../LICENSE); CC BY data has separate terms.
 
 ![Generator with fictional demo files](../images/generator-files.webp)
 
