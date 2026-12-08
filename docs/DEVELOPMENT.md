@@ -73,11 +73,11 @@ Renovate gestiona las actualizaciones de `package.json`, las dependencias transi
 
 El preset oficial `customManagers:biomeVersions` mantiene la URL de `$schema` de `biome.json` sincronizada con la versión del paquete `@biomejs/biome`. Al revisar un PR de Biome, comprobar ambos archivos y la ausencia de avisos por versión de esquema.
 
-El preset `customManagers:githubActionsVersions` permite detectar las variables anotadas de actionlint, zizmor y Semgrep; las Actions, Go y uv se mantienen mediante el gestor nativo. Comprobar el inventario real del Dependency Dashboard después de cada cambio de configuración.
+El preset `customManagers:githubActionsVersions` permite detectar las variables anotadas de actionlint y zizmor; las Actions, Go y uv se mantienen mediante el gestor nativo. Comprobar el inventario real del Dependency Dashboard después de cada cambio de configuración.
 
 Renovate no fusiona automáticamente y actualiza sus ramas cuando quedan detrás de `main`. Las propuestas ordinarias de versiones npm y PyPI requieren 72 horas de antigüedad y una fecha de publicación verificable. Esta espera no constituye una garantía de seguridad ni limita por sí sola la resolución transitiva de npm. El mantenimiento del lockfile, las actualizaciones sin fecha de publicación y las correcciones urgentes se revisan individualmente (integridad, procedencia, licencias, edad cuando sea verificable y CI). No bloquear correcciones de seguridad urgentes por una espera artificial.
 
-Gitleaks (commit revisado y versión upstream) y ShellCheck (tag y SHA-256 del archivo) se actualizan manualmente en un PR específico cuando proceda; no cambiar una de las referencias acopladas sin verificar la otra. Revisar ambos al preparar cada release y ante avisos de seguridad. Python 3.14 se conserva para Semgrep hasta verificar compatibilidad con una versión posterior; el producto no requiere Python.
+Gitleaks (commit revisado y versión upstream), ShellCheck (tag y SHA-256 del archivo) y Opengrep (binario SHA-256, commit de reglas e imagen fijada por digest) se actualizan manualmente en un PR específico cuando proceda; no cambiar una de las referencias acopladas sin verificar la otra. Revisar estos pins al preparar cada release y ante avisos de seguridad. El producto no requiere Python.
 
 Antes de fusionar, verificar que el PR está al día con `main`, revisar su alcance, cambios de lockfile y resultados exactos de los cinco checks obligatorios. Las acciones de mantenimiento no se deben bloquear por fechas de vigencia del producto.
 

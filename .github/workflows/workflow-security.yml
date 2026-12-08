@@ -110,48 +110,6 @@ jobs:
             --strict-collection \
             .
 
-  semgrep:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.13"
-          enable-cache: false
-
-      - name: Scan JavaScript with Semgrep CE
-        shell: bash
-        env:
-          # renovate: datasource=pypi depName=semgrep versioning=pep440
-          SEMGREP_VERSION: "1.188.0"
-          UV_EXCLUDE_NEWER: "3 days"
-          SEMGREP_SEND_METRICS: "off"
-          SEMGREP_ENABLE_VERSION_CHECK: "0"
-        run: |
-          set -euo pipefail
-          # Registry rules are retrieved at execution time and are not redistributed.
-          # No account, cloud scan, SARIF upload or product runtime dependency.
-          # Keep Python 3.14 until Semgrep supports 3.15 reliably.
-          # Neither findings nor scanner diagnostics may reach public logs.
-          umask 077
-          scratch="$(mktemp -d "$RUNNER_TEMP/semgrep.XXXXXX")"
-          trap 'rm -rf "$scratch"' EXIT
-          rc=0
-          uvx --python 3.14 "semgrep@${SEMGREP_VERSION}" scan \
-            --config p/javascript --metrics=off --disable-version-check \
-            --strict --error app/assets scripts >"$scratch/scan.log" 2>&1 || rc=$?
-          if [[ "$rc" != 0 ]]; then
-            echo "::error::Semgrep failed (exit $rc). Reproduce privately to review findings or diagnostics."
-            exit "$rc"
-          fi
-          echo "Semgrep completed successfully without blocking findings."
-
   opengrep-candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
