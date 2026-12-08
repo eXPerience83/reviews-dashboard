@@ -1,0 +1,23 @@
+# Project-owned rule; covered by the repository LICENSE.
+rules:
+  - id: reviews-dashboard-imported-data-dom
+    languages: [javascript]
+    severity: ERROR
+    message: Imported or fetched data reaches an HTML injection sink without an explicit safe rendering step.
+    mode: taint
+    metadata:
+      category: security
+      cwe: "CWE-79"
+    pattern-sources:
+      - pattern-either:
+          - pattern: JSON.parse(...)
+          - pattern: $SOURCE.text()
+          - pattern: $SOURCE.json()
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $ELEMENT.innerHTML = $VALUE
+              - pattern: $ELEMENT.outerHTML = $VALUE
+              - pattern: $ELEMENT.insertAdjacentHTML($POSITION, $VALUE)
+              - pattern: document.write($VALUE)
+          - focus-metavariable: $VALUE
