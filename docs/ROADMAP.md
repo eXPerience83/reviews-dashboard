@@ -60,7 +60,8 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 #### 3a. Migración SAST (dentro de #2)
 
 - [ ] Ejecutar candidato Opengrep 2.1.0 en paralelo temporal al Semgrep obligatorio, con binario SHA-256 y reglas JavaScript de terceros fijadas por commit (MIT/LGPL-3.0; excluir Commons Clause), más regla propia focalizada y fixtures positivos/negativos.
-- [ ] Comparar cobertura real y hallazgos con Semgrep; revisar procedencia por regla, falsas alarmas, DOM/HTML, ejecución dinámica, URLs, tokens y scripts de build. No retirar el control actual si no hay evidencia suficiente.
+- [x] Comparación sintética inicial [48085879277](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48085879277): Semgrep 74 reglas vs Opengrep 84 externas + propia; diferencias Express (no utilizado), DOM/HTML, eval y require; sin errores ni hallazgos en negativo. No equivalencia universal.
+- [ ] Verificar cabeceras de licencia de cada regla y alcance completo JS/MJS/CJS e inline de ambas plantillas; cubrir constructor Function mediante regla propia, revisar URL/tokens y scripts de build; conservar Semgrep hasta aceptación y revisión independiente.
 - [ ] Validar CI y revisión independiente exact-head; coordinar ruleset para exigir el sustituto verificado antes de retirar Semgrep. Actualizar documentación y repetir CI de main. Un solo motor SAST permanente, sin cambios de runtime ni release.
 
 ### 4. Aceptación final integrada (#10, coordinado con #2/#12)
