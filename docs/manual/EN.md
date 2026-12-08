@@ -82,6 +82,8 @@ In the generator, select **Confirm store and use reviews** before generating. In
 | Full JSON backup | History, provenance, alerts and settings; restore only in the updated generator. |
 | Ranking JPG | Image of the selected period/theme; not a backup. It can include staff names and metrics; share only with authorization. |
 
+Exporting settings applies pending settings changes first. It does not replace saving the updated HTML or a full JSON backup if you need to retain reviews and history.
+
 Apply changes and save the updated HTML. Chrome uses normal file downloads; files are not automatically overwritten. To replace an older file, enable Chrome's option to ask where to save and check the filename. Reopen the downloaded file before deleting an older copy. The browser does not preserve session changes on its own.
 
 To restore, open the updated generator, select the dashboard JSON backup in the full backup restoration section, choose **Restore and generate dashboard**, confirm the summary and open the new HTML. Do not import a backup as a review capture. Keep private backups and verify identity, counts and settings.

@@ -11,7 +11,7 @@ Herramienta local Chrome-only para convertir exportaciones JSONL/JSON de reseña
 5. Descarga `dashboard_tienda_<store_id>.html`.
 6. Abre el dashboard, revisa ranking/KPIs/alertas y exporta su configuración para el siguiente uso.
 
-El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CDN ni permisos especiales. Los cambios se conservan en memoria durante la sesión; guarda el HTML actualizado o exporta la configuración JSON para persistirlos.
+El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CDN ni permisos especiales. Los cambios se conservan en memoria durante la sesión. Guarda el HTML actualizado para conservar reseñas, histórico y configuración; la exportación de configuración JSON conserva sólo comerciales, objetivos y preferencias, no el histórico.
 
 ### Actualización autónoma (candidato v0.2.0)
 
@@ -57,7 +57,7 @@ Prueba el flujo offline con la [demo reproducible y sus resultados esperados](do
 - Configuración editable e importable/exportable en JSON.
 - Estados comerciales `active` e `ignored`, exclusión de ranking y fusiones validadas.
 
-CSV, ZIP multi-tienda, histórico persistente, confirmación fiable de desapariciones, scraper y backend permanecen fuera del MVP.
+CSV, ZIP multi-tienda, histórico avanzado con persistencia externa (separado del histórico ya conservado en el HTML y la copia completa JSON), confirmación fiable de desapariciones, scraper y backend permanecen fuera del MVP.
 
 ## Licencia
 

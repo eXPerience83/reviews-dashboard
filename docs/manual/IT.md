@@ -82,6 +82,8 @@ Nel generatore premi **Conferma negozio e usa recensioni** prima di generare. Ne
 | Backup completo JSON | Storico, provenienza, avvisi e configurazione; ripristina solo nel generatore aggiornato. |
 | Classifica JPG | Immagine del periodo e tema; non è un backup. Può contenere nomi e metriche: condividi soltanto con autorizzazione. |
 
+L’esportazione della configurazione applica prima le modifiche di configurazione in sospeso. Non sostituisce il salvataggio dell’HTML aggiornato né un backup JSON completo per conservare recensioni e storico.
+
 Applica le modifiche e salva l'HTML aggiornato. Chrome usa il normale download; i file non vengono sovrascritti automaticamente. Per sostituire un file precedente, attiva la richiesta della destinazione di salvataggio e verifica il nome. Riapri il file scaricato prima di eliminare una copia precedente. Il browser non conserva autonomamente le modifiche della sessione.
 
 Per ripristinare, apri il generatore aggiornato, seleziona il backup JSON della dashboard nella sezione di ripristino completo, premi **Ripristina e genera dashboard**, conferma il riepilogo e apri il nuovo HTML. Non importare un backup come acquisizione di recensioni. Conserva copie private e verifica identità, conteggi e configurazione.

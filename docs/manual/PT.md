@@ -82,6 +82,8 @@ No gerador, prima **Confirmar loja e usar avaliações** antes de gerar. No pain
 | Cópia completa JSON | Histórico, proveniência, avisos e configuração; restaurar apenas no gerador atualizado. |
 | Ranking JPG | Imagem do período/tema; não é uma cópia de segurança. Pode conter nomes e métricas: partilhe apenas com autorização. |
 
+Exportar a configuração aplica primeiro as alterações de configuração pendentes. Não substitui a gravação do HTML atualizado nem a cópia completa JSON se precisar de conservar as avaliações e o histórico.
+
 Aplique as alterações e guarde o HTML atualizado. O Chrome utiliza o mecanismo habitual de transferência; não substitui ficheiros automaticamente. Para substituir um ficheiro anterior, ative a opção de perguntar onde guardar e verifique o nome. Reabra o ficheiro transferido antes de eliminar a cópia anterior. O navegador não conserva as alterações de sessão por si só.
 
 Para restaurar, abra o gerador atualizado, selecione a cópia JSON do painel na secção de restauro completo, prima **Restaurar e gerar painel**, confirme o resumo e abra o novo HTML. Não importe uma cópia completa como captura de avaliações. Mantenha cópias privadas e verifique identidade, contagens e configuração.

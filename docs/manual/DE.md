@@ -82,6 +82,8 @@ Klicken Sie im Generator vor dem Erstellen auf **Geschäft bestätigen und Rezen
 | Vollständige JSON-Sicherung | Verlauf, Herkunft, Warnungen und Konfiguration; nur im aktualisierten Generator wiederherstellen. |
 | Ranglisten-JPG | Bild für Zeitraum und Design; keine Datensicherung. Kann Namen und Kennzahlen enthalten: nur berechtigt weitergeben. |
 
+Beim Export der Konfiguration werden ausstehende Konfigurationsänderungen zuerst angewendet. Der Export ersetzt weder das Speichern des aktualisierten HTML noch eine vollständige JSON-Sicherung, wenn Rezensionen und Verlauf erhalten bleiben sollen.
+
 Wenden Sie Änderungen an und speichern Sie das aktualisierte HTML. Chrome nutzt den normalen Download; Dateien werden nicht automatisch überschrieben. Zum Ersetzen einer älteren Datei aktivieren Sie die Abfrage des Speicherorts und prüfen den Dateinamen. Öffnen Sie die heruntergeladene Datei erneut, bevor Sie eine ältere Kopie löschen. Der Browser speichert Sitzungsänderungen nicht selbstständig.
 
 Zur Wiederherstellung öffnen Sie den aktualisierten Generator, wählen die Dashboard-JSON-Sicherung im Bereich für vollständige Sicherungen, klicken auf **Wiederherstellen und Dashboard erstellen**, bestätigen die Zusammenfassung und öffnen das neue HTML. Importieren Sie eine Sicherung nicht als Rezensionserfassung. Bewahren Sie private Sicherungen auf und prüfen Sie Identität, Zählwerte und Konfiguration.
