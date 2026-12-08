@@ -74,22 +74,6 @@
       return merged;
     }
 
-    function shortIdentifier(store, storeId) {
-      const value = store.placeId || store.cid || store.id || storeId;
-      const text = String(value);
-      return text.length > 18 ? `${text.slice(0, 10)}…${text.slice(-5)}` : text;
-    }
-
-    function storeOptionLabel(option) {
-      const title =
-        option.store.title || option.store.id || "Tienda sin título";
-      const address = option.store.address ? ` · ${option.store.address}` : "";
-      const identifier = shortIdentifier(option.store, option.store_id);
-      const reviewLabel =
-        option.row_count === 1 ? "1 reseña" : `${option.row_count} reseñas`;
-      return `${title}${address} · ${identifier} · ${reviewLabel}`;
-    }
-
     function summarizeStoreOptions(captures) {
       const groups = new Map();
       for (const capture of captures || []) {
@@ -104,10 +88,7 @@
         current.store = mergeStore(current.store, capture.store);
         groups.set(capture.store_id, current);
       }
-      return Array.from(groups.values(), (option) => ({
-        ...option,
-        label: storeOptionLabel(option),
-      }));
+      return Array.from(groups.values());
     }
 
     function selectDefaultStore(captures) {
@@ -131,15 +112,6 @@
 
     function selectDefaultCapture(captures, storeId) {
       return capturesForStore(captures, storeId)[0]?.capture_id || null;
-    }
-
-    function captureOptionLabel(capture) {
-      const captureTimestamp =
-        capture.capture_finished_at ||
-        capture.sort_timestamp ||
-        capture.source_file_last_modified ||
-        "fecha desconocida";
-      return `${capture.source_file_name} · ${capture.row_count} reseñas · ${captureTimestamp}`;
     }
 
     function configMatchesStore(config, store) {
@@ -371,10 +343,7 @@
         can_generate: Boolean(
           selectedCapture && configMatches && !selectionError,
         ),
-        capture_options: captureOptions.map((capture) => ({
-          ...capture,
-          label: captureOptionLabel(capture),
-        })),
+        capture_options: captureOptions.map((capture) => ({ ...capture })),
         config_matches: configMatches,
         mode,
         multiple_captures: captureOptions.length > 1,
@@ -470,7 +439,6 @@
       MULTI_STORE_MESSAGE,
       NEEDS_REVIEW_MESSAGE,
       POSSIBLE_DISAPPEARED_MESSAGE,
-      captureOptionLabel,
       compareCaptures,
       configMatchesStore,
       consolidateCaptures,
@@ -478,7 +446,6 @@
       selectDefaultCapture,
       selectDefaultStore,
       selectedPayloadForCapture,
-      storeOptionLabel,
       summarizeStoreOptions,
     });
   },
