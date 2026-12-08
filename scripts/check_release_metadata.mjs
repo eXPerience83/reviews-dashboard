@@ -14,9 +14,7 @@ const require = createRequire(import.meta.url);
 const pkg = JSON.parse(
   readFileSync(path.join(repoRoot, "package.json"), "utf8"),
 );
-const ReleaseMetadata = require(
-  path.join(repoRoot, "app", "assets", "releaseMetadata.js"),
-);
+const ReleaseMetadata = require("../app/assets/releaseMetadata.js");
 
 if (ReleaseMetadata.METADATA.version !== pkg.version) {
   console.error(

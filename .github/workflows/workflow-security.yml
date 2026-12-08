@@ -151,3 +151,183 @@ jobs:
             exit "$rc"
           fi
           echo "Semgrep completed successfully without blocking findings."
+
+  opengrep-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Compare offline Opengrep candidate with existing Semgrep gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          scratch="$(mktemp -d "$RUNNER_TEMP/opengrep.XXXXXX")"
+          trap 'rm -rf "$scratch"' EXIT
+          # Owner-reviewed binary and rules pins; update independently with evidence.
+          curl --fail --silent --show-error --location --max-time 120 \
+            https://github.com/opengrep/opengrep/releases/download/v2.1.0/opengrep_linux_x86 \
+            --output "$scratch/opengrep"
+          printf '%s  %s\n' d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974 "$scratch/opengrep" \
+            | sha256sum --check --status
+          chmod 755 "$scratch/opengrep"
+
+          rules_ref=ef50bd41b9200455901676fa816c9597e5b3b3a0
+          git init --quiet "$scratch/rules"
+          git -C "$scratch/rules" fetch --quiet --depth=1 \
+            https://github.com/qodana/opengrep-sast-rules.git "$rules_ref"
+          git -C "$scratch/rules" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$scratch/rules" rev-parse HEAD)" = "$rules_ref"
+          test -f "$scratch/rules/LICENSE"
+          test -f "$scratch/rules/rules/lgpl/LICENSE"
+          # Only MIT and LGPL-3.0 JS directories; never load jetbrains/ or registry configs.
+          test -d "$scratch/rules/javascript"
+          test -d "$scratch/rules/rules/lgpl/javascript"
+
+          # Inspect only the pinned rule directories; retain upstream notices.
+          # Scan the executable inline scripts as well as modules, not the generated HTML.
+          inline="$(mktemp -d .github/sast/inline.XXXXXX)"
+          trap 'rm -rf "$scratch" "$inline"' EXIT
+          python3 - "$scratch/rules" "$inline" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(sys.argv[1])
+          dest = pathlib.Path(sys.argv[2])
+          for rel, expected in (
+              ("javascript", r"MIT\b"),
+              ("rules/lgpl/javascript", r"GNU Lesser General Public License v3\.0\b"),
+          ):
+              files = sorted(p for p in (root / rel).rglob("*") if p.suffix in (".yaml", ".yml"))
+              if not files:
+                  raise SystemExit("Empty rule directory: " + rel)
+              for p in files:
+                  header = "\n".join(p.read_text(encoding="utf-8").splitlines()[:20])
+                  if p.is_symlink() or not re.search(r"^#\s*License:\s*" + expected, header, re.M | re.I):
+                      raise SystemExit("Unexpected rule provenance: " + p.relative_to(root).as_posix())
+              print("LICENSE_HEADERS", rel, len(files))
+          for source, prefix in (
+              ("app/generator/generar_dashboard.template.html", "generator"),
+              ("app/templates/storeDashboard.template.html", "dashboard"),
+          ):
+              html = pathlib.Path(source).read_text(encoding="utf-8")
+              count = 0
+              for index, (attrs, code) in enumerate(re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", html, re.I | re.S), 1):
+                  if re.search(r'\btype\s*=\s*["\']application/json["\']', attrs, re.I):
+                      continue
+                  if re.fullmatch(r"/\*__[A-Z0-9_]+__\*/", code.strip()):
+                      continue
+                  if re.search(r"\bsrc\s*=", attrs, re.I):
+                      raise SystemExit("Unexpected external script in " + source)
+                  (dest / f"{prefix}-inline-{index}.js").write_text(code, encoding="utf-8")
+                  count += 1
+              if not count:
+                  raise SystemExit("No executable inline script in " + source)
+              print("INLINE_SOURCE", source, count)
+          PY
+
+          image="python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+          docker pull "$image"
+          scan() {
+            docker run --rm --pull never --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,size=64m --env HOME=/tmp --env XDG_CONFIG_HOME=/tmp \
+              --env XDG_CACHE_HOME=/tmp \
+              --mount "type=bind,source=$scratch/opengrep,target=/opengrep,readonly" \
+              --mount "type=bind,source=$scratch/rules,target=/rules,readonly" \
+              --mount "type=bind,source=$PWD,target=/workspace,readonly" --workdir /workspace \
+              --entrypoint /opengrep "$image" scan --strict --no-rewrite-rule-ids \
+              --config /rules/javascript --config /rules/rules/lgpl/javascript \
+              --config .github/sast/browser.yml "$@"
+          }
+          if ! scan --json .github/sast/fixtures/unsafe.js .github/sast/fixtures/safe.js \
+            >"$scratch/fixtures.json" 2>"$scratch/fixtures.log"; then
+            echo "::error::Opengrep candidate fixture scan failed. Reproduce privately."
+            exit 1
+          fi
+          python3 - "$scratch/fixtures.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as file:
+              report = json.load(file)
+          hits = {(item["check_id"], item["path"].split("/")[-1]) for item in report["results"]}
+          expected = {
+              ("reviews-dashboard-imported-data-dom", "unsafe.js"),
+              ("javascript_eval_rule-eval-with-expression", "unsafe.js"),
+              ("reviews-dashboard-dynamic-code", "unsafe.js"),
+          }
+          dynamic_lines = {item["start"]["line"] for item in report["results"] if item["check_id"] == "reviews-dashboard-dynamic-code"}
+          if report["errors"] or not expected <= hits or not {5, 6} <= dynamic_lines or any(path == "safe.js" for _, path in hits):
+              raise SystemExit("Opengrep candidate fixture expectations failed")
+          print("Opengrep candidate positive and negative fixtures passed.")
+          PY
+
+          rc=0
+          scan --json --error app/assets scripts "$inline" >"$scratch/scan.json" 2>"$scratch/scan.log" || rc=$?
+          # Only bounded rule IDs and known public source locations; never log snippets,
+          # messages, metavariables, URLs, credentials or arbitrary scanner diagnostics.
+          python3 - "$scratch/scan.json" "$rc" "$inline" <<'PY'
+          import collections
+          import json
+          import pathlib
+          import re
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as file:
+              report = json.load(file)
+          results = report["results"]
+          errors = report["errors"]
+          def relative_path(value):
+              path = pathlib.PurePosixPath(value)
+              if path.is_absolute():
+                  try:
+                      path = path.relative_to("/workspace")
+                  except ValueError:
+                      return ""
+              return path.as_posix()
+
+          expected_paths = {
+              p.as_posix()
+              for root in ("app/assets", "scripts", sys.argv[3])
+              for p in pathlib.Path(root).rglob("*")
+              if p.is_file() and p.suffix in (".js", ".mjs", ".cjs")
+          }
+          scanned = {relative_path(p) for p in report.get("paths", {}).get("scanned", [])}
+          missing = expected_paths - scanned
+          print(f"SCAN_SCOPE expected={len(expected_paths)} scanned={len(scanned)} missing={len(missing)}")
+          for p in sorted(missing):
+              print("UNSCANNED", p)
+          print(f"Candidate exit={int(sys.argv[2])}, findings={len(results)}, scanner_errors={len(errors)}")
+          for item in results[:100]:
+              rule = item.get("check_id", "")
+              if not re.fullmatch(r"[A-Za-z0-9_.-]{1,180}", rule):
+                  rule = "<unreported>"
+              path = pathlib.PurePosixPath(item.get("path", ""))
+              if path.is_absolute():
+                  try:
+                      path = path.relative_to("/workspace")
+                  except ValueError:
+                      path = pathlib.PurePosixPath("")
+              name = path.as_posix()
+              if name not in expected_paths:
+                  name = "<unreported>"
+              line = item.get("start", {}).get("line")
+              print("FINDING", rule, name, line if isinstance(line, int) else 0)
+          if len(results) > 100:
+              print("Additional findings not printed")
+          if errors:
+              kinds = collections.Counter(
+                  e.get("type") if isinstance(e.get("type"), str) and re.fullmatch(r"[A-Za-z0-9_ -]{1,80}", e["type"]) else "<unreported>"
+                  for e in errors
+              )
+              print("Scanner error categories:", dict(kinds))
+          if missing or results or errors or int(sys.argv[2]):
+              raise SystemExit(1)
+          PY
+          echo "Opengrep candidate completed without blocking findings."
