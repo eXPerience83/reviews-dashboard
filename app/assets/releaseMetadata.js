@@ -13,7 +13,7 @@
       appName: "Dashboard Reseñas Google",
       version: "0.1.3",
       channel: "Candidato v0.2.0",
-      revision: "2026.12.08-r50",
+      revision: "2026.12.08-r51",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
