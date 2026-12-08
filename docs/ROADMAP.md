@@ -57,6 +57,12 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 - [x] Revisión focalizada de protección main/tags, squash, borrado de ramas, auto-merge desactivado y avisos de licencia/catálogos en r49, [evidencia y restricciones en #2](https://github.com/eXPerience83/reviews-dashboard/issues/2#issuecomment-7500925788).
 - [ ] Confirmar alertas y controles de seguridad disponibles del candidato final (el conector no permite consultar las alertas Dependabot, secret-scanning y code-scanning); migración Semgrep/Opengrep separada. No asumir cero alertas ni relajar controles; CodeQL sólo si hay elegibilidad confirmada. Remediar únicamente hallazgos materiales y obtener revisión independiente.
 
+#### 3a. Migración SAST (dentro de #2)
+
+- [ ] Ejecutar candidato Opengrep 2.1.0 en paralelo temporal al Semgrep obligatorio, con binario SHA-256 y reglas JavaScript de terceros fijadas por commit (MIT/LGPL-3.0; excluir Commons Clause), más regla propia focalizada y fixtures positivos/negativos.
+- [ ] Comparar cobertura real y hallazgos con Semgrep; revisar procedencia por regla, falsas alarmas, DOM/HTML, ejecución dinámica, URLs, tokens y scripts de build. No retirar el control actual si no hay evidencia suficiente.
+- [ ] Validar CI y revisión independiente exact-head; coordinar ruleset para exigir el sustituto verificado antes de retirar Semgrep. Actualizar documentación y repetir CI de main. Un solo motor SAST permanente, sin cambios de runtime ni release.
+
 ### 4. Aceptación final integrada (#10, coordinado con #2/#12)
 
 - [x] Recuperación Apify simulada en ambos HTML, r49 `e3addb5`, huella `83ed6633b56cad9f`, [Chrome Windows file:// PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47938638122): transporte fetch simulado, consentimiento, POST ambiguo, Run ID incorrecto/corregido, preview/apply, histórico, exportaciones/restore sin sentinelas de credenciales, nueve checkpoints sin errores graves ni HTTP real. No acredita CORS/precio/esquema reales.
