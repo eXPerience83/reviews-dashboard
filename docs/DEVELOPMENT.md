@@ -137,7 +137,7 @@ El comando `npm run release:check` comprueba la coincidencia entre `ReleaseMetad
 
 ### Footer visible
 
-`ReleaseMetadata.formatFooter()` y `formatDashboardFooter()` incluyen nombre de la aplicación, versión, autor y «Uso interno». Se muestran en `generar_dashboard.html` y `dashboard_tienda_*.html`; el JPG incorpora la misma atribución. **No incluyen fecha de validez**.
+`DashboardI18n.releaseInfo()` utiliza `DashboardI18n.releaseFooter()` para mostrar nombre de la aplicación, versión, autor y etiqueta de uso localizada («En desarrollo» en español). Se muestran en `generar_dashboard.html` y `dashboard_tienda_*.html`; el JPG utiliza el mismo helper de atribución. **No incluyen fecha de validez**.
 
 ### Política de vigencia desde v0.1.3
 

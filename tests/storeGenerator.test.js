@@ -492,6 +492,14 @@ test("invalid config blocks apply and leaves previous config intact", () => {
   );
 });
 
+test("safe store filenames preserve validation and identifier normalization", () => {
+  assert.equal(StoreGenerator.safeStoreId("  José / Luis  "), "jose-luis");
+  assert.equal(StoreGenerator.safeStoreId(" Àna--María__ "), "ana-maria__");
+  assert.throws(() => StoreGenerator.safeStoreId(42), /texto no vacío/);
+  assert.throws(() => StoreGenerator.safeStoreId("  "), /texto no vacío/);
+  assert.throws(() => StoreGenerator.safeStoreId("漢字"), /caracteres válidos/);
+});
+
 test("createDefaultConfig defaults store goal to 200 and salesperson goal to 20", () => {
   const config = StoreGenerator.createDefaultConfig({ id: "store-demo" });
   assert.equal(config.goals.store_reviews_per_month, 200);

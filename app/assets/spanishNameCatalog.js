@@ -1,5 +1,9 @@
 (function exposeSpanishNameCatalog(root, factory) {
-  const catalog = factory();
+  const catalog = factory(
+    typeof module === "object" && module.exports
+      ? require("./configCodec.js")
+      : root?.ConfigCodec,
+  );
   if (typeof module === "object" && module.exports) {
     module.exports = catalog;
   }
@@ -8,7 +12,7 @@
   }
 })(
   typeof globalThis === "object" ? globalThis : this,
-  function createSpanishNameCatalog() {
+  function createSpanishNameCatalog(ConfigCodec) {
     // Datos de nombres de pila: INE, Censos anuales de población, 01/01/2025.
     // CC BY 4.0; selección y normalización. Véase docs/NAME_CATALOG_SOURCES.md.
     // Esta licencia de datos no está limitada por la licencia del software.
@@ -235,16 +239,7 @@
         .replace(/\s+/g, " ");
     }
 
-    function idFromName(value) {
-      return String(value ?? "")
-        .trim()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
-    }
+    const idFromName = ConfigCodec.normalizeIdentifier;
 
     function displayName(value) {
       return normalize(value)

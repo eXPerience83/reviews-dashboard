@@ -52,6 +52,18 @@ test("catalog aliases are non-empty and ID normalization matches dashboard confi
     }
   }
   assert.equal(SpanishNameCatalog.idFromName(" Ana_María "), "ana_maria");
+  for (const [value, expected] of [
+    [null, ""],
+    [undefined, ""],
+    [42, "42"],
+    [" Àna--María__ ", "ana-maria__"],
+    ["漢字", ""],
+    ["  José / Luis  ", "jose-luis"],
+  ]) {
+    assert.equal(ConfigCodec.normalizeIdentifier(value), expected);
+    assert.equal(SpanishNameCatalog.idFromName(value), expected);
+    assert.equal(DashboardConfig.normalizedId(value), expected);
+  }
   assert.equal(
     SpanishNameCatalog.idFromName(" Ana_María "),
     DashboardConfig.normalizedId(" Ana_María "),

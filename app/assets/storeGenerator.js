@@ -9,9 +9,6 @@
 })(
   typeof globalThis === "object" ? globalThis : this,
   function createStoreGenerator(getCodec) {
-    const DEFAULT_STORE_GOAL = 200;
-    const DEFAULT_SALESPERSON_GOAL = 20;
-
     function requireText(value, field) {
       if (typeof value !== "string" || value.trim() === "") {
         throw new Error(`${field} debe ser un texto no vacío`);
@@ -20,13 +17,9 @@
     }
 
     function safeStoreId(value) {
-      const safe = requireText(value, "store.id")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
+      const safe = getCodec().normalizeIdentifier(
+        requireText(value, "store.id"),
+      );
       if (safe === "") {
         throw new Error(
           "store.id no contiene caracteres válidos para el nombre de archivo",
@@ -67,8 +60,9 @@
         config_type: "google_reviews_store_config",
         store: normalizeStore(store),
         goals: {
-          store_reviews_per_month: DEFAULT_STORE_GOAL,
-          salesperson_default_reviews_per_month: DEFAULT_SALESPERSON_GOAL,
+          store_reviews_per_month: getCodec().DEFAULT_STORE_GOAL,
+          salesperson_default_reviews_per_month:
+            getCodec().DEFAULT_SALESPERSON_GOAL,
         },
         salespeople: [],
         theme_id: "blue",
@@ -891,22 +885,25 @@
         : evaluated === 0
           ? "No evaluadas: no hay reseñas previas comparables en el intervalo"
           : `${evaluated} reseñas previas comparables; ${flagged} posibles ausencias en esta actualización. Cobertura no verificada.`;
-      result.payload.consolidation_summary = {
-        current_review_count: rows.filter((review) => !review.audit_status)
-          .length,
-        needs_review_count: rows.filter(
-          (review) => review.audit_status === "needs_review",
-        ).length,
-        possible_disappeared_count: rows.filter(
-          (review) => review.audit_status === "possible_disappeared",
-        ).length,
-        absence_review_count: rows.filter(
-          (review) => review.absence_review_capture_id,
-        ).length,
-        review_count: rows.length,
-      };
+      result.payload.consolidation_summary = summarizeAuditReviews(rows);
       assertPayloadLimits(result.payload);
       return result;
+    }
+
+    function summarizeAuditReviews(reviews) {
+      return {
+        current_review_count: reviews.filter((row) => !row.audit_status).length,
+        needs_review_count: reviews.filter(
+          (row) => row.audit_status === "needs_review",
+        ).length,
+        possible_disappeared_count: reviews.filter(
+          (row) => row.audit_status === "possible_disappeared",
+        ).length,
+        absence_review_count: reviews.filter(
+          (row) => row.absence_review_capture_id,
+        ).length,
+        review_count: reviews.length,
+      };
     }
 
     function observationTime(payload, review) {
@@ -1098,20 +1095,7 @@
             coverage_unverified: true,
           },
           source_files: sourceFiles,
-          consolidation_summary: {
-            current_review_count: reviews.filter((row) => !row.audit_status)
-              .length,
-            needs_review_count: reviews.filter(
-              (row) => row.audit_status === "needs_review",
-            ).length,
-            possible_disappeared_count: reviews.filter(
-              (row) => row.audit_status === "possible_disappeared",
-            ).length,
-            absence_review_count: reviews.filter(
-              (row) => row.absence_review_capture_id,
-            ).length,
-            review_count: reviews.length,
-          },
+          consolidation_summary: summarizeAuditReviews(reviews),
         }),
       };
     }
@@ -1318,26 +1302,13 @@
         }
         return file;
       });
-      const summary = {
-        current_review_count: reviews.filter((row) => !row.audit_status).length,
-        needs_review_count: reviews.filter(
-          (row) => row.audit_status === "needs_review",
-        ).length,
-        possible_disappeared_count: reviews.filter(
-          (row) => row.audit_status === "possible_disappeared",
-        ).length,
-        absence_review_count: reviews.filter(
-          (row) => row.absence_review_capture_id,
-        ).length,
-        review_count: reviews.length,
-      };
       return assertPayloadLimits({
         store,
         config,
         capture: { ...capture, row_count: reviews.length },
         reviews,
         source_files: sourceFiles,
-        consolidation_summary: summary,
+        consolidation_summary: summarizeAuditReviews(reviews),
       });
     }
 

@@ -4,7 +4,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
-const _repoRoot = path.resolve(__dirname, "..");
 const ReleaseMetadata = require("../app/assets/releaseMetadata.js");
 const EXPECTED_ZIP_BASENAME = `google-reviews-dashboard-v${ReleaseMetadata.METADATA.version}.zip`;
 
