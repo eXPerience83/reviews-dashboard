@@ -287,9 +287,7 @@ test("generator is standalone and uses Blob plus anchor download", () => {
   assert.equal(html.split(notice).length - 1, 2);
   assert.ok(html.includes(`\n${notice}\n</p>`));
   assert.ok(buildDashboardHtml(demoPayload()).includes(`\n${notice}\n</p>`));
-  const urls = html
-    .replaceAll(notice, "")
-    .match(/https?:\/\/[^\s"'\x60]+/gi);
+  const urls = html.replaceAll(notice, "").match(/https?:\/\/[^\s"'\x60]+/gi);
   assert.ok(
     urls.every((url) =>
       [
