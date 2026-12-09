@@ -30,8 +30,6 @@ test("summary KPI model mirrors the visible dashboard block", () => {
     [
       "Reseñas",
       "Nota media",
-      "Total reseñas Google",
-      "Puntuación Google",
       "Objetivo tienda",
       "Alertas ≤3★",
       "Identificadas",
@@ -39,13 +37,15 @@ test("summary KPI model mirrors the visible dashboard block", () => {
       "Sin identificar",
       "Editadas/excluidas",
       "A revisar",
+      "Total reseñas Google",
+      "Puntuación Google",
     ],
   );
   assert.equal(cards[0].value, "29");
   assert.equal(cards[1].value, "5,00★");
-  assert.equal(cards[2].value, "2688");
-  assert.equal(cards[3].value, "4,60★");
-  assert.equal(cards[4].value, "29/200");
+  assert.equal(cards[2].value, "29/200");
+  assert.equal(cards[9].value, "2688");
+  assert.equal(cards[10].value, "4,60★");
 });
 
 test("ranking image layout reserves space for KPIs, table, legend and footer", () => {
@@ -53,7 +53,8 @@ test("ranking image layout reserves space for KPIs, table, legend and footer", (
   const full = DashboardApp.rankingImageLayout(10, 11);
 
   assert.equal(full.canvasWidth, 1536);
-  assert.equal(full.kpiColumns, 6);
+  assert.deepEqual(full.kpiRowSizes, [4, 5, 2]);
+  assert.deepEqual(DashboardApp.rankingImageLayout(1, 9).kpiRowSizes, [4, 5]);
   assert.ok(full.summaryTitleY < full.kpiY);
   assert.ok(full.rankingTitleY > full.kpiY);
   assert.ok(full.legendY > full.tableBottom);

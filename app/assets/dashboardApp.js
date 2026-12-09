@@ -450,29 +450,6 @@
           className: "",
         },
       ];
-      const google = googleStoreMetrics(store);
-      if (google.total_reviews !== null || google.total_score !== null) {
-        cards.push(
-          {
-            label: tr("kpi.googleTotal"),
-            value:
-              google.total_reviews !== null
-                ? number(google.total_reviews, 0, locale)
-                : "—",
-            hint: tr("kpi.listing"),
-            className: "",
-          },
-          {
-            label: tr("kpi.googleScore"),
-            value:
-              google.total_score !== null
-                ? stars(google.total_score, locale)
-                : "—",
-            hint: tr("kpi.listing"),
-            className: "",
-          },
-        );
-      }
       cards.push(
         {
           label: tr("kpi.storeGoal"),
@@ -525,7 +502,47 @@
           className: reviewAuditCount ? "warn" : "good",
         },
       );
+      const google = googleStoreMetrics(store);
+      if (google.total_reviews !== null || google.total_score !== null) {
+        cards.push(
+          {
+            label: tr("kpi.googleTotal"),
+            value:
+              google.total_reviews !== null
+                ? number(google.total_reviews, 0, locale)
+                : "—",
+            hint: tr("kpi.listing"),
+            className: "",
+          },
+          {
+            label: tr("kpi.googleScore"),
+            value:
+              google.total_score !== null
+                ? stars(google.total_score, locale)
+                : "—",
+            hint: tr("kpi.listing"),
+            className: "",
+          },
+        );
+      }
       return cards;
+    }
+
+    function summaryRowSizes(count) {
+      return [
+        Math.min(count, 4),
+        Math.min(Math.max(count - 4, 0), 5),
+        Math.max(count - 9, 0),
+      ].filter(Boolean);
+    }
+
+    function summaryRows(cards) {
+      let offset = 0;
+      return summaryRowSizes(cards.length).map((size) => {
+        const row = cards.slice(offset, offset + size);
+        offset += size;
+        return row;
+      });
     }
 
     function rankingLegendItems(locale = "es-ES") {
@@ -575,10 +592,10 @@
       const periodHeight = 78;
       const summaryTitleY = 440;
       const kpiY = 466;
-      const kpiColumns = 6;
+      const kpiRowSizes = summaryRowSizes(summaryCount);
       const kpiGap = 14;
       const kpiHeight = 132;
-      const kpiRows = Math.max(1, Math.ceil(summaryCount / kpiColumns));
+      const kpiRows = kpiRowSizes.length;
       const rankingTitleY =
         kpiY + kpiRows * kpiHeight + (kpiRows - 1) * kpiGap + 58;
       const columnHeaderY = rankingTitleY + 46;
@@ -600,7 +617,7 @@
         periodHeight,
         summaryTitleY,
         kpiY,
-        kpiColumns,
+        kpiRowSizes,
         kpiGap,
         kpiHeight,
         kpiRows,
@@ -724,11 +741,13 @@
         byId("info-channel").textContent = info.channel;
         byId("info-fingerprint").textContent = info.fingerprint;
         const changes = byId("info-changes");
+        const history = byId("info-change-history");
         changes.replaceChildren();
-        for (const change of info.changes) {
+        history.replaceChildren();
+        for (const [index, change] of info.changes.entries()) {
           const item = document.createElement("li");
           item.textContent = change;
-          changes.append(item);
+          (index < 6 ? changes : history).append(item);
         }
       }
 
@@ -886,9 +905,14 @@
           payload.store,
           state.config.ui_locale,
         );
-        byId("summary-grid").innerHTML = cards
-          .map((card) =>
-            summaryCard(card.label, card.value, card.hint, card.className),
+        byId("summary-grid").innerHTML = summaryRows(cards)
+          .map(
+            (row) =>
+              `<div class="summary-row" style="--summary-columns:${row.length}">${row
+                .map((card) =>
+                  summaryCard(card.label, card.value, card.hint, card.className),
+                )
+                .join("")}</div>`,
           )
           .join("");
 
@@ -1518,22 +1542,12 @@
           );
         }
 
-        function drawKpiCard(card, index) {
+        function drawKpiCard(card, column, row) {
           const innerWidth = canvas.width - layout.margin * 2;
+          const itemsInRow = layout.kpiRowSizes[row];
           const columnWidth =
-            (innerWidth - (layout.kpiColumns - 1) * layout.kpiGap) /
-            layout.kpiColumns;
-          const column = index % layout.kpiColumns;
-          const row = Math.floor(index / layout.kpiColumns);
-          const rowFirstIndex = row * layout.kpiColumns;
-          const itemsInRow = Math.min(
-            layout.kpiColumns,
-            summaryCards.length - rowFirstIndex,
-          );
-          const rowWidth =
-            itemsInRow * columnWidth + (itemsInRow - 1) * layout.kpiGap;
-          const rowStartX = (canvas.width - rowWidth) / 2;
-          const x = rowStartX + column * (columnWidth + layout.kpiGap);
+            (innerWidth - (itemsInRow - 1) * layout.kpiGap) / itemsInRow;
+          const x = layout.margin + column * (columnWidth + layout.kpiGap);
           const y = layout.kpiY + row * (layout.kpiHeight + layout.kpiGap);
 
           if (card.className === "accent") {
@@ -1763,7 +1777,9 @@
           layout.summaryTitleY,
         );
 
-        summaryCards.forEach(drawKpiCard);
+        summaryRows(summaryCards).forEach((row, rowIndex) => {
+          row.forEach((card, column) => drawKpiCard(card, column, rowIndex));
+        });
 
         context.fillStyle = colors.accent;
         roundRect(context, layout.margin, layout.rankingTitleY - 25, 6, 32, 3);

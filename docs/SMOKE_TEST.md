@@ -1,6 +1,6 @@
 # Smoke test real — Chrome de escritorio
 
-Este checklist es la aceptación final del producto Chrome-only. Debe ejecutarse en un Windows equivalente al entorno de destino, no en el navegador integrado de desarrollo.
+Este checklist describe la aceptación del producto Chrome-only. Para v0.2.0 el titular acepta las evidencias combinadas de Chrome Windows automatizado y Chromium local de referencia vía `file://`; registrar exactamente el entorno probado y las limitaciones aceptadas en #10. No afirmar pruebas de una instalación específica no realizada. Para cambios futuros, verificar el entorno de uso cuando sea pertinente; no usar sólo el navegador integrado de desarrollo.
 
 ## Preparación
 

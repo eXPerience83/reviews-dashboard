@@ -36,6 +36,8 @@
           "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
+        "release.change.uiPolish":
+          "Indicadores agrupados por resultados, atribuição e contexto Google; legibilidade e navegação melhoradas sem alterar os cálculos.",
         "release.change.internalCleanup":
           "Remoção de caminhos internos legados e validação partilhada de identificadores e datas, sem alterações de comportamento.",
         "release.change.catalogVerification":
@@ -106,7 +108,7 @@
         "release.change.catalog":
           "Proveniência do catálogo de nomes documentada; cobertura preservada.",
         "release.change.license":
-          "Avisos da licença PolyForm Small Business 1.0.0 em ambos os HTML.",
+          "Histórico: a licença PolyForm Small Business 1.0.0 foi usada numa revisão anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema azul neutro por defeito nos novos painéis; preferências compatíveis preservadas.",
         "release.change.config":
@@ -679,6 +681,7 @@
         "dash.channel": "Canal",
         "dash.fingerprint": "Impressão digital da compilação",
         "dash.changes": "Alterações em destaque da versão candidata",
+        "dash.changeHistory": "Histórico de desenvolvimento",
         "dash.fingerprintNote":
           "A impressão digital identifica o código compilado, não a loja nem as avaliações. Guardar o HTML ou importar capturas não altera a versão. Para atualizar o código, restaura uma cópia completa com o gerador mais recente.",
         "dash.internal":
@@ -775,6 +778,8 @@
           "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
+        "release.change.uiPolish":
+          "Indicatori raggruppati per risultati, attribuzione e contesto Google; leggibilità e navigazione migliorate senza modificare i calcoli.",
         "release.change.internalCleanup":
           "Rimozione dei percorsi interni obsoleti e convalida condivisa di identificativi e date, senza modifiche al comportamento.",
         "release.change.catalogVerification":
@@ -846,7 +851,7 @@
         "release.change.catalog":
           "Provenienza del catalogo dei nomi documentata; copertura preservata.",
         "release.change.license":
-          "Avvisi di licenza PolyForm Small Business 1.0.0 in entrambi gli HTML.",
+          "Storico: la licenza PolyForm Small Business 1.0.0 era usata in una revisione precedente; questo candidato usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema blu neutro predefinito nelle nuove dashboard; preferenze compatibili preservate.",
         "release.change.config":
@@ -1431,6 +1436,7 @@
         "dash.channel": "Canale",
         "dash.fingerprint": "Impronta della build",
         "dash.changes": "Modifiche principali della versione candidata",
+        "dash.changeHistory": "Storico dello sviluppo",
         "dash.fingerprintNote":
           "L’impronta identifica il codice assemblato, non il negozio né le recensioni. Salvare l’HTML o importare snapshot non cambia la versione. Per aggiornare il codice, ripristina un backup completo con il generatore più recente.",
         "dash.internal":
@@ -1572,6 +1578,12 @@
         "More accurate staff detection around homographs, brands and common expressions.",
         "Détection automatique du personnel plus précise face aux homographes, aux marques et aux expressions courantes.",
         "Genauere automatische Mitarbeitererkennung bei Homografen, Marken und gängigen Ausdrücken.",
+      ],
+      "release.change.uiPolish": [
+        "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
+        "Indicators grouped by results, attribution and Google context; readability and navigation improved without calculation changes.",
+        "Indicateurs regroupés par résultats, attribution et contexte Google ; lisibilité et navigation améliorées sans modifier les calculs.",
+        "Kennzahlen nach Ergebnissen, Zuordnung und Google-Kontext gruppiert; bessere Lesbarkeit und Navigation ohne geänderte Berechnungen.",
       ],
       "release.change.internalCleanup": [
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
@@ -1844,10 +1856,10 @@
         "Herkunft des Namenskatalogs dokumentiert; Abdeckung unverändert.",
       ],
       "release.change.license": [
-        "Avisos de licencia PolyForm Small Business 1.0.0 en ambos HTML.",
-        "PolyForm Small Business 1.0.0 license notices in both HTML files.",
-        "Mentions de licence PolyForm Small Business 1.0.0 dans les deux fichiers HTML.",
-        "Lizenzhinweise zu PolyForm Small Business 1.0.0 in beiden HTML-Dateien.",
+        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
+        "Historical: PolyForm Small Business 1.0.0 was used in an earlier revision; this candidate uses PolyForm Noncommercial 1.0.0.",
+        "Historique : la licence PolyForm Small Business 1.0.0 était utilisée dans une révision antérieure ; ce candidat utilise PolyForm Noncommercial 1.0.0.",
+        "Historisch: PolyForm Small Business 1.0.0 galt für eine frühere Revision; dieser Kandidat verwendet PolyForm Noncommercial 1.0.0.",
       ],
       "release.change.blue": [
         "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
@@ -4260,6 +4272,12 @@
         "Candidate highlights",
         "Principales nouveautés du candidat",
         "Wichtige Änderungen des Kandidaten",
+      ],
+      "dash.changeHistory": [
+        "Historial de desarrollo",
+        "Development history",
+        "Historique du développement",
+        "Entwicklungsverlauf",
       ],
       "dash.fingerprintNote": [
         "La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.",

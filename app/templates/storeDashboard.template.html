@@ -23,8 +23,11 @@
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; }
     .toolbar label { font-weight: 800; }
     select, input { max-width: 100%; padding: 9px 11px; border: 1px solid #b8c0cc; background: #fff; color: inherit; }
-    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-top: 14px; }
-    .kpi { display: flex; min-height: 118px; padding: 16px; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .summary-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .summary-row { display: grid; grid-template-columns: repeat(var(--summary-columns), minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .summary-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .summary-row > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+    @media (max-width: 480px) { .summary-row { grid-template-columns: minmax(0, 1fr); } }
+    .kpi { display: flex; min-width: 0; overflow-wrap: anywhere; min-height: 118px; padding: 16px; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
     .kpi strong { font-size: 1.7rem; }
     .kpi-label, .kpi-hint, .muted { color: var(--muted); }
     .kpi-label, .kpi-hint { font-size: .78rem; }
@@ -72,6 +75,7 @@
     .small { font-size: .76rem; }
     .empty { padding: 26px; color: var(--muted); text-align: center; }
     .actions, .filters, .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    [data-panel="update"] > .actions + .actions { margin-top: 8px; }
     .btn, .button { display: inline-flex; align-items: center; justify-content: center; padding: 9px 12px; border: 1px solid #b8c0cc; background: #fff; color: var(--ink); font-weight: 800; cursor: pointer; }
     .btn.primary, .button.primary { border-color: var(--theme-accent); background: var(--theme-accent); color: #111; }
     .btn.dark { border-color: var(--black); background: var(--black); color: #fff; }
@@ -174,7 +178,7 @@
     </section>
 
     <section class="panel card" data-panel="config" hidden>
-      <div class="panel-head"><div><h2 data-i18n="dash.config">Configuración de tienda</h2><p class="muted" data-i18n="dash.configNote">Guarda el dashboard para conservar los cambios o exporta una copia de configuración JSON.</p><p id="config-count" class="muted"></p></div><div class="actions"><label class="button" for="config-import" data-i18n="dash.importConfig">Importar config_tienda.json</label><input id="config-import" type="file" accept=".json,application/json"><button id="apply-config" class="btn dark" type="button" data-i18n="dash.applyAll">Aplicar todos los cambios</button><button id="config-export" class="btn primary" type="button" data-i18n="dash.exportConfig">Exportar configuración</button><a id="config-download" href="#" download hidden data-i18n="dash.downloadConfig">Descargar configuración</a></div></div>
+      <div class="panel-head"><div><h2 data-i18n="dash.config">Configuración de tienda</h2><p class="muted" data-i18n="dash.configNote">Guarda el dashboard para conservar los cambios o exporta una copia de configuración JSON.</p><p id="config-count" class="muted"></p></div><div class="actions"><label class="button" for="config-import" data-i18n="dash.importConfig">Importar config_tienda.json</label><input id="config-import" type="file" accept=".json,application/json"><button id="apply-config" class="btn primary" type="button" data-i18n="dash.applyAll">Aplicar todos los cambios</button><button id="config-export" class="btn" type="button" data-i18n="dash.exportConfig">Exportar configuración</button><a id="config-download" href="#" download hidden data-i18n="dash.downloadConfig">Descargar configuración</a></div></div>
       <p class="small muted" style="margin:-10px 0 14px" data-i18n="dash.configExportNote">Exportar configuración también aplica antes los cambios pendientes.</p>
       <div class="config-grid">
         <div class="config-box"><label for="locale-select" data-i18n="language">Idioma</label><select id="locale-select"><option value="es-ES">Español</option><option value="en">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português (Portugal)</option><option value="it-IT">Italiano</option></select><p class="small muted" data-i18n="dash.localeNote">Idioma de interfaz (experimental). Los datos originales y los diagnósticos externos desconocidos no se traducen.</p></div>
@@ -190,6 +194,7 @@
       <dl><dt data-i18n="dash.version">Versión del código y revisión</dt><dd id="info-version"></dd><dt data-i18n="dash.channel">Canal</dt><dd id="info-channel"></dd><dt data-i18n="dash.fingerprint">Huella de compilación</dt><dd id="info-fingerprint"></dd></dl>
       <h3 data-i18n="dash.changes">Cambios destacados del candidato</h3>
       <ul id="info-changes"></ul>
+      <details class="config-box"><summary data-i18n="dash.changeHistory">Historial de desarrollo</summary><ul id="info-change-history"></ul></details>
       <p class="small muted" data-i18n="dash.fingerprintNote">La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.</p>
       <p class="small muted" data-i18n="dash.internal">Uso interno. La aceptación de la versión y la distribución definitiva se gestionan por separado.</p>
     </section>
