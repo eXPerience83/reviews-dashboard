@@ -6,7 +6,7 @@
 
 Utilize o Google Chrome e o ficheiro `generar_dashboard.html` da compilação autorizada. Abra-o diretamente como ficheiro local (`file://`). Não necessita de Node, Python, servidor, extensões ou instalação adicional. A importação manual e as exportações funcionam sem ligação à Internet. O Apify é opcional.
 
-Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois ficheiros de exemplo sem os transformar. Selecione JSONL/JSON como origem, importe `reviews.jsonl` e, opcionalmente, `config.json`. Prima **Gerar painel**, abra o HTML transferido e escolha **Todo o intervalo importado**. São esperadas 5 avaliações contabilizadas, média de 3,8 estrelas e 2 excluídas. As datas da demonstração são fixas.
+Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois ficheiros de exemplo sem os transformar. Selecione JSONL/JSON como origem, importe `reviews.jsonl` e, opcionalmente, `config.json`. Prima **Gerar painel**, abra o HTML transferido e escolha **Todo o intervalo importado**. São esperadas 5 avaliações contabilizadas, média de 3,8 estrelas e 2 excluídas do cálculo da loja (3 no indicador de exclusões, incluindo a menção múltipla). As datas da demonstração são fixas.
 
 ## 2. Gerar um painel
 
@@ -32,7 +32,7 @@ No cálculo dos períodos, as datas e horas com fuso horário são interpretadas
 
 - Resumo: avaliações contabilizadas, média, distribuição e objetivos do período. As métricas globais do Google, quando disponíveis, pertencem à captura e não aos cálculos do período.
 - Ranking: exatamente um comercial elegível detetado recebe crédito individual. Várias menções elegíveis contam para a loja sem duplicar crédito individual. Os comerciais elegíveis com zero avaliações continuam visíveis.
-- Avaliações: filtre identificadas, não identificadas, menções múltiplas, fora do ranking e registos de auditoria. Leia o texto antes de corrigir a atribuição. Uma correspondência automática não comprova identidade nem desempenho.
+- Avaliações: filtre identificadas, não identificadas, menções múltiplas, fora do ranking e registos de auditoria. Leia o texto antes de corrigir a atribuição. Uma correspondência automática não comprova identidade nem desempenho. Os cartões de avaliações do período e de acompanhamento abrem o explorador com o filtro correspondente, mantendo o período. Os filtros de exclusão distinguem edição, vários comerciais, configuração do ranking e outros motivos; as menções múltiplas contam para a loja, não para o ranking.
 - Alertas: avaliações contabilizadas até 3 estrelas e avisos de sessão. As editadas e outras excluídas continuam visíveis, mas não contam. Uma possível ausência não confirma uma eliminação pelo Google. Na consolidação, os registos antigos de auditoria não contam; numa atualização incremental, a mera ausência não retira automaticamente o crédito anterior.
 - As comparações utilizam avaliações contabilizáveis disponíveis, incluindo o histórico conservado. A cobertura incerta é indicada no resumo, ranking e JPG; sem dados anteriores contabilizáveis, não se deduz zero nem diferença. Uma captura parcial não comprova uma diminuição.
 

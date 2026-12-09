@@ -6,7 +6,7 @@
 
 Utilisez Google Chrome et le fichier `generar_dashboard.html` issu de la compilation autorisée. Ouvrez-le directement comme fichier local (`file://`). Aucun serveur, Node, Python, extension ou installation supplémentaire n'est nécessaire. Les imports manuels et les exports fonctionnent hors connexion. Apify est facultatif.
 
-Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fichiers bruts, sans transformation. Sélectionnez la source JSONL/JSON, importez `reviews.jsonl` et, facultativement, `config.json`. Cliquez sur **Générer le tableau de bord**, ouvrez le fichier HTML téléchargé et choisissez **Toute la période importée**. Résultats attendus : 5 avis comptabilisés, note moyenne de 3,8 et 2 avis exclus. Les dates de la démo sont fixes.
+Commencez par la [démo fictive](../demo/README.md). Téléchargez les deux fichiers bruts, sans transformation. Sélectionnez la source JSONL/JSON, importez `reviews.jsonl` et, facultativement, `config.json`. Cliquez sur **Générer le tableau de bord**, ouvrez le fichier HTML téléchargé et choisissez **Toute la période importée**. Résultats attendus : 5 avis comptabilisés, note moyenne de 3,8 et 2 avis exclus des calculs du magasin (3 dans l’indicateur des exclusions, dont l’avis à mentions multiples). Les dates de la démo sont fixes.
 
 ## 2. Générer un tableau de bord
 
@@ -32,7 +32,7 @@ Pour le calcul des périodes, les dates et heures avec fuseau sont interprétée
 
 - Résumé : avis comptabilisés, note moyenne, répartition et objectifs. Les métriques globales Google, si disponibles, proviennent de la capture et ne correspondent pas aux calculs de la période.
 - Classement : un seul membre du personnel éligible détecté reçoit un crédit individuel. Plusieurs mentions éligibles comptent pour le magasin sans crédit individuel multiple. Les personnes éligibles à zéro avis restent visibles.
-- Avis : filtrez les avis identifiés, non identifiés, à mentions multiples, hors classement et les enregistrements d'audit. Vérifiez le texte avant de corriger l'attribution. Une correspondance automatique ne prouve ni identité ni performance.
+- Avis : filtrez les avis identifiés, non identifiés, à mentions multiples, hors classement et les enregistrements d'audit. Vérifiez le texte avant de corriger l'attribution. Une correspondance automatique ne prouve ni identité ni performance. Les cartes des avis de la période et du suivi ouvrent l’explorateur avec leur filtre, sans changer la période. Les filtres distinguent modification, plusieurs commerciaux, configuration du classement et autres motifs ; les mentions multiples comptent pour le magasin, pas pour le classement.
 - Alertes : avis comptabilisés de 3 étoiles ou moins et alertes de session. Les avis modifiés ou exclus restent visibles mais ne comptent pas. Une absence possible ne confirme pas une suppression par Google. Lors d'une consolidation, les anciens enregistrements d'audit ne comptent pas ; lors d'une mise à jour incrémentale, la seule absence d'une observation ne retire pas automatiquement son crédit antérieur.
 - Les comparaisons utilisent les avis comptabilisables disponibles, y compris l’historique conservé. Une couverture incertaine est signalée dans le résumé, le classement et le JPG ; sans données antérieures comptabilisables, aucun zéro ni écart n’est déduit. Une capture partielle ne prouve pas une baisse.
 

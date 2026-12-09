@@ -6,7 +6,7 @@
 
 Necesitas Google Chrome y el archivo `generar_dashboard.html` de la compilación autorizada. No necesitas instalar Node, Python, extensiones ni servidor. Abre el archivo directamente en Chrome (dirección `file://`). El flujo manual y las exportaciones funcionan sin conexión. Apify es opcional.
 
-Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archivos de ejemplo sin transformar. Selecciona JSONL/JSON como origen, importa `reviews.jsonl` y, en Configuración opcional, `config.json`. Pulsa **Generar dashboard**, abre el HTML descargado y selecciona **Todo el rango importado**. Debes ver 5 reseñas computables, media 3,8 y 2 excluidas. Las fechas de la demo son fijas.
+Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archivos de ejemplo sin transformar. Selecciona JSONL/JSON como origen, importa `reviews.jsonl` y, en Configuración opcional, `config.json`. Pulsa **Generar dashboard**, abre el HTML descargado y selecciona **Todo el rango importado**. Debes ver 5 reseñas computables, media 3,8 y 2 excluidas del cómputo de tienda (3 en el KPI de exclusiones, incluida la multimención). Las fechas de la demo son fijas.
 
 ## 2. Generar un dashboard con tus archivos
 
@@ -32,7 +32,7 @@ Las fechas con hora y zona se interpretan en Europe/Madrid para el cálculo de p
 
 - Resumen: reseñas computables, valoración, distribución y objetivos del periodo. Las métricas globales de Google, si están disponibles, pertenecen a la captura y no equivalen al cálculo del periodo.
 - Ranking: exactamente un comercial elegible detectado recibe una reseña individual; si se detectan varios elegibles, cuenta para la tienda pero no se duplica en ranking. Los elegibles a cero siguen visibles.
-- Reseñas: filtra las identificadas, sin identificar, multimenciones, fuera de ranking y registros de auditoría. Revisa el texto antes de corregir la atribución. Una coincidencia automática no demuestra identidad ni desempeño individual.
+- Reseñas: filtra las identificadas, sin identificar, multimenciones, fuera de ranking y registros de auditoría. Revisa el texto antes de corregir la atribución. Una coincidencia automática no demuestra identidad ni desempeño individual. Las tarjetas de reseñas del periodo y de seguimiento abren el explorador con su filtro, manteniendo el periodo. Los filtros de exclusión separan edición, varios comerciales, configuración y otras causas; las multimenciones computan para tienda, no para el ranking.
 - Alertas: reseñas computables de hasta 3 estrellas y avisos de sesión. Las editadas y otras excluidas permanecen visibles, pero no computan. Una posible ausencia no confirma que Google haya eliminado una reseña. En consolidaciones, las filas antiguas de auditoría no computan; en actualizaciones incrementales una mera ausencia no elimina automáticamente el conteo anterior.
 - Comparativas: se calculan con las reseñas computables disponibles, incluido el histórico conservado. Si la cobertura es incierta, el resumen, ranking y JPG lo indican; sin datos anteriores computables no se muestra cero ni diferencia. Una captura parcial no demuestra una caída.
 

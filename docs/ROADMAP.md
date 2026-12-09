@@ -10,12 +10,12 @@ Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026):
 
 | Bloque | Estado y evidencia |
 | --- | --- |
-| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; aceptación integrada automatizada r51 superada en Chrome Windows; aceptación manual de destino pendiente |
-| Capturas, reconciliación incremental, histórico, ausencias conservadoras, enlace individual Google | Implementados; demo r47 con actualización/descartado e histórico; validar IDs y destino real, cobertura y casos de rechazo restantes (#9/#10) |
-| Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; recuperación simulada y recuperación real previa autorizada r49, esquema/precios/CORS públicos y dos enlaces individuales verificados; inicio/cancelación real restante sujeto a próxima extracción útil y aceptación de destino (#10) |
+| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; Chrome Windows automatizado y Chromium Linux local aceptados como referencia de v0.2.0; regresión final y #12 pendientes |
+| Capturas, reconciliación incremental, histórico, ausencias conservadoras, enlace individual Google | Implementados; actualización/descartado, histórico, IDs y rechazos verificados en evidencia #10; limitaciones de cobertura conservadas |
+| Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; recuperación simulada y recuperación real previa autorizada r49, esquema/precios/CORS públicos y dos enlaces individuales verificados; inicio/cancelación real diferido por decisión del titular a próxima extracción útil autorizada (#10) |
 | Integridad y límites de recursos | Implementados; rendimiento y auditoría focalizada de historial público superados en r49; revisión residual #2 |
-| UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; capturas completas r51 revisadas y renovadas en #49; 534 claves en cada uno de los seis idiomas, parámetros equivalentes y botones documentados comprobados; revisión lingüística nativa y aceptación de destino pendientes (#10/#12) |
-| Temas azul, amarillo, verde, naranja cálido y violeta | #3 cerrado por #20; cinco temas y seis JPG automatizados r47; legibilidad y fallback manual en #10 |
+| UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; capturas completas r51 revisadas y renovadas en #49; 534 claves en cada uno de los seis idiomas, parámetros equivalentes y botones documentados comprobados; limitación de revisión lingüística no nativa y entorno de referencia aceptados (#10); validación final pendiente (#12) |
+| Temas azul, amarillo, verde, naranja cálido y violeta | #3 cerrado por #20; cinco temas y seis JPG automatizados r47; legibilidad y fallback verificados en entorno de referencia (#10) |
 | Catálogo INE y piloto Berlín | #11 cerrado: procedencia #21, autodetección #28 y rendimiento r49; aceptación residual #2/#10 |
 | Calendario y comparativas | #29: calendario Madrid y mes parcial frente al anterior completo; #42: comparativas de observaciones disponibles y avisos de cobertura independientes (r49), sin modificar objetivos |
 | Limpieza de código y helpers | #14/#22 y #44 completados; #45/#47 integrados, 150 líneas netas menos, r51 con 361 pruebas y Chrome Windows; no ampliar refactor sin defecto material |
@@ -31,7 +31,7 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 
 - [x] Primera alineación de README, seis manuales, guía CSP y checklist: IDs originales, fechas Madrid, comparativas parciales y evidencia r47 (#37).
 - [x] Completar revisión de demo, textos de configuración, adquisición opcional, costes, recuperación, cobertura y persistencia; comprobar coherencia de los manuales con el candidato final (r47, huella `c6f2f866b8f16763`).
-- [x] Revisar visualmente las seis traducciones y cinco temas en Playwright `file://` (sin desbordamientos ni errores de consola; la revisión lingüística nativa sigue en #10); añadir 7 capturas WebP compartidas exclusivamente de la demo ficticia (`docs/images/`, allowlist exacta en `check_no_real_data.mjs`).
+- [x] Revisar visualmente las seis traducciones y cinco temas en Playwright `file://` (sin desbordamientos ni errores de consola; la limitación de revisión lingüística no nativa se aceptó posteriormente en #10); añadir 7 capturas WebP compartidas exclusivamente de la demo ficticia (`docs/images/`, allowlist exacta en `check_no_real_data.mjs`).
 - [x] Documentar limitaciones, instrucciones de descarga y uso local sin servidor, manteniendo v0.1.3 sin declarar una release que todavía no existe.
 
 ### 2. Decisión y revisión de licencia (#2/#11/#12)
@@ -105,7 +105,7 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 | [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10) | Gate único de aceptación integrada Chrome, proveedor, temas/JPG, IDs, catálogos y revisión lingüística |
 | [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11) | Cerrado: procedencia #21, detección #28 y rendimiento r49; aceptación residual #2/#10 |
 | [#14](https://github.com/eXPerience83/reviews-dashboard/issues/14) | Alcance propio resuelto por #22; aceptación integrada permanece en #10/#12 |
-| [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) | Cerrado: #42 integrado, pruebas automatizadas r49; aceptación manual final en #10/#12 |
+| [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) | Cerrado: #42 integrado, pruebas automatizadas r49; aceptación de referencia y validación final en #10/#12 |
 | [#44](https://github.com/eXPerience83/reviews-dashboard/issues/44) | Cerrado: #45/#47 integrados y validados, r51; no más refactor sin defecto material |
 | [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12) | Gate coordinador de release; no autorización de publicación |
 | [#1](https://github.com/eXPerience83/reviews-dashboard/issues/1) | Renovate, mantenimiento continuo independiente |

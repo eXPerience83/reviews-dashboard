@@ -47,7 +47,8 @@ Descarga también [update.jsonl](update.jsonl) y [history.jsonl](history.jsonl),
 | Filas conservadas | 7 | 8 | 9 |
 | Reseñas computables | 5 | 6 | 7 |
 | Media | 3,8 | 3,83 | 4,0 |
-| Excluidas | 2 | 2 | 2 |
+| Excluidas del cómputo de tienda | 2 | 2 | 2 |
+| Exclusiones agrupadas en el KPI | 3 | 3 | 3 |
 | Ana | 1 | 1 | 2 |
 | Carlos | 1 | 1 | 1 |
 | Pablo | 0 | 1 | 1 |
