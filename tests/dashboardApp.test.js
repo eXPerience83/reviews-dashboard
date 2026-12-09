@@ -16,10 +16,11 @@ test("summary KPI model mirrors the visible dashboard block", () => {
       possible_disappeared_count: 0,
       needs_review_count: 0,
       classified_reviews: [
-        { classification: "identified" },
-        { classification: "identified" },
-        { classification: "multiple" },
-        { classification: "unidentified" },
+        { classification: "identified", computable: true },
+        { classification: "identified", computable: true },
+        { classification: "multiple", computable: true },
+        { classification: "unidentified", computable: true },
+        { classification: "excluded", computable: false, is_edited: true },
       ],
     },
     { reviewsCount: 2688, totalScore: 4.6 },
@@ -28,32 +29,94 @@ test("summary KPI model mirrors the visible dashboard block", () => {
   assert.deepEqual(
     cards.map((card) => card.label),
     [
-      "Reseñas",
-      "Nota media",
       "Total reseñas Google",
       "Puntuación Google",
+      "Reseñas del periodo",
+      "Nota del periodo",
       "Objetivo tienda",
-      "Alertas ≤3★",
       "Identificadas",
-      "Varios comerciales",
       "Sin identificar",
-      "Editadas/excluidas",
+      "Excluidas",
+      "Alertas ≤3★",
       "A revisar",
     ],
   );
-  assert.equal(cards[0].value, "29");
-  assert.equal(cards[1].value, "5,00★");
-  assert.equal(cards[2].value, "2688");
-  assert.equal(cards[3].value, "4,60★");
+  assert.equal(cards[0].value, "2688");
+  assert.equal(cards[1].value, "4,60★");
+  assert.equal(cards[2].value, "29");
+  assert.equal(cards[3].value, "5,00★");
   assert.equal(cards[4].value, "29/200");
+  assert.equal(cards[7].value, "2");
+  assert.deepEqual(
+    cards.filter((card) => card.filter).map((card) => card.filter),
+    [
+      "computable",
+      "identified",
+      "unidentified",
+      "excluded_all",
+      "low",
+      "audit",
+    ],
+  );
+});
+
+test("exclusion filters distinguish ranking-only and non-computable reviews", () => {
+  const rows = [
+    { classification: "identified", computable: true, stars: 2 },
+    { classification: "unidentified", computable: true },
+    { classification: "multiple", computable: true },
+    { classification: "outside_ranking", computable: true },
+    { classification: "excluded", computable: false, is_edited: true },
+    { classification: "excluded", computable: false },
+    { classification: "needs_review", computable: false },
+    {
+      classification: "identified",
+      computable: true,
+      absence_review_capture_id: "synthetic",
+    },
+  ];
+  const matching = (filter) =>
+    rows.flatMap((row, index) =>
+      DashboardApp.reviewMatchesFilter(row, filter) ? [index] : [],
+    );
+  assert.deepEqual(matching("computable"), [0, 1, 2, 3, 7]);
+  assert.deepEqual(matching("excluded_all"), [2, 3, 4, 5, 6]);
+  assert.deepEqual(matching("excluded_edited"), [4]);
+  assert.deepEqual(matching("multiple"), [2]);
+  assert.deepEqual(matching("outside_ranking"), [3]);
+  assert.deepEqual(matching("excluded_other"), [5, 6]);
+  assert.deepEqual(matching("low"), [0]);
+  assert.deepEqual(matching("audit"), [6, 7]);
+});
+
+test("global KPI slots stay first when listing metrics are unavailable", () => {
+  const analysis = {
+    total: 0,
+    average_stars: null,
+    period: { id: "all" },
+    store_goal: null,
+    store_goal_percentage: null,
+    low_star_count: 0,
+    excluded_count: 0,
+    possible_disappeared_count: 0,
+    needs_review_count: 0,
+    classified_reviews: [],
+  };
+  const cards = DashboardApp.summaryMetricsForDisplay(analysis, {});
+  assert.equal(cards.length, 10);
+  assert.deepEqual(
+    cards.slice(0, 2).map((card) => card.value),
+    ["—", "—"],
+  );
+  assert.equal(cards[2].value, "0");
 });
 
 test("ranking image layout reserves space for KPIs, table, legend and footer", () => {
-  const compact = DashboardApp.rankingImageLayout(1, 11);
-  const full = DashboardApp.rankingImageLayout(10, 11);
+  const compact = DashboardApp.rankingImageLayout(1, 10);
+  const full = DashboardApp.rankingImageLayout(10, 10);
 
   assert.equal(full.canvasWidth, 1536);
-  assert.equal(full.kpiColumns, 6);
+  assert.deepEqual(full.kpiRowSizes, [5, 5]);
   assert.ok(full.summaryTitleY < full.kpiY);
   assert.ok(full.rankingTitleY > full.kpiY);
   assert.ok(full.legendY > full.tableBottom);

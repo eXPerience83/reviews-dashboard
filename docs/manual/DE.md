@@ -6,7 +6,7 @@
 
 Benötigt werden Google Chrome und die Datei `generar_dashboard.html` aus dem freigegebenen Build. Öffnen Sie sie direkt als lokale Datei (`file://`). Node, Python, Server, Erweiterungen oder zusätzliche Installation sind nicht erforderlich. Manueller Import und Export funktionieren offline. Apify ist optional.
 
-Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispieldateien unverändert herunter. Wählen Sie JSONL/JSON als Quelle, importieren Sie `reviews.jsonl` und optional `config.json`. Klicken Sie auf **Dashboard erstellen**, öffnen Sie das heruntergeladene HTML und wählen Sie **Gesamter importierter Zeitraum**. Erwartet werden 5 gewertete Rezensionen, ein Durchschnitt von 3,8 Sternen und 2 ausgeschlossene Rezensionen. Die Demodaten haben feste Datumswerte.
+Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispieldateien unverändert herunter. Wählen Sie JSONL/JSON als Quelle, importieren Sie `reviews.jsonl` und optional `config.json`. Klicken Sie auf **Dashboard erstellen**, öffnen Sie das heruntergeladene HTML und wählen Sie **Gesamter importierter Zeitraum**. Erwartet werden 5 gewertete Rezensionen, ein Durchschnitt von 3,8 Sternen und 2 von der Geschäftsstatistik ausgeschlossene Rezensionen (3 in der Ausschlusskennzahl einschließlich der Mehrfachnennung). Die Demodaten haben feste Datumswerte.
 
 ## 2. Dashboard erstellen
 
@@ -32,7 +32,7 @@ Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid inter
 
 - Übersicht: gewertete Rezensionen, Durchschnittsbewertung, Verteilung und Ziele. Globale Google-Kennzahlen gehören, sofern vorhanden, zur Erfassung und nicht zur Berechnung für den gewählten Zeitraum.
 - Rangliste: Genau eine erkannte ranglistenberechtigte Person erhält individuelle Anrechnung. Mehrere berechtigte Nennungen zählen nur für das Geschäft, ohne individuelle Doppelzählung. Berechtigte Personen ohne Rezensionen bleiben sichtbar.
-- Rezensionen: Filtern Sie identifizierte, nicht identifizierte, mehrfache Nennungen, Einträge außerhalb der Rangliste und Prüfdatensätze. Prüfen Sie den Text vor einer Korrektur der Zuordnung. Automatische Treffer beweisen weder Identität noch Leistung.
+- Rezensionen: Filtern Sie identifizierte, nicht identifizierte, mehrfache Nennungen, Einträge außerhalb der Rangliste und Prüfdatensätze. Prüfen Sie den Text vor einer Korrektur der Zuordnung. Automatische Treffer beweisen weder Identität noch Leistung. Die Karten für Rezensionen im Zeitraum und zur Kontrolle öffnen die gefilterte Rezensionenansicht, ohne den Zeitraum zu ändern. Die Ausschlussfilter unterscheiden Bearbeitung, mehrere Mitarbeitende, Ranglisteneinstellungen und andere Gründe; Mehrfachnennungen zählen für das Geschäft, nicht für das Ranking.
 - Warnungen: gewertete Rezensionen mit höchstens 3 Sternen sowie Sitzungswarnungen. Bearbeitete und andere ausgeschlossene Rezensionen bleiben sichtbar, zählen aber nicht. Ein mögliches Fehlen beweist keine Löschung durch Google. Bei Konsolidierung zählen alte Prüfdatensätze nicht; bei inkrementellen Aktualisierungen führt bloßes Fehlen nicht automatisch zum Verlust der bisherigen Anrechnung.
 - Vergleiche nutzen verfügbare anrechenbare Rezensionen einschließlich des erhaltenen Verlaufs. Unsichere Abdeckung wird in Übersicht, Rangliste und JPG angezeigt; ohne anrechenbare Vordaten werden weder null noch Differenz abgeleitet. Eine Teilerfassung belegt keinen Rückgang.
 

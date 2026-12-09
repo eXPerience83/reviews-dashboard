@@ -6,7 +6,7 @@
 
 Use Google Chrome and the authorized build of `generar_dashboard.html`. Open it directly as a local file (`file://`). No Node, Python, server, extensions or installation are required. Manual imports and exports work offline; Apify is optional.
 
-Start with the [fictional demo](../demo/README.md). Download the two example files as raw files. Select JSONL/JSON as the source, import `reviews.jsonl` and optionally `config.json`. Select **Generate dashboard**, open the downloaded HTML and choose **Entire imported range**. Expect 5 counted reviews, an average of 3.8 stars and 2 excluded reviews. Demo dates are fixed.
+Start with the [fictional demo](../demo/README.md). Download the two example files as raw files. Select JSONL/JSON as the source, import `reviews.jsonl` and optionally `config.json`. Select **Generate dashboard**, open the downloaded HTML and choose **Entire imported range**. Expect 5 counted reviews, an average of 3.8 stars and 2 reviews excluded from store metrics (3 in the exclusions KPI, including the multiple-staff review). Demo dates are fixed.
 
 ## 2. Generate a dashboard
 
@@ -32,7 +32,7 @@ For period calculations, timestamps with a time zone are interpreted in Europe/M
 
 - Summary: counted reviews, average rating, distribution and period targets. Global Google metrics, when available, belong to the capture and are not period calculations.
 - Ranking: exactly one detected ranking-eligible staff member receives individual credit. Multiple eligible mentions count for the store without duplicate individual credit. Eligible staff with zero reviews remain visible.
-- Reviews: filter identified, unidentified, multiple mentions, outside ranking and audit records. Review the text before correcting attribution. An automatic match is not proof of identity or performance.
+- Reviews: filter identified, unidentified, multiple mentions, outside ranking and audit records. Review the text before correcting attribution. An automatic match is not proof of identity or performance. The period review and monitoring cards open the review explorer with their filters while retaining the period. Exclusion filters distinguish edited reviews, multiple staff, ranking settings and other reasons; multiple mentions count for the store, not the ranking.
 - Alerts: counted reviews rated 3 stars or below and session alerts. Edited and otherwise excluded reviews remain visible but do not count. A possible absence does not confirm removal by Google. In consolidation, older audit records do not count; incremental updates do not remove existing credit solely because a review was not observed.
 - Comparisons use available eligible reviews, including retained history. Uncertain coverage is indicated in the summary, ranking and JPG; without eligible previous data, no zero or delta is inferred. Partial captures do not prove a decline.
 

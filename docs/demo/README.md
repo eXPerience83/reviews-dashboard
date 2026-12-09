@@ -25,6 +25,7 @@ Capturas de página completa r51 (`f5e0d64634fe24bb`) con la demo ficticia en es
 | Alertas por reseñas computables de hasta 3 estrellas | 2 |
 | Reseñas editadas | 1 |
 | Reseñas excluidas del cómputo (incluye editada) | 2 |
+| Exclusiones agrupadas en el KPI (incluye multimención) | 3 |
 | Identificadas individualmente | 2 |
 | Multimención | 1 |
 | Sin identificar (incluye la mención a Marta, ignorada) | 2 |
@@ -46,7 +47,8 @@ Descarga también [update.jsonl](update.jsonl) y [history.jsonl](history.jsonl),
 | Filas conservadas | 7 | 8 | 9 |
 | Reseñas computables | 5 | 6 | 7 |
 | Media | 3,8 | 3,83 | 4,0 |
-| Excluidas | 2 | 2 | 2 |
+| Excluidas del cómputo de tienda | 2 | 2 | 2 |
+| Exclusiones agrupadas en el KPI | 3 | 3 | 3 |
 | Ana | 1 | 1 | 2 |
 | Carlos | 1 | 1 | 1 |
 | Pablo | 0 | 1 | 1 |

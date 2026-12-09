@@ -6,7 +6,7 @@
 
 Usa Google Chrome e il file `generar_dashboard.html` della build autorizzata. Aprilo direttamente come file locale (`file://`). Non servono Node, Python, server, estensioni o installazioni aggiuntive. Importazioni manuali ed esportazioni funzionano offline. Apify è facoltativo.
 
-Inizia con la [demo fittizia](../demo/README.md). Scarica i due file di esempio senza trasformarli. Seleziona JSONL/JSON come origine, importa `reviews.jsonl` e, facoltativamente, `config.json`. Premi **Genera dashboard**, apri l'HTML scaricato e seleziona **Intero intervallo importato**. Risultati attesi: 5 recensioni conteggiate, media di 3,8 stelle e 2 escluse. Le date della demo sono fisse.
+Inizia con la [demo fittizia](../demo/README.md). Scarica i due file di esempio senza trasformarli. Seleziona JSONL/JSON come origine, importa `reviews.jsonl` e, facoltativamente, `config.json`. Premi **Genera dashboard**, apri l'HTML scaricato e seleziona **Intero intervallo importato**. Risultati attesi: 5 recensioni conteggiate, media di 3,8 stelle e 2 escluse dai calcoli del negozio (3 nell’indicatore delle esclusioni, inclusa la menzione multipla). Le date della demo sono fisse.
 
 ## 2. Generare una dashboard
 
@@ -32,7 +32,7 @@ Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in E
 
 - Riepilogo: recensioni conteggiate, valutazione media, distribuzione e obiettivi del periodo. Le metriche globali di Google, se disponibili, appartengono all'acquisizione e non al calcolo del periodo.
 - Classifica: esattamente un addetto idoneo rilevato riceve credito individuale. Più menzioni idonee contano per il negozio senza duplicare il credito individuale. Gli addetti idonei con zero recensioni restano visibili.
-- Recensioni: filtra quelle identificate, non identificate, con più menzioni, fuori classifica e i record di audit. Leggi il testo prima di correggere l'attribuzione. Una corrispondenza automatica non dimostra identità né prestazioni.
+- Recensioni: filtra quelle identificate, non identificate, con più menzioni, fuori classifica e i record di audit. Leggi il testo prima di correggere l'attribuzione. Una corrispondenza automatica non dimostra identità né prestazioni. Le schede delle recensioni del periodo e di monitoraggio aprono l’esploratore con il filtro corrispondente, mantenendo il periodo. I filtri distinguono modifica, più addetti, configurazione della classifica e altri motivi; le menzioni multiple contano per il negozio, non per la classifica.
 - Avvisi: recensioni conteggiate fino a 3 stelle e avvisi di sessione. Le recensioni modificate o altrimenti escluse rimangono visibili, ma non contano. Una possibile assenza non conferma la rimozione da parte di Google. Nel consolidamento i record precedenti di audit non contano; nell'aggiornamento incrementale la sola assenza non elimina automaticamente il credito precedente.
 - I confronti utilizzano le recensioni conteggiabili disponibili, incluso lo storico conservato. La copertura incerta è indicata nel riepilogo, nella classifica e nel JPG; senza dati precedenti conteggiabili non si deducono zero né differenza. Un'acquisizione parziale non dimostra un calo.
 

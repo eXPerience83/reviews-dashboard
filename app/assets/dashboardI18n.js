@@ -36,6 +36,8 @@
           "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
+        "release.change.uiPolish":
+          "Indicadores agrupados por resultados, atribuição e contexto Google; legibilidade e navegação melhoradas sem alterar os cálculos.",
         "release.change.internalCleanup":
           "Remoção de caminhos internos legados e validação partilhada de identificadores e datas, sem alterações de comportamento.",
         "release.change.catalogVerification":
@@ -106,7 +108,7 @@
         "release.change.catalog":
           "Proveniência do catálogo de nomes documentada; cobertura preservada.",
         "release.change.license":
-          "Avisos da licença PolyForm Small Business 1.0.0 em ambos os HTML.",
+          "Histórico: a licença PolyForm Small Business 1.0.0 foi usada numa revisão anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema azul neutro por defeito nos novos painéis; preferências compatíveis preservadas.",
         "release.change.config":
@@ -679,6 +681,7 @@
         "dash.channel": "Canal",
         "dash.fingerprint": "Impressão digital da compilação",
         "dash.changes": "Alterações em destaque da versão candidata",
+        "dash.changeHistory": "Histórico de desenvolvimento",
         "dash.fingerprintNote":
           "A impressão digital identifica o código compilado, não a loja nem as avaliações. Guardar o HTML ou importar capturas não altera a versão. Para atualizar o código, restaura uma cópia completa com o gerador mais recente.",
         "dash.internal":
@@ -696,6 +699,18 @@
         "kpi.audit": "A rever",
         "kpi.observed": "Avaliações observadas · cobertura não verificada",
         "kpi.allPeriod": "Todas as avaliações do período",
+        "kpi.periodReviews": "Avaliações do período",
+        "kpi.periodRating": "Pontuação do período",
+        "kpi.googleUnavailable": "Dado global indisponível",
+        "kpi.exclusions": "Excluídas",
+        "kpi.exclusionsHint": "Edição, vários comerciais ou outros motivos",
+        "filter.excludedEdited": "Excluídas por edição",
+        "filter.excludedMultiple": "Excluídas do ranking: vários comerciais",
+        "filter.excludedOther": "Outras exclusões do cálculo",
+        "filter.computable": "Avaliações elegíveis do período",
+        "filter.exclusionsAll": "Todas as exclusões",
+        "review.exclusionsNote":
+          "As exclusões agrupam avaliações não elegíveis e avaliações fora do ranking por vários comerciais ou pela configuração. Estas últimas continuam a contar para a loja. Os alertas e as avaliações a rever podem sobrepor-se a outros filtros.",
         "kpi.listing": "Ficha Google",
         "kpi.session": "Revisão durante esta sessão",
         "kpi.one": "Um comercial elegível",
@@ -775,6 +790,8 @@
           "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
+        "release.change.uiPolish":
+          "Indicatori raggruppati per risultati, attribuzione e contesto Google; leggibilità e navigazione migliorate senza modificare i calcoli.",
         "release.change.internalCleanup":
           "Rimozione dei percorsi interni obsoleti e convalida condivisa di identificativi e date, senza modifiche al comportamento.",
         "release.change.catalogVerification":
@@ -846,7 +863,7 @@
         "release.change.catalog":
           "Provenienza del catalogo dei nomi documentata; copertura preservata.",
         "release.change.license":
-          "Avvisi di licenza PolyForm Small Business 1.0.0 in entrambi gli HTML.",
+          "Storico: la licenza PolyForm Small Business 1.0.0 era usata in una revisione precedente; questo candidato usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema blu neutro predefinito nelle nuove dashboard; preferenze compatibili preservate.",
         "release.change.config":
@@ -1431,6 +1448,7 @@
         "dash.channel": "Canale",
         "dash.fingerprint": "Impronta della build",
         "dash.changes": "Modifiche principali della versione candidata",
+        "dash.changeHistory": "Storico dello sviluppo",
         "dash.fingerprintNote":
           "L’impronta identifica il codice assemblato, non il negozio né le recensioni. Salvare l’HTML o importare snapshot non cambia la versione. Per aggiornare il codice, ripristina un backup completo con il generatore più recente.",
         "dash.internal":
@@ -1448,6 +1466,18 @@
         "kpi.audit": "Da verificare",
         "kpi.observed": "Recensioni osservate · copertura non verificata",
         "kpi.allPeriod": "Tutte le recensioni del periodo",
+        "kpi.periodReviews": "Recensioni del periodo",
+        "kpi.periodRating": "Valutazione del periodo",
+        "kpi.googleUnavailable": "Dato globale non disponibile",
+        "kpi.exclusions": "Escluse",
+        "kpi.exclusionsHint": "Modifica, più addetti o altri motivi",
+        "filter.excludedEdited": "Escluse per modifica",
+        "filter.excludedMultiple": "Escluse dalla classifica: più addetti",
+        "filter.excludedOther": "Altre esclusioni dal calcolo",
+        "filter.computable": "Recensioni conteggiate del periodo",
+        "filter.exclusionsAll": "Tutte le esclusioni",
+        "review.exclusionsNote":
+          "Le esclusioni raggruppano le recensioni non conteggiate e quelle fuori classifica per più addetti o per la configurazione. Queste ultime continuano a contare per il negozio. Gli avvisi e le recensioni da verificare possono sovrapporsi ad altri filtri.",
         "kpi.listing": "Scheda Google",
         "kpi.session": "Verifica durante questa sessione",
         "kpi.one": "Un addetto conteggiabile",
@@ -1572,6 +1602,12 @@
         "More accurate staff detection around homographs, brands and common expressions.",
         "Détection automatique du personnel plus précise face aux homographes, aux marques et aux expressions courantes.",
         "Genauere automatische Mitarbeitererkennung bei Homografen, Marken und gängigen Ausdrücken.",
+      ],
+      "release.change.uiPolish": [
+        "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
+        "Indicators grouped by results, attribution and Google context; readability and navigation improved without calculation changes.",
+        "Indicateurs regroupés par résultats, attribution et contexte Google ; lisibilité et navigation améliorées sans modifier les calculs.",
+        "Kennzahlen nach Ergebnissen, Zuordnung und Google-Kontext gruppiert; bessere Lesbarkeit und Navigation ohne geänderte Berechnungen.",
       ],
       "release.change.internalCleanup": [
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
@@ -1844,10 +1880,10 @@
         "Herkunft des Namenskatalogs dokumentiert; Abdeckung unverändert.",
       ],
       "release.change.license": [
-        "Avisos de licencia PolyForm Small Business 1.0.0 en ambos HTML.",
-        "PolyForm Small Business 1.0.0 license notices in both HTML files.",
-        "Mentions de licence PolyForm Small Business 1.0.0 dans les deux fichiers HTML.",
-        "Lizenzhinweise zu PolyForm Small Business 1.0.0 in beiden HTML-Dateien.",
+        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
+        "Historical: PolyForm Small Business 1.0.0 was used in an earlier revision; this candidate uses PolyForm Noncommercial 1.0.0.",
+        "Historique : la licence PolyForm Small Business 1.0.0 était utilisée dans une révision antérieure ; ce candidat utilise PolyForm Noncommercial 1.0.0.",
+        "Historisch: PolyForm Small Business 1.0.0 galt für eine frühere Revision; dieser Kandidat verwendet PolyForm Noncommercial 1.0.0.",
       ],
       "release.change.blue": [
         "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
@@ -4261,6 +4297,12 @@
         "Principales nouveautés du candidat",
         "Wichtige Änderungen des Kandidaten",
       ],
+      "dash.changeHistory": [
+        "Historial de desarrollo",
+        "Development history",
+        "Historique du développement",
+        "Entwicklungsverlauf",
+      ],
       "dash.fingerprintNote": [
         "La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.",
         "The fingerprint identifies the assembled code, not the store or reviews. Saving HTML or importing snapshots does not change the version. To update the code, restore a full backup with the latest generator.",
@@ -4334,6 +4376,67 @@
         "All reviews in the period",
         "Tous les avis de la période",
         "Alle Rezensionen im Zeitraum",
+      ],
+      "kpi.periodReviews": [
+        "Reseñas del periodo",
+        "Period reviews",
+        "Avis de la période",
+        "Rezensionen im Zeitraum",
+      ],
+      "kpi.periodRating": [
+        "Nota del periodo",
+        "Period rating",
+        "Note de la période",
+        "Bewertung im Zeitraum",
+      ],
+      "kpi.googleUnavailable": [
+        "Dato global no disponible",
+        "Global data unavailable",
+        "Donnée globale indisponible",
+        "Gesamtwert nicht verfügbar",
+      ],
+      "kpi.exclusions": ["Excluidas", "Excluded", "Exclues", "Ausgeschlossen"],
+      "kpi.exclusionsHint": [
+        "Edición, varios comerciales u otras causas",
+        "Edited, multiple staff or other reasons",
+        "Modification, plusieurs commerciaux ou autres motifs",
+        "Bearbeitung, mehrere Mitarbeitende oder andere Gründe",
+      ],
+      "filter.excludedEdited": [
+        "Excluidas por edición",
+        "Excluded: edited",
+        "Exclues : modification",
+        "Ausgeschlossen: bearbeitet",
+      ],
+      "filter.excludedMultiple": [
+        "Excluidas del ranking: varios comerciales",
+        "Excluded from ranking: multiple staff",
+        "Hors classement : plusieurs commerciaux",
+        "Nicht im Ranking: mehrere Mitarbeitende",
+      ],
+      "filter.excludedOther": [
+        "Otras exclusiones del cómputo",
+        "Other exclusions from metrics",
+        "Autres exclusions des calculs",
+        "Andere Ausschlüsse von der Berechnung",
+      ],
+      "filter.computable": [
+        "Computables del periodo",
+        "Eligible period reviews",
+        "Avis comptabilisés de la période",
+        "Zählbare Rezensionen im Zeitraum",
+      ],
+      "filter.exclusionsAll": [
+        "Todas las exclusiones",
+        "All exclusions",
+        "Toutes les exclusions",
+        "Alle Ausschlüsse",
+      ],
+      "review.exclusionsNote": [
+        "Las exclusiones agrupan reseñas no computables y reseñas fuera del ranking por varios comerciales o configuración. Estas últimas siguen contando para la tienda. Las alertas y las reseñas a revisar pueden solaparse con otros filtros.",
+        "Exclusions group ineligible reviews and reviews outside the ranking due to multiple staff or settings. The latter still count for the store. Alerts and reviews to check may overlap with other filters.",
+        "Les exclusions regroupent les avis non comptabilisés et les avis hors classement en raison de plusieurs commerciaux ou de la configuration. Ces derniers comptent toujours pour le magasin. Les alertes et les avis à vérifier peuvent recouper d’autres filtres.",
+        "Ausschlüsse umfassen nicht zählbare Rezensionen und Rezensionen außerhalb des Rankings aufgrund mehrerer Mitarbeitender oder der Konfiguration. Letztere zählen weiterhin für das Geschäft. Warnungen und zu prüfende Rezensionen können sich mit anderen Filtern überschneiden.",
       ],
       "kpi.listing": [
         "Ficha Google",

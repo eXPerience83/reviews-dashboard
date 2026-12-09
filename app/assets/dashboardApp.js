@@ -417,63 +417,92 @@
       };
     }
 
+    function reviewMatchesFilter(review, filter) {
+      switch (filter) {
+        case "all":
+          return true;
+        case "computable":
+          return review.computable === true;
+        case "excluded_all":
+          return (
+            review.computable === false ||
+            ["multiple", "outside_ranking"].includes(review.classification)
+          );
+        case "excluded_edited":
+          return review.computable === false && Boolean(review.is_edited);
+        case "excluded_other":
+          return review.computable === false && !review.is_edited;
+        case "historical":
+          return Boolean(review.historical_only);
+        case "low":
+          return review.computable === true && review.stars <= 3;
+        case "audit":
+          return (
+            Boolean(review.absence_review_capture_id) ||
+            ["needs_review", "possible_disappeared"].includes(
+              review.classification,
+            )
+          );
+        default:
+          return review.classification === filter;
+      }
+    }
+
     function summaryMetricsForDisplay(analysis, store, locale = "es-ES") {
       const tr = (key, parameters) => DashboardI18n.t(locale, key, parameters);
-      const identified = analysis.classified_reviews.filter(
-        (review) => review.classification === "identified",
-      ).length;
-      const multiple = analysis.classified_reviews.filter(
-        (review) => review.classification === "multiple",
-      ).length;
-      const unidentified = analysis.classified_reviews.filter(
-        (review) => review.classification === "unidentified",
-      ).length;
-      const reviewAuditCount =
-        analysis.possible_disappeared_count + analysis.needs_review_count;
+      const count = (filter) =>
+        analysis.classified_reviews.filter((review) =>
+          reviewMatchesFilter(review, filter),
+        ).length;
+      const exclusions = count("excluded_all");
+      const reviewAuditCount = count("audit");
       const goalHint =
         analysis.store_goal === null
           ? tr("kpi.noGoal")
           : `${number(analysis.store_goal_percentage, 1, locale)}% · ${tr(`rank.band.${DashboardAnalytics.goalBand(analysis.store_goal_percentage)}`)} · ${number(analysis.store_goal, 0, locale)}`;
-      const cards = [
+      const google = googleStoreMetrics(store);
+      return [
         {
-          label: tr("reviews"),
-          value: number(analysis.total, 0, locale),
-          hint: DashboardI18n.periodLabel(locale, analysis.period),
-          className: "accent",
+          label: tr("kpi.googleTotal"),
+          value:
+            google.total_reviews !== null
+              ? number(google.total_reviews, 0, locale)
+              : "—",
+          hint: tr(
+            google.total_reviews !== null
+              ? "kpi.listing"
+              : "kpi.googleUnavailable",
+          ),
+          className: google.total_reviews !== null ? "accent" : "",
         },
         {
-          label: tr("kpi.average"),
+          label: tr("kpi.googleScore"),
+          value:
+            google.total_score !== null
+              ? stars(google.total_score, locale)
+              : "—",
+          hint: tr(
+            google.total_score !== null
+              ? "kpi.listing"
+              : "kpi.googleUnavailable",
+          ),
+          className: "",
+        },
+        {
+          label: tr("kpi.periodReviews"),
+          value: number(analysis.total, 0, locale),
+          hint: DashboardI18n.periodLabel(locale, analysis.period),
+          className: google.total_reviews === null ? "accent" : "",
+          filter: "computable",
+        },
+        {
+          label: tr("kpi.periodRating"),
           value: stars(analysis.average_stars, locale),
           hint: analysis.coverage?.unverified
             ? tr("kpi.observed")
             : tr("kpi.allPeriod"),
           className: "",
         },
-      ];
-      const google = googleStoreMetrics(store);
-      if (google.total_reviews !== null || google.total_score !== null) {
-        cards.push(
-          {
-            label: tr("kpi.googleTotal"),
-            value:
-              google.total_reviews !== null
-                ? number(google.total_reviews, 0, locale)
-                : "—",
-            hint: tr("kpi.listing"),
-            className: "",
-          },
-          {
-            label: tr("kpi.googleScore"),
-            value:
-              google.total_score !== null
-                ? stars(google.total_score, locale)
-                : "—",
-            hint: tr("kpi.listing"),
-            className: "",
-          },
-        );
-      }
-      cards.push(
         {
           label: tr("kpi.storeGoal"),
           value:
@@ -487,34 +516,32 @@
               : DashboardAnalytics.goalBand(analysis.store_goal_percentage),
         },
         {
+          label: tr("identified"),
+          value: number(count("identified"), 0, locale),
+          hint: tr("kpi.one"),
+          className: "",
+          filter: "identified",
+        },
+        {
+          label: tr("unidentified"),
+          value: number(count("unidentified"), 0, locale),
+          hint: tr("kpi.noName"),
+          className: "",
+          filter: "unidentified",
+        },
+        {
+          label: tr("kpi.exclusions"),
+          value: number(exclusions, 0, locale),
+          hint: tr("kpi.exclusionsHint"),
+          className: exclusions ? "warn" : "good",
+          filter: "excluded_all",
+        },
+        {
           label: tr("kpi.low"),
           value: number(analysis.low_star_count, 0, locale),
           hint: tr("kpi.session"),
           className: analysis.low_star_count ? "danger" : "good",
-        },
-        {
-          label: tr("identified"),
-          value: number(identified, 0, locale),
-          hint: tr("kpi.one"),
-          className: "",
-        },
-        {
-          label: tr("multiple"),
-          value: number(multiple, 0, locale),
-          hint: tr("kpi.storeOnly"),
-          className: "",
-        },
-        {
-          label: tr("unidentified"),
-          value: number(unidentified, 0, locale),
-          hint: tr("kpi.noName"),
-          className: "",
-        },
-        {
-          label: tr("excluded"),
-          value: number(analysis.excluded_count, 0, locale),
-          hint: tr("kpi.auditOnly"),
-          className: analysis.excluded_count ? "warn" : "good",
+          filter: "low",
         },
         {
           label: tr("kpi.audit"),
@@ -523,9 +550,24 @@
             count: number(analysis.possible_disappeared_count, 0, locale),
           }),
           className: reviewAuditCount ? "warn" : "good",
+          filter: "audit",
         },
+      ];
+    }
+
+    function summaryRowSizes(count) {
+      return Array.from({ length: Math.ceil(count / 5) }, (_, index) =>
+        Math.min(5, count - index * 5),
       );
-      return cards;
+    }
+
+    function summaryRows(cards) {
+      let offset = 0;
+      return summaryRowSizes(cards.length).map((size) => {
+        const row = cards.slice(offset, offset + size);
+        offset += size;
+        return row;
+      });
     }
 
     function rankingLegendItems(locale = "es-ES") {
@@ -575,10 +617,10 @@
       const periodHeight = 78;
       const summaryTitleY = 440;
       const kpiY = 466;
-      const kpiColumns = 6;
+      const kpiRowSizes = summaryRowSizes(summaryCount);
       const kpiGap = 14;
       const kpiHeight = 132;
-      const kpiRows = Math.max(1, Math.ceil(summaryCount / kpiColumns));
+      const kpiRows = kpiRowSizes.length;
       const rankingTitleY =
         kpiY + kpiRows * kpiHeight + (kpiRows - 1) * kpiGap + 58;
       const columnHeaderY = rankingTitleY + 46;
@@ -600,7 +642,7 @@
         periodHeight,
         summaryTitleY,
         kpiY,
-        kpiColumns,
+        kpiRowSizes,
         kpiGap,
         kpiHeight,
         kpiRows,
@@ -724,11 +766,13 @@
         byId("info-channel").textContent = info.channel;
         byId("info-fingerprint").textContent = info.fingerprint;
         const changes = byId("info-changes");
+        const history = byId("info-change-history");
         changes.replaceChildren();
-        for (const change of info.changes) {
+        history.replaceChildren();
+        for (const [index, change] of info.changes.entries()) {
           const item = document.createElement("li");
           item.textContent = change;
-          changes.append(item);
+          (index < 6 ? changes : history).append(item);
         }
       }
 
@@ -875,8 +919,12 @@
         select.value = state.periodId;
       }
 
-      function summaryCard(label, value, hint, className = "") {
-        return `<article class="kpi ${className}"><span class="kpi-label">${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong><span class="kpi-hint">${escapeHtml(hint)}</span></article>`;
+      function summaryCard(card) {
+        const content = `<span class="kpi-label">${escapeHtml(card.label)}</span><strong>${escapeHtml(card.value)}</strong><span class="kpi-hint">${escapeHtml(card.hint)}</span>`;
+        const body = card.filter
+          ? `<button class="kpi-link" type="button" data-review-filter="${escapeHtml(card.filter)}">${content}</button>`
+          : content;
+        return `<article class="kpi ${card.className}">${body}</article>`;
       }
 
       function renderSummary() {
@@ -886,9 +934,12 @@
           payload.store,
           state.config.ui_locale,
         );
-        byId("summary-grid").innerHTML = cards
-          .map((card) =>
-            summaryCard(card.label, card.value, card.hint, card.className),
+        byId("summary-grid").innerHTML = summaryRows(cards)
+          .map(
+            (row) =>
+              `<div class="summary-row" style="--summary-columns:${row.length}">${row
+                .map(summaryCard)
+                .join("")}</div>`,
           )
           .join("");
 
@@ -1021,19 +1072,7 @@
       function filteredReviews() {
         const query = state.search.trim().toLocaleLowerCase("es");
         return state.analysis.classified_reviews.filter((review) => {
-          const matchesFilter =
-            state.reviewFilter === "all" ||
-            review.classification === state.reviewFilter ||
-            (state.reviewFilter === "historical" && review.historical_only) ||
-            (state.reviewFilter === "low" &&
-              review.computable &&
-              review.stars <= 3) ||
-            (state.reviewFilter === "audit" &&
-              (Boolean(review.absence_review_capture_id) ||
-                ["needs_review", "possible_disappeared"].includes(
-                  review.classification,
-                )));
-          if (!matchesFilter) {
+          if (!reviewMatchesFilter(review, state.reviewFilter)) {
             return false;
           }
           if (!query) {
@@ -1518,22 +1557,12 @@
           );
         }
 
-        function drawKpiCard(card, index) {
+        function drawKpiCard(card, column, row) {
           const innerWidth = canvas.width - layout.margin * 2;
+          const itemsInRow = layout.kpiRowSizes[row];
           const columnWidth =
-            (innerWidth - (layout.kpiColumns - 1) * layout.kpiGap) /
-            layout.kpiColumns;
-          const column = index % layout.kpiColumns;
-          const row = Math.floor(index / layout.kpiColumns);
-          const rowFirstIndex = row * layout.kpiColumns;
-          const itemsInRow = Math.min(
-            layout.kpiColumns,
-            summaryCards.length - rowFirstIndex,
-          );
-          const rowWidth =
-            itemsInRow * columnWidth + (itemsInRow - 1) * layout.kpiGap;
-          const rowStartX = (canvas.width - rowWidth) / 2;
-          const x = rowStartX + column * (columnWidth + layout.kpiGap);
+            (innerWidth - (itemsInRow - 1) * layout.kpiGap) / itemsInRow;
+          const x = layout.margin + column * (columnWidth + layout.kpiGap);
           const y = layout.kpiY + row * (layout.kpiHeight + layout.kpiGap);
 
           if (card.className === "accent") {
@@ -1763,7 +1792,11 @@
           layout.summaryTitleY,
         );
 
-        summaryCards.forEach(drawKpiCard);
+        summaryRows(summaryCards).forEach((row, rowIndex) => {
+          row.forEach((card, column) => {
+            drawKpiCard(card, column, rowIndex);
+          });
+        });
 
         context.fillStyle = colors.accent;
         roundRect(context, layout.margin, layout.rankingTitleY - 25, 6, 32, 3);
@@ -2624,6 +2657,19 @@
         state.periodId = nextPeriod;
         recompute();
       });
+      byId("summary-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-review-filter]");
+        if (!button) return;
+        const filter = byId("review-filter");
+        filter.value = button.dataset.reviewFilter;
+        if (!filter.value) return;
+        state.reviewFilter = filter.value;
+        state.search = "";
+        byId("review-search").value = "";
+        renderReviews();
+        openTab("reviews");
+        filter.focus();
+      });
       byId("review-filter").addEventListener("change", (event) => {
         state.reviewFilter = event.target.value;
         renderReviews();
@@ -2754,6 +2800,7 @@
       rankingLegendItems,
       reviewAssignmentMarkup,
       reviewGoogleLinkMarkup,
+      reviewMatchesFilter,
       summaryMetricsForDisplay,
       sortedConfigPeopleForDisplay,
       starsLabel,
