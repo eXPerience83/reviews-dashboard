@@ -276,7 +276,18 @@ test("generator is standalone and uses Blob plus anchor download", () => {
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /<link[^>]+(?:stylesheet|preload)/i);
   assert.match(html, /connect-src https:\/\/api\.apify\.com;/);
-  const urls = html.match(/https?:\/\/[^\s"'\x60]+/gi);
+  // The exact static copyright notice is allowed in both HTML documents.
+  // Do not widen the URL allowlist for executable or remote resources.
+  const noticeUrl = "https://github.com/eXPerience83/reviews-dashboard";
+  const notice = `Required Notice: Copyright (c) 2026 Roberto Ribes (${noticeUrl})`;
+  assert.equal(
+    fs.readFileSync(path.join(repoRoot, "NOTICE"), "utf8").trim(),
+    notice,
+  );
+  assert.equal(html.split(notice).length - 1, 2);
+  assert.ok(html.includes(`\n${notice}\n</p>`));
+  assert.ok(buildDashboardHtml(demoPayload()).includes(`\n${notice}\n</p>`));
+  const urls = html.replaceAll(notice, "").match(/https?:\/\/[^\s"'\x60]+/gi);
   assert.ok(
     urls.every((url) =>
       [
