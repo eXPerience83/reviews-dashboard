@@ -1,4 +1,4 @@
-# Project-owned rules; covered by the repository LICENSE.
+# Project-owned rules; covered by the repository LICENSE.md.
 rules:
   - id: reviews-dashboard-imported-data-dom
     languages: [javascript]
