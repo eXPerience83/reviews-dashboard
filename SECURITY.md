@@ -12,4 +12,4 @@ The project is maintained on a best-effort basis; no response or patch deadline 
 
 Utiliza el enlace de notificación privada indicado arriba. Incluye versión o commit, impacto y pasos reproducibles con datos ficticios. No adjuntes credenciales ni datos personales, ni informes de producción.
 
-See [development security checks](docs/SECURITY_CHECKS.md), [release validation](docs/DEVELOPMENT.md) and [LICENSE](LICENSE).
+See [development security checks](docs/SECURITY_CHECKS.md), [release validation](docs/DEVELOPMENT.md) and [LICENSE.md](LICENSE.md).
