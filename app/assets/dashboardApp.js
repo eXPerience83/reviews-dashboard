@@ -910,7 +910,12 @@
             (row) =>
               `<div class="summary-row" style="--summary-columns:${row.length}">${row
                 .map((card) =>
-                  summaryCard(card.label, card.value, card.hint, card.className),
+                  summaryCard(
+                    card.label,
+                    card.value,
+                    card.hint,
+                    card.className,
+                  ),
                 )
                 .join("")}</div>`,
           )
@@ -1778,7 +1783,9 @@
         );
 
         summaryRows(summaryCards).forEach((row, rowIndex) => {
-          row.forEach((card, column) => drawKpiCard(card, column, rowIndex));
+          row.forEach((card, column) => {
+            drawKpiCard(card, column, rowIndex);
+          });
         });
 
         context.fillStyle = colors.accent;
