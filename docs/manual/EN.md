@@ -16,7 +16,7 @@ Start with the [fictional demo](../demo/README.md). Download the two example fil
 4. Consolidation is the default capture mode. You can instead choose the latest or a specific complete capture. Duplicate observations by ID are reconciled; older observations missing from the newest capture may become audit records. Contradictory duplicates within a capture are blocked.
 5. Review the summary, select **Generate dashboard**, and save and open `dashboard_tienda_<store_id>.html`.
 
-The shared screenshots show r51 (`f5e0d64634fe24bb`) with the fictional demo in Spanish. For this candidate's software, see [LICENSE](../../LICENSE); CC BY data has separate terms.
+The shared screenshots show r51 (`f5e0d64634fe24bb`) with the fictional demo in Spanish. For this candidate's software, see [LICENSE](../../LICENSE.md); CC BY data has separate terms.
 
 ![Generator with fictional demo files](../images/generator-files.webp)
 
@@ -102,4 +102,4 @@ To restore, open the updated generator, select the dashboard JSON backup in the 
 - Individual Google link: available only for compatible identifiers; the format is unofficial and may not resolve. Opening it is an explicit online action.
 - When reporting a problem, record the version, revision and fingerprint from Information. Provide only counts and sanitized errors, never tokens, Run IDs, names, addresses, review data or production files.
 
-Files stay local except for explicit online actions. Protect downloaded HTML, JSONL, JSON and JPG files; they may contain personal information. Never upload real data to GitHub or distribute store files without authorization. See the [license](../../LICENSE), [name data provenance](../NAME_CATALOG_SOURCES.md) and [Chrome acceptance checklist](../SMOKE_TEST.md). The software is source-available, not OSI open source; it does not imply permission for every business to use it.
+Files stay local except for explicit online actions. Protect downloaded HTML, JSONL, JSON and JPG files; they may contain personal information. Never upload real data to GitHub or distribute store files without authorization. See the [license](../../LICENSE.md), [name data provenance](../NAME_CATALOG_SOURCES.md) and [Chrome acceptance checklist](../SMOKE_TEST.md). The software is source-available, not OSI open source; it does not imply permission for every business to use it.

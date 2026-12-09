@@ -16,7 +16,7 @@ Prueba primero con la [demo ficticia](../demo/README.md). Descarga los dos archi
 4. En Uso de capturas, la consolidación es el modo predeterminado; también puedes seleccionar la última captura o una captura completa concreta. Las observaciones duplicadas por ID se reconcilian, y los registros de capturas anteriores no observados en la más reciente pueden quedar en auditoría. Los duplicados contradictorios dentro de una captura se bloquean.
 5. Comprueba el resumen y pulsa **Generar dashboard**. Guarda y abre `dashboard_tienda_<store_id>.html`.
 
-Las capturas compartidas muestran r51 (`f5e0d64634fe24bb`) con la demo ficticia en español. Para el software de este candidato, consulta [LICENSE](../../LICENSE); los datos CC BY tienen condiciones independientes.
+Las capturas compartidas muestran r51 (`f5e0d64634fe24bb`) con la demo ficticia en español. Para el software de este candidato, consulta [LICENSE](../../LICENSE.md); los datos CC BY tienen condiciones independientes.
 
 ![Generador con archivos de la demo ficticia](../images/generator-files.webp)
 
@@ -105,4 +105,4 @@ Para restaurar, abre el generador actualizado, selecciona Copia JSON del dashboa
 - Enlace individual a Google: sólo aparece si se dispone de identificadores compatibles; es un formato no oficial y puede no resolver. Abrirlo es una acción online voluntaria.
 - En Información, anota versión, revisión y huella si notificas un problema. Adjunta sólo conteos y errores saneados; nunca tokens, Run IDs, nombres, direcciones, datos de reseñas o archivos de producción.
 
-Los archivos permanecen locales salvo acciones online explícitas. Protege los HTML, JSONL, JSON y JPG descargados; pueden contener información personal. No subas datos reales a GitHub ni distribuyas archivos de tiendas sin autorización. Consulta [licencia](../../LICENSE), [procedencia de nombres](../NAME_CATALOG_SOURCES.md) y [aceptación Chrome](../SMOKE_TEST.md). El código es source-available, no open source OSI; no supone autorización de uso para cualquier empresa.
+Los archivos permanecen locales salvo acciones online explícitas. Protege los HTML, JSONL, JSON y JPG descargados; pueden contener información personal. No subas datos reales a GitHub ni distribuyas archivos de tiendas sin autorización. Consulta [licencia](../../LICENSE.md), [procedencia de nombres](../NAME_CATALOG_SOURCES.md) y [aceptación Chrome](../SMOKE_TEST.md). El código es source-available, no open source OSI; no supone autorización de uso para cualquier empresa.

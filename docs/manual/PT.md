@@ -16,7 +16,7 @@ Comece pela [demonstração fictícia](../demo/README.md). Transfira os dois fic
 4. A consolidação das capturas é o modo predefinido. Pode escolher a captura mais recente ou uma captura completa específica. As observações com o mesmo ID são reconciliadas; observações antigas ausentes da última captura podem tornar-se registos de auditoria. Duplicados contraditórios dentro de uma captura são bloqueados.
 5. Verifique o resumo, prima **Gerar painel**, guarde e abra `dashboard_tienda_<store_id>.html`.
 
-As capturas partilhadas mostram r51 (`f5e0d64634fe24bb`) com a demonstração fictícia em espanhol. Para o software deste candidato, consulte [LICENSE](../../LICENSE); os dados CC BY têm condições independentes.
+As capturas partilhadas mostram r51 (`f5e0d64634fe24bb`) com a demonstração fictícia em espanhol. Para o software deste candidato, consulte [LICENSE](../../LICENSE.md); os dados CC BY têm condições independentes.
 
 ![Gerador com ficheiros da demonstração fictícia](../images/generator-files.webp)
 
@@ -102,4 +102,4 @@ Para restaurar, abra o gerador atualizado, selecione a cópia JSON do painel na 
 - Ligação individual ao Google: disponível apenas para identificadores compatíveis; formato não oficial que pode não funcionar. Abri-la é uma ação online explícita.
 - Ao comunicar um problema, indique versão, revisão e impressão digital na informação. Forneça apenas contagens e erros expurgados de dados privados; nunca tokens, Run IDs, nomes, moradas, avaliações ou ficheiros de produção.
 
-Os ficheiros permanecem locais salvo ações online explícitas. Proteja HTML, JSONL, JSON e JPG transferidos: podem conter dados pessoais. Nunca envie dados reais para o GitHub nem distribua ficheiros de lojas sem autorização. Consulte a [licença](../../LICENSE), a [proveniência dos nomes](../NAME_CATALOG_SOURCES.md) e a [aceitação no Chrome](../SMOKE_TEST.md). O código-fonte está disponível sob licença, não é open source segundo a OSI; isso não autoriza a utilização por qualquer empresa.
+Os ficheiros permanecem locais salvo ações online explícitas. Proteja HTML, JSONL, JSON e JPG transferidos: podem conter dados pessoais. Nunca envie dados reais para o GitHub nem distribua ficheiros de lojas sem autorização. Consulte a [licença](../../LICENSE.md), a [proveniência dos nomes](../NAME_CATALOG_SOURCES.md) e a [aceitação no Chrome](../SMOKE_TEST.md). O código-fonte está disponível sob licença, não é open source segundo a OSI; isso não autoriza a utilização por qualquer empresa.

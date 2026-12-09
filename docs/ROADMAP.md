@@ -75,11 +75,18 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 - [ ] Completar revisión lingüística nativa si está disponible o registrar explícitamente su limitación y disposición del titular; no reabrir el catálogo por cambios meramente estilísticos.
 - [ ] Completar recorrido de destino, aceptación de las comprobaciones reales restantes (inicio/cancelación sólo en próxima extracción útil autorizada, consentimiento y presupuesto explícitos) o disposición expresa del titular; no provocar gastos para probar. Mantener alternativa manual.
 
+- [ ] Revalidar el HTML posterior a #55: aviso obligatorio de copyright incorporado en ambos HTML, huella `bfa13c38382dc133` (distinta de la evidencia funcional anterior r51 `f5e0d64634fe24bb`). #57 renombra la licencia a `LICENSE.md` sin alterar su blob. Conservar evidencia previa como histórica y comprobar nuevo artefacto/CSP/avisos y aceptación de destino antes de distribución. No repetir extracción real.
+
 ### 5. Release v0.2.0 (#12)
 
 - [ ] Cerrar gates aplicables, registrar limitaciones y veredicto independiente; alinear versión, revisión, changelog, manuales y avisos.
 - [ ] CI exact-main y build manual de artefactos en GitHub; comprobar HTML, ZIP de un solo HTML, SHA-256, licencias y aceptación del artefacto descargado. No confundir huella del build con SHA de Git.
 - [ ] Aprobación expresa del titular antes de cambiar versión para distribución, etiquetar, publicar beta/release o distribuir. Página de descargas y donaciones son decisiones opcionales separadas.
+
+## Mantenimiento de seguridad posterior
+
+- [x] #54: Zizmor online, CI y auditoría semanal, sin nuevos workflows; [prueba positiva aislada de SHA vulnerable](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48130409630) PASS. Primera ejecución programada y notificaciones pendientes; evidencia en #2. No implica cobertura universal.
+- [x] #55: aviso obligatorio PolyForm en `NOTICE` y ambos HTML; #57: licencia Markdown sin cambio de texto ni términos. #56: html-validate 11.26.0, sólo desarrollo. Las comprobaciones de aceptación de distribución siguen en #2/#10/#12.
 
 ## Issues y alcance
 
@@ -97,6 +104,12 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 | [#1](https://github.com/eXPerience83/reviews-dashboard/issues/1) | Renovate, mantenimiento continuo independiente |
 | [#13](https://github.com/eXPerience83/reviews-dashboard/issues/13), [#15](https://github.com/eXPerience83/reviews-dashboard/issues/15), [#16](https://github.com/eXPerience83/reviews-dashboard/issues/16) | Backlog posterior; no gates de v0.2.0 salvo defecto material demostrado |
 
+## Objetivo v0.2.5 — lenguas de España
+
+- [#52](https://github.com/eXPerience83/reviews-dashboard/issues/52): incorporar Valencià (`ca-ES-valencia`), Català (`ca-ES`), Euskara (`eu-ES`) y Galego (`gl-ES`) tras estabilizar v0.2.0. Valenciano y catalán seleccionables por separado, con reutilización de textos comunes cuando proceda.
+- Traducción completa de generador, dashboard, ranking JPG, mensajes dinámicos, avisos y manuales; paridad de claves/parámetros, formatos Intl en Chrome, persistencia de idioma y fallback. Revisar calidad lingüística y legibilidad con demo ficticia en cinco temas, sin alterar KPIs, identidad, idioma de adquisición ni texto original de reseñas.
+- Mantener runtime offline sin dependencias nuevas. Catálogos de nombres y gramática de autodetección adicionales son trabajo separado; no inferir identidad ni nacionalidad. Aranés y otras lenguas quedan como posibles ampliaciones posteriores. Objetivo de planificación, no autorización de cambio de versión ni requisito de v0.2.0.
+
 ## Backlog próximo
 
 - Accesibilidad (#13): limpieza de id/name y semántica de etiquetas de formularios, foco y feedback.
@@ -109,7 +122,7 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 
 - Estado persistente de alertas.
 - v0.4.0 orientativo (#15): proveedor/scraper propio separado, revisar términos y protección de datos, preferir API oficial Business Profile para tiendas autorizadas, salida compatible JSONL y alternativa Apify/manual. Docker/TrueNAS opcional; detener ante bloqueos, no eludir controles.
-- Valencià (`ca-ES-valencia`), Català (`ca-ES`), Euskara (`eu-ES`), Galego (`gl-ES`): ampliación posterior, verificar Intl y traducciones. Aranés y otras lenguas regionales fuera del alcance actual.
+- Aranés y otras lenguas regionales: valorar más adelante según demanda y disponibilidad de traducción fiable; no forman parte del objetivo v0.2.5.
 - Android, Power BI, Excel/macros.
 - Backend/SaaS sólo si existe necesidad real.
 
