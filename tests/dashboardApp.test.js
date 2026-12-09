@@ -49,7 +49,14 @@ test("summary KPI model mirrors the visible dashboard block", () => {
   assert.equal(cards[7].value, "2");
   assert.deepEqual(
     cards.filter((card) => card.filter).map((card) => card.filter),
-    ["computable", "identified", "unidentified", "excluded_all", "low", "audit"],
+    [
+      "computable",
+      "identified",
+      "unidentified",
+      "excluded_all",
+      "low",
+      "audit",
+    ],
   );
 });
 
@@ -97,7 +104,10 @@ test("global KPI slots stay first when listing metrics are unavailable", () => {
   };
   const cards = DashboardApp.summaryMetricsForDisplay(analysis, {});
   assert.equal(cards.length, 10);
-  assert.deepEqual(cards.slice(0, 2).map((card) => card.value), ["—", "—"]);
+  assert.deepEqual(
+    cards.slice(0, 2).map((card) => card.value),
+    ["—", "—"],
+  );
   assert.equal(cards[2].value, "0");
 });
 

@@ -699,26 +699,16 @@
         "kpi.audit": "A rever",
         "kpi.observed": "Avaliações observadas · cobertura não verificada",
         "kpi.allPeriod": "Todas as avaliações do período",
-        "kpi.periodReviews":
-          "Avaliações do período",
-        "kpi.periodRating":
-          "Pontuação do período",
-        "kpi.googleUnavailable":
-          "Dado global indisponível",
-        "kpi.exclusions":
-          "Excluídas",
-        "kpi.exclusionsHint":
-          "Edição, vários comerciais ou outros motivos",
-        "filter.excludedEdited":
-          "Excluídas por edição",
-        "filter.excludedMultiple":
-          "Excluídas do ranking: vários comerciais",
-        "filter.excludedOther":
-          "Outras exclusões do cálculo",
-        "filter.computable":
-          "Avaliações elegíveis do período",
-        "filter.exclusionsAll":
-          "Todas as exclusões",
+        "kpi.periodReviews": "Avaliações do período",
+        "kpi.periodRating": "Pontuação do período",
+        "kpi.googleUnavailable": "Dado global indisponível",
+        "kpi.exclusions": "Excluídas",
+        "kpi.exclusionsHint": "Edição, vários comerciais ou outros motivos",
+        "filter.excludedEdited": "Excluídas por edição",
+        "filter.excludedMultiple": "Excluídas do ranking: vários comerciais",
+        "filter.excludedOther": "Outras exclusões do cálculo",
+        "filter.computable": "Avaliações elegíveis do período",
+        "filter.exclusionsAll": "Todas as exclusões",
         "review.exclusionsNote":
           "As exclusões agrupam avaliações não elegíveis e avaliações fora do ranking por vários comerciais ou pela configuração. Estas últimas continuam a contar para a loja. Os alertas e as avaliações a rever podem sobrepor-se a outros filtros.",
         "kpi.listing": "Ficha Google",
@@ -1476,26 +1466,16 @@
         "kpi.audit": "Da verificare",
         "kpi.observed": "Recensioni osservate · copertura non verificata",
         "kpi.allPeriod": "Tutte le recensioni del periodo",
-        "kpi.periodReviews":
-          "Recensioni del periodo",
-        "kpi.periodRating":
-          "Valutazione del periodo",
-        "kpi.googleUnavailable":
-          "Dato globale non disponibile",
-        "kpi.exclusions":
-          "Escluse",
-        "kpi.exclusionsHint":
-          "Modifica, più addetti o altri motivi",
-        "filter.excludedEdited":
-          "Escluse per modifica",
-        "filter.excludedMultiple":
-          "Escluse dalla classifica: più addetti",
-        "filter.excludedOther":
-          "Altre esclusioni dal calcolo",
-        "filter.computable":
-          "Recensioni conteggiate del periodo",
-        "filter.exclusionsAll":
-          "Tutte le esclusioni",
+        "kpi.periodReviews": "Recensioni del periodo",
+        "kpi.periodRating": "Valutazione del periodo",
+        "kpi.googleUnavailable": "Dato globale non disponibile",
+        "kpi.exclusions": "Escluse",
+        "kpi.exclusionsHint": "Modifica, più addetti o altri motivi",
+        "filter.excludedEdited": "Escluse per modifica",
+        "filter.excludedMultiple": "Escluse dalla classifica: più addetti",
+        "filter.excludedOther": "Altre esclusioni dal calcolo",
+        "filter.computable": "Recensioni conteggiate del periodo",
+        "filter.exclusionsAll": "Tutte le esclusioni",
         "review.exclusionsNote":
           "Le esclusioni raggruppano le recensioni non conteggiate e quelle fuori classifica per più addetti o per la configurazione. Queste ultime continuano a contare per il negozio. Gli avvisi e le recensioni da verificare possono sovrapporsi ad altri filtri.",
         "kpi.listing": "Scheda Google",
@@ -4415,12 +4395,7 @@
         "Donnée globale indisponible",
         "Gesamtwert nicht verfügbar",
       ],
-      "kpi.exclusions": [
-        "Excluidas",
-        "Excluded",
-        "Exclues",
-        "Ausgeschlossen",
-      ],
+      "kpi.exclusions": ["Excluidas", "Excluded", "Exclues", "Ausgeschlossen"],
       "kpi.exclusionsHint": [
         "Edición, varios comerciales u otras causas",
         "Edited, multiple staff or other reasons",

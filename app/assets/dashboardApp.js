@@ -469,7 +469,9 @@
               ? number(google.total_reviews, 0, locale)
               : "—",
           hint: tr(
-            google.total_reviews !== null ? "kpi.listing" : "kpi.googleUnavailable",
+            google.total_reviews !== null
+              ? "kpi.listing"
+              : "kpi.googleUnavailable",
           ),
           className: google.total_reviews !== null ? "accent" : "",
         },
@@ -480,7 +482,9 @@
               ? stars(google.total_score, locale)
               : "—",
           hint: tr(
-            google.total_score !== null ? "kpi.listing" : "kpi.googleUnavailable",
+            google.total_score !== null
+              ? "kpi.listing"
+              : "kpi.googleUnavailable",
           ),
           className: "",
         },
