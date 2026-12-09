@@ -16,7 +16,7 @@ Beginnen Sie mit der [fiktiven Demo](../demo/README.md). Laden Sie beide Beispie
 4. Standardmäßig werden Erfassungen konsolidiert. Alternativ können Sie die neueste oder eine bestimmte vollständige Erfassung wählen. Beobachtungen mit gleicher ID werden abgeglichen; ältere, in der neuesten Erfassung fehlende Beobachtungen können zu Prüfdatensätzen werden. Widersprüchliche Duplikate innerhalb einer Erfassung werden blockiert.
 5. Prüfen Sie die Zusammenfassung, klicken Sie auf **Dashboard erstellen**, speichern und öffnen Sie `dashboard_tienda_<store_id>.html`.
 
-Die gemeinsamen Screenshots zeigen r51 (`f5e0d64634fe24bb`) mit der fiktiven Demo auf Spanisch. Für die Software dieses Kandidaten gilt [LICENSE](../../LICENSE); CC-BY-Daten haben separate Bedingungen.
+Die gemeinsamen Screenshots zeigen r51 (`f5e0d64634fe24bb`) mit der fiktiven Demo auf Spanisch. Für die Software dieses Kandidaten gilt [LICENSE](../../LICENSE.md); CC-BY-Daten haben separate Bedingungen.
 
 ![Generator mit fiktiven Beispieldateien](../images/generator-files.webp)
 
@@ -102,4 +102,4 @@ Zur Wiederherstellung öffnen Sie den aktualisierten Generator, wählen die Dash
 - Einzelner Google-Link: nur mit kompatiblen Identifikatoren verfügbar; inoffizielles Format, das möglicherweise nicht funktioniert. Öffnen ist eine ausdrückliche Online-Aktion.
 - Bei einer Fehlermeldung Version, Revision und Fingerabdruck aus den Informationen notieren. Nur Zählwerte und bereinigte Fehler weitergeben, nie Tokens, Run IDs, Namen, Adressen, Rezensionsdaten oder Produktionsdateien.
 
-Dateien bleiben lokal, außer bei ausdrücklichen Online-Aktionen. Schützen Sie heruntergeladene HTML-, JSONL-, JSON- und JPG-Dateien; sie können personenbezogene Informationen enthalten. Laden Sie keine realen Daten auf GitHub hoch und verteilen Sie Geschäftsdateien nicht ohne Berechtigung. Siehe [Lizenz](../../LICENSE), [Herkunft der Namensdaten](../NAME_CATALOG_SOURCES.md) und [Chrome-Abnahme](../SMOKE_TEST.md). Der Quellcode ist unter Lizenz verfügbar, nicht OSI-Open-Source; eine Nutzung durch jedes Unternehmen ist damit nicht erlaubt.
+Dateien bleiben lokal, außer bei ausdrücklichen Online-Aktionen. Schützen Sie heruntergeladene HTML-, JSONL-, JSON- und JPG-Dateien; sie können personenbezogene Informationen enthalten. Laden Sie keine realen Daten auf GitHub hoch und verteilen Sie Geschäftsdateien nicht ohne Berechtigung. Siehe [Lizenz](../../LICENSE.md), [Herkunft der Namensdaten](../NAME_CATALOG_SOURCES.md) und [Chrome-Abnahme](../SMOKE_TEST.md). Der Quellcode ist unter Lizenz verfügbar, nicht OSI-Open-Source; eine Nutzung durch jedes Unternehmen ist damit nicht erlaubt.
