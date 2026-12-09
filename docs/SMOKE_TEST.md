@@ -20,7 +20,7 @@ Este checklist describe la aceptación del producto Chrome-only. Para v0.2.0 el 
 6. Generar y descargar `dashboard_tienda_<store_id>.html`.
 7. Abrir el dashboard descargado mediante `file://`.
 8. Confirmar periodo inicial “Últimos 30 días”, comparación anterior, KPIs, distribución, ranking y semáforos. Para la demo con fechas fijas, seleccionar Todo el rango importado al contrastar sus resultados esperados.
-9. Confirmar comerciales a cero, multi-menciones sin duplicar ranking y editadas/excluidas fuera del cómputo.
+9. Confirmar comerciales a cero, multi-menciones sin duplicar ranking y editadas/excluidas fuera del cómputo. Verificar los cinco KPI principales (Google global primero, después periodo y objetivo) y los accesos por tarjeta: mantener periodo, limpiar búsqueda, abrir el filtro correspondiente y comprobar que el recuento coincide. La demo inicial tiene 3 exclusiones agrupadas (1 multimención computable para tienda, 1 editada y 1 otra exclusión); no equivale a las 2 reseñas excluidas del cómputo de tienda.
 10. Revisar “A revisar / posibles ausentes” sin afirmaciones confirmadas de borrado.
 11. Corregir una reseña sin identificar añadiendo alias o creando comercial; exportar después la configuración.
 12. Editar objetivos, aliases y ranking; probar Ignorar, Reactivar y Fusionar.

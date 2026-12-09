@@ -699,6 +699,28 @@
         "kpi.audit": "A rever",
         "kpi.observed": "Avaliações observadas · cobertura não verificada",
         "kpi.allPeriod": "Todas as avaliações do período",
+        "kpi.periodReviews":
+          "Avaliações do período",
+        "kpi.periodRating":
+          "Pontuação do período",
+        "kpi.googleUnavailable":
+          "Dado global indisponível",
+        "kpi.exclusions":
+          "Excluídas",
+        "kpi.exclusionsHint":
+          "Edição, vários comerciais ou outros motivos",
+        "filter.excludedEdited":
+          "Excluídas por edição",
+        "filter.excludedMultiple":
+          "Excluídas do ranking: vários comerciais",
+        "filter.excludedOther":
+          "Outras exclusões do cálculo",
+        "filter.computable":
+          "Avaliações elegíveis do período",
+        "filter.exclusionsAll":
+          "Todas as exclusões",
+        "review.exclusionsNote":
+          "As exclusões agrupam avaliações não elegíveis e avaliações fora do ranking por vários comerciais ou pela configuração. Estas últimas continuam a contar para a loja. Os alertas e as avaliações a rever podem sobrepor-se a outros filtros.",
         "kpi.listing": "Ficha Google",
         "kpi.session": "Revisão durante esta sessão",
         "kpi.one": "Um comercial elegível",
@@ -1454,6 +1476,28 @@
         "kpi.audit": "Da verificare",
         "kpi.observed": "Recensioni osservate · copertura non verificata",
         "kpi.allPeriod": "Tutte le recensioni del periodo",
+        "kpi.periodReviews":
+          "Recensioni del periodo",
+        "kpi.periodRating":
+          "Valutazione del periodo",
+        "kpi.googleUnavailable":
+          "Dato globale non disponibile",
+        "kpi.exclusions":
+          "Escluse",
+        "kpi.exclusionsHint":
+          "Modifica, più addetti o altri motivi",
+        "filter.excludedEdited":
+          "Escluse per modifica",
+        "filter.excludedMultiple":
+          "Escluse dalla classifica: più addetti",
+        "filter.excludedOther":
+          "Altre esclusioni dal calcolo",
+        "filter.computable":
+          "Recensioni conteggiate del periodo",
+        "filter.exclusionsAll":
+          "Tutte le esclusioni",
+        "review.exclusionsNote":
+          "Le esclusioni raggruppano le recensioni non conteggiate e quelle fuori classifica per più addetti o per la configurazione. Queste ultime continuano a contare per il negozio. Gli avvisi e le recensioni da verificare possono sovrapporsi ad altri filtri.",
         "kpi.listing": "Scheda Google",
         "kpi.session": "Verifica durante questa sessione",
         "kpi.one": "Un addetto conteggiabile",
@@ -4352,6 +4396,72 @@
         "All reviews in the period",
         "Tous les avis de la période",
         "Alle Rezensionen im Zeitraum",
+      ],
+      "kpi.periodReviews": [
+        "Reseñas del periodo",
+        "Period reviews",
+        "Avis de la période",
+        "Rezensionen im Zeitraum",
+      ],
+      "kpi.periodRating": [
+        "Nota del periodo",
+        "Period rating",
+        "Note de la période",
+        "Bewertung im Zeitraum",
+      ],
+      "kpi.googleUnavailable": [
+        "Dato global no disponible",
+        "Global data unavailable",
+        "Donnée globale indisponible",
+        "Gesamtwert nicht verfügbar",
+      ],
+      "kpi.exclusions": [
+        "Excluidas",
+        "Excluded",
+        "Exclues",
+        "Ausgeschlossen",
+      ],
+      "kpi.exclusionsHint": [
+        "Edición, varios comerciales u otras causas",
+        "Edited, multiple staff or other reasons",
+        "Modification, plusieurs commerciaux ou autres motifs",
+        "Bearbeitung, mehrere Mitarbeitende oder andere Gründe",
+      ],
+      "filter.excludedEdited": [
+        "Excluidas por edición",
+        "Excluded: edited",
+        "Exclues : modification",
+        "Ausgeschlossen: bearbeitet",
+      ],
+      "filter.excludedMultiple": [
+        "Excluidas del ranking: varios comerciales",
+        "Excluded from ranking: multiple staff",
+        "Hors classement : plusieurs commerciaux",
+        "Nicht im Ranking: mehrere Mitarbeitende",
+      ],
+      "filter.excludedOther": [
+        "Otras exclusiones del cómputo",
+        "Other exclusions from metrics",
+        "Autres exclusions des calculs",
+        "Andere Ausschlüsse von der Berechnung",
+      ],
+      "filter.computable": [
+        "Computables del periodo",
+        "Eligible period reviews",
+        "Avis comptabilisés de la période",
+        "Zählbare Rezensionen im Zeitraum",
+      ],
+      "filter.exclusionsAll": [
+        "Todas las exclusiones",
+        "All exclusions",
+        "Toutes les exclusions",
+        "Alle Ausschlüsse",
+      ],
+      "review.exclusionsNote": [
+        "Las exclusiones agrupan reseñas no computables y reseñas fuera del ranking por varios comerciales o configuración. Estas últimas siguen contando para la tienda. Las alertas y las reseñas a revisar pueden solaparse con otros filtros.",
+        "Exclusions group ineligible reviews and reviews outside the ranking due to multiple staff or settings. The latter still count for the store. Alerts and reviews to check may overlap with other filters.",
+        "Les exclusions regroupent les avis non comptabilisés et les avis hors classement en raison de plusieurs commerciaux ou de la configuration. Ces derniers comptent toujours pour le magasin. Les alertes et les avis à vérifier peuvent recouper d’autres filtres.",
+        "Ausschlüsse umfassen nicht zählbare Rezensionen und Rezensionen außerhalb des Rankings aufgrund mehrerer Mitarbeitender oder der Konfiguration. Letztere zählen weiterhin für das Geschäft. Warnungen und zu prüfende Rezensionen können sich mit anderen Filtern überschneiden.",
       ],
       "kpi.listing": [
         "Ficha Google",

@@ -25,6 +25,7 @@ Capturas de página completa r51 (`f5e0d64634fe24bb`) con la demo ficticia en es
 | Alertas por reseñas computables de hasta 3 estrellas | 2 |
 | Reseñas editadas | 1 |
 | Reseñas excluidas del cómputo (incluye editada) | 2 |
+| Exclusiones agrupadas en el KPI (incluye multimención) | 3 |
 | Identificadas individualmente | 2 |
 | Multimención | 1 |
 | Sin identificar (incluye la mención a Marta, ignorada) | 2 |
