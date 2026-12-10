@@ -1,0 +1,169 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate and build only (no release draft)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  validate-release:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      manifest_sha256: ${{ steps.package.outputs.manifest_sha256 }}
+    steps:
+      - name: Require reviewed main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          for workflow in ci.yml workflow-security.yml; do
+            result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs" \
+              -f branch=main -f event=push -f head_sha="$GITHUB_SHA" -F per_page=1 \
+              --jq '.workflow_runs[0].conclusion // ""')"
+            if [[ "$result" != success ]]; then
+              echo "::error::$workflow has not passed on the exact main commit."
+              exit 1
+            fi
+          done
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: node scripts/check_dependency_licenses.mjs
+      - run: npm run js:check
+      - run: npm run release:zip
+      - run: bash scripts/verify_release_artifacts.sh
+
+      - name: Prepare verified release files
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]
+          zip="google-reviews-dashboard-v$version.zip"
+          mkdir release-files
+          cp generar_dashboard.html "dist/$zip" "dist/$zip.sha256" release-files/
+          (
+            cd release-files
+            sha256sum generar_dashboard.html "$zip" "$zip.sha256" > manifest.sha256
+          )
+          printf 'version=%s\nmanifest_sha256=%s\n' "$version" \
+            "$(sha256sum release-files/manifest.sha256 | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Validated release files"
+            echo "- Version: v$version"
+            echo "- Commit: $GITHUB_SHA"
+            cat release-files/manifest.sha256
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-files
+          path: release-files/
+          if-no-files-found: error
+          retention-days: 14
+
+  prepare-draft:
+    if: github.ref == 'refs/heads/main' && inputs.dry_run == false
+    needs: validate-release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: release-files
+
+      - name: Verify files and prepare draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.validate-release.outputs.version }}
+          MANIFEST_SHA256: ${{ needs.validate-release.outputs.manifest_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]
+          tag="v$VERSION"
+          zip="google-reviews-dashboard-$tag.zip"
+          cd release-files
+          printf '%s  manifest.sha256\n' "$MANIFEST_SHA256" | sha256sum --check
+          sha256sum --check manifest.sha256
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+
+          # The administrator-only tag ruleset remains in force. A draft can
+          # target the exact commit; the administrator creates the tag on publish.
+          # If the administrator has already created a tag, it must match.
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" |
+            jq -r --arg ref "refs/tags/$tag" '.[] | select(.ref == $ref) | .object | [.type, .sha] | @tsv')"
+          if [[ -n "$existing" && "$existing" != "$(printf 'commit\t%s' "$GITHUB_SHA")" ]]; then
+            echo "::error::Existing release tag is not the expected lightweight tag."
+            exit 1
+          fi
+
+          list_releases() {
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+              jq --arg tag "$tag" 'flatten | map(select(.tag_name == $tag))'
+          }
+          if [[ "$(list_releases | jq 'length')" != 0 ]]; then
+            echo "::error::A draft or published release already exists. Inspect it manually; no replacement."
+            exit 1
+          fi
+
+          flags=()
+          prerelease=false
+          if [[ "$VERSION" == *-* ]]; then
+            flags+=(--prerelease)
+            prerelease=true
+          fi
+          if [[ -n "$existing" ]]; then
+            flags+=(--verify-tag)
+          fi
+          gh release create "$tag" generar_dashboard.html "$zip" "$zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" \
+            --draft --generate-notes "${flags[@]}"
+
+          draft="$(list_releases)"
+          jq -e --arg sha "$GITHUB_SHA" --argjson pre "$prerelease" \
+            'length == 1 and (.[0] | .draft == true and .target_commitish == $sha and .prerelease == $pre and (.assets | length == 3))' \
+            <<< "$draft" >/dev/null
+          for file in generar_dashboard.html "$zip" "$zip.sha256"; do
+            digest="sha256:$(sha256sum "$file" | awk '{print $1}')"
+            jq -e --arg file "$file" --arg digest "$digest" \
+              '.[0].assets | any(.name == $file and .state == "uploaded" and .digest == $digest)' \
+              <<< "$draft" >/dev/null
+          done
+          {
+            echo "## Draft release ready"
+            echo "- Tag: $tag"
+            echo "- Target commit: $GITHUB_SHA"
+            echo "- Draft: $(jq -r '.[0].html_url' <<< "$draft")"
+            echo "- Next: verify offline acceptance, review the draft and publish as administrator."
+          } >> "$GITHUB_STEP_SUMMARY"
