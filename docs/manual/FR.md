@@ -1,6 +1,6 @@
 # Guide utilisateur — Google Reviews Dashboard
 
-> Candidat v0.2.0, code v0.1.3. Ce guide décrit les fonctions intégrées. La validation complète dans Chrome réel et la relecture linguistique restent à effectuer. Il ne s'agit pas d'une nouvelle version publiée.
+> Version v0.2.0, préparée pour une distribution stable. Le candidat a passé la validation dans Chrome de référence (#10) ; aucune relecture linguistique native exhaustive ni validation d’installation spécifique n’a été effectuée. Publication et artefact final : #12.
 
 ## 1. Démarrage rapide
 

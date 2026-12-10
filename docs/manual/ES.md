@@ -1,6 +1,6 @@
 # Manual de usuario — Dashboard Reseñas Google
 
-> Candidato v0.2.0, código v0.1.3. Guía de las funciones integradas; la aceptación completa en Chrome real y la revisión lingüística siguen pendientes. No es una nueva release.
+> Versión v0.2.0, preparada para distribución estable. Aceptación técnica del candidato en Chrome de referencia (#10); la revisión lingüística nativa exhaustiva y la validación de instalaciones específicas no se han realizado. Publicación y artefacto definitivo: #12.
 
 ## 1. Inicio rápido
 

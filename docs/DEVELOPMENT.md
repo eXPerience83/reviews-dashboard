@@ -137,13 +137,13 @@ El comando `npm run release:check` comprueba la coincidencia entre `ReleaseMetad
 
 ### Footer visible
 
-`DashboardI18n.releaseInfo()` utiliza `DashboardI18n.releaseFooter()` para mostrar nombre de la aplicación, versión, autor y etiqueta de uso localizada («En desarrollo» en español). Se muestran en `generar_dashboard.html` y `dashboard_tienda_*.html`; el JPG utiliza el mismo helper de atribución. **No incluyen fecha de validez**.
+`DashboardI18n.releaseInfo()` utiliza `DashboardI18n.releaseFooter()` para mostrar nombre de la aplicación, versión, autor y etiqueta de uso localizada («Versión estable» en español para v0.2.0). Se muestran en `generar_dashboard.html` y `dashboard_tienda_*.html`; el JPG utiliza el mismo helper de atribución. **No incluyen fecha de validez**.
 
 ### Política de vigencia desde v0.1.3
 
 Por decisión de producto de 2026-11-21 se elimina el mecanismo de caducidad por fecha: no existen `validUntil`, avisos previos, estados de gracia ni bloqueos operativos de la aplicación. El CI no compara la fecha del reloj con una fecha de expiración. No se comprueba caducidad por fecha.
 
-**Importante:** un `generar_dashboard.html` o `dashboard_tienda_*.html` creado con una versión anterior conserva la lógica antigua embebida. Regenera el generador desde v0.1.3 y vuelve a generar los dashboards con los JSONL y `config_tienda.json` conservados para distribuir archivos sin caducidad. El cambio de código no modifica retrospectivamente archivos antiguos.
+**Importante:** un `generar_dashboard.html` o `dashboard_tienda_*.html` creado con una versión anterior conserva la lógica antigua embebida. Regenera el generador con una versión actual sin caducidad y vuelve a generar los dashboards con los JSONL y `config_tienda.json` conservados para distribuir archivos sin caducidad. El cambio de código no modifica retrospectivamente archivos antiguos.
 
 ### Validación de release
 

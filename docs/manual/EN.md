@@ -1,6 +1,6 @@
 # User guide — Google Reviews Dashboard
 
-> v0.2.0 candidate, code version v0.1.3. This guide describes implemented functionality. Full acceptance in real Chrome and linguistic review remain pending; this is not a new release.
+> Version v0.2.0, prepared for stable distribution. The candidate passed reference Chrome acceptance (#10); exhaustive native linguistic review and installation-specific validation were not performed. Publication and final artifact: #12.
 
 ## 1. Quick start
 
