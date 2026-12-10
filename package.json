@@ -21,6 +21,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "html-validate": "11.26.0"
+    "html-validate": "11.27.0"
   }
 }
