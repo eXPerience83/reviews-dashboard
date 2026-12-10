@@ -1,6 +1,6 @@
 # Benutzerhandbuch — Google Reviews Dashboard
 
-> Kandidat v0.2.0, Codeversion v0.1.3. Dieses Handbuch beschreibt integrierte Funktionen. Die vollständige Abnahme in Chrome und die sprachliche Prüfung stehen noch aus. Es handelt sich nicht um eine neue Veröffentlichung.
+> Version v0.2.0, für die stabile Veröffentlichung vorbereitet. Der Kandidat hat die Abnahme in der Chrome-Referenzumgebung bestanden (#10); eine umfassende muttersprachliche Prüfung und installationsspezifische Validierung wurden nicht durchgeführt. Veröffentlichung und finales Artefakt: #12.
 
 ## 1. Schnellstart
 

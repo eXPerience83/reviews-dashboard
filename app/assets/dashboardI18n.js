@@ -79,7 +79,7 @@
           "Limites de tamanho e linhas nas importações locais e no restauro.",
         "release.change.catalogReady":
           "Catálogo extensível preparado para novos idiomas, com verificação de paridade.",
-        "release.usage": "Em desenvolvimento",
+        "release.usage": "Versão estável",
         "release.candidate": "Candidato {version}",
         "release.unassembled": "Não compilado (desenvolvimento)",
         "release.build": "{build} · {channel} · compilação {fingerprint}",
@@ -108,7 +108,7 @@
         "release.change.catalog":
           "Proveniência do catálogo de nomes documentada; cobertura preservada.",
         "release.change.license":
-          "Histórico: a licença PolyForm Small Business 1.0.0 foi usada numa revisão anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
+          "Histórico: a licença PolyForm Small Business 1.0.0 foi usada numa revisão anterior; esta versão usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema azul neutro por defeito nos novos painéis; preferências compatíveis preservadas.",
         "release.change.config":
@@ -680,12 +680,12 @@
         "dash.version": "Versão do código e revisão",
         "dash.channel": "Canal",
         "dash.fingerprint": "Impressão digital da compilação",
-        "dash.changes": "Alterações em destaque da versão candidata",
+        "dash.changes": "Alterações em destaque da versão",
         "dash.changeHistory": "Histórico de desenvolvimento",
         "dash.fingerprintNote":
           "A impressão digital identifica o código compilado, não a loja nem as avaliações. Guardar o HTML ou importar capturas não altera a versão. Para atualizar o código, restaura uma cópia completa com o gerador mais recente.",
         "dash.internal":
-          "Em desenvolvimento. A aceitação da versão e a distribuição definitiva são geridas separadamente.",
+          "Protege os ficheiros exportados: podem conter dados pessoais.",
         "dash.localeNote":
           "Idioma da interface (experimental). Os dados originais e os diagnósticos externos desconhecidos não são traduzidos.",
         "period.last30": "Últimos 30 dias",
@@ -834,7 +834,7 @@
           "Limiti di dimensione e righe per importazioni locali e ripristino.",
         "release.change.catalogReady":
           "Catalogo estensibile predisposto per nuove lingue, con controllo di parità.",
-        "release.usage": "In sviluppo",
+        "release.usage": "Versione stabile",
         "release.candidate": "Versione candidata {version}",
         "release.unassembled": "Non assemblato (sviluppo)",
         "release.build": "{build} · {channel} · build {fingerprint}",
@@ -863,7 +863,7 @@
         "release.change.catalog":
           "Provenienza del catalogo dei nomi documentata; copertura preservata.",
         "release.change.license":
-          "Storico: la licenza PolyForm Small Business 1.0.0 era usata in una revisione precedente; questo candidato usa PolyForm Noncommercial 1.0.0.",
+          "Storico: la licenza PolyForm Small Business 1.0.0 era usata in una revisione precedente; questa versione usa PolyForm Noncommercial 1.0.0.",
         "release.change.blue":
           "Tema blu neutro predefinito nelle nuove dashboard; preferenze compatibili preservate.",
         "release.change.config":
@@ -1447,12 +1447,12 @@
         "dash.version": "Versione del codice e revisione",
         "dash.channel": "Canale",
         "dash.fingerprint": "Impronta della build",
-        "dash.changes": "Modifiche principali della versione candidata",
+        "dash.changes": "Modifiche principali della versione",
         "dash.changeHistory": "Storico dello sviluppo",
         "dash.fingerprintNote":
           "L’impronta identifica il codice assemblato, non il negozio né le recensioni. Salvare l’HTML o importare snapshot non cambia la versione. Per aggiornare il codice, ripristina un backup completo con il generatore più recente.",
         "dash.internal":
-          "In sviluppo. L’accettazione della versione e la distribuzione definitiva sono gestite separatamente.",
+          "Proteggi i file esportati: possono contenere dati personali.",
         "dash.localeNote":
           "Lingua dell’interfaccia (sperimentale). I dati originali e i messaggi diagnostici esterni sconosciuti non vengono tradotti.",
         "period.last30": "Ultimi 30 giorni",
@@ -1778,10 +1778,10 @@
         "Erweiterbarer Katalog für neue Sprachen mit Vollständigkeitsprüfung vorbereitet.",
       ],
       "release.usage": [
-        "En desarrollo",
-        "In development",
-        "En développement",
-        "In Entwicklung",
+        "Versión estable",
+        "Stable version",
+        "Version stable",
+        "Stabile Version",
       ],
       "release.candidate": [
         "Candidato {version}",
@@ -1880,10 +1880,10 @@
         "Herkunft des Namenskatalogs dokumentiert; Abdeckung unverändert.",
       ],
       "release.change.license": [
-        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
-        "Historical: PolyForm Small Business 1.0.0 was used in an earlier revision; this candidate uses PolyForm Noncommercial 1.0.0.",
-        "Historique : la licence PolyForm Small Business 1.0.0 était utilisée dans une révision antérieure ; ce candidat utilise PolyForm Noncommercial 1.0.0.",
-        "Historisch: PolyForm Small Business 1.0.0 galt für eine frühere Revision; dieser Kandidat verwendet PolyForm Noncommercial 1.0.0.",
+        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; esta versión usa PolyForm Noncommercial 1.0.0.",
+        "Historical: PolyForm Small Business 1.0.0 was used in an earlier revision; this version uses PolyForm Noncommercial 1.0.0.",
+        "Historique : la licence PolyForm Small Business 1.0.0 était utilisée dans une révision antérieure ; cette version utilise PolyForm Noncommercial 1.0.0.",
+        "Historisch: PolyForm Small Business 1.0.0 galt für eine frühere Revision; diese Version verwendet PolyForm Noncommercial 1.0.0.",
       ],
       "release.change.blue": [
         "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
@@ -4292,10 +4292,10 @@
         "Build-Fingerabdruck",
       ],
       "dash.changes": [
-        "Cambios destacados del candidato",
-        "Candidate highlights",
-        "Principales nouveautés du candidat",
-        "Wichtige Änderungen des Kandidaten",
+        "Cambios destacados de la versión",
+        "Version highlights",
+        "Principales nouveautés de la version",
+        "Wichtige Änderungen der Version",
       ],
       "dash.changeHistory": [
         "Historial de desarrollo",
@@ -4310,10 +4310,10 @@
         "Der Fingerabdruck identifiziert den erstellten Code, nicht das Geschäft oder die Rezensionen. Speichern des HTML oder Import von Snapshots ändert die Version nicht. Stellen Sie zum Code-Update eine vollständige Sicherung mit dem neuesten Generator wieder her.",
       ],
       "dash.internal": [
-        "En desarrollo. La aceptación de la versión y la distribución definitiva se gestionan por separado.",
-        "In development. Version acceptance and final distribution are handled separately.",
-        "En développement. La validation de la version et sa distribution définitive sont gérées séparément.",
-        "In Entwicklung. Versionsfreigabe und endgültige Verteilung werden separat gehandhabt.",
+        "Protege los archivos exportados: pueden contener datos personales.",
+        "Protect exported files: they may contain personal data.",
+        "Protège les fichiers exportés : ils peuvent contenir des données personnelles.",
+        "Schütze exportierte Dateien: Sie können personenbezogene Daten enthalten.",
       ],
       "dash.localeNote": [
         "Idioma de interfaz (experimental). Los datos originales y los diagnósticos externos desconocidos no se traducen.",
@@ -4940,9 +4940,12 @@
 
     function releaseInfo(value, metadata, fingerprint) {
       const candidate = /^Candidato (v\d+\.\d+\.\d+)$/.exec(metadata.channel);
-      const channel = candidate
-        ? t(value, "release.candidate", { version: candidate[1] })
-        : metadata.channel;
+      let channel = metadata.channel;
+      if (candidate) {
+        channel = t(value, "release.candidate", { version: candidate[1] });
+      } else if (channel === t("es-ES", "release.usage")) {
+        channel = t(value, "release.usage");
+      }
       const displayedFingerprint =
         fingerprint === t("es-ES", "release.unassembled")
           ? t(value, "release.unassembled")

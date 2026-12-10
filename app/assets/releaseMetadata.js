@@ -11,9 +11,9 @@
   function createReleaseMetadata() {
     const METADATA = Object.freeze({
       appName: "Dashboard Reseñas Google",
-      version: "0.1.3",
-      channel: "Candidato v0.2.0",
-      revision: "2026.12.09-r52",
+      version: "0.2.0",
+      channel: "Versión estable",
+      revision: "2026.12.10-r53",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
@@ -46,7 +46,7 @@
         "Vistas previas, confirmaciones y exportaciones del dashboard localizadas.",
         "Indicadores de captura y recuentos localizados al cambiar el idioma.",
         "Procedencia del catálogo de nombres documentada; cobertura preservada.",
-        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; este candidato usa PolyForm Noncommercial 1.0.0.",
+        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; esta versión usa PolyForm Noncommercial 1.0.0.",
         "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
         "Mensajes de configuración, asignación de comerciales y guardado localizados.",
         "Comparativas, fechas visibles y diagnósticos conocidos localizados sin alterar la analítica.",
@@ -63,7 +63,7 @@
         "Actualización Apify autorizada, recuperación de capturas y guardado HTML autónomo.",
       ]),
       authorLine: "Roberto Ribes, 2026",
-      usageLabel: "En desarrollo",
+      usageLabel: "Versión estable",
     });
 
     function formatBuildLabel() {

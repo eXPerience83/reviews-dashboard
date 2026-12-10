@@ -1,6 +1,6 @@
 # Contrato de adquisición y actualización de reseñas — objetivo v0.2.0
 
-Estado: adquisición y actualización integradas, con pruebas automatizadas. Aceptación de Chrome real, recuperación y preflight de nueva extracción útil pendientes de evidencia completa. El código sigue en v0.1.3, candidato v0.2.0; no implica release aceptada. Véase ROADMAP.md.
+Estado: adquisición y actualización integradas. Código v0.2.0 en preparación para distribución estable; el candidato r52 superó la aceptación de referencia en Chrome, con recuperación real autorizada previa y comprobaciones públicas de esquema, precios y CORS (véase #10). No se acredita una instalación específica ni una nueva extracción real: inicio y cancelación quedan diferidos a la próxima extracción útil autorizada, con consentimiento y presupuesto explícitos. La validación del artefacto definitivo y la autorización de publicación siguen pendientes en #12. Véase ROADMAP.md.
 
 ## Objetivos y límites
 - Conservar un dashboard HTML autónomo por tienda, Chrome file://, consulta, generación manual y exportaciones offline sin instalación, servidor, Node/Python ni permisos especiales.

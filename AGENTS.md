@@ -4,9 +4,9 @@
 
 Mantener un generador Chrome-only que importa JSONL/JSON compatible con Apify y genera un dashboard HTML autónomo por tienda.
 
-## Fase actual: candidato v0.2.0, validación y distribución
+## Fase actual: preparación de v0.2.0 estable
 
-Seguir [roadmap](docs/ROADMAP.md) y [contrato de adquisición](docs/REVIEW_ACQUISITION_CONTRACT.md). El flujo manual es offline; Apify es opcional y sólo por acción explícita. No introducir red fuera del adaptador autorizado, persistir secretos ni alterar las reglas comerciales al añadir proveedores. La reconciliación incremental conserva observaciones anteriores y su elegibilidad; las ausencias dudosas no descuentan datos. La aceptación real sigue pendiente.
+Seguir [roadmap](docs/ROADMAP.md) y [contrato de adquisición](docs/REVIEW_ACQUISITION_CONTRACT.md). El flujo manual es offline; Apify es opcional y sólo por acción explícita. No introducir red fuera del adaptador autorizado, persistir secretos ni alterar las reglas comerciales al añadir proveedores. La reconciliación incremental conserva observaciones anteriores y su elegibilidad; las ausencias dudosas no descuentan datos. El candidato r52 está aceptado en #2/#10; la distribución y la validación del artefacto definitivo siguen en #12.
 
 ## Contrato estable
 

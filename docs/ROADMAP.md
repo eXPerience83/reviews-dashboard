@@ -4,28 +4,28 @@
 
 Aplicación local Chrome-only, un dashboard HTML autónomo por tienda, sin instalación ni servidor. Archivos JSONL/JSON compatibles con Apify; adquisición online opcional y explícita. Licencia del software propio: PolyForm Noncommercial 1.0.0 (r48); conservar los permisos de versiones anteriores. Los derechos de los datos de terceros se conservan por separado.
 
-Código v0.1.3, candidato v0.2.0. Cierre del núcleo funcional r47 (06/12/2026): [PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35), squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`, huella del HTML `c6f2f866b8f16763`. [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) y [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) verdes. No se declara release aceptada por un CI verde. Los contratos de [generación](STORE_GENERATOR_CONTRACT.md), [adquisición](REVIEW_ACQUISITION_CONTRACT.md) y [procedencia](NAME_CATALOG_SOURCES.md) prevalecen para los detalles técnicos.
+Código v0.2.0 en preparación para distribución estable; candidato r52 (código v0.1.3) aceptado en #2 y #10. Cierre del núcleo funcional r47 (06/12/2026): [PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35), squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`, huella del HTML `c6f2f866b8f16763`. [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) y [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) verdes. No se declara release aceptada por un CI verde. Los contratos de [generación](STORE_GENERATOR_CONTRACT.md), [adquisición](REVIEW_ACQUISITION_CONTRACT.md) y [procedencia](NAME_CATALOG_SOURCES.md) prevalecen para los detalles técnicos.
 
 ## Estado actual
 
 | Bloque | Estado y evidencia |
 | --- | --- |
-| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; Chrome Windows automatizado y Chromium Linux local aceptados como referencia de v0.2.0; regresión final y #12 pendientes |
+| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; Chrome Windows automatizado y Chromium Linux local aceptados como referencia de v0.2.0; aceptación r52 completada; artefacto definitivo #12 pendiente |
 | Capturas, reconciliación incremental, histórico, ausencias conservadoras, enlace individual Google | Implementados; actualización/descartado, histórico, IDs y rechazos verificados en evidencia #10; limitaciones de cobertura conservadas |
 | Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; recuperación simulada y recuperación real previa autorizada r49, esquema/precios/CORS públicos y dos enlaces individuales verificados; inicio/cancelación real diferido por decisión del titular a próxima extracción útil autorizada (#10) |
-| Integridad y límites de recursos | Implementados; rendimiento y auditoría focalizada de historial público superados en r49; revisión residual #2 |
+| Integridad y límites de recursos | Implementados; rendimiento y auditoría focalizada de historial público superados en r49; revisión #2 cerrada para r52 |
 | UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; capturas completas r51 revisadas y renovadas en #49; 534 claves en cada uno de los seis idiomas, parámetros equivalentes y botones documentados comprobados; limitación de revisión lingüística no nativa y entorno de referencia aceptados (#10); validación final pendiente (#12) |
 | Temas azul, amarillo, verde, naranja cálido y violeta | #3 cerrado por #20; cinco temas y seis JPG automatizados r47; legibilidad y fallback verificados en entorno de referencia (#10) |
-| Catálogo INE y piloto Berlín | #11 cerrado: procedencia #21, autodetección #28 y rendimiento r49; aceptación residual #2/#10 |
+| Catálogo INE y piloto Berlín | #11 cerrado: procedencia #21, autodetección #28 y rendimiento r49; aceptación #2/#10 completada para r52 |
 | Calendario y comparativas | #29: calendario Madrid y mes parcial frente al anterior completo; #42: comparativas de observaciones disponibles y avisos de cobertura independientes (r49), sin modificar objetivos |
 | Limpieza de código y helpers | #14/#22 y #44 completados; #45/#47 integrados, 150 líneas netas menos, r51 con 361 pruebas y Chrome Windows; no ampliar refactor sin defecto material |
 | CSP por hashes | #30 documentado y #35 integrado; SHA-256, script-src-attr 'none', bloqueo de script no autorizado en ambos HTML, demo r47 Chrome file:// PASS; [evidencia y límites](CSP_CANDIDATE.md) |
-| CI, seguridad y gobierno de dependencias | Controles activos descritos en [SECURITY_CHECKS.md](SECURITY_CHECKS.md); revisión final #2, sin relajar controles |
+| CI, seguridad y gobierno de dependencias | Controles activos descritos en [SECURITY_CHECKS.md](SECURITY_CHECKS.md); revisión #2 completada para r52, sin relajar controles |
 | Licencia y build reproducible | #39 integrado, titularidad declarada y decisión registrada; texto oficial, atribuciones, ZIP/SHA y CI r48 verificados. Aceptación final de distribución pendiente (#12) |
 
 ## Cierre v0.2.0 — orden de trabajo
 
-La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fase 4), no ampliación funcional. Gates abiertos para v0.2.0: #2, #10 y #12. Los siguientes bloques son el plan de cierre; pueden adelantarse verificaciones independientes que no obliguen a rehacer artefactos. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
+La fase actual es preparación de la release (fase 5), no ampliación funcional. #2 y #10 cerrados con evidencia y limitaciones aceptadas; #12 permanece abierto hasta la validación del artefacto definitivo y autorización de publicación. Los siguientes bloques son el plan de cierre; pueden adelantarse verificaciones independientes que no obliguen a rehacer artefactos. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
 
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
@@ -80,15 +80,16 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 ### 4a. Ajustes finales de presentación (antes de #12)
 
 - [x] Titular acepta las limitaciones acotadas de #2 y #10: CodeQL no habilitado y code scanning API sin análisis, Opengrep obligatorio (sin equivalencia universal), revisión lingüística no nativa, entorno local de referencia y diferimiento de inicio/cancelación real Apify. No alterar controles ni licencia.
-- [ ] Ajustes aprobados en un único PR: KPI en dos filas de cinco: reputación global Google primero (total y puntuación, sin estimarlos si faltan), reseñas/nota/objetivo del periodo, y después identificadas, sin identificar, exclusiones agrupadas, alertas y a revisar. Mismo orden HTML/JPG. Acceso directo desde tarjetas accionables al filtro de reseñas del periodo, con separación de exclusiones por edición, varios comerciales, configuración y otras causas; recuentos coherentes con el filtro, sin modificar la elegibilidad de tienda/ranking ni duplicar filas. Las alertas/auditoría pueden solaparse. Separar botones de actualización e histórico, destacar Aplicar todos los cambios, mostrar seis cambios recientes y plegar el historial de desarrollo, aclarar que Small Business es una licencia histórica y no la vigente.
-- [ ] Verificar CI, revisión del delta, demo Chrome offline, JPG y avisos en los seis idiomas y tamaños representativos; confirmar que no cambian datos/cálculos ni persistencia, guardar nuevas evidencias ficticias. Cerrar #2/#10 sólo tras validación del candidato ajustado y reconciliación de requisitos. No repetir auditoría general ni datos reales sin motivo material.
+- [x] #60 fusionado: ajustes aprobados en un único PR: KPI en dos filas de cinco: reputación global Google primero (total y puntuación, sin estimarlos si faltan), reseñas/nota/objetivo del periodo, y después identificadas, sin identificar, exclusiones agrupadas, alertas y a revisar. Mismo orden HTML/JPG. Acceso directo desde tarjetas accionables al filtro de reseñas del periodo, con separación de exclusiones por edición, varios comerciales, configuración y otras causas; recuentos coherentes con el filtro, sin modificar la elegibilidad de tienda/ranking ni duplicar filas. Las alertas/auditoría pueden solaparse. Separar botones de actualización e histórico, destacar Aplicar todos los cambios, mostrar seis cambios recientes y plegar el historial de desarrollo, aclarar que Small Business es una licencia histórica y no la vigente.
+- [x] #60 aprobado y fusionado en `8ec4de5`; [Chrome Windows PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48409929058), huella `83d1a901ce424500`; [build oficial](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48423517253), 363 pruebas y ZIP/SHA-256 correctos, HTML idéntico al probado y funcionamiento offline confirmado por el titular. #2 y #10 cerrados con limitaciones explícitas. No repetir auditoría general ni pruebas de proveedor de pago sin motivo material.
 - [ ] #13 / v0.2.1 orientativa: plegar los controles de corrección de atribución por fila, conservar foco y semántica accesible; no incluirlo en los ajustes de v0.2.0. No rediseñar los menús completos.
 
 ### 5. Release v0.2.0 (#12)
 
-- [ ] Cerrar gates aplicables, registrar limitaciones y veredicto independiente; alinear versión, revisión, changelog, manuales y avisos.
+- [x] Cerrar #2/#10 y registrar limitaciones y veredicto del candidato r52.
+- [x] Titular autoriza preparar el cambio a v0.2.0 (10/12/2026); versión, revisión r53, changelog, manuales y avisos alineados en este PR. Validación exacta pendiente.
 - [ ] CI exact-main y build manual de artefactos en GitHub; comprobar HTML, ZIP de un solo HTML, SHA-256, licencias y aceptación del artefacto descargado. No confundir huella del build con SHA de Git.
-- [ ] Aprobación expresa del titular antes de cambiar versión para distribución, etiquetar, publicar beta/release o distribuir. Página de descargas y donaciones son decisiones opcionales separadas.
+- [ ] Aprobación expresa del titular antes de etiquetar, publicar beta/release o distribuir. Página de descargas y donaciones son decisiones opcionales separadas.
 
 ## Mantenimiento de seguridad posterior
 
@@ -99,11 +100,11 @@ La fase actual es cierre de auditoría residual (fase 3) y aceptación final (fa
 
 | Issue | Disposición |
 | --- | --- |
-| [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) | Gate de seguridad y auditoría final; visibilidad histórica no equivale a autorización de release |
+| [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) | Cerrado: auditoría y delta r52 aceptados; validación del artefacto final en #12 |
 | [#3](https://github.com/eXPerience83/reviews-dashboard/issues/3) | Cerrado: temas #20; aceptación visual residual #10 |
 | [#9](https://github.com/eXPerience83/reviews-dashboard/issues/9) | Cerrado: implementación #19; IDs de proveedor y aceptación residual #10 |
-| [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10) | Gate único de aceptación integrada Chrome, proveedor, temas/JPG, IDs, catálogos y revisión lingüística |
-| [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11) | Cerrado: procedencia #21, detección #28 y rendimiento r49; aceptación residual #2/#10 |
+| [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10) | Cerrado: aceptación integrada r52 con limitaciones expresas; artefacto final en #12 |
+| [#11](https://github.com/eXPerience83/reviews-dashboard/issues/11) | Cerrado: procedencia #21, detección #28 y rendimiento r49; aceptación #2/#10 completada para r52 |
 | [#14](https://github.com/eXPerience83/reviews-dashboard/issues/14) | Alcance propio resuelto por #22; aceptación integrada permanece en #10/#12 |
 | [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) | Cerrado: #42 integrado, pruebas automatizadas r49; aceptación de referencia y validación final en #10/#12 |
 | [#44](https://github.com/eXPerience83/reviews-dashboard/issues/44) | Cerrado: #45/#47 integrados y validados, r51; no más refactor sin defecto material |

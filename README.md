@@ -13,11 +13,11 @@ Herramienta local Chrome-only para convertir exportaciones JSONL/JSON de reseña
 
 El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CDN ni permisos especiales. Los cambios se conservan en memoria durante la sesión. Guarda el HTML actualizado para conservar reseñas, histórico y configuración; la exportación de configuración JSON conserva sólo comerciales, objetivos y preferencias, no el histórico.
 
-### Actualización autónoma (candidato v0.2.0)
+### Actualización autónoma
 
 En el dashboard, abre **Actualizar datos** e importa JSONL/JSON de la misma tienda, o utiliza Apify opcionalmente con conexión a internet, tu token y tu cuenta. Obtener reseñas requiere consentimiento y límite en USD; Recuperar resultados usa un Run ID anterior sin iniciar otra extracción. Revisa la vista previa y pulsa Aplicar actualización, después Guarda el dashboard actualizado. Una captura parcial no confirma desapariciones ni elimina automáticamente las reseñas anteriores. El token no se guarda. Cerrar el HTML no cancela una ejecución remota. Para reemplazar manualmente el archivo anterior, activa la pregunta de ubicación de descarga en Chrome.
 
-La funcionalidad está integrada pero la versión continúa siendo v0.1.3 hasta completar los gates de aceptación de v0.2.0. No se trata de una release nueva.
+El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La versión 0.2.0 se prepara para distribución estable; la publicación y validación del artefacto definitivo se gestionan en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12).
 
 ### Manuales de usuario
 
@@ -28,7 +28,7 @@ La funcionalidad está integrada pero la versión continúa siendo v0.1.3 hasta 
 - [Português (Portugal) — manual do utilizador](docs/manual/PT.md)
 - [Italiano — manuale utente](docs/manual/IT.md)
 
-Documentación del candidato v0.2.0 (código v0.1.3), pendiente de revisión y aceptación.
+Documentación de v0.2.0. Las pruebas de referencia en Chrome y la revisión de los seis idiomas están registradas en #10; no equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
 
 ### Demo ficticia sin Apify
 
@@ -65,7 +65,7 @@ Titularidad y aviso de redistribución obligatorio: [NOTICE](NOTICE).
 
 El software propio se ofrece bajo [PolyForm Noncommercial License 1.0.0](LICENSE.md), una licencia de código fuente disponible que no es open source OSI. Se permite el uso para los fines previstos en su texto oficial, incluidas las excepciones expresas de organizaciones allí enumeradas. El uso comercial ordinario requiere una autorización independiente del titular de derechos; no se concede por abrir el repositorio ni por descargar el HTML. Las versiones anteriores bajo Small Business conservan sus condiciones originales. Las dependencias de desarrollo y datos de terceros conservan sus propias licencias. Véase [licencias y distribución](docs/LICENSING.md).
 
-El proyecto está en desarrollo; la apertura del código no equivale a una versión estable aceptada. El HTML autónomo incluye la referencia a la licencia y la atribución del proyecto. No se otorgan derechos sobre datos de terceros, marcas, reseñas ni servicios externos. No confundir el uso de Apify con autorización de adquisición o redistribución de datos.
+El proyecto se mantiene en desarrollo; la preparación de una versión no equivale a su publicación. El HTML autónomo incluye la referencia a la licencia y la atribución del proyecto. No se otorgan derechos sobre datos de terceros, marcas, reseñas ni servicios externos. No confundir el uso de Apify con autorización de adquisición o redistribución de datos.
 
 Los 113 nombres de pila seleccionados y normalizados de las estadísticas del INE (Censos anuales de población, 01/01/2025) se mantienen bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sin las restricciones PolyForm del software. Los complementos lingüísticos se documentan por separado. El piloto de Berlín 2023 utiliza 60 nombres seleccionados y normalizados, con atribución a BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO), [repositorio fuente](https://github.com/berlin/haeufige-vornamen-berlin) y [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/), sin restricciones adicionales de PolyForm sobre los datos. Véase [procedencia y condiciones de los datos](docs/NAME_CATALOG_SOURCES.md).
 
@@ -118,7 +118,7 @@ El ZIP contiene únicamente `generar_dashboard.html`. `dist/` está ignorado y n
 
 `js:check` ejecuta `release:check`, sintaxis, Biome, tests, sincronización del generador, checker Chrome-only, no-real-data y html-validate.
 
-Desde v0.1.3 no hay fecha de caducidad, aviso de expiración ni bloqueo temporal del generador o los dashboards nuevos. `release:check` verifica únicamente la coincidencia de versiones entre los metadatos y `package.json`. Los HTML de versiones anteriores siguen incorporando las reglas de la versión con que se generaron; para eliminarlas hay que regenerarlos con v0.1.3.
+Desde v0.1.3 no hay fecha de caducidad, aviso de expiración ni bloqueo temporal del generador o los dashboards nuevos. `release:check` verifica únicamente la coincidencia de versiones entre los metadatos y `package.json`. Los HTML de versiones anteriores siguen incorporando las reglas de la versión con que se generaron; para eliminarlas hay que regenerarlos con una versión actual sin caducidad.
 
 - Contrato: [`docs/STORE_GENERATOR_CONTRACT.md`](docs/STORE_GENERATOR_CONTRACT.md)
 - Desarrollo y release: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)
