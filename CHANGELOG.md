@@ -17,7 +17,7 @@
 - Adquisición Apify opcional con consentimiento, presupuesto solicitado, recuperación de ejecuciones y vista previa antes de aplicar. Sin credenciales persistentes.
 - Copia completa JSON restaurable, exportación de observaciones JSONL, configuración, HTML actualizado y ranking JPG.
 - KPIs y comerciales: objetivos, aliases, estados activo/ignorado, fusiones, multimenciones y exclusiones; preservación de datos originales.
-- Interfaz y manuales en español, inglés, francés, alemán, portugués de Portugal e italiano. Validación funcional y visual de referencia; revisión lingüística no nativa exhaustiva.
+- Interfaz y manuales en español, inglés, francés, alemán, portugués de Portugal e italiano. Validación funcional y visual de referencia; revisión lingüística no nativa y focalizada, no exhaustiva (limitación aceptada en #10).
 - Catálogo de nombres de pila INE CC BY 4.0 y piloto de Berlín CC BY 3.0 DE, procedencia documentada y detección conservadora. Sin inferencia de nacionalidad ni promoción de nombres completos ambiguos.
 - Límites explícitos para importaciones locales, respuestas de red, historial acumulado y complejidad de configuración; pruebas y guarda de privacidad.
 - Cinco temas visuales reutilizables (azul, amarillo, verde, naranja cálido y violeta); azul por defecto y fallback de preferencias desconocidas. Los colores semánticos de KPI no cambian.
