@@ -28,11 +28,14 @@ jobs:
           node-version: "26"
           package-manager-cache: false
 
-      - name: Validate standalone generator and regression harness
-        run: |
-          node scripts/build_store_generator.mjs --check
-          node scripts/check_no_real_data.mjs --tracked
-          node --check .github/chrome-regression.mjs
+      - name: Validate standalone generator
+        run: node scripts/build_store_generator.mjs --check
+
+      - name: Verify absence of real data
+        run: node scripts/check_no_real_data.mjs --tracked
+
+      - name: Validate regression harness syntax
+        run: node --check .github/chrome-regression.mjs
 
       - name: Test synthetic demo in offline Chrome
         shell: pwsh

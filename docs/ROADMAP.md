@@ -89,7 +89,7 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 - [x] Cerrar #2/#10 y registrar limitaciones y veredicto del candidato r52.
 - [x] Titular autoriza preparar el cambio a v0.2.0 (10/12/2026); versión, revisión r53, changelog, manuales y avisos alineados en este PR. Validación exacta pendiente.
 - [ ] CI exact-main y build manual de artefactos en GitHub; comprobar HTML, ZIP de un solo HTML, SHA-256, licencias y aceptación del artefacto descargado. No confundir huella del build con SHA de Git.
-- [ ] Aprobación expresa del titular antes de etiquetar, publicar beta/release o distribuir. Página de descargas y donaciones son decisiones opcionales separadas.
+- [ ] Aprobación expresa del titular antes de etiquetar, publicar beta/release o distribuir. La página de descargas es una decisión opcional separada. Las donaciones quedan fuera del roadmap por decisión del titular.
 
 ## Mantenimiento de seguridad posterior
 
