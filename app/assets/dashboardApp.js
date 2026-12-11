@@ -1147,11 +1147,12 @@
             <td>${reviewAssignmentMarkup(review, state.config.salespeople, state.config.ui_locale)}</td>
           </tr>`,
         );
-        table.innerHTML =
-          `<thead><tr><th>${htmlTr("review.date")}</th><th>${htmlTr("review.score")}</th><th>${htmlTr("review.assignment")}</th><th>${htmlTr("review.text")}</th><th>${htmlTr("review.correct")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="5" class="empty">${htmlTr("review.empty")}</td></tr>`}</tbody>`;
+        table.innerHTML = `<thead><tr><th>${htmlTr("review.date")}</th><th>${htmlTr("review.score")}</th><th>${htmlTr("review.assignment")}</th><th>${htmlTr("review.text")}</th><th>${htmlTr("review.correct")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="5" class="empty">${htmlTr("review.empty")}</td></tr>`}</tbody>`;
         restoreReviewDrafts(table);
         if (focused) {
-          (byId(focused) || byId("review-filter")).focus({ preventScroll: true });
+          (byId(focused) || byId("review-filter")).focus({
+            preventScroll: true,
+          });
         }
         const pending = state.analysis.classified_reviews.filter(
           (review) => review.absence_review_capture_id,
@@ -1205,7 +1206,8 @@
           ? document.activeElement
           : null;
         const focusId = focused?.id;
-        const focusedPerson = focused?.closest("tr[data-person]")?.dataset.person;
+        const focusedPerson =
+          focused?.closest("tr[data-person]")?.dataset.person;
         byId("locale-select").value = ConfigCodec.normalizeLocale(
           state.config.ui_locale,
         );
@@ -1251,8 +1253,7 @@
           </tr>`;
           },
         );
-        table.innerHTML =
-          `<thead><tr><th>${htmlTr("rank.person")}</th><th>${htmlTr("rank.status")}</th><th>${htmlTr("config.aliases")}</th><th>${htmlTr("ranking")}</th><th>${htmlTr("rank.goal")}</th><th>${htmlTr("config.actions")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="6" class="empty">${htmlTr("config.empty")}</td></tr>`}</tbody>`;
+        table.innerHTML = `<thead><tr><th>${htmlTr("rank.person")}</th><th>${htmlTr("rank.status")}</th><th>${htmlTr("config.aliases")}</th><th>${htmlTr("ranking")}</th><th>${htmlTr("rank.goal")}</th><th>${htmlTr("config.actions")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="6" class="empty">${htmlTr("config.empty")}</td></tr>`}</tbody>`;
         if (focusedPerson) {
           const target =
             byId(focusId) ||
