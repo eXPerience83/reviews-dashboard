@@ -278,6 +278,17 @@ test("review controls localize without modifying identifiers or eligibility", ()
     assert.match(html, /demo-&quot;id/);
     assert.match(html, /&lt;Ana&gt;/);
     assert.match(html, /data-action="assign-alias"/);
+    assert.match(html, /^<details class="review-correction"/);
+    assert.match(html, /<summary id="review-[a-f0-9-]+-summary">/);
+    const fields = [
+      ...html.matchAll(/<(?:input|select) id="([^"]+)" name="([^"]+)"/g),
+    ];
+    assert.equal(fields.length, 3);
+    for (const [, id, name] of fields) {
+      assert.equal(id, name);
+      assert.ok(html.includes(`<label for="${id}">`));
+    }
+    assert.equal(new Set(fields.map((field) => field[1])).size, 3);
     assert.equal(
       DashboardApp.reviewAssignmentMarkup(
         { ...review, computable: false },

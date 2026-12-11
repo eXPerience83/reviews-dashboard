@@ -1,5 +1,9 @@
 # Changelog
 
+## Próxima versión (sin publicar)
+
+- Controles de corrección por reseña plegables, identificadores y nombres únicos de campos dinámicos, conservación de borradores y foco (#13).
+
 ## v0.2.0 — preparación de la primera versión estable
 
 - Diez KPI en dos filas de cinco, datos globales Google independientes del periodo, seis accesos directos a filtros y exclusiones agrupadas por motivo. HTML y JPG coherentes; sin modificar las reglas de cálculo (#60).

@@ -214,7 +214,7 @@ try {
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"synthetic Google config");
  const withGoogle=await download(()=>click("#generate-button"),".html");await newTab();await navigate(withGoogle);await verifyMetrics(5,1,0);await responsive(true);await select("#period-select",await js("return DashboardAnalytics.DEFAULT_PERIOD_ID"));await kpiCheck(true);await setAll();await tab("ranking");const googleJpg=await download(()=>nativeClick("#ranking-export"),".jpg");await verifyJpg(googleJpg);await logCheck();
 
- // #13: establish the browser baseline before changing any product markup.
+ // #13: verify dynamic controls and attribution without changing earlier metrics.
  // Keep the new attribution fixture independent of the earlier metrics checks.
  phase="dynamic form and attribution baseline";
  const correctionFile=path.join(tmp,"demo-attribution.jsonl");
@@ -234,23 +234,34 @@ try {
  await tab("reviews");
  const baseline=await js("const fields=[...document.querySelectorAll('#reviews-table [data-assign-person],#reviews-table [data-assign-alias],#reviews-table [data-new-person],#config-table [data-field]')];const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return {fields:fields.length,withoutId:fields.filter(e=>!e.id).length,withoutName:fields.filter(e=>!e.name).length,withoutAccessibleLabel:fields.filter(e=>!e.getAttribute('aria-label')&&!e.labels?.length).length,duplicateIds:ids.length-new Set(ids).size};");
  assert(baseline.fields>0);
- console.log("DYNAMIC_FORM_BASELINE",JSON.stringify(baseline));
+ assert.equal(baseline.withoutId,0);assert.equal(baseline.withoutName,0);assert.equal(baseline.withoutAccessibleLabel,0);assert.equal(baseline.duplicateIds,0);
+ console.log("DYNAMIC_FORM_PASS",JSON.stringify(baseline));
  const aliasRow='[data-review-id="demo-fictional-review-4"]';
  const newRow='[data-review-id="demo-fictional-review-attribution"]';
  assert.equal(await text("[data-review-filter='identified'] strong"),"2");
+ phase="disclosure and draft preservation";
+ assert.equal(await js("return document.querySelectorAll('#reviews-table details[open]').length"),0);
+ await nativeClick(aliasRow+" summary");
+ await select(aliasRow+" [data-assign-person]","ana");
+ await put(aliasRow+" [data-assign-alias]","lunetademo");
+ await put("#review-search","synthetic-no-match");await put("#review-search","");
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-assign-alias]').value==='lunetademo'&&row.querySelector('[data-assign-person]').value==='ana'",aliasRow));
+ await nativeClick(newRow+" summary");await put(newRow+" [data-new-person]","Comercial Demo");
  phase="assign existing commercial from review";
  await select(aliasRow+" [data-assign-person]","ana");
  await put(aliasRow+" [data-assign-alias]","lunetademo");
  await nativeClick(aliasRow+' [data-action="assign-alias"]');
  assert.equal(await text("[data-review-filter='computable'] strong"),"6");
  assert.equal(await text("[data-review-filter='identified'] strong"),"3");
- console.log("ASSIGNMENT_FOCUS_BASELINE",await js("return document.activeElement?.tagName||'NONE'"));
+ assert(await js("return document.activeElement===document.querySelector(arguments[0]+' summary')&&!document.querySelector(arguments[0]).open",aliasRow));
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-new-person]').value==='Comercial Demo'",newRow));
  phase="create commercial from review";
  await put(newRow+" [data-assign-alias]","lucerodemo");
  await put(newRow+" [data-new-person]","Comercial Demo");
  await nativeClick(newRow+' [data-action="create-from-review"]');
  assert.equal(await text("[data-review-filter='computable'] strong"),"6");
  assert.equal(await text("[data-review-filter='identified'] strong"),"4");
+ assert(await js("return document.activeElement===document.querySelector(arguments[0]+' summary')&&!document.querySelector(arguments[0]).open",newRow));
  const attributionConfig=await exportConfig();
  assert(getPerson(attributionConfig,"ana").aliases.includes("lunetademo"));
  const created=attributionConfig.salespeople.find(person=>person.name==="Comercial Demo");
@@ -258,7 +269,7 @@ try {
  assert.equal(created.status,"active");
  assert.equal(created.show_in_ranking,true);
  await logCheck();
- console.log("REVIEW_ATTRIBUTION_BASELINE_PASS");
+ console.log("REVIEW_ATTRIBUTION_PASS");
  console.log("INTEGRATED_OFFLINE_GLOBAL_KPI_PASS",fingerprint);
 } catch(e){console.error("PHASE",phase,":",e.message);process.exitCode=1;}
 finally{if(sid)try{await request("DELETE","/session/"+sid);}catch{}proc.kill();await delay(1000);await fs.rm(tmp,{recursive:true,force:true,maxRetries:5,retryDelay:500});}
