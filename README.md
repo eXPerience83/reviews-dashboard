@@ -101,7 +101,7 @@ También puede generarse sin entorno Node local desde:
 
 Desde **`main`**, el workflow ejecuta `npm ci`, `npm audit --audit-level=moderate`, `npm run js:check`, `npm run release:zip` y `bash scripts/verify_release_artifacts.sh`. Si todo pasa, publica **tres archivos** descargables durante 14 días: `generar_dashboard.html`, el ZIP y su `.zip.sha256`. No hace commits, no modifica `main` ni publica una release. Las descargas deben aceptarse en Chrome real antes de distribución.
 
-Para preparar una versión oficial, usar **Actions → Release → Run workflow** desde `main` tras los checks verdes. `dry_run` valida sin crear un borrador; desactivarlo sólo con autorización para preparar la release. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
+Para preparar una versión oficial, usar **Actions → Release → Run workflow** desde `main` tras los checks verdes. Marcar `dry_run` para validar sin crear un borrador; está desactivado por defecto. Ejecutar sin `dry_run` sólo con autorización para preparar la release. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
 
 Para empaquetarlo como artefacto de distribución:
 
