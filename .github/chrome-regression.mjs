@@ -16,11 +16,11 @@ const received=path.join(tmp,"received");await fs.mkdir(received);let downloadIn
 const exe=process.env.CHROMEDRIVER_EXE;
 assert(exe,"ChromeDriver executable not found");
 const proc=spawn(exe,["--port=9515","--allowed-ips=127.0.0.1"],{stdio:"ignore",windowsHide:true});
-let sid, phase="startup";
+let sid, phase="driver startup";
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function wait(fn,label,ms=12000){const end=Date.now()+ms;while(Date.now()<end){const v=await fn();if(v)return v;await delay(200);}throw Error("Timeout: "+label);}
-async function request(method,endpoint,body){
- const res=await fetch("http://127.0.0.1:9515"+endpoint,{method,...(body===undefined?{}:{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)});
+async function request(method,endpoint,body,timeoutMs=20000){
+ const res=await fetch("http://127.0.0.1:9515"+endpoint,{method,...(body===undefined?{}:{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),signal:AbortSignal.timeout(timeoutMs)});
  const data=await res.json();if(!res.ok||data.value?.error)throw Error(endpoint+": "+(data.value?.error||res.status));return data.value;
 }
 const call=(method,endpoint,body)=>request(method,"/session/"+sid+endpoint,body);
@@ -64,9 +64,12 @@ async function logCheck(){
  assert.equal(severe.length,0);assert.equal(external.length,0);
 }
 try {
- await wait(async()=>{try{return await request("GET","/status");}catch{return false;}},"driver startup");
- const session=await request("POST","/session",{capabilities:{alwaysMatch:{browserName:"chrome",unhandledPromptBehavior:"ignore","goog:chromeOptions":{args:["--headless=new","--disable-background-networking","--disable-sync","--no-first-run","--window-size=1440,1000"],prefs:{"download.default_directory":downloads,"download.prompt_for_download":false,"download.directory_upgrade":true}},"goog:loggingPrefs":{browser:"ALL",performance:"ALL"}}}});
+ await wait(async()=>{try{return (await request("GET","/status",undefined,2000)).ready===true;}catch{return false;}},"driver startup",30000);
+ phase="Chrome session startup";
+ // Cold Windows runners can take longer to launch Chrome than an ordinary WebDriver command.
+ const session=await request("POST","/session",{capabilities:{alwaysMatch:{browserName:"chrome",unhandledPromptBehavior:"ignore","goog:chromeOptions":{args:["--headless=new","--disable-background-networking","--disable-sync","--no-first-run","--window-size=1440,1000"],prefs:{"download.default_directory":downloads,"download.prompt_for_download":false,"download.directory_upgrade":true}},"goog:loggingPrefs":{browser:"ALL",performance:"ALL"}}}},90000);
  sid=session.sessionId;console.log("CHROME",session.capabilities.browserVersion,"PLATFORM",session.capabilities.platformName,"CANDIDATE",process.env.GITHUB_SHA ?? "local");
+ phase="Chrome offline setup";
  await cdp("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:downloads});
  await offline();
 
