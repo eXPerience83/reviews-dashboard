@@ -1,0 +1,47 @@
+name: Chrome regression
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  chrome-regression:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "26"
+          package-manager-cache: false
+
+      - name: Validate standalone generator and regression harness
+        run: |
+          node scripts/build_store_generator.mjs --check
+          node scripts/check_no_real_data.mjs --tracked
+          node --check .github/chrome-regression.mjs
+
+      - name: Test synthetic demo in offline Chrome
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $candidate = Join-Path $env:CHROMEWEBDRIVER 'chromedriver.exe'
+          if (-not (Test-Path $candidate)) {
+            $candidate = (Get-Command chromedriver.exe -ErrorAction Stop).Source
+          }
+          $env:CHROMEDRIVER_EXE = $candidate
+          node .github/chrome-regression.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
