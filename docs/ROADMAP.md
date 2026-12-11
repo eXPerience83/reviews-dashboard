@@ -4,28 +4,28 @@
 
 Aplicación local Chrome-only, un dashboard HTML autónomo por tienda, sin instalación ni servidor. Archivos JSONL/JSON compatibles con Apify; adquisición online opcional y explícita. Licencia del software propio: PolyForm Noncommercial 1.0.0 (r48); conservar los permisos de versiones anteriores. Los derechos de los datos de terceros se conservan por separado.
 
-Código v0.2.0 en preparación para distribución estable; candidato r52 (código v0.1.3) aceptado en #2 y #10. Cierre del núcleo funcional r47 (06/12/2026): [PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35), squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`, huella del HTML `c6f2f866b8f16763`. [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) y [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) verdes. No se declara release aceptada por un CI verde. Los contratos de [generación](STORE_GENERATOR_CONTRACT.md), [adquisición](REVIEW_ACQUISITION_CONTRACT.md) y [procedencia](NAME_CATALOG_SOURCES.md) prevalecen para los detalles técnicos.
+[v0.2.0 estable](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.0) publicada el 11/12/2026, r53, huella `a9b2f796f3b73150`; #12 cerrada con aceptación offline del titular. El candidato r52 (código v0.1.3) fue aceptado en #2 y #10. Cierre del núcleo funcional r47 (06/12/2026): [PR #35](https://github.com/eXPerience83/reviews-dashboard/pull/35), squash `32fc56fda2d73e5b4fd7a2ab72b0951b24b6072d`, huella del HTML `c6f2f866b8f16763`. [CI postmerge](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47712059961) y [Chrome Windows file://](https://github.com/eXPerience83/reviews-dashboard/actions/runs/47709387789) verdes. No se declara release aceptada por un CI verde. Los contratos de [generación](STORE_GENERATOR_CONTRACT.md), [adquisición](REVIEW_ACQUISITION_CONTRACT.md) y [procedencia](NAME_CATALOG_SOURCES.md) prevalecen para los detalles técnicos.
 
 ## Estado actual
 
 | Bloque | Estado y evidencia |
 | --- | --- |
-| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; Chrome Windows automatizado y Chromium Linux local aceptados como referencia de v0.2.0; aceptación r52 completada; artefacto definitivo #12 pendiente |
+| Generador y dashboard offline, configuración portable, KPIs y ranking JPG | Implementados; Chrome Windows automatizado y Chromium Linux local aceptados como referencia de v0.2.0; aceptación r53 completada (#12) |
 | Capturas, reconciliación incremental, histórico, ausencias conservadoras, enlace individual Google | Implementados; actualización/descartado, histórico, IDs y rechazos verificados en evidencia #10; limitaciones de cobertura conservadas |
 | Apify opcional, coste y recuperación, persistencia HTML/JSON/JSONL | Implementados; recuperación simulada y recuperación real previa autorizada r49, esquema/precios/CORS públicos y dos enlaces individuales verificados; inicio/cancelación real diferido por decisión del titular a próxima extracción útil autorizada (#10) |
 | Integridad y límites de recursos | Implementados; rendimiento y auditoría focalizada de historial público superados en r49; revisión #2 cerrada para r52 |
-| UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; capturas completas r51 revisadas y renovadas en #49; 534 claves en cada uno de los seis idiomas, parámetros equivalentes y botones documentados comprobados; limitación de revisión lingüística no nativa y entorno de referencia aceptados (#10); validación final pendiente (#12) |
+| UI ES/EN/FR/DE/PT-PT/IT y manuales | Implementados; capturas completas r51 revisadas y renovadas en #49; 534 claves en cada uno de los seis idiomas, parámetros equivalentes y botones documentados comprobados; limitación de revisión lingüística no nativa y entorno de referencia aceptados (#10); validación final registrada (#12) |
 | Temas azul, amarillo, verde, naranja cálido y violeta | #3 cerrado por #20; cinco temas y seis JPG automatizados r47; legibilidad y fallback verificados en entorno de referencia (#10) |
 | Catálogo INE y piloto Berlín | #11 cerrado: procedencia #21, autodetección #28 y rendimiento r49; aceptación #2/#10 completada para r52 |
 | Calendario y comparativas | #29: calendario Madrid y mes parcial frente al anterior completo; #42: comparativas de observaciones disponibles y avisos de cobertura independientes (r49), sin modificar objetivos |
 | Limpieza de código y helpers | #14/#22 y #44 completados; #45/#47 integrados, 150 líneas netas menos, r51 con 361 pruebas y Chrome Windows; no ampliar refactor sin defecto material |
 | CSP por hashes | #30 documentado y #35 integrado; SHA-256, script-src-attr 'none', bloqueo de script no autorizado en ambos HTML, demo r47 Chrome file:// PASS; [evidencia y límites](CSP_CANDIDATE.md) |
 | CI, seguridad y gobierno de dependencias | Controles activos descritos en [SECURITY_CHECKS.md](SECURITY_CHECKS.md); revisión #2 completada para r52, sin relajar controles |
-| Licencia y build reproducible | #39 integrado, titularidad declarada y decisión registrada; texto oficial, atribuciones, ZIP/SHA y CI r48 verificados. Aceptación final de distribución pendiente (#12) |
+| Licencia y build reproducible | #39 integrado, titularidad declarada y decisión registrada; texto oficial, atribuciones, ZIP/SHA y CI r48 verificados. Aceptación final de distribución completada (#12) |
 
 ## Cierre v0.2.0 — orden de trabajo
 
-La fase actual es preparación de la release (fase 5), no ampliación funcional. #2 y #10 cerrados con evidencia y limitaciones aceptadas; #12 permanece abierto hasta la validación del artefacto definitivo y autorización de publicación. Los siguientes bloques son el plan de cierre; pueden adelantarse verificaciones independientes que no obliguen a rehacer artefactos. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
+v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones registradas. El siguiente paso es consolidar la regresión de Chrome (#66) antes de #13 (v0.2.1 orientativa). Los siguientes bloques conservan el registro histórico del cierre. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
 
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
@@ -89,7 +89,7 @@ La fase actual es preparación de la release (fase 5), no ampliación funcional.
 - [x] Cerrar #2/#10 y registrar limitaciones y veredicto del candidato r52.
 - [x] Titular autoriza preparar el cambio a v0.2.0 (10/12/2026); versión, revisión r53, changelog, manuales y avisos alineados en este PR. Validación exacta pendiente.
 - [ ] CI exact-main y build manual de artefactos en GitHub; comprobar HTML, ZIP de un solo HTML, SHA-256, licencias y aceptación del artefacto descargado. No confundir huella del build con SHA de Git.
-- [ ] Aprobación expresa del titular antes de etiquetar, publicar beta/release o distribuir. Página de descargas y donaciones son decisiones opcionales separadas.
+- [ ] Aprobación expresa del titular antes de etiquetar, publicar beta/release o distribuir. La página de descargas es una decisión opcional separada. Las donaciones quedan fuera del roadmap por decisión del titular.
 
 ## Mantenimiento de seguridad posterior
 
@@ -108,7 +108,7 @@ La fase actual es preparación de la release (fase 5), no ampliación funcional.
 | [#14](https://github.com/eXPerience83/reviews-dashboard/issues/14) | Alcance propio resuelto por #22; aceptación integrada permanece en #10/#12 |
 | [#41](https://github.com/eXPerience83/reviews-dashboard/issues/41) | Cerrado: #42 integrado, pruebas automatizadas r49; aceptación de referencia y validación final en #10/#12 |
 | [#44](https://github.com/eXPerience83/reviews-dashboard/issues/44) | Cerrado: #45/#47 integrados y validados, r51; no más refactor sin defecto material |
-| [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12) | Gate coordinador de release; no autorización de publicación |
+| [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12) | Cerrado: publicación inmutable, hashes y aceptación offline r53 |
 | [#1](https://github.com/eXPerience83/reviews-dashboard/issues/1) | Renovate, mantenimiento continuo independiente |
 | [#13](https://github.com/eXPerience83/reviews-dashboard/issues/13), [#15](https://github.com/eXPerience83/reviews-dashboard/issues/15), [#16](https://github.com/eXPerience83/reviews-dashboard/issues/16) | Backlog posterior; no gates de v0.2.0 salvo defecto material demostrado |
 
