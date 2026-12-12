@@ -2463,5 +2463,443 @@
     "ca": "Totes",
     "eu": "Guztiak",
     "gl": "Todas"
+  },
+  "identified": {
+    "ca": "Identificades",
+    "eu": "Identifikatuak",
+    "gl": "Identificadas"
+  },
+  "dash.audit": {
+    "ca": "Per revisar / possibles absents",
+    "eu": "Berrikustekoak / falta posibleak",
+    "gl": "Por revisar / posibles ausentes"
+  },
+  "dash.history": {
+    "ca": "Observacions històriques",
+    "eu": "Behaketa historikoak",
+    "gl": "Observacións históricas"
+  },
+  "dash.low": {
+    "ca": "≤3 estrelles",
+    "eu": "≤3 izar",
+    "gl": "≤3 estrelas"
+  },
+  "search": {
+    "ca": "Cerca",
+    "eu": "Bilatu",
+    "gl": "Buscar",
+    "valencia": "Busca"
+  },
+  "dash.searchPlaceholder": {
+    "ca": "Text o comercial",
+    "eu": "Testua edo saltzailea",
+    "gl": "Texto ou comercial"
+  },
+  "dash.assignNote": {
+    "ca": "Crear un comercial o afegir un àlies modifica la configuració global i recalcula totes les ressenyes. Si es detecten diversos comercials en una ressenya, no suma al rànquing individual.",
+    "eu": "Saltzaile bat sortzeak edo alias bat gehitzeak konfigurazio orokorra aldatzen du eta iritzi guztiak berriz kalkulatzen ditu. Iritzi batean hainbat saltzaile detektatzen badira, ez da banakako sailkapenean zenbatzen.",
+    "gl": "Crear un comercial ou engadir un alias modifica a configuración global e recalcula todas as recensións. Se se detectan varios comerciais nunha recensión, non suma á clasificación individual."
+  },
+  "dash.sessionAlerts": {
+    "ca": "Alertes de sessió",
+    "eu": "Saioko alertak",
+    "gl": "Alertas de sesión"
+  },
+  "dash.sessionNote": {
+    "ca": "No es desen al navegador ni persisteixen en tancar el fitxer.",
+    "eu": "Ez dira nabigatzailean gordetzen eta fitxategia ixtean ez dira mantentzen.",
+    "gl": "Non se gardan no navegador nin persisten ao pechar o ficheiro.",
+    "valencia": "No es guarden en el navegador ni persistixen en tancar el fitxer."
+  },
+  "dash.lowReviews": {
+    "ca": "Ressenyes ≤3★",
+    "eu": "Iritziak ≤3★",
+    "gl": "Recensións ≤3★"
+  },
+  "dash.updateTitle": {
+    "ca": "Actualitzar les ressenyes d’aquesta botiga",
+    "eu": "Denda honetako iritziak eguneratu",
+    "gl": "Actualizar recensións desta tenda",
+    "valencia": "Actualitzar les ressenyes d’esta botiga"
+  },
+  "dash.updateNote": {
+    "ca": "Importa una captura JSON o JSONL de la mateixa botiga. Les ressenyes conegudes es conserven i les observades s’actualitzen per ID. Les possibles absències es marquen per revisar sense descomptar-les automàticament. La cobertura de Google no està verificada.",
+    "eu": "Inportatu denda bereko JSON edo JSONL kaptura bat. Ezagututako iritziak gordetzen dira eta behatutakoak IDaren arabera eguneratzen dira. Falta posibleak berrikusteko markatzen dira, automatikoki kendu gabe. Google-ren estaldura ez dago egiaztatuta.",
+    "gl": "Importa unha captura JSON ou JSONL da mesma tenda. As recensións coñecidas consérvanse e as observadas actualízanse por ID. As posibles ausencias márcanse para revisión sen descontalas automaticamente. A cobertura de Google non está verificada."
+  },
+  "dash.import": {
+    "ca": "Importar JSON/JSONL",
+    "eu": "Inportatu JSON/JSONL",
+    "gl": "Importar JSON/JSONL"
+  },
+  "dash.extend": {
+    "ca": "Ampliar l’historial (diversos JSON/JSONL)",
+    "eu": "Zabaldu historia (hainbat JSON/JSONL)",
+    "gl": "Ampliar historial (varios JSON/JSONL)"
+  },
+  "dash.historyNote": {
+    "ca": "L’historial admet captures anteriors d’aquesta botiga. Conserva la captura vigent, actualitza les observacions antigues només si hi ha una data fiable més recent i no confirma desaparicions.",
+    "eu": "Historiak denda honetako aurreko kapturak onartzen ditu. Indarreko kaptura gordetzen du, behaketa zaharrak data fidagarri berriagoa badago soilik eguneratzen ditu eta ez du desagertzerik baieztatzen.",
+    "gl": "O historial admite capturas anteriores desta tenda. Conserva a captura vixente, actualiza observacións antigas só se hai unha data fiable máis recente e non confirma desaparicións.",
+    "valencia": "L’historial admet captures anteriors d’esta botiga. Conserva la captura vigent, actualitza les observacions antigues només si hi ha una data fiable més recent i no confirma desaparicions."
+  },
+  "dash.api": {
+    "ca": "Actualitzar mitjançant Apify (opcional, en línia)",
+    "eu": "Eguneratu Apify bidez (aukerakoa, linean)",
+    "gl": "Actualizar mediante Apify (opcional, en liña)"
+  },
+  "dash.apiNote": {
+    "ca": "Només s’inicia per una acció expressa. Utilitza el teu compte i pressupost; tancar l’HTML no cancel·la l’execució. El token no es desa. Les execucions recuperades són de només lectura; cancel·la-les a Apify.",
+    "eu": "Berariazko ekintza baten bidez soilik abiarazten da. Zure kontua eta aurrekontua erabiltzen ditu; HTMLa ixteak ez du exekuzioa bertan behera uzten. Tokena ez da gordetzen. Berreskuratutako exekuzioak irakurtzeko soilik dira; utzi bertan behera Apify-n.",
+    "gl": "Só se inicia por acción expresa. Usa a túa conta e orzamento; pechar o HTML non cancela a execución. O token non se garda. As execucións recuperadas son de só lectura; cancélaas en Apify.",
+    "valencia": "Només s’inicia per una acció expressa. Utilitza el teu compte i pressupost; tancar l’HTML no cancel·la l’execució. El token no es guarda. Les execucions recuperades són de només lectura; cancel·la-les en Apify."
+  },
+  "dash.identity": {
+    "ca": "Identitat d’aquesta botiga",
+    "eu": "Denda honen identitatea",
+    "gl": "Identidade desta tenda",
+    "valencia": "Identitat d’esta botiga"
+  },
+  "dash.applyUpdate": {
+    "ca": "Aplica l’actualització",
+    "eu": "Aplikatu eguneratzea",
+    "gl": "Aplicar actualización"
+  },
+  "discard": {
+    "ca": "Descartar",
+    "eu": "Baztertu",
+    "gl": "Descartar"
+  },
+  "dash.exportObserved": {
+    "ca": "Descarregar JSONL de ressenyes observades",
+    "eu": "Deskargatu behatutako iritzien JSONL",
+    "gl": "Descargar JSONL de recensións observadas"
+  },
+  "dash.exportFull": {
+    "ca": "Descarregar còpia completa del tauler (JSON)",
+    "eu": "Deskargatu panelaren kopia osoa (JSON)",
+    "gl": "Descargar copia completa do panel (JSON)"
+  },
+  "dash.downloadFull": {
+    "ca": "Descarregar còpia completa",
+    "eu": "Deskargatu kopia osoa",
+    "gl": "Descargar copia completa"
+  },
+  "dash.fullNote": {
+    "ca": "La còpia completa conserva l’historial, els avisos i la configuració. Restaura-la des del generador actualitzat; no és una captura JSONL. Mantén aquest fitxer privat.",
+    "eu": "Kopia osoak historia, oharrak eta konfigurazioa gordetzen ditu. Leheneratu sortzaile eguneratutik; ez da JSONL kaptura bat. Mantendu fitxategi hau pribatuan.",
+    "gl": "A copia completa conserva o historial, os avisos e a configuración. Restáuraa desde o xerador actualizado; non é unha captura JSONL. Mantén este ficheiro privado.",
+    "valencia": "La còpia completa conserva l’historial, els avisos i la configuració. Restaura-la des del generador actualitzat; no és una captura JSONL. Mantín este fitxer privat."
+  },
+  "dash.config": {
+    "ca": "Configuració de la botiga",
+    "eu": "Dendaren konfigurazioa",
+    "gl": "Configuración da tenda"
+  },
+  "dash.configNote": {
+    "ca": "Desa el tauler per conservar els canvis o exporta una còpia de configuració JSON.",
+    "eu": "Gorde panela aldaketak mantentzeko edo esportatu konfigurazioaren JSON kopia bat.",
+    "gl": "Garda o panel para conservar os cambios ou exporta unha copia de configuración JSON.",
+    "valencia": "Guarda el tauler per conservar els canvis o exporta una còpia de configuració JSON."
+  },
+  "dash.importConfig": {
+    "ca": "Importar config_tienda.json",
+    "eu": "Inportatu config_tienda.json",
+    "gl": "Importar config_tienda.json"
+  },
+  "dash.applyAll": {
+    "ca": "Aplica tots els canvis",
+    "eu": "Aplikatu aldaketa guztiak",
+    "gl": "Aplicar todos os cambios"
+  },
+  "dash.exportConfig": {
+    "ca": "Exportar configuració",
+    "eu": "Esportatu konfigurazioa",
+    "gl": "Exportar configuración"
+  },
+  "dash.downloadConfig": {
+    "ca": "Descarregar configuració",
+    "eu": "Deskargatu konfigurazioa",
+    "gl": "Descargar configuración"
+  },
+  "dash.theme": {
+    "ca": "Tema visual",
+    "eu": "Gai bisuala",
+    "gl": "Tema visual"
+  },
+  "dash.themeNote": {
+    "ca": "S’aplica al tauler i al rànquing JPG en prémer Aplica tots els canvis.",
+    "eu": "Aplikatu aldaketa guztiak sakatzean panelari eta JPG sailkapenari aplikatzen zaie.",
+    "gl": "Aplícase ao panel e á clasificación JPG ao premer Aplicar todos os cambios."
+  },
+  "dash.storeGoal": {
+    "ca": "Objectiu mensual de la botiga",
+    "eu": "Dendaren hileko helburua",
+    "gl": "Obxectivo mensual da tenda"
+  },
+  "dash.staffGoal": {
+    "ca": "Objectiu comercial per defecte",
+    "eu": "Saltzailearen lehenetsitako helburua",
+    "gl": "Obxectivo comercial por defecto"
+  },
+  "dash.newStaff": {
+    "ca": "Nou comercial",
+    "eu": "Saltzaile berria",
+    "gl": "Novo comercial"
+  },
+  "dash.aliases": {
+    "ca": "Àlies separats per comes",
+    "eu": "Komaz bereizitako aliasak",
+    "gl": "Alias separados por comas"
+  },
+  "dash.aliasPlaceholder": {
+    "ca": "àlies, sobrenom",
+    "eu": "aliasa, ezizena",
+    "gl": "alias, alcume"
+  },
+  "dash.addStaff": {
+    "ca": "Afegir actiu i al rànquing",
+    "eu": "Gehitu aktibo eta sailkapenean",
+    "gl": "Engadir activo e na clasificación",
+    "valencia": "Afegir actiu i en el rànquing"
+  },
+  "dash.info": {
+    "ca": "Informació del tauler",
+    "eu": "Panelaren informazioa",
+    "gl": "Información do panel"
+  },
+  "dash.infoNote": {
+    "ca": "Identificació de la versió instal·lada, independent de la data de les ressenyes.",
+    "eu": "Instalatutako bertsioaren identifikazioa, iritzien datarekiko independentea.",
+    "gl": "Identificación da versión instalada, independente da data das recensións."
+  },
+  "dash.version": {
+    "ca": "Versió del codi i revisió",
+    "eu": "Kodearen bertsioa eta berrikuspena",
+    "gl": "Versión do código e revisión"
+  },
+  "dash.channel": {
+    "ca": "Canal",
+    "eu": "Kanala",
+    "gl": "Canle"
+  },
+  "dash.fingerprint": {
+    "ca": "Empremta de compilació",
+    "eu": "Konpilazioaren aztarna",
+    "gl": "Pegada de compilación"
+  },
+  "dash.changes": {
+    "ca": "Canvis destacats de la versió",
+    "eu": "Bertsioaren aldaketa nagusiak",
+    "gl": "Cambios destacados da versión"
+  },
+  "dash.changeHistory": {
+    "ca": "Historial de desenvolupament",
+    "eu": "Garapenaren historia",
+    "gl": "Historial de desenvolvemento"
+  },
+  "dash.fingerprintNote": {
+    "ca": "L’empremta identifica el codi assemblat, no la botiga ni les ressenyes. Desar l’HTML o importar captures no canvia la versió. Per actualitzar el codi, restaura una còpia completa amb el generador més recent.",
+    "eu": "Aztarnak muntatutako kodea identifikatzen du, ez denda edo iritziak. HTMLa gordetzeak edo kapturak inportatzeak ez du bertsioa aldatzen. Kodea eguneratzeko, leheneratu kopia osoa azken sortzailearekin.",
+    "gl": "A pegada identifica o código ensamblado, non a tenda nin as recensións. Gardar o HTML ou importar capturas non cambia a versión. Para actualizar o código, restaura unha copia completa co xerador máis recente.",
+    "valencia": "L’empremta identifica el codi assemblat, no la botiga ni les ressenyes. Guardar l’HTML o importar captures no canvia la versió. Per actualitzar el codi, restaura una còpia completa amb el generador més recent."
+  },
+  "dash.internal": {
+    "ca": "Protegeix els fitxers exportats: poden contenir dades personals.",
+    "eu": "Babestu esportatutako fitxategiak: datu pertsonalak izan ditzakete.",
+    "gl": "Protexe os ficheiros exportados: poden conter datos persoais.",
+    "valencia": "Protegix els fitxers exportats: poden contindre dades personals."
+  },
+  "dash.localeNote": {
+    "ca": "Idioma de la interfície (experimental). Les dades originals i els diagnòstics externs desconeguts no es tradueixen.",
+    "eu": "Interfazearen hizkuntza (esperimentala). Jatorrizko datuak eta kanpoko diagnostiko ezezagunak ez dira itzultzen.",
+    "gl": "Idioma da interface (experimental). Os datos orixinais e os diagnósticos externos descoñecidos non se traducen.",
+    "valencia": "Idioma de la interfície (experimental). Les dades originals i els diagnòstics externs desconeguts no es traduïxen."
+  },
+  "filter.excludedEdited": {
+    "ca": "Excloses per edició",
+    "eu": "Edizioagatik baztertuak",
+    "gl": "Excluídas por edición"
+  },
+  "filter.excludedMultiple": {
+    "ca": "Excloses del rànquing: diversos comercials",
+    "eu": "Sailkapenetik baztertuak: hainbat saltzaile",
+    "gl": "Excluídas da clasificación: varios comerciais"
+  },
+  "filter.excludedOther": {
+    "ca": "Altres exclusions del còmput",
+    "eu": "Zenbaketaren beste bazterketa batzuk",
+    "gl": "Outras exclusións do cómputo"
+  },
+  "filter.computable": {
+    "ca": "Computables del període",
+    "eu": "Aldiko zenbagarriak",
+    "gl": "Computables do período"
+  },
+  "filter.exclusionsAll": {
+    "ca": "Totes les exclusions",
+    "eu": "Bazterketa guztiak",
+    "gl": "Todas as exclusións"
+  },
+  "gen.reviewOne": {
+    "ca": "{count} ressenya",
+    "eu": "{count} iritzi",
+    "gl": "{count} recensión"
+  },
+  "gen.reviewMany": {
+    "ca": "{count} ressenyes",
+    "eu": "{count} iritzi",
+    "gl": "{count} recensións"
+  },
+  "gen.untitledStore": {
+    "ca": "Botiga sense títol",
+    "eu": "Izenik gabeko denda",
+    "gl": "Tenda sen título"
+  },
+  "gen.unknownCaptureDate": {
+    "ca": "data desconeguda",
+    "eu": "data ezezaguna",
+    "gl": "data descoñecida"
+  },
+  "gen.consolidatedSummary": {
+    "ca": "{captures} captures consolidades · {current} ressenyes actuals · {missing} possibles absents · {review} per revisar",
+    "eu": "{captures} kaptura bateratuta · {current} uneko iritzi · {missing} falta posible · {review} berrikusteko",
+    "gl": "{captures} capturas consolidadas · {current} recensións actuais · {missing} posibles ausentes · {review} por revisar"
+  },
+  "gen.compatible": {
+    "ca": "Compatible · {count} comercials",
+    "eu": "Bateragarria · {count} saltzaile",
+    "gl": "Compatible · {count} comerciais"
+  },
+  "gen.importSummary": {
+    "ca": "{files} fitxers · {stores} botigues · {captures} captures",
+    "eu": "{files} fitxategi · {stores} denda · {captures} kaptura",
+    "gl": "{files} ficheiros · {stores} tendas · {captures} capturas"
+  },
+  "gen.invalidConfig": {
+    "ca": "Configuració no vàlida. Corregeix-la o retira-la.",
+    "eu": "Konfigurazio baliogabea. Zuzendu edo kendu.",
+    "gl": "Configuración non válida. Corríxea ou retíraa.",
+    "valencia": "Configuració no vàlida. Corregix-la o retira-la."
+  },
+  "gen.invalidConfigDetail": {
+    "ca": "Configuració no vàlida: {detail}",
+    "eu": "Konfigurazio baliogabea: {detail}",
+    "gl": "Configuración non válida: {detail}"
+  },
+  "gen.generateError": {
+    "ca": "No s’ha pogut generar el tauler: {detail}",
+    "eu": "Ezin izan da panela sortu: {detail}",
+    "gl": "Non se puido xerar o panel: {detail}"
+  },
+  "gen.downloaded": {
+    "ca": "Descarregat: {name}",
+    "eu": "Deskargatuta: {name}",
+    "gl": "Descargado: {name}"
+  },
+  "gen.restoreConfirm": {
+    "ca": "Vols restaurar {store}: {count} ressenyes, amb la configuració i l’historial de la còpia?",
+    "eu": "{store} leheneratu nahi duzu: {count} iritzi, kopiaren konfigurazioarekin eta historiarekin?",
+    "gl": "Restaurar {store}: {count} recensións, coa configuración e o historial da copia?"
+  },
+  "gen.restoreReady": {
+    "ca": "Restauració preparada. Obre l’HTML descarregat.",
+    "eu": "Leheneratzea prest dago. Ireki deskargatutako HTMLa.",
+    "gl": "Restauración preparada. Abre o HTML descargado."
+  },
+  "gen.restoreError": {
+    "ca": "No s’ha pogut restaurar la còpia: {detail}",
+    "eu": "Ezin izan da kopia leheneratu: {detail}",
+    "gl": "Non se puido restaurar a copia: {detail}"
+  },
+  "gen.selectStoreError": {
+    "ca": "S’han detectat diverses botigues. Tria una botiga per generar-ne el tauler.",
+    "eu": "Hainbat denda detektatu dira. Aukeratu denda bat haren panela sortzeko.",
+    "gl": "Detectáronse varias tendas. Escolle unha tenda para xerar o seu panel."
+  },
+  "gen.selectCaptureNotice": {
+    "ca": "S’han detectat diverses captures. Pots consolidar-les o utilitzar una captura completa sense barrejar botigues.",
+    "eu": "Hainbat kaptura detektatu dira. Bateratu ditzakezu edo kaptura oso bat erabili dendak nahastu gabe.",
+    "gl": "Detectáronse varias capturas. Podes consolidalas ou usar unha captura completa sen mesturar tendas.",
+    "valencia": "S’han detectat diverses captures. Pots consolidar-les o utilitzar una captura completa sense mesclar botigues."
+  },
+  "gen.configStoreError": {
+    "ca": "La configuració carregada sembla d’una altra botiga. Pots continuar sense configuració o triar una altra botiga o fitxer.",
+    "eu": "Kargatutako konfigurazioa beste denda batekoa dela dirudi. Konfiguraziorik gabe jarrai dezakezu edo beste denda edo fitxategi bat aukeratu.",
+    "gl": "A configuración cargada parece ser doutra tenda. Podes continuar sen configuración ou escoller outra tenda ou ficheiro.",
+    "valencia": "La configuració carregada pareix d’una altra botiga. Pots continuar sense configuració o triar una altra botiga o fitxer."
+  },
+  "gen.duplicateConflict": {
+    "ca": "La captura conté duplicats amb dades incompatibles.",
+    "eu": "Kapturak datu bateraezineko bikoiztuak ditu.",
+    "gl": "A captura contén duplicados con datos incompatibles."
+  },
+  "gen.storeConflict": {
+    "ca": "Les captures contenen identificadors de botiga incompatibles. Selecciona una captura individual.",
+    "eu": "Kapturek dendaren identifikatzaile bateraezinak dituzte. Hautatu banakako kaptura bat.",
+    "gl": "As capturas conteñen identificadores de tenda incompatibles. Selecciona unha captura individual."
+  },
+  "gen.identityConflict": {
+    "ca": "Identitat de ressenya no verificable entre captures: falten identificadors originals de Google. Selecciona una captura individual.",
+    "eu": "Iritzien identitatea ezin da kapturen artean egiaztatu: Google-ren jatorrizko identifikatzaileak falta dira. Hautatu banakako kaptura bat.",
+    "gl": "Identidade de recensión non verificable entre capturas: faltan identificadores orixinais de Google. Selecciona unha captura individual."
+  },
+  "gen.pending": {
+    "ca": "Pendent",
+    "eu": "Zain",
+    "gl": "Pendente"
+  },
+  "gen.unloaded": {
+    "ca": "Sense carregar",
+    "eu": "Kargatu gabe",
+    "gl": "Sen cargar"
+  },
+  "gen.configMismatch": {
+    "ca": "No coincideix amb la botiga",
+    "eu": "Ez dator bat dendarekin",
+    "gl": "Non coincide coa tenda",
+    "valencia": "No coincidix amb la botiga"
+  },
+  "gen.configWaiting": {
+    "ca": "Carregada · pendent de botiga",
+    "eu": "Kargatuta · dendaren zain",
+    "gl": "Cargada · pendente de tenda"
+  },
+  "dash.jsonlNote": {
+    "ca": "La còpia JSONL inclou únicament les observacions de l’última actualització incremental, no l’historial ni les files d’auditoria. Desa l’HTML per conservar tot l’historial, els avisos i la configuració. La cobertura de la còpia no està verificada.",
+    "eu": "JSONL kopiak azken eguneratze inkrementaleko behaketak soilik ditu, ez historia edo auditoretza-errenkadak. Gorde HTMLa historia osoa, oharrak eta konfigurazioa mantentzeko. Kopiaren estaldura ez dago egiaztatuta.",
+    "gl": "A copia JSONL inclúe unicamente as observacións da última actualización incremental, non o historial nin as filas de auditoría. Garda o HTML para conservar todo o historial, os avisos e a configuración. A cobertura da copia non está verificada.",
+    "valencia": "La còpia JSONL inclou únicament les observacions de l’última actualització incremental, no l’historial ni les files d’auditoria. Guarda l’HTML per conservar tot l’historial, els avisos i la configuració. La cobertura de la còpia no està verificada."
+  },
+  "dash.replaceNote": {
+    "ca": "Per substituir l’HTML anterior, activa a Chrome l’opció de preguntar on desar cada descàrrega i confirma la substitució.",
+    "eu": "Aurreko HTMLa ordezteko, aktibatu Chrome-n deskarga bakoitza non gorde galdetzeko aukera eta baieztatu ordezkapena.",
+    "gl": "Para substituír o HTML anterior, activa en Chrome a opción de preguntar onde gardar cada descarga e confirma a substitución.",
+    "valencia": "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució."
+  },
+  "dash.configExportNote": {
+    "ca": "Exportar la configuració també aplica abans els canvis pendents.",
+    "eu": "Konfigurazioa esportatzeak zain dauden aldaketak ere aurrez aplikatzen ditu.",
+    "gl": "Exportar a configuración tamén aplica antes os cambios pendentes."
+  },
+  "gen.recommended": {
+    "ca": "Interval recomanat:",
+    "eu": "Gomendatutako tartea:",
+    "gl": "Intervalo recomendado:"
+  },
+  "gen.recommendedNote": {
+    "ca": "carrega el mes en curs i els 2 mesos anteriors complets per disposar de dades suficients per a comparacions posteriors.",
+    "eu": "kargatu uneko hilabetea eta aurreko 2 hilabete osoak ondorengo konparazioetarako datu nahikoak izateko.",
+    "gl": "carga o mes en curso e os 2 meses anteriores completos para dispoñer de datos suficientes para comparacións posteriores."
+  },
+  "gen.fileNote": {
+    "ca": "Exporta el conjunt de dades en JSONL si pots; JSON també és compatible. Admet exportacions de l’actor d’Apify",
+    "eu": "Esportatu datu multzoa JSONL formatuan ahal baduzu; JSON ere bateragarria da. Apify actor-aren esportazioak onartzen ditu",
+    "gl": "Exporta o conxunto de datos en JSONL se podes; JSON tamén é compatible. Admite exportacións do actor de Apify"
+  },
+  "gen.fileNoteEnd": {
+    "ca": ", llistes JSON i",
+    "eu": ", JSON zerrendak eta",
+    "gl": ", listas JSON e"
   }
 }
