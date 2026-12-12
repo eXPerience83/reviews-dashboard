@@ -27,8 +27,12 @@ El candidato r52 superó las comprobaciones de aceptación de [#2](https://githu
 - [Deutsch — Benutzerhandbuch](docs/manual/DE.md)
 - [Português (Portugal) — manual do utilizador](docs/manual/PT.md)
 - [Italiano — manuale utente](docs/manual/IT.md)
+- [Valencià — manual d’usuari](docs/manual/VA.md)
+- [Català — manual d’usuari](docs/manual/CA.md)
+- [Euskara — erabiltzailearen eskuliburua](docs/manual/EU.md)
+- [Galego — manual de usuario](docs/manual/GL.md)
 
-Documentación de v0.2.0. Las pruebas de referencia en Chrome y la revisión de los seis idiomas están registradas en #10; no equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
+Documentación de v0.2.0 y mantenimiento posterior (#13/#52). Los cuatro nuevos manuales corresponden al candidato r55 aún no publicado. Las pruebas de referencia de los seis idiomas originales están registradas en #10; la revisión de los nuevos idiomas se gestiona en #52. No equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
 
 ### Demo ficticia sin Apify
 
