@@ -48,7 +48,7 @@ Aktiv und in der Rangliste: individuell anrechenbar, auch bei null Rezensionen s
 
 Mehrdeutige zusammengesetzte Namen erfordern eine manuelle Prüfung. Eine ausdrückliche Konfiguration hat Vorrang vor dem Katalog. Verwenden Sie automatische Ranglisten nicht als abschließende Personalbewertung.
 
-Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. Alle zehn Oberflächensprachen sind experimentell. Fehlt Chrome die Intl-Unterstützung für regionale Formate, verwenden Datum und Zahlen es-ES, ohne die Sprachpräferenz oder die Analysezeitzone Europe/Madrid zu ändern. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
+Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. v0.2.0 bietet sechs experimentelle Oberflächensprachen. Der auf v0.2.0 folgende Kandidat r55 (#52) ergänzt Valencianisch, Katalanisch, Baskisch und Galicisch (insgesamt zehn Sprachen). Fehlt Chrome in r55 die Intl-Unterstützung für regionale Formate, verwenden Datum und Zahlen es-ES, ohne die Sprachpräferenz oder die Analysezeitzone Europe/Madrid zu ändern. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
 
 ![Personal-, Sprach- und Designeinstellungen](../images/dashboard-config.webp)
 

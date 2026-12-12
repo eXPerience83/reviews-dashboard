@@ -110,7 +110,8 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 | [#44](https://github.com/eXPerience83/reviews-dashboard/issues/44) | Cerrado: #45/#47 integrados y validados, r51; no más refactor sin defecto material |
 | [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12) | Cerrado: publicación inmutable, hashes y aceptación offline r53 |
 | [#1](https://github.com/eXPerience83/reviews-dashboard/issues/1) | Renovate, mantenimiento continuo independiente |
-| [#13](https://github.com/eXPerience83/reviews-dashboard/issues/13), [#15](https://github.com/eXPerience83/reviews-dashboard/issues/15), [#16](https://github.com/eXPerience83/reviews-dashboard/issues/16) | Backlog posterior; no gates de v0.2.0 salvo defecto material demostrado |
+| [#13](https://github.com/eXPerience83/reviews-dashboard/issues/13) | Completada y cerrada en #68; pendiente únicamente de aceptación manual conjunta con #52 antes de publicar |
+| [#15](https://github.com/eXPerience83/reviews-dashboard/issues/15), [#16](https://github.com/eXPerience83/reviews-dashboard/issues/16) | Backlog posterior; no gates de v0.2.0 salvo defecto material demostrado |
 
 ## Objetivo v0.2.5 — lenguas de España
 
@@ -120,7 +121,7 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 
 ## Backlog próximo
 
-- Accesibilidad (#13, v0.2.1 orientativa): limpieza de id/name y semántica de etiquetas de formularios, foco y feedback; evaluar plegado de la corrección por reseña sin perder accesibilidad ni cambios de configuración.
+- Accesibilidad (#13, cerrada): plegado nativo de la corrección por reseña, id/name únicos, etiquetas, conservación de borradores y recuperación del foco implementados y verificados en #68; atribución y configuración preservadas. Aceptación manual conjunta con #52 pendiente. Las comprobaciones automatizadas no equivalen a una auditoría exhaustiva de accesibilidad o DevTools; cualquier defecto adicional demostrado se gestionará por separado.
 - Afinar catálogos y aliases genéricos, mensajes de error y onboarding. Fuentes adicionales FR/EN/IT/PT sólo con ediciones exactas, procedencia y derechos comprobados (#11); no son requisito de primera release. Separar idioma UI, adquisición y reseña; no inferir nacionalidad, apellidos ni identidad.
 - CSV robusto si aporta utilidad; lote multi-tienda y ZIP opcional manteniendo dashboard/configuración independientes; paquete de configuración multi-tienda.
 - Mejoras de informes, exportación y presentación de rankings.

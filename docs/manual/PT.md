@@ -48,7 +48,7 @@ Ativo e no ranking: pode receber crédito individual e aparece mesmo a zero. Ati
 
 Nomes compostos ambíguos exigem revisão manual. A configuração explícita tem prioridade sobre o catálogo. Não utilize o ranking automático como avaliação laboral definitiva.
 
-Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. Os dez idiomas da interface são experimentais. Se o Chrome não suportar os formatos regionais Intl pedidos, datas e números usam es-ES, sem alterar a preferência de idioma nem o fuso de análise Europe/Madrid. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
+Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. A v0.2.0 oferece seis idiomas de interface experimentais. O candidato r55, posterior à v0.2.0 (#52), acrescenta valenciano, catalão, basco e galego (dez idiomas no total). No r55, se o Chrome não suportar os formatos regionais Intl pedidos, datas e números usam es-ES, sem alterar a preferência de idioma nem o fuso de análise Europe/Madrid. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
 
 ![Configuração de comerciais, idioma e tema](../images/dashboard-config.webp)
 

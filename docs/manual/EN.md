@@ -48,7 +48,7 @@ Active and in ranking: eligible for individual credit and visible even with zero
 
 Ambiguous compound names require manual review. Explicit configuration takes priority over the catalog. Do not use automated rankings as definitive employee evaluations.
 
-Change the interface language or visual theme in Settings and apply changes. All ten interface languages are experimental. If Chrome lacks Intl support for the requested regional formats, dates and numbers use es-ES without changing the language preference or the Europe/Madrid analytical time zone. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
+Change the interface language or visual theme in Settings and apply changes. v0.2.0 offers six experimental interface languages. The r55 candidate, after v0.2.0 (#52), adds Valencian, Catalan, Basque and Galician (ten languages in total). In r55, if Chrome lacks Intl support for the requested regional formats, dates and numbers use es-ES without changing the language preference or the Europe/Madrid analytical time zone. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
 
 ![Staff, language, and theme settings](../images/dashboard-config.webp)
 

@@ -48,7 +48,7 @@ Actif et au classement : éligible au crédit individuel, visible même à zéro
 
 Les noms composés ambigus nécessitent une vérification manuelle. La configuration explicite est prioritaire sur le catalogue. N'utilisez pas le classement automatique comme évaluation professionnelle définitive.
 
-Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. Les dix langues de l'interface sont expérimentales. Si Chrome ne prend pas en charge les formats régionaux Intl demandés, les dates et nombres utilisent es-ES, sans modifier la préférence linguistique ni le fuseau d'analyse Europe/Madrid. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
+Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. La v0.2.0 propose six langues d’interface expérimentales. Le candidat r55, postérieur à la v0.2.0 (#52), ajoute le valencien, le catalan, le basque et le galicien (dix langues au total). Dans r55, si Chrome ne prend pas en charge les formats régionaux Intl demandés, les dates et nombres utilisent es-ES, sans modifier la préférence linguistique ni le fuseau d'analyse Europe/Madrid. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
 
 ![Configuration du personnel, de la langue et du thème](../images/dashboard-config.webp)
 
