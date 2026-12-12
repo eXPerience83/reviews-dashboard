@@ -2000,5 +2000,468 @@
     "ca": "Avaluació no registrada; zero avisos no implica cobertura completa.",
     "eu": "Ebaluazioa erregistratu gabe; zero oharrek ez dute estaldura osoa bermatzen.",
     "gl": "Avaliación non rexistrada; cero avisos non implica cobertura completa."
+  },
+  "alert.belowGoal": {
+    "ca": "Per sota de l’objectiu",
+    "eu": "Helburutik behera",
+    "gl": "Por debaixo do obxectivo",
+    "valencia": "Per davall de l’objectiu"
+  },
+  "alert.none": {
+    "ca": "cap",
+    "eu": "bat ere ez",
+    "gl": "ningún"
+  },
+  "alert.empty": {
+    "ca": "No hi ha alertes de puntuació baixa.",
+    "eu": "Ez dago puntuazio baxuko alertarik.",
+    "gl": "Non hai alertas de puntuación baixa."
+  },
+  "coverage.good": {
+    "ca": "Cobertura recomanada disponible.",
+    "eu": "Gomendatutako estaldura eskuragarri.",
+    "gl": "Cobertura recomendada dispoñible."
+  },
+  "coverage.goodDetail": {
+    "ca": "Les dades abasten des de {date} i inclouen el mes actual.",
+    "eu": "Datuek {date} datatik aurrerakoa hartzen dute eta uneko hilabetea barne dute.",
+    "gl": "Os datos abranguen desde {date} e inclúen o mes actual."
+  },
+  "coverage.partial": {
+    "ca": "Cobertura parcial.",
+    "eu": "Estaldura partziala.",
+    "gl": "Cobertura parcial."
+  },
+  "coverage.partialDetail": {
+    "ca": "Per obtenir comparacions fiables, importa des de {date} i inclou dades del mes actual. Aquest avís no bloqueja l’informe.",
+    "eu": "Konparazio fidagarriak egiteko, inportatu {date} datatik aurrera eta sartu uneko hilabeteko datuak. Ohar honek ez du txostena blokeatzen.",
+    "gl": "Para comparacións fiables, importa desde {date} e inclúe datos do mes actual. Este aviso non bloquea o informe.",
+    "valencia": "Per obtindre comparacions fiables, importa des de {date} i inclou dades del mes actual. Este avís no bloqueja l’informe."
+  },
+  "coverage.invalidTitle": {
+    "ca": "Dates de publicació per revisar",
+    "eu": "Argitalpen-datak berrikusteko",
+    "gl": "Datas de publicación por revisar"
+  },
+  "coverage.invalidOne": {
+    "ca": "{count} ressenya té una data de publicació absent o no vàlida. Es conserva a «Tot l’interval importat», però no s’inclou en períodes delimitats per data. Aquest avís no bloqueja l’informe.",
+    "eu": "{count} iritzik argitalpen-data falta du edo baliogabea du. «Inportatutako tarte osoa» aukeran gordetzen da, baina ez da data bidez mugatutako aldietan sartzen. Ohar honek ez du txostena blokeatzen.",
+    "gl": "{count} recensión ten unha data de publicación ausente ou non válida. Consérvase en «Todo o intervalo importado», pero non se inclúe en períodos delimitados por data. Este aviso non bloquea o informe.",
+    "valencia": "{count} ressenya té una data de publicació absent o no vàlida. Es conserva a «Tot l’interval importat», però no s’inclou en períodes delimitats per data. Este avís no bloqueja l’informe."
+  },
+  "coverage.invalidMany": {
+    "ca": "{count} ressenyes tenen una data de publicació absent o no vàlida. Es conserven a «Tot l’interval importat», però no s’inclouen en períodes delimitats per data. Aquest avís no bloqueja l’informe.",
+    "eu": "{count} iritzik argitalpen-data falta dute edo baliogabea dute. «Inportatutako tarte osoa» aukeran gordetzen dira, baina ez dira data bidez mugatutako aldietan sartzen. Ohar honek ez du txostena blokeatzen.",
+    "gl": "{count} recensións teñen unha data de publicación ausente ou non válida. Consérvanse en «Todo o intervalo importado», pero non se inclúen en períodos delimitados por data. Este aviso non bloquea o informe.",
+    "valencia": "{count} ressenyes tenen una data de publicació absent o no vàlida. Es conserven a «Tot l’interval importat», però no s’inclouen en períodes delimitats per data. Este avís no bloqueja l’informe."
+  },
+  "coverage.unverified": {
+    "ca": "Cobertura no verificada: els indicadors reflecteixen les ressenyes computables disponibles, inclòs l’historial conservat, no un cens complet.",
+    "eu": "Estaldura egiaztatu gabe: adierazleek eskuragarri dauden iritzi zenbagarriak islatzen dituzte, gordetako historia barne, ez errolda oso bat.",
+    "gl": "Cobertura non verificada: os indicadores reflicten as recensións computables dispoñibles, incluído o historial conservado, non un censo completo.",
+    "valencia": "Cobertura no verificada: els indicadors reflectixen les ressenyes computables disponibles, inclòs l’historial conservat, no un cens complet."
+  },
+  "jpg.summary": {
+    "ca": "Resum del període",
+    "eu": "Aldiaren laburpena",
+    "gl": "Resumo do período"
+  },
+  "jpg.unverified": {
+    "ca": "Cobertura no verificada",
+    "eu": "Estaldura egiaztatu gabe",
+    "gl": "Cobertura non verificada"
+  },
+  "jpg.noComparison": {
+    "ca": "Sense dades anteriors computables",
+    "eu": "Aurreko datu zenbagarririk gabe",
+    "gl": "Sen datos anteriores computables"
+  },
+  "jpg.snapshotMissing": {
+    "ca": "Captura: data no disponible",
+    "eu": "Kaptura: data ez dago erabilgarri",
+    "gl": "Captura: data non dispoñible"
+  },
+  "jpg.snapshot": {
+    "ca": "Captura: {date}",
+    "eu": "Kaptura: {date}",
+    "gl": "Captura: {date}"
+  },
+  "jpg.localSource": {
+    "ca": "Font: importació local",
+    "eu": "Iturria: tokiko inportazioa",
+    "gl": "Fonte: importación local"
+  },
+  "jpg.localSession": {
+    "ca": "HTML autònom · sessió local",
+    "eu": "HTML autonomoa · tokiko saioa",
+    "gl": "HTML autónomo · sesión local"
+  },
+  "jpg.consolidated": {
+    "ca": "{count} captures consolidades",
+    "eu": "{count} kaptura bateratuta",
+    "gl": "{count} capturas consolidadas"
+  },
+  "jpg.consolidatedOne": {
+    "ca": "{count} captura consolidada",
+    "eu": "{count} kaptura bateratuta",
+    "gl": "{count} captura consolidada"
+  },
+  "jpg.observed": {
+    "ca": "{count} observacions conservades · {audit} en auditoria",
+    "eu": "{count} behaketa gordeta · {audit} auditoretzan",
+    "gl": "{count} observacións conservadas · {audit} en auditoría"
+  },
+  "jpg.observedOne": {
+    "ca": "{count} observació conservada · {audit} en auditoria",
+    "eu": "{count} behaketa gordeta · {audit} auditoretzan",
+    "gl": "{count} observación conservada · {audit} en auditoría"
+  },
+  "jpg.imported": {
+    "ca": "{count} ressenyes importades",
+    "eu": "{count} iritzi inportatuta",
+    "gl": "{count} recensións importadas"
+  },
+  "jpg.importedOne": {
+    "ca": "{count} ressenya importada",
+    "eu": "{count} iritzi inportatuta",
+    "gl": "{count} recensión importada"
+  },
+  "jpg.storeOnly": {
+    "ca": "Les ressenyes amb diversos comercials compten només per a la botiga.",
+    "eu": "Hainbat saltzaile aipatzen dituzten iritziak dendarako soilik zenbatzen dira.",
+    "gl": "As recensións con varios comerciais computan só para a tenda."
+  },
+  "gen.title": {
+    "ca": "Genera un tauler local, sense instal·lar res.",
+    "eu": "Sortu tokiko panel bat, ezer instalatu gabe.",
+    "gl": "Xera un panel local, sen instalar nada."
+  },
+  "gen.intro": {
+    "ca": "Obre fitxers locals o obtén ressenyes mitjançant Apify. L’anàlisi i el tauler funcionen sense connexió, sense servidor ni instal·lació.",
+    "eu": "Ireki tokiko fitxategiak edo eskuratu iritziak Apify bidez. Analisiak eta panelak konexiorik, zerbitzaririk eta instalaziorik gabe funtzionatzen dute.",
+    "gl": "Abre ficheiros locais ou obtén recensións mediante Apify. A análise e o panel funcionan sen conexión, sen servidor nin instalación."
+  },
+  "gen.source": {
+    "ca": "1. Origen de les ressenyes",
+    "eu": "1. Iritzien jatorria",
+    "gl": "1. Orixe das recensións"
+  },
+  "gen.origin": {
+    "ca": "Origen",
+    "eu": "Jatorria",
+    "gl": "Orixe"
+  },
+  "gen.local": {
+    "ca": "Obrir fitxer (sense connexió)",
+    "eu": "Ireki fitxategia (lineaz kanpo)",
+    "gl": "Abrir ficheiro (sen conexión)"
+  },
+  "gen.apify": {
+    "ca": "Obtenir ressenyes mitjançant Apify (en línia)",
+    "eu": "Eskuratu iritziak Apify bidez (linean)",
+    "gl": "Obter recensións mediante Apify (en liña)",
+    "valencia": "Obtindre ressenyes mitjançant Apify (en línia)"
+  },
+  "gen.billing": {
+    "ca": "Apify factura en USD al teu compte. No s’inicia cap extracció automàticament. Tancar el navegador no cancel·la una execució remota.",
+    "eu": "Apify-k zure kontuan fakturatzen du USDtan. Ez da erauzketarik automatikoki abiarazten. Nabigatzailea ixteak ez du urruneko exekuzioa bertan behera uzten.",
+    "gl": "Apify factura en USD á túa conta. Non se inicia ningunha extracción automaticamente. Pechar o navegador non cancela unha execución remota."
+  },
+  "api.token": {
+    "ca": "Token personal d’Apify",
+    "eu": "Apify-ren token pertsonala",
+    "gl": "Token persoal de Apify"
+  },
+  "gen.target": {
+    "ca": "Enllaç de Google Maps o Place ID",
+    "eu": "Google Maps-eko esteka edo Place ID",
+    "gl": "Ligazón de Google Maps ou Place ID"
+  },
+  "gen.targetPlaceholder": {
+    "ca": "Enllaç de Compartir o fitxa",
+    "eu": "Partekatzeko esteka edo fitxa",
+    "gl": "Ligazón de Compartir ou ficha"
+  },
+  "gen.days": {
+    "ca": "Dies naturals (avui inclòs)",
+    "eu": "Egun naturalak (gaur barne)",
+    "gl": "Días naturais (incluído hoxe)",
+    "valencia": "Dies naturals (hui inclòs)"
+  },
+  "api.days": {
+    "ca": "Dies naturals",
+    "eu": "Egun naturalak",
+    "gl": "Días naturais"
+  },
+  "api.max": {
+    "ca": "Màxim de ressenyes",
+    "eu": "Gehieneko iritzi kopurua",
+    "gl": "Máximo de recensións"
+  },
+  "api.budget": {
+    "ca": "Límit sol·licitat (USD)",
+    "eu": "Eskatutako muga (USD)",
+    "gl": "Límite solicitado (USD)"
+  },
+  "gen.budgetNote": {
+    "ca": "El límit se sol·licita a Apify; no equival a un import exacte en euros. Les dates utilitzen la zona Europe/Madrid.",
+    "eu": "Muga Apify-ri eskatzen zaio; ez da eurotan zenbateko zehatz baten baliokidea. Datek Europe/Madrid ordu-eremua erabiltzen dute.",
+    "gl": "O límite solicítase a Apify; non equivale a un importe exacto en euros. As datas usan a zona Europe/Madrid."
+  },
+  "gen.consent": {
+    "ca": "Autoritzo una execució amb aquests paràmetres i el cost indicat.",
+    "eu": "Exekuzio bat baimentzen dut parametro hauekin eta adierazitako kostuarekin.",
+    "gl": "Autorizo unha execución con estes parámetros e o custo indicado.",
+    "valencia": "Autoritze una execució amb estos paràmetres i el cost indicat."
+  },
+  "dash.consent": {
+    "ca": "Autoritzo una execució amb aquests paràmetres i possibles càrrecs.",
+    "eu": "Exekuzio bat baimentzen dut parametro hauekin eta egon daitezkeen kostuekin.",
+    "gl": "Autorizo unha execución con estes parámetros e posibles cargos.",
+    "valencia": "Autoritze una execució amb estos paràmetres i possibles càrrecs."
+  },
+  "api.start": {
+    "ca": "Obtenir ressenyes",
+    "eu": "Eskuratu iritziak",
+    "gl": "Obter recensións",
+    "valencia": "Obtindre ressenyes"
+  },
+  "api.cancel": {
+    "ca": "Cancel·lar execució",
+    "eu": "Utzi exekuzioa bertan behera",
+    "gl": "Cancelar execución"
+  },
+  "gen.run": {
+    "ca": "Run ID (recuperar sense repetir l’extracció)",
+    "eu": "Run ID (berreskuratu erauzketa errepikatu gabe)",
+    "gl": "Run ID (recuperar sen repetir a extracción)"
+  },
+  "dash.run": {
+    "ca": "Run ID (recuperar sense iniciar una altra extracció)",
+    "eu": "Run ID (berreskuratu beste erauzketa bat hasi gabe)",
+    "gl": "Run ID (recuperar sen iniciar outra extracción)"
+  },
+  "api.resume": {
+    "ca": "Recuperar resultats",
+    "eu": "Berreskuratu emaitzak",
+    "gl": "Recuperar resultados"
+  },
+  "api.progress": {
+    "ca": "Progrés de l’adquisició amb Apify",
+    "eu": "Apify bidezko eskuratzearen aurrerapena",
+    "gl": "Progreso da adquisición con Apify"
+  },
+  "gen.confirm": {
+    "ca": "Confirma la botiga i utilitza les ressenyes",
+    "eu": "Denda baieztatu eta iritziak erabili",
+    "gl": "Confirmar tenda e usar recensións"
+  },
+  "download.jsonl": {
+    "ca": "Descarregar JSONL",
+    "eu": "Deskargatu JSONL",
+    "gl": "Descargar JSONL"
+  },
+  "gen.downloadCopy": {
+    "ca": "Descarregar còpia",
+    "eu": "Deskargatu kopia",
+    "gl": "Descargar copia"
+  },
+  "gen.config": {
+    "ca": "2. Configuració opcional",
+    "eu": "2. Aukerako konfigurazioa",
+    "gl": "2. Configuración opcional"
+  },
+  "gen.configNote": {
+    "ca": "És opcional, però recomanem exportar-la des del primer tauler per conservar els comercials, els àlies i els objectius. Només s’aplica quan correspon a la botiga detectada.",
+    "eu": "Aukerakoa da, baina lehen paneletik esportatzea gomendatzen dugu saltzaileak, aliasak eta helburuak gordetzeko. Detektatutako dendari dagokionean soilik aplikatzen da.",
+    "gl": "É opcional, pero recomendamos exportala desde o primeiro panel para conservar comerciais, alias e obxectivos. Só se aplica cando corresponde á tenda detectada."
+  },
+  "gen.noConfig": {
+    "ca": "Continuar sense configuració",
+    "eu": "Jarraitu konfiguraziorik gabe",
+    "gl": "Continuar sen configuración"
+  },
+  "gen.restore": {
+    "ca": "Restaurar còpia completa (opcional)",
+    "eu": "Leheneratu kopia osoa (aukerakoa)",
+    "gl": "Restaurar copia completa (opcional)"
+  },
+  "gen.backupFile": {
+    "ca": "Còpia JSON del tauler",
+    "eu": "Panelaren JSON kopia",
+    "gl": "Copia JSON do panel"
+  },
+  "gen.restoreNote": {
+    "ca": "Genera un HTML amb el codi d’aquest generador, conservant les ressenyes, l’historial, els avisos i la configuració de la còpia. No barreja els fitxers de la selecció normal.",
+    "eu": "Sortzailea honen kodearekin HTML bat sortzen du, kopiaren iritziak, historia, oharrak eta konfigurazioa gordez. Ez ditu hautaketa arrunteko fitxategiak nahasten.",
+    "gl": "Xera un HTML co código deste xerador conservando recensións, historial, avisos e configuración da copia. Non mestura os ficheiros da selección normal.",
+    "valencia": "Genera un HTML amb el codi d’este generador, conservant les ressenyes, l’historial, els avisos i la configuració de la còpia. No mescla els fitxers de la selecció normal."
+  },
+  "gen.restoreButton": {
+    "ca": "Restaurar i generar el tauler",
+    "eu": "Leheneratu eta sortu panela",
+    "gl": "Restaurar e xerar panel"
+  },
+  "gen.selection": {
+    "ca": "3. Selecció",
+    "eu": "3. Hautaketa",
+    "gl": "3. Selección"
+  },
+  "store": {
+    "ca": "Botiga",
+    "eu": "Denda",
+    "gl": "Tenda"
+  },
+  "gen.chooseStore": {
+    "ca": "Tria una botiga",
+    "eu": "Aukeratu denda bat",
+    "gl": "Escolle unha tenda"
+  },
+  "gen.multiStore": {
+    "ca": "S’han detectat diverses botigues. Tria una botiga per generar-ne el tauler.",
+    "eu": "Hainbat denda detektatu dira. Aukeratu denda bat haren panela sortzeko.",
+    "gl": "Detectáronse varias tendas. Escolle unha tenda para xerar o seu panel."
+  },
+  "gen.captureMode": {
+    "ca": "Ús de captures",
+    "eu": "Kapturen erabilera",
+    "gl": "Uso de capturas"
+  },
+  "gen.consolidate": {
+    "ca": "Consolidar captures",
+    "eu": "Bateratu kapturak",
+    "gl": "Consolidar capturas"
+  },
+  "gen.latest": {
+    "ca": "Utilitzar l’última captura",
+    "eu": "Erabili azken kaptura",
+    "gl": "Usar a última captura"
+  },
+  "gen.single": {
+    "ca": "Utilitzar la captura triada",
+    "eu": "Erabili aukeratutako kaptura",
+    "gl": "Usar a captura escollida"
+  },
+  "gen.fullCapture": {
+    "ca": "Captura completa",
+    "eu": "Kaptura osoa",
+    "gl": "Captura completa"
+  },
+  "gen.files": {
+    "ca": "Fitxers seleccionats",
+    "eu": "Hautatutako fitxategiak",
+    "gl": "Ficheiros seleccionados"
+  },
+  "gen.detectedStore": {
+    "ca": "Botiga detectada",
+    "eu": "Detektatutako denda",
+    "gl": "Tenda detectada"
+  },
+  "gen.selectedCapture": {
+    "ca": "Captura seleccionada",
+    "eu": "Hautatutako kaptura",
+    "gl": "Captura seleccionada"
+  },
+  "gen.importedReviews": {
+    "ca": "Ressenyes importades",
+    "eu": "Inportatutako iritziak",
+    "gl": "Recensións importadas"
+  },
+  "gen.generate": {
+    "ca": "Generar el tauler",
+    "eu": "Sortu panela",
+    "gl": "Xerar panel"
+  },
+  "download.dashboard": {
+    "ca": "Descarregar el tauler",
+    "eu": "Deskargatu panela",
+    "gl": "Descargar panel"
+  },
+  "dash.brand": {
+    "ca": "Tauler de ressenyes de Google",
+    "eu": "Google-ko iritzien panela",
+    "gl": "Panel de recensións de Google"
+  },
+  "dash.local": {
+    "ca": "HTML autònom · sessió local",
+    "eu": "HTML autonomoa · tokiko saioa",
+    "gl": "HTML autónomo · sesión local"
+  },
+  "dash.save": {
+    "ca": "Desar el tauler actualitzat",
+    "eu": "Gorde eguneratutako panela",
+    "gl": "Gardar panel actualizado",
+    "valencia": "Guardar el tauler actualitzat"
+  },
+  "dash.saved": {
+    "ca": "He desat el fitxer",
+    "eu": "Fitxategia gorde dut",
+    "gl": "Gardei o ficheiro",
+    "valencia": "He guardat el fitxer"
+  },
+  "dash.mainIndicators": {
+    "ca": "Indicadors principals",
+    "eu": "Adierazle nagusiak",
+    "gl": "Indicadores principais"
+  },
+  "dash.sections": {
+    "ca": "Seccions",
+    "eu": "Atalak",
+    "gl": "Seccións"
+  },
+  "dash.update": {
+    "ca": "Actualitzar dades",
+    "eu": "Eguneratu datuak",
+    "gl": "Actualizar datos"
+  },
+  "dash.storeSummary": {
+    "ca": "Resum de la botiga",
+    "eu": "Dendaren laburpena",
+    "gl": "Resumo da tenda"
+  },
+  "dash.metrics": {
+    "ca": "Mètriques recalculades per al període seleccionat.",
+    "eu": "Metrikak hautatutako aldirako berriz kalkulatuta.",
+    "gl": "Métricas recalculadas para o período seleccionado."
+  },
+  "dash.distribution": {
+    "ca": "Distribució de puntuacions",
+    "eu": "Puntuazioen banaketa",
+    "gl": "Distribución de puntuacións"
+  },
+  "dash.ranking": {
+    "ca": "Rànquing comercial",
+    "eu": "Saltzaileen sailkapena",
+    "gl": "Clasificación comercial"
+  },
+  "dash.rankingRule": {
+    "ca": "Una ressenya només compta al rànquing quan esmenta exactament un comercial del rànquing.",
+    "eu": "Iritzi bat sailkapenean zenbatzen da soilik sailkapeneko saltzaile bakarra aipatzen duenean.",
+    "gl": "Unha recensión só computa na clasificación cando menciona exactamente un comercial da clasificación."
+  },
+  "dash.exportJpg": {
+    "ca": "Exportar el rànquing en JPG",
+    "eu": "Esportatu sailkapena JPG formatuan",
+    "gl": "Exportar clasificación en JPG"
+  },
+  "dash.downloadJpg": {
+    "ca": "Descarregar JPG",
+    "eu": "Deskargatu JPG",
+    "gl": "Descargar JPG"
+  },
+  "dash.explorer": {
+    "ca": "Explorador de ressenyes",
+    "eu": "Iritzien arakatzailea",
+    "gl": "Explorador de recensións"
+  },
+  "filter": {
+    "ca": "Filtre",
+    "eu": "Iragazkia",
+    "gl": "Filtro"
+  },
+  "all": {
+    "ca": "Totes",
+    "eu": "Guztiak",
+    "gl": "Todas"
   }
 }
