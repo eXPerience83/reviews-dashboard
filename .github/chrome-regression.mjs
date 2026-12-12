@@ -28,8 +28,18 @@ const js=(script,...args)=>call("POST","/execute/sync",{script,args});
 const cdp=(cmd,params)=>call("POST","/goog/cdp/execute",{cmd,params});
 const click=selector=>js("const e=document.querySelector(arguments[0]);if(!e||e.disabled)throw Error('control unavailable');e.click()",selector);
 async function nativeClick(selector){
- const e=await call("POST","/element",{using:"css selector",value:selector});
- await call("POST","/element/"+e["element-6066-11e4-a52e-4f735466cecf"]+"/click",{});
+ // WebDriver's edge scrolling may put a control underneath the sticky tabs.
+ // Center it as a user could by scrolling; retain the real pointer click.
+ await js("document.querySelector(arguments[0]).scrollIntoView({block:'center',inline:'center',behavior:'instant'})",selector);
+ const hit=()=>js("const e=document.querySelector(arguments[0]);const r=e.getBoundingClientRect();const x=(Math.max(0,r.left)+Math.min(innerWidth,r.right))/2,y=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2;const top=document.elementFromPoint(x,y);return {reachable:!!top&&e.contains(top)&&!e.disabled,blocker:top?.tagName||'NONE',sticky:!!top?.closest('.tabs')}",selector);
+ try{
+   await wait(async()=>(await hit()).reachable,"click target "+selector,3000);
+   const e=await call("POST","/element",{using:"css selector",value:selector});
+   await call("POST","/element/"+e["element-6066-11e4-a52e-4f735466cecf"]+"/click",{});
+ }catch(error){
+   console.error("CLICK_TARGET",selector,JSON.stringify(await hit()));
+   throw error;
+ }
 }
 const select=(selector,value)=>js("const e=document.querySelector(arguments[0]);e.value=arguments[1];if(e.value!==arguments[1])throw Error('option missing');e.dispatchEvent(new Event('change',{bubbles:true}));",selector,value);
 const text=selector=>js("return document.querySelector(arguments[0])?.textContent?.trim()||''",selector);
@@ -42,9 +52,21 @@ async function file(selector,filename){
 const demo=name=>path.join(root,"docs","demo",name);
 async function navigate(filename){assert(verifyHashedScripts(await fs.readFile(filename,"utf8")),"CSP hashes cover executable scripts");await call("POST","/url",{url:pathToFileURL(filename).href});assert.equal(await js("return location.protocol"),"file:");const footer=await js("return document.querySelector('footer')?.innerText||''");assert(footer.includes(requiredNotice),"required copyright notice visible in footer");assert(footer.includes("PolyForm Noncommercial License 1.0.0"),"software license retained");assert(footer.includes("CC BY 4.0")&&footer.includes("CC BY 3.0 DE"),"independent data notices retained");assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);console.log("VISIBLE_NOTICES_PASS");}
 async function download(action,extension){
- const before=new Set(await fs.readdir(downloads));await action();
- const name=await wait(async()=>{const names=await fs.readdir(downloads);return names.find(x=>!before.has(x)&&x.endsWith(extension)&&!x.endsWith(".crdownload"));},"download "+extension,20000);
- const dest=path.join(received,String(++downloadIndex)+"-"+name);await fs.rename(path.join(downloads,name),dest);return dest;
+ // Isolate each download so repeated filenames and pending files cannot collide.
+ const index=++downloadIndex;
+ const directory=path.join(downloads,String(index));await fs.mkdir(directory);
+ await cdp("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:directory});
+ await action();
+ let name;
+ try{
+   name=await wait(async()=>{const names=await fs.readdir(directory);return names.find(x=>x.endsWith(extension)&&!x.endsWith(".crdownload"));},"download "+extension,30000);
+ }catch(error){
+   const entries=await fs.readdir(directory);
+   console.error("DOWNLOAD_TIMEOUT",index,extension,"files",entries.length,"partial",entries.filter(x=>x.endsWith(".crdownload")).length);
+   await logCheck();
+   throw error;
+ }
+ const dest=path.join(received,String(index)+"-"+name);await fs.rename(path.join(directory,name),dest);return dest;
 }
 async function check(total,ana,pablo){
  await wait(async()=>await text("[data-review-filter='computable'] strong")===String(total),"KPI "+total);
@@ -125,7 +147,7 @@ try {
  async function verifyJpg(filename){const data=await fs.readFile(filename);assert(data.length>1000);assert.equal(data.readUInt16BE(0),0xffd8);assert.equal(data.readUInt16BE(data.length-2),0xffd9);}
 
  const embedded=async f=>{const html=await fs.readFile(f,"utf8");return JSON.parse(html.match(/<script id="dashboard-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);};
- const exportConfig=async()=>{await tab("config");return readJson(await download(()=>click("#config-export"),".json"));};
+ const exportConfig=async()=>{await tab("config");return readJson(await download(()=>nativeClick("#config-export"),".json"));};
  const comparableConfig=cfg=>{const c=structuredClone(cfg);assert(Number.isFinite(Date.parse(c.metadata?.exported_at)),"valid export timestamp");delete c.metadata.exported_at;return c;};
  const getPerson=(cfg,id)=>cfg.salespeople.find(p=>p.id===id);
  const assertPayload=(p,count)=>{assert.equal(p.reviews.length,count);assert.equal(p.reviews.find(r=>r.reviewId==="demo-fictional-review-2").stars,4);};
@@ -156,6 +178,7 @@ try {
  await drillDown();
  phase="all themes";
  for(const theme of ["blue","yellow","green","warm-orange","violet"]){
+   phase="all themes: "+theme;
    await tab("config");await select("#theme-select",theme);await click("#apply-config");
    await verifyMetrics(5,1,0);assert.equal((await exportConfig()).theme_id??"blue",theme);
    await tab("ranking");await verifyJpg(await download(()=>nativeClick("#ranking-export"),".jpg"));
@@ -213,6 +236,68 @@ try {
  await file("#review-files",google);await wait(()=>ready("#generate-button"),"synthetic Google context");
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"synthetic Google config");
  const withGoogle=await download(()=>click("#generate-button"),".html");await newTab();await navigate(withGoogle);await verifyMetrics(5,1,0);await responsive(true);await select("#period-select",await js("return DashboardAnalytics.DEFAULT_PERIOD_ID"));await kpiCheck(true);await setAll();await tab("ranking");const googleJpg=await download(()=>nativeClick("#ranking-export"),".jpg");await verifyJpg(googleJpg);await logCheck();
+
+ // #13: verify dynamic controls and attribution without changing earlier metrics.
+ // Keep the new attribution fixture independent of the earlier metrics checks.
+ phase="dynamic form and attribution baseline";
+ const correctionFile=path.join(tmp,"demo-attribution.jsonl");
+ const correctionRows=rows.map(row=>row.reviewId==="demo-fictional-review-4"
+   ? {...row,reviewId:"demo\ra",text:"Comentario ficticio lunetademo."}
+   : row);
+ const extraReview={...correctionRows.find(row=>row.reviewId==="demo\ra"),
+   reviewId:"demo\na",text:"Comentario ficticio lucerodemo."};
+ correctionRows.push(extraReview);
+ await fs.writeFile(correctionFile,correctionRows.map(row=>JSON.stringify(row)).join("\n")+"\n");
+ await newTab();await navigate(gen);
+ await file("#review-files",correctionFile);await wait(()=>ready("#generate-button"),"attribution fixture");
+ await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"attribution config");
+ const correctionHtml=await download(()=>click("#generate-button"),".html");
+ const originalIds=(await embedded(correctionHtml)).reviews.map(row=>row.reviewId);
+ assert(originalIds.includes("demo\ra")&&originalIds.includes("demo\na"));
+ await newTab();await navigate(correctionHtml);await setAll();
+ assert.equal(await text("[data-review-filter='computable'] strong"),"6");
+ await tab("reviews");
+ const baseline=await js("const fields=[...document.querySelectorAll('#reviews-table [data-assign-person],#reviews-table [data-assign-alias],#reviews-table [data-new-person],#config-table [data-field]')];const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return {fields:fields.length,withoutId:fields.filter(e=>!e.id).length,withoutName:fields.filter(e=>!e.name).length,withoutAccessibleLabel:fields.filter(e=>!e.getAttribute('aria-label')&&!e.labels?.length).length,duplicateIds:ids.length-new Set(ids).size};");
+ assert(baseline.fields>0);
+ assert.equal(baseline.withoutId,0);assert.equal(baseline.withoutName,0);assert.equal(baseline.withoutAccessibleLabel,0);assert.equal(baseline.duplicateIds,0);
+ console.log("DYNAMIC_FORM_PASS",JSON.stringify(baseline));
+ const aliasRow='[data-review-key="review-64-65-6d-6f-d-61"]';
+ const newRow='[data-review-key="review-64-65-6d-6f-a-61"]';
+ assert.equal(await js("return document.querySelectorAll(arguments[0]).length",aliasRow),1);
+ assert.equal(await js("return document.querySelectorAll(arguments[0]).length",newRow),1);
+ assert.equal(await text("[data-review-filter='identified'] strong"),"2");
+ phase="disclosure and draft preservation";
+ assert.equal(await js("return document.querySelectorAll('#reviews-table details[open]').length"),0);
+ await nativeClick(aliasRow+" summary");
+ await select(aliasRow+" [data-assign-person]","ana");
+ await put(aliasRow+" [data-assign-alias]","lunetademo");
+ await nativeClick(newRow+" summary");await put(newRow+" [data-new-person]","Comercial Demo");await put(newRow+" [data-assign-alias]","lucerodemo");
+ await put("#review-search","synthetic-no-match");await put("#review-search","");
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-assign-alias]').value==='lunetademo'&&row.querySelector('[data-assign-person]').value==='ana'",aliasRow));
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-new-person]').value==='Comercial Demo'&&row.querySelector('[data-assign-alias]').value==='lucerodemo'",newRow));
+ phase="assign existing commercial from review";
+ await select(aliasRow+" [data-assign-person]","ana");
+ await put(aliasRow+" [data-assign-alias]","lunetademo");
+ await nativeClick(aliasRow+' [data-action="assign-alias"]');
+ assert.equal(await text("[data-review-filter='computable'] strong"),"6");
+ assert.equal(await text("[data-review-filter='identified'] strong"),"3");
+ assert(await js("return document.activeElement===document.querySelector(arguments[0]+' summary')&&!document.querySelector(arguments[0]).open",aliasRow));
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-new-person]').value==='Comercial Demo'",newRow));
+ phase="create commercial from review";
+ await put(newRow+" [data-assign-alias]","lucerodemo");
+ await put(newRow+" [data-new-person]","Comercial Demo");
+ await nativeClick(newRow+' [data-action="create-from-review"]');
+ assert.equal(await text("[data-review-filter='computable'] strong"),"6");
+ assert.equal(await text("[data-review-filter='identified'] strong"),"4");
+ assert(await js("return document.activeElement===document.querySelector(arguments[0]+' summary')&&!document.querySelector(arguments[0]).open",newRow));
+ const attributionConfig=await exportConfig();
+ assert(getPerson(attributionConfig,"ana").aliases.includes("lunetademo"));
+ const created=attributionConfig.salespeople.find(person=>person.name==="Comercial Demo");
+ assert(created?.aliases.includes("lucerodemo"));
+ assert.equal(created.status,"active");
+ assert.equal(created.show_in_ranking,true);
+ await logCheck();
+ console.log("REVIEW_ATTRIBUTION_PASS");
  console.log("INTEGRATED_OFFLINE_GLOBAL_KPI_PASS",fingerprint);
 } catch(e){console.error("PHASE",phase,":",e.message);process.exitCode=1;}
 finally{if(sid)try{await request("DELETE","/session/"+sid);}catch{}proc.kill();await delay(1000);await fs.rm(tmp,{recursive:true,force:true,maxRetries:5,retryDelay:500});}

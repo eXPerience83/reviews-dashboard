@@ -695,6 +695,14 @@
       });
     }
 
+    // Encode identifiers without collisions or reliance on CSS escaping.
+    function controlPrefix(kind, id) {
+      const encoded = Array.from(String(id), (char) =>
+        char.codePointAt(0).toString(16),
+      ).join("-");
+      return `${kind}-${encoded}`;
+    }
+
     function reviewAssignmentMarkup(review, salespeople, locale = "es-ES") {
       const tr = (key) => escapeHtml(DashboardI18n.t(locale, key));
       if (!review.computable) {
@@ -707,7 +715,8 @@
             `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)}</option>`,
         )
         .join("");
-      return `<div class="assignment" data-review-id="${escapeHtml(review.reviewId)}"><select data-assign-person aria-label="${tr("review.existing")}"><option value="">${tr("review.existing")}…</option>${options}</select><input data-assign-alias aria-label="${tr("review.exactAlias")}" placeholder="${tr("review.exactAlias")}"><button class="btn small-btn" data-action="assign-alias" type="button">${tr("review.addAlias")}</button><input data-new-person aria-label="${tr("dash.newStaff")}" placeholder="${tr("dash.newStaff")}"><button class="btn small-btn primary" data-action="create-from-review" type="button">${tr("review.create")}</button></div>`;
+      const prefix = controlPrefix("review", review.reviewId);
+      return `<details class="review-correction" data-review-key="${prefix}"><summary id="${prefix}-summary">${tr("review.correct")}</summary><div class="assignment"><label for="${prefix}-person">${tr("review.existing")}</label><select id="${prefix}-person" name="${prefix}-person" data-assign-person><option value="">${tr("review.existing")}…</option>${options}</select><label for="${prefix}-alias">${tr("review.exactAlias")}</label><input id="${prefix}-alias" name="${prefix}-alias" data-assign-alias placeholder="${tr("review.exactAlias")}"><button id="${prefix}-assign" class="btn small-btn" data-action="assign-alias" type="button">${tr("review.addAlias")}</button><label for="${prefix}-new">${tr("dash.newStaff")}</label><input id="${prefix}-new" name="${prefix}-new" data-new-person placeholder="${tr("dash.newStaff")}"><button id="${prefix}-create" class="btn small-btn primary" data-action="create-from-review" type="button">${tr("review.create")}</button></div></details>`;
     }
 
     function start(payload, runtimeSources) {
@@ -728,6 +737,7 @@
         search: "",
       };
 
+      const reviewDrafts = new Map();
       const byId = (id) => document.getElementById(id);
       const tr = (key, parameters) =>
         DashboardI18n.t(state.config.ui_locale, key, parameters);
@@ -1091,7 +1101,43 @@
         });
       }
 
+      // Keep transient correction inputs across filtering and re-rendering.
+      // They are not exported or committed until the user applies an action.
+      function rememberReviewDrafts(table) {
+        for (const row of table.querySelectorAll("[data-review-key]")) {
+          const draft = {
+            open: row.open,
+            person: row.querySelector("[data-assign-person]").value,
+            alias: row.querySelector("[data-assign-alias]").value,
+            name: row.querySelector("[data-new-person]").value,
+          };
+          if (draft.open || draft.person || draft.alias || draft.name) {
+            reviewDrafts.set(row.dataset.reviewKey, draft);
+          } else {
+            reviewDrafts.delete(row.dataset.reviewKey);
+          }
+        }
+      }
+
+      function restoreReviewDrafts(table) {
+        for (const row of table.querySelectorAll("[data-review-key]")) {
+          const draft = reviewDrafts.get(row.dataset.reviewKey);
+          if (!draft) continue;
+          row.open = draft.open;
+          const person = row.querySelector("[data-assign-person]");
+          person.value = draft.person;
+          if (!person.value) person.value = "";
+          row.querySelector("[data-assign-alias]").value = draft.alias;
+          row.querySelector("[data-new-person]").value = draft.name;
+        }
+      }
+
       function renderReviews() {
+        const table = byId("reviews-table");
+        const focused = table.contains(document.activeElement)
+          ? document.activeElement.id
+          : "";
+        rememberReviewDrafts(table);
         const rows = filteredReviews().map(
           (review) => `<tr>
             <td>${escapeHtml(displayDate(review.date, state.config.ui_locale))}</td>
@@ -1101,8 +1147,13 @@
             <td>${reviewAssignmentMarkup(review, state.config.salespeople, state.config.ui_locale)}</td>
           </tr>`,
         );
-        byId("reviews-table").innerHTML =
-          `<thead><tr><th>${htmlTr("review.date")}</th><th>${htmlTr("review.score")}</th><th>${htmlTr("review.assignment")}</th><th>${htmlTr("review.text")}</th><th>${htmlTr("review.correct")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="5" class="empty">${htmlTr("review.empty")}</td></tr>`}</tbody>`;
+        table.innerHTML = `<thead><tr><th>${htmlTr("review.date")}</th><th>${htmlTr("review.score")}</th><th>${htmlTr("review.assignment")}</th><th>${htmlTr("review.text")}</th><th>${htmlTr("review.correct")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="5" class="empty">${htmlTr("review.empty")}</td></tr>`}</tbody>`;
+        restoreReviewDrafts(table);
+        if (focused) {
+          (byId(focused) || byId("review-filter")).focus({
+            preventScroll: true,
+          });
+        }
         const pending = state.analysis.classified_reviews.filter(
           (review) => review.absence_review_capture_id,
         ).length;
@@ -1150,6 +1201,13 @@
       }
 
       function renderConfig() {
+        const table = byId("config-table");
+        const focused = table.contains(document.activeElement)
+          ? document.activeElement
+          : null;
+        const focusId = focused?.id;
+        const focusedPerson =
+          focused?.closest("tr[data-person]")?.dataset.person;
         byId("locale-select").value = ConfigCodec.normalizeLocale(
           state.config.ui_locale,
         );
@@ -1164,6 +1222,7 @@
         );
         const rows = sortedConfigPeopleForDisplay(state.config.salespeople).map(
           (person) => {
+            const prefix = controlPrefix("person", person.id);
             const active = person.status === "active";
             const merged = Boolean(person.merged_into);
             const targets = activeTargets
@@ -1182,20 +1241,26 @@
               ? `<span class="pill detected">${htmlTr("config.detected")}</span>`
               : "";
             return `<tr data-person="${escapeHtml(person.id)}">
-            <td><input data-field="name" value="${escapeHtml(person.name)}" aria-label="${htmlTr("config.nameOf", { name: person.name })}"><div class="small muted">${escapeHtml(person.id)} ${detected}</div></td>
+            <td><input id="${prefix}-name" name="${prefix}-name" data-field="name" value="${escapeHtml(person.name)}" aria-label="${htmlTr("config.nameOf", { name: person.name })}"><div class="small muted">${escapeHtml(person.id)} ${detected}</div></td>
             <td>${statePill}</td>
-            <td><input data-field="aliases" value="${escapeHtml(aliasesText(person))}" aria-label="${htmlTr("config.aliasesOf", { name: person.name })}" ${merged ? "disabled" : ""}></td>
-             <td>${active ? `<label class="check"><input data-field="ranking" type="checkbox" ${person.show_in_ranking === false ? "" : "checked"}> ${htmlTr("config.include")}</label>` : "—"}</td>
-            <td>${active ? `<input data-field="goal" type="number" min="0" value="${person.goal_reviews_per_month}" aria-label="${htmlTr("config.goalOf", { name: person.name })}">` : "—"}</td>
+            <td><input id="${prefix}-aliases" name="${prefix}-aliases" data-field="aliases" value="${escapeHtml(aliasesText(person))}" aria-label="${htmlTr("config.aliasesOf", { name: person.name })}" ${merged ? "disabled" : ""}></td>
+             <td>${active ? `<label class="check"><input id="${prefix}-ranking" name="${prefix}-ranking" data-field="ranking" type="checkbox" ${person.show_in_ranking === false ? "" : "checked"}> ${htmlTr("config.include")}</label>` : "—"}</td>
+            <td>${active ? `<input id="${prefix}-goal" name="${prefix}-goal" data-field="goal" type="number" min="0" value="${person.goal_reviews_per_month}" aria-label="${htmlTr("config.goalOf", { name: person.name })}">` : "—"}</td>
             <td class="row-actions">
-              ${active ? `<button class="btn small-btn danger" data-action="ignore-person" type="button">${htmlTr("config.ignore")}</button>` : !merged ? `<button class="btn small-btn" data-action="reactivate-person" type="button">${htmlTr("config.reactivate")}</button>` : ""}
-              ${active && targets ? `<select data-field="merge-target" aria-label="${htmlTr("config.mergeOf", { name: person.name })}"><option value="">${htmlTr("config.mergeInto")}</option>${targets}</select><button class="btn small-btn danger" data-action="merge-person" type="button">${htmlTr("config.merge")}</button>` : ""}
+              ${active ? `<button class="btn small-btn danger" id="${prefix}-ignore-person" data-action="ignore-person" type="button">${htmlTr("config.ignore")}</button>` : !merged ? `<button class="btn small-btn" id="${prefix}-reactivate-person" data-action="reactivate-person" type="button">${htmlTr("config.reactivate")}</button>` : ""}
+              ${active && targets ? `<select id="${prefix}-merge-target" name="${prefix}-merge-target" data-field="merge-target" aria-label="${htmlTr("config.mergeOf", { name: person.name })}"><option value="">${htmlTr("config.mergeInto")}</option>${targets}</select><button class="btn small-btn danger" id="${prefix}-merge-person" data-action="merge-person" type="button">${htmlTr("config.merge")}</button>` : ""}
             </td>
           </tr>`;
           },
         );
-        byId("config-table").innerHTML =
-          `<thead><tr><th>${htmlTr("rank.person")}</th><th>${htmlTr("rank.status")}</th><th>${htmlTr("config.aliases")}</th><th>${htmlTr("ranking")}</th><th>${htmlTr("rank.goal")}</th><th>${htmlTr("config.actions")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="6" class="empty">${htmlTr("config.empty")}</td></tr>`}</tbody>`;
+        table.innerHTML = `<thead><tr><th>${htmlTr("rank.person")}</th><th>${htmlTr("rank.status")}</th><th>${htmlTr("config.aliases")}</th><th>${htmlTr("ranking")}</th><th>${htmlTr("rank.goal")}</th><th>${htmlTr("config.actions")}</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="6" class="empty">${htmlTr("config.empty")}</td></tr>`}</tbody>`;
+        if (focusedPerson) {
+          const target =
+            byId(focusId) ||
+            byId(`${controlPrefix("person", focusedPerson)}-name`) ||
+            byId("apply-config");
+          target.focus({ preventScroll: true });
+        }
         byId("config-count").textContent = tr(
           state.config.salespeople.length === 1
             ? "config.countOne"
@@ -1409,8 +1474,23 @@
         }
       }
 
+      function finishReviewAssignment(reviewKey) {
+        reviewDrafts.delete(reviewKey);
+        const summary = byId(`${reviewKey}-summary`);
+        if (!summary) {
+          byId("review-filter").focus({ preventScroll: true });
+          return;
+        }
+        const row = summary.parentElement;
+        row.querySelector("[data-assign-person]").value = "";
+        row.querySelector("[data-assign-alias]").value = "";
+        row.querySelector("[data-new-person]").value = "";
+        row.open = false;
+        summary.focus({ preventScroll: true });
+      }
+
       function handleReviewAssignment(button) {
-        const container = button.closest("[data-review-id]");
+        const container = button.closest("[data-review-key]");
         if (!container) {
           return;
         }
@@ -1429,11 +1509,15 @@
             if (!confirmBlockedAliases([alias])) {
               throw new Error(tr("status.aliasBlocked"));
             }
-            commitConfig(
-              DashboardConfig.addAliasToSalesperson(draft, personId, alias),
-              "status.aliasAdded",
-              { alias },
-            );
+            if (
+              commitConfig(
+                DashboardConfig.addAliasToSalesperson(draft, personId, alias),
+                "status.aliasAdded",
+                { alias },
+              )
+            ) {
+              finishReviewAssignment(container.dataset.reviewKey);
+            }
           } else if (button.dataset.action === "create-from-review") {
             const name = container
               .querySelector("[data-new-person]")
@@ -1445,14 +1529,18 @@
             if (!confirmBlockedAliases([name, ...aliases])) {
               throw new Error(tr("status.aliasBlocked"));
             }
-            commitConfig(
-              DashboardConfig.createSalespersonFromAlias(draft, {
-                aliases,
-                name,
-              }),
-              "status.personFromReview",
-              { name },
-            );
+            if (
+              commitConfig(
+                DashboardConfig.createSalespersonFromAlias(draft, {
+                  aliases,
+                  name,
+                }),
+                "status.personFromReview",
+                { name },
+              )
+            ) {
+              finishReviewAssignment(container.dataset.reviewKey);
+            }
           }
         } catch (error) {
           setStatus(diagnostic(error), true);

@@ -36,6 +36,8 @@
           "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
         "release.change.nameFallbackAudit":
           "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
+        "release.change.accessibleCorrections":
+          "Controlos de correção recolhíveis, campos identificados e foco preservado ao editar avaliações e comerciais.",
         "release.change.uiPolish":
           "Indicadores agrupados por resultados, atribuição e contexto Google; legibilidade e navegação melhoradas sem alterar os cálculos.",
         "release.change.internalCleanup":
@@ -790,6 +792,8 @@
           "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
         "release.change.nameFallbackAudit":
           "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
+        "release.change.accessibleCorrections":
+          "Controlli di correzione richiudibili, campi identificati e focus mantenuto durante la modifica di recensioni e addetti.",
         "release.change.uiPolish":
           "Indicatori raggruppati per risultati, attribuzione e contesto Google; leggibilità e navigazione migliorate senza modificare i calcoli.",
         "release.change.internalCleanup":
@@ -1602,6 +1606,12 @@
         "More accurate staff detection around homographs, brands and common expressions.",
         "Détection automatique du personnel plus précise face aux homographes, aux marques et aux expressions courantes.",
         "Genauere automatische Mitarbeitererkennung bei Homografen, Marken und gängigen Ausdrücken.",
+      ],
+      "release.change.accessibleCorrections": [
+        "Controles de corrección plegables, campos identificados y foco conservado al editar reseñas y comerciales.",
+        "Collapsible correction controls, identified fields and preserved focus when editing reviews and staff.",
+        "Commandes de correction repliables, champs identifiés et maintien du focus lors de la modification des avis et des commerciaux.",
+        "Einklappbare Korrektursteuerung, gekennzeichnete Felder und erhaltener Fokus beim Bearbeiten von Rezensionen und Mitarbeitern.",
       ],
       "release.change.uiPolish": [
         "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
