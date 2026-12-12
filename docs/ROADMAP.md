@@ -25,7 +25,7 @@ Aplicación local Chrome-only, un dashboard HTML autónomo por tienda, sin insta
 
 ## Cierre v0.2.0 — orden de trabajo
 
-v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones registradas. El siguiente paso es consolidar la regresión de Chrome (#66) antes de #13 (v0.2.1 orientativa). Los siguientes bloques conservan el registro histórico del cierre. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
+v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones registradas. La regresión permanente (#66) y la accesibilidad (#13) están completadas. Por decisión del titular se adelanta #52 y se agrupa la aceptación manual del próximo HTML, sin fijar todavía la versión de publicación. Los siguientes bloques conservan el registro histórico del cierre. Las incidencias en GitHub conservan el detalle y la evidencia; no se cierran por mera planificación.
 
 ### 1. Documentación, manuales y capturas ficticias (#10/#12)
 
@@ -82,7 +82,7 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 - [x] Titular acepta las limitaciones acotadas de #2 y #10: CodeQL no habilitado y code scanning API sin análisis, Opengrep obligatorio (sin equivalencia universal), revisión lingüística no nativa, entorno local de referencia y diferimiento de inicio/cancelación real Apify. No alterar controles ni licencia.
 - [x] #60 fusionado: ajustes aprobados en un único PR: KPI en dos filas de cinco: reputación global Google primero (total y puntuación, sin estimarlos si faltan), reseñas/nota/objetivo del periodo, y después identificadas, sin identificar, exclusiones agrupadas, alertas y a revisar. Mismo orden HTML/JPG. Acceso directo desde tarjetas accionables al filtro de reseñas del periodo, con separación de exclusiones por edición, varios comerciales, configuración y otras causas; recuentos coherentes con el filtro, sin modificar la elegibilidad de tienda/ranking ni duplicar filas. Las alertas/auditoría pueden solaparse. Separar botones de actualización e histórico, destacar Aplicar todos los cambios, mostrar seis cambios recientes y plegar el historial de desarrollo, aclarar que Small Business es una licencia histórica y no la vigente.
 - [x] #60 aprobado y fusionado en `8ec4de5`; [Chrome Windows PASS](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48409929058), huella `83d1a901ce424500`; [build oficial](https://github.com/eXPerience83/reviews-dashboard/actions/runs/48423517253), 363 pruebas y ZIP/SHA-256 correctos, HTML idéntico al probado y funcionamiento offline confirmado por el titular. #2 y #10 cerrados con limitaciones explícitas. No repetir auditoría general ni pruebas de proveedor de pago sin motivo material.
-- [ ] #13 / v0.2.1 orientativa: plegar los controles de corrección de atribución por fila, conservar foco y semántica accesible; no incluirlo en los ajustes de v0.2.0. No rediseñar los menús completos.
+- [x] #13 / mantenimiento posterior a v0.2.0: plegar los controles de corrección de atribución por fila, conservar foco y semántica accesible; no incluirlo en los ajustes de v0.2.0. No rediseñar los menús completos.
 
 ### 5. Release v0.2.0 (#12)
 

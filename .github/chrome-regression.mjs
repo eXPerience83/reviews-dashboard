@@ -97,6 +97,11 @@ try {
 
 
 
+ // #52 preflight: verify Chrome's actual Intl support before enabling UI locales.
+ phase="regional locale Intl preflight";
+ const regional=await js("return arguments[0].map(tag=>{const number=new Intl.NumberFormat(tag);const date=new Intl.DateTimeFormat(tag,{timeZone:'Europe/Madrid',year:'numeric',month:'long',day:'numeric'});return {tag,canonical:Intl.getCanonicalLocales(tag)[0],numberSupported:Intl.NumberFormat.supportedLocalesOf([tag]).length===1,dateSupported:Intl.DateTimeFormat.supportedLocalesOf([tag]).length===1,numberLocale:number.resolvedOptions().locale,dateLocale:date.resolvedOptions().locale,number:number.format(1234.5),date:date.format(new Date('2026-03-29T12:00:00Z')),timeZone:date.resolvedOptions().timeZone}})",["ca-ES-valencia","ca-ES","eu-ES","gl-ES"]);
+ for(const entry of regional){assert.equal(entry.canonical,entry.tag);assert.equal(entry.timeZone,"Europe/Madrid");assert(entry.number&&entry.date);}
+ console.log("REGIONAL_INTL_PREFLIGHT",JSON.stringify(regional));
  const gen=path.join(root,"generar_dashboard.html");
  const locs=["es-ES","en","fr-FR","de-DE","pt-PT","it-IT"];
  const kpiKeys=["kpi.googleTotal","kpi.googleScore","kpi.periodReviews","kpi.periodRating","kpi.storeGoal","identified","unidentified","kpi.exclusions","kpi.low","kpi.audit"];

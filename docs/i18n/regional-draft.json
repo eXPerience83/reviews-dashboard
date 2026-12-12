@@ -1,0 +1,523 @@
+{
+  "review.noDate": {
+    "ca": "Sense data",
+    "eu": "Datarik gabe",
+    "gl": "Sen data"
+  },
+  "review.noText": {
+    "ca": "Sense text",
+    "eu": "Testurik gabe",
+    "gl": "Sen texto"
+  },
+  "review.date": {
+    "ca": "Data",
+    "eu": "Data",
+    "gl": "Data"
+  },
+  "review.score": {
+    "ca": "Nota",
+    "eu": "Puntuazioa",
+    "gl": "Nota"
+  },
+  "review.assignment": {
+    "ca": "Assignació",
+    "eu": "Esleipena",
+    "gl": "Asignación"
+  },
+  "review.text": {
+    "ca": "Ressenya",
+    "eu": "Iritzia",
+    "gl": "Recensión"
+  },
+  "review.correct": {
+    "ca": "Corregir la identificació",
+    "eu": "Identifikazioa zuzendu",
+    "gl": "Corrixir a identificación"
+  },
+  "review.empty": {
+    "ca": "No hi ha ressenyes per a aquest filtre.",
+    "eu": "Ez dago iritzirik iragazki honetarako.",
+    "gl": "Non hai recensións para este filtro.",
+    "valencia": "No hi ha ressenyes per a este filtre."
+  },
+  "review.results": {
+    "ca": "Resultats: {count} · Possibles absències per revisar en aquest període: {pending}",
+    "eu": "Emaitzak: {count} · Aldi honetan berrikusteko egon daitezkeen faltak: {pending}",
+    "gl": "Resultados: {count} · Posibles ausencias por revisar neste período: {pending}",
+    "valencia": "Resultats: {count} · Possibles absències per revisar en este període: {pending}"
+  },
+  "review.identified": {
+    "ca": "Identificada",
+    "eu": "Identifikatua",
+    "gl": "Identificada"
+  },
+  "review.excluded": {
+    "ca": "Editada/exclosa",
+    "eu": "Editatua/baztertua",
+    "gl": "Editada/excluída"
+  },
+  "review.check": {
+    "ca": "Per revisar",
+    "eu": "Berrikustekoa",
+    "gl": "Por revisar"
+  },
+  "review.missing": {
+    "ca": "Possiblement absent",
+    "eu": "Baliteke falta izatea",
+    "gl": "Posiblemente ausente"
+  },
+  "review.historical": {
+    "ca": "Observació històrica",
+    "eu": "Ohar historikoa",
+    "gl": "Observación histórica"
+  },
+  "review.noLink": {
+    "ca": "Enllaç individual no disponible",
+    "eu": "Banakako esteka ez dago erabilgarri",
+    "gl": "Ligazón individual non dispoñible"
+  },
+  "review.link": {
+    "ca": "Veure a Google ↗",
+    "eu": "Google-n ikusi ↗",
+    "gl": "Ver en Google ↗",
+    "valencia": "Vore en Google ↗"
+  },
+  "review.linkTitle": {
+    "ca": "Enllaç derivat de l’identificador; Google pot no mostrar una ressenya retirada",
+    "eu": "Identifikatzailetik eratorritako esteka; baliteke Google-k kendutako iritzia ez erakustea",
+    "gl": "Ligazón derivada do identificador; Google pode non amosar unha recensión retirada"
+  },
+  "review.existing": {
+    "ca": "Comercial existent",
+    "eu": "Lehendik dagoen saltzailea",
+    "gl": "Comercial existente"
+  },
+  "review.exactAlias": {
+    "ca": "Àlies exacte",
+    "eu": "Alias zehatza",
+    "gl": "Alias exacto"
+  },
+  "review.addAlias": {
+    "ca": "Afegir àlies",
+    "eu": "Aliasa gehitu",
+    "gl": "Engadir alias"
+  },
+  "review.create": {
+    "ca": "Crear",
+    "eu": "Sortu",
+    "gl": "Crear"
+  },
+  "config.merged": {
+    "ca": "Fusionat dins de {id}",
+    "eu": "{id} barruan bateratua",
+    "gl": "Fusionado dentro de {id}"
+  },
+  "config.ranked": {
+    "ca": "Al rànquing",
+    "eu": "Sailkapenean",
+    "gl": "Na clasificación",
+    "valencia": "En el rànquing"
+  },
+  "config.ignored": {
+    "ca": "Ignorat",
+    "eu": "Baztertua",
+    "gl": "Ignorado"
+  },
+  "config.detected": {
+    "ca": "Detectat automàticament",
+    "eu": "Automatikoki detektatua",
+    "gl": "Detectado automaticamente"
+  },
+  "config.nameOf": {
+    "ca": "Nom de {name}",
+    "eu": "{name}(r)en izena",
+    "gl": "Nome de {name}"
+  },
+  "config.aliasesOf": {
+    "ca": "Àlies de {name}",
+    "eu": "{name}(r)en aliasak",
+    "gl": "Alias de {name}"
+  },
+  "config.include": {
+    "ca": "Incloure al rànquing/KPI",
+    "eu": "Sailkapenean/KPIetan sartu",
+    "gl": "Incluír na clasificación/KPI",
+    "valencia": "Incloure en el rànquing/KPI"
+  },
+  "config.goalOf": {
+    "ca": "Objectiu de {name}",
+    "eu": "{name}(r)en helburua",
+    "gl": "Obxectivo de {name}"
+  },
+  "config.ignore": {
+    "ca": "Ignorar",
+    "eu": "Baztertu",
+    "gl": "Ignorar"
+  },
+  "config.reactivate": {
+    "ca": "Reactivar",
+    "eu": "Berraktibatu",
+    "gl": "Reactivar"
+  },
+  "config.mergeOf": {
+    "ca": "Fusionar {name} dins de",
+    "eu": "{name} honen barruan bateratu",
+    "gl": "Fusionar {name} dentro de"
+  },
+  "config.mergeInto": {
+    "ca": "Fusionar dins de…",
+    "eu": "Honen barruan bateratu…",
+    "gl": "Fusionar dentro de…"
+  },
+  "config.merge": {
+    "ca": "Fusionar",
+    "eu": "Bateratu",
+    "gl": "Fusionar"
+  },
+  "config.aliases": {
+    "ca": "Àlies",
+    "eu": "Aliasak",
+    "gl": "Alias"
+  },
+  "config.actions": {
+    "ca": "Accions",
+    "eu": "Ekintzak",
+    "gl": "Accións"
+  },
+  "config.empty": {
+    "ca": "Encara no hi ha comercials configurats.",
+    "eu": "Oraindik ez dago saltzailerik konfiguratuta.",
+    "gl": "Aínda non hai comerciais configurados."
+  },
+  "config.count": {
+    "ca": "{count} comercials",
+    "eu": "{count} saltzaile",
+    "gl": "{count} comerciais"
+  },
+  "config.countOne": {
+    "ca": "{count} comercial",
+    "eu": "{count} saltzaile",
+    "gl": "{count} comercial"
+  },
+  "rank.person": {
+    "ca": "Comercial",
+    "eu": "Saltzailea",
+    "gl": "Comercial"
+  },
+  "rank.previous": {
+    "ca": "Període ant.",
+    "eu": "Aurreko aldia",
+    "gl": "Período ant."
+  },
+  "rank.trend": {
+    "ca": "Tendència",
+    "eu": "Joera",
+    "gl": "Tendencia"
+  },
+  "rank.average": {
+    "ca": "Mitjana",
+    "eu": "Batezbestekoa",
+    "gl": "Media"
+  },
+  "rank.goal": {
+    "ca": "Objectiu",
+    "eu": "Helburua",
+    "gl": "Obxectivo"
+  },
+  "rank.status": {
+    "ca": "Estat",
+    "eu": "Egoera",
+    "gl": "Estado"
+  },
+  "rank.empty": {
+    "ca": "No hi ha comercials al rànquing.",
+    "eu": "Ez dago saltzailerik sailkapenean.",
+    "gl": "Non hai comerciais na clasificación.",
+    "valencia": "No hi ha comercials en el rànquing."
+  },
+  "rank.emptyHelp": {
+    "ca": "No hi ha comercials al rànquing. Afegeix-ne o importa una configuració.",
+    "eu": "Ez dago saltzailerik sailkapenean. Gehitu saltzaileak edo inportatu konfigurazio bat.",
+    "gl": "Non hai comerciais na clasificación. Engádeos ou importa unha configuración.",
+    "valencia": "No hi ha comercials en el rànquing. Afig-ne o importa una configuració."
+  },
+  "rank.legend": {
+    "ca": "Semàfor",
+    "eu": "Semaforoa",
+    "gl": "Semáforo"
+  },
+  "rank.legendTitle": {
+    "ca": "Semàfor de l’objectiu",
+    "eu": "Helburuaren semaforoa",
+    "gl": "Semáforo do obxectivo"
+  },
+  "rank.legendNote": {
+    "ca": "Percentatge de ressenyes respecte de l’objectiu individual.",
+    "eu": "Banakako helburuarekiko iritzien ehunekoa.",
+    "gl": "Porcentaxe de recensións respecto do obxectivo individual."
+  },
+  "rank.band.danger": {
+    "ca": "Crític",
+    "eu": "Kritikoa",
+    "gl": "Crítico"
+  },
+  "rank.band.warn": {
+    "ca": "Risc",
+    "eu": "Arriskua",
+    "gl": "Risco"
+  },
+  "rank.band.near": {
+    "ca": "A prop",
+    "eu": "Gertu",
+    "gl": "Preto"
+  },
+  "rank.band.good": {
+    "ca": "Assolit",
+    "eu": "Beteta",
+    "gl": "Cumprido"
+  },
+  "rank.band.excellent": {
+    "ca": "Excel·lent",
+    "eu": "Bikaina",
+    "gl": "Excelente"
+  },
+  "rank.top": {
+    "ca": "Els {shown} primers de {total} comercials",
+    "eu": "{total} saltzailetik lehen {shown}",
+    "gl": "Os {shown} primeiros de {total} comerciais"
+  },
+  "rank.count": {
+    "ca": "{count} comercials al rànquing",
+    "eu": "{count} saltzaile sailkapenean",
+    "gl": "{count} comerciais na clasificación",
+    "valencia": "{count} comercials en el rànquing"
+  },
+  "rank.countOne": {
+    "ca": "{count} comercial al rànquing",
+    "eu": "{count} saltzaile sailkapenean",
+    "gl": "{count} comercial na clasificación",
+    "valencia": "{count} comercial en el rànquing"
+  },
+  "language": {
+    "ca": "Idioma",
+    "eu": "Hizkuntza",
+    "gl": "Idioma"
+  },
+  "summary": {
+    "ca": "Resum",
+    "eu": "Laburpena",
+    "gl": "Resumo"
+  },
+  "config": {
+    "ca": "Configuració",
+    "eu": "Konfigurazioa",
+    "gl": "Configuración"
+  },
+  "period.report": {
+    "ca": "Període de l’informe",
+    "eu": "Txostenaren aldia",
+    "gl": "Período do informe"
+  },
+  "period.goals": {
+    "ca": "Els objectius mensuals no es prorrategen.",
+    "eu": "Hileko helburuak ez dira hainbanatzen.",
+    "gl": "Os obxectivos mensuais non se ratean."
+  },
+  "ranking": {
+    "ca": "Rànquing",
+    "eu": "Sailkapena",
+    "gl": "Clasificación"
+  },
+  "reviews": {
+    "ca": "Ressenyes",
+    "eu": "Iritziak",
+    "gl": "Recensións"
+  },
+  "alerts": {
+    "ca": "Alertes",
+    "eu": "Alertak",
+    "gl": "Alertas"
+  },
+  "info": {
+    "ca": "Informació",
+    "eu": "Informazioa",
+    "gl": "Información"
+  },
+  "unidentified": {
+    "ca": "Sense identificar",
+    "eu": "Identifikatu gabe",
+    "gl": "Sen identificar"
+  },
+  "multiple": {
+    "ca": "Diversos comercials",
+    "eu": "Hainbat saltzaile",
+    "gl": "Varios comerciais"
+  },
+  "outside": {
+    "ca": "Fora del rànquing",
+    "eu": "Sailkapenetik kanpo",
+    "gl": "Fóra da clasificación"
+  },
+  "excluded": {
+    "ca": "Editades/excloses",
+    "eu": "Editatuak/baztertuak",
+    "gl": "Editadas/excluídas"
+  },
+  "theme.blue": {
+    "ca": "Blau",
+    "eu": "Urdina",
+    "gl": "Azul"
+  },
+  "theme.yellow": {
+    "ca": "Groc",
+    "eu": "Horia",
+    "gl": "Amarelo"
+  },
+  "theme.green": {
+    "ca": "Verd",
+    "eu": "Berdea",
+    "gl": "Verde"
+  },
+  "theme.warm-orange": {
+    "ca": "Taronja càlid",
+    "eu": "Laranja beroa",
+    "gl": "Laranxa cálida"
+  },
+  "theme.violet": {
+    "ca": "Violeta",
+    "eu": "Morea",
+    "gl": "Violeta"
+  },
+  "name": {
+    "ca": "Nom",
+    "eu": "Izena",
+    "gl": "Nome"
+  },
+  "period.last30": {
+    "ca": "Últims 30 dies",
+    "eu": "Azken 30 egunak",
+    "gl": "Últimos 30 días"
+  },
+  "period.current": {
+    "ca": "Mes en curs",
+    "eu": "Uneko hilabetea",
+    "gl": "Mes en curso"
+  },
+  "period.all": {
+    "ca": "Tot l’interval importat",
+    "eu": "Inportatutako tarte osoa",
+    "gl": "Todo o intervalo importado"
+  },
+  "kpi.average": {
+    "ca": "Nota mitjana",
+    "eu": "Batez besteko puntuazioa",
+    "gl": "Nota media"
+  },
+  "kpi.googleTotal": {
+    "ca": "Total de ressenyes de Google",
+    "eu": "Google-ko iritziak guztira",
+    "gl": "Total de recensións de Google"
+  },
+  "kpi.googleScore": {
+    "ca": "Puntuació de Google",
+    "eu": "Google-ko puntuazioa",
+    "gl": "Puntuación de Google"
+  },
+  "kpi.storeGoal": {
+    "ca": "Objectiu de la botiga",
+    "eu": "Dendaren helburua",
+    "gl": "Obxectivo da tenda"
+  },
+  "kpi.low": {
+    "ca": "Alertes ≤3★",
+    "eu": "Alertak ≤3★",
+    "gl": "Alertas ≤3★"
+  },
+  "kpi.audit": {
+    "ca": "Per revisar",
+    "eu": "Berrikustekoak",
+    "gl": "Por revisar"
+  },
+  "kpi.observed": {
+    "ca": "Ressenyes observades · cobertura no verificada",
+    "eu": "Behatutako iritziak · estaldura egiaztatu gabe",
+    "gl": "Recensións observadas · cobertura non verificada"
+  },
+  "kpi.allPeriod": {
+    "ca": "Totes les ressenyes del període",
+    "eu": "Aldiko iritzi guztiak",
+    "gl": "Todas as recensións do período"
+  },
+  "kpi.periodReviews": {
+    "ca": "Ressenyes del període",
+    "eu": "Aldiko iritziak",
+    "gl": "Recensións do período"
+  },
+  "kpi.periodRating": {
+    "ca": "Nota del període",
+    "eu": "Aldiko puntuazioa",
+    "gl": "Nota do período"
+  },
+  "kpi.googleUnavailable": {
+    "ca": "Dada global no disponible",
+    "eu": "Datu orokorra ez dago erabilgarri",
+    "gl": "Dato global non dispoñible"
+  },
+  "kpi.exclusions": {
+    "ca": "Excloses",
+    "eu": "Baztertuak",
+    "gl": "Excluídas"
+  },
+  "kpi.exclusionsHint": {
+    "ca": "Edició, diversos comercials o altres causes",
+    "eu": "Edizioa, hainbat saltzaile edo beste arrazoi batzuk",
+    "gl": "Edición, varios comerciais ou outras causas"
+  },
+  "review.exclusionsNote": {
+    "ca": "Les exclusions agrupen ressenyes no computables i ressenyes fora del rànquing per diversos comercials o per la configuració. Aquestes últimes continuen comptant per a la botiga. Les alertes i les ressenyes per revisar es poden solapar amb altres filtres.",
+    "eu": "Bazterketek zenbatu ezin diren iritziak eta hainbat saltzaile edo konfigurazioa direla eta sailkapenetik kanpo dauden iritziak biltzen dituzte. Azken horiek dendarako zenbatzen jarraitzen dute. Alertak eta berrikusteko iritziak beste iragazki batzuekin gainjar daitezke.",
+    "gl": "As exclusións agrupan recensións non computables e recensións fóra da clasificación por varios comerciais ou pola configuración. Estas últimas seguen contando para a tenda. As alertas e as recensións por revisar poden solaparse con outros filtros.",
+    "valencia": "Les exclusions agrupen ressenyes no computables i ressenyes fora del rànquing per diversos comercials o per la configuració. Estes últimes continuen comptant per a la botiga. Les alertes i les ressenyes per revisar es poden solapar amb altres filtres."
+  },
+  "kpi.listing": {
+    "ca": "Fitxa de Google",
+    "eu": "Google-ko fitxa",
+    "gl": "Ficha de Google"
+  },
+  "kpi.session": {
+    "ca": "Revisió durant aquesta sessió",
+    "eu": "Saio honetako berrikuspena",
+    "gl": "Revisión durante esta sesión",
+    "valencia": "Revisió durant esta sessió"
+  },
+  "kpi.one": {
+    "ca": "Un comercial computable",
+    "eu": "Zenbatzeko saltzaile bat",
+    "gl": "Un comercial computable"
+  },
+  "kpi.storeOnly": {
+    "ca": "Compten només per a la botiga",
+    "eu": "Dendarako soilik zenbatzen dira",
+    "gl": "Computan só para a tenda"
+  },
+  "kpi.noName": {
+    "ca": "Sense nom ni àlies reconegut",
+    "eu": "Izen edo alias ezagunik gabe",
+    "gl": "Sen nome nin alias recoñecido"
+  },
+  "kpi.auditOnly": {
+    "ca": "Visibles només per a auditoria",
+    "eu": "Auditoretzarako soilik ikusgai",
+    "gl": "Visibles só para auditoría"
+  },
+  "kpi.missing": {
+    "ca": "{count} possibles absents",
+    "eu": "{count} falta izan daitezke",
+    "gl": "{count} posibles ausentes"
+  },
+  "kpi.noGoal": {
+    "ca": "No s’aplica a tot l’interval",
+    "eu": "Ez zaio tarte osoari aplikatzen",
+    "gl": "Non se aplica ao intervalo completo"
+  }
+}
