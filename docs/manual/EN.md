@@ -26,7 +26,7 @@ New imports require the original `reviewId` of each review. Rows without a verif
 
 ## 3. Read the report
 
-The initial period is the last 30 calendar days including today. Select the current month, a month covered by the data, or Entire imported range. Monthly targets are not prorated; the full range has no monthly target comparison. Missing or invalid dates may appear in the full range but not in bounded periods.
+The initial period is the last 30 calendar days including today. Select the current month, a month covered by the data, or Entire imported range. Monthly targets are not prorated; the full range does not display a comparison with the monthly store target. The ranking still shows each salesperson’s monthly target and percentage, and alerts still compare each salesperson’s count with that target. Missing or invalid dates may appear in the full range but not in bounded periods.
 
 For period calculations, timestamps with a time zone are interpreted in Europe/Madrid; civil dates without a zone are preserved. When comparing the current month in progress with the previous month, the latter is the full month, not the same number of days.
 

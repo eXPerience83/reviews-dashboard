@@ -26,7 +26,7 @@ As novas importações exigem o `reviewId` original de cada avaliação. As linh
 
 ## 3. Ler o relatório
 
-O período inicial corresponde aos últimos 30 dias de calendário, incluindo hoje. Pode selecionar o mês atual, um mês presente nos dados ou Todo o intervalo importado. Os objetivos mensais não são proporcionais ao número de dias; o intervalo completo não tem comparação com um objetivo mensal. Datas ausentes ou inválidas podem aparecer no intervalo completo, mas não nos períodos delimitados.
+O período inicial corresponde aos últimos 30 dias de calendário, incluindo hoje. Pode selecionar o mês atual, um mês presente nos dados ou Todo o intervalo importado. Os objetivos mensais não são proporcionais ao número de dias; no intervalo completo não é apresentada a comparação com o objetivo mensal da loja. O ranking mantém o objetivo mensal e a percentagem de cada comercial; os alertas continuam a comparar a respetiva contagem com esse objetivo. Datas ausentes ou inválidas podem aparecer no intervalo completo, mas não nos períodos delimitados.
 
 No cálculo dos períodos, as datas e horas com fuso horário são interpretadas em Europe/Madrid; as datas civis sem fuso são preservadas. Ao comparar o mês em curso com o anterior, considera-se o mês anterior completo, e não o mesmo número de dias.
 

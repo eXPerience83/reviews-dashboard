@@ -26,7 +26,7 @@ Le nuove importazioni richiedono il `reviewId` originale di ogni recensione. Le 
 
 ## 3. Leggere il report
 
-Il periodo iniziale comprende gli ultimi 30 giorni di calendario, oggi incluso. Puoi scegliere il mese corrente, un mese presente nei dati o Intero intervallo importato. Gli obiettivi mensili non vengono riproporzionati; per l'intero intervallo non c'è confronto con un obiettivo mensile. Le date mancanti o non valide possono apparire nell'intero intervallo, ma non nei periodi delimitati.
+Il periodo iniziale comprende gli ultimi 30 giorni di calendario, oggi incluso. Puoi scegliere il mese corrente, un mese presente nei dati o Intero intervallo importato. Gli obiettivi mensili non vengono riproporzionati; per l'intero intervallo non viene mostrato il confronto con l'obiettivo mensile del negozio. La classifica mantiene l'obiettivo mensile e la percentuale di ogni commerciale; gli avvisi continuano a confrontare il relativo conteggio con tale obiettivo. Le date mancanti o non valide possono apparire nell'intero intervallo, ma non nei periodi delimitati.
 
 Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in Europe/Madrid; le date civili senza fuso vengono conservate. Se si confronta il mese in corso con quello precedente, si considera l’intero mese precedente, non lo stesso numero di giorni.
 

@@ -26,7 +26,7 @@ Les importacions noves requereixen el `reviewId` original de cada ressenya. Les 
 
 ## 3. Llegir l’informe
 
-El període inicial és Últims 30 dies naturals, inclòs hui. Pots triar el mes actual, mesos de les dades o Tot l’interval importat. Els objectius mensuals no es prorrategen; l’interval complet no té comparació amb l’objectiu mensual. Les dates absents o no vàlides poden aparèixer a l’interval complet però no en períodes delimitats.
+El període inicial és Últims 30 dies naturals, inclòs hui. Pots triar el mes actual, mesos de les dades o Tot l’interval importat. Els objectius mensuals no es prorrategen; en l’interval complet no es mostra la comparació amb l’objectiu mensual de la botiga. El rànquing manté l’objectiu mensual i el percentatge de cada comercial; les alertes continuen comparant-ne el recompte amb este objectiu. Les dates absents o no vàlides poden aparèixer a l’interval complet però no en períodes delimitats.
 
 Les dates amb hora i zona s’interpreten en Europe/Madrid per calcular els períodes; les dates civils sense zona es conserven. En comparar el mes en curs amb l’anterior, l’anterior és complet, no el mateix nombre de dies.
 

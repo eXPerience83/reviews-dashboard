@@ -26,7 +26,7 @@ Neue Importe benötigen die ursprüngliche `reviewId` jeder Rezension. Zeilen oh
 
 ## 3. Bericht lesen
 
-Der Anfangszeitraum umfasst die letzten 30 Kalendertage einschließlich heute. Sie können den aktuellen Monat, einen Monat aus den Daten oder Gesamter importierter Zeitraum wählen. Monatsziele werden nicht anteilig berechnet; für den Gesamtzeitraum gibt es keinen Vergleich mit einem Monatsziel. Fehlende oder ungültige Datumswerte können im Gesamtzeitraum erscheinen, jedoch nicht in zeitlich begrenzten Ansichten.
+Der Anfangszeitraum umfasst die letzten 30 Kalendertage einschließlich heute. Sie können den aktuellen Monat, einen Monat aus den Daten oder Gesamter importierter Zeitraum wählen. Monatsziele werden nicht anteilig berechnet; für den Gesamtzeitraum wird der Vergleich mit dem monatlichen Filialziel nicht angezeigt. Die Rangliste zeigt weiterhin das Monatsziel und den Zielerreichungsgrad jedes Mitarbeiters; die Warnungen vergleichen weiterhin die jeweilige Anzahl mit diesem Ziel. Fehlende oder ungültige Datumswerte können im Gesamtzeitraum erscheinen, jedoch nicht in zeitlich begrenzten Ansichten.
 
 Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid interpretiert; Kalenderdaten ohne Zeitzone bleiben erhalten. Beim Vergleich des laufenden Monats mit dem Vormonat wird der vollständige Vormonat verwendet, nicht die gleiche Anzahl von Tagen.
 

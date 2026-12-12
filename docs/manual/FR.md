@@ -26,7 +26,7 @@ Les nouveaux imports exigent le `reviewId` d’origine de chaque avis. Les ligne
 
 ## 3. Lire le rapport
 
-La période initiale couvre les 30 derniers jours calendaires, aujourd'hui inclus. Choisissez le mois en cours, un mois présent dans les données ou Toute la période importée. Les objectifs mensuels ne sont pas calculés au prorata ; la période complète n'a pas de comparaison avec un objectif mensuel. Les dates absentes ou invalides peuvent apparaître dans la période complète, mais pas dans une période délimitée.
+La période initiale couvre les 30 derniers jours calendaires, aujourd'hui inclus. Choisissez le mois en cours, un mois présent dans les données ou Toute la période importée. Les objectifs mensuels ne sont pas calculés au prorata ; pour la période complète, la comparaison avec l’objectif mensuel du magasin n’est pas affichée. Le classement conserve l’objectif mensuel et le pourcentage de chaque conseiller ; les alertes continuent de comparer son nombre d’avis à cet objectif. Les dates absentes ou invalides peuvent apparaître dans la période complète, mais pas dans une période délimitée.
 
 Pour le calcul des périodes, les dates et heures avec fuseau sont interprétées dans Europe/Madrid ; les dates civiles sans fuseau sont conservées. Si le mois en cours est comparé au mois précédent, celui-ci est pris en entier, et non sur le même nombre de jours.
 

@@ -26,7 +26,7 @@ Inportazio berriek iritzi bakoitzaren jatorrizko `reviewId`a behar dute. ID egia
 
 ## 3. Txostena irakurtzea
 
-Hasierako aldia Azken 30 egun naturalak da, gaur barne. Uneko hilabetea, datuen hilabeteak edo Inportatutako tarte osoa hauta ditzakezu. Hileko helburuak ez dira hainbanatzen; tarte osoak ez du hileko helburuarekiko konparaziorik. Argitalpen-data falta duten edo baliogabea duten iritziak tarte osoan ager daitezke, baina ez dataren arabera mugatutako aldietan.
+Hasierako aldia Azken 30 egun naturalak da, gaur barne. Uneko hilabetea, datuen hilabeteak edo Inportatutako tarte osoa hauta ditzakezu. Hileko helburuak ez dira hainbanatzen; tarte osoan ez da dendaren hileko helburuarekiko konparazioa erakusten. Sailkapenak saltzaile bakoitzaren hileko helburua eta ehunekoa erakusten jarraitzen du; alertek saltzaile bakoitzaren iritzi kopurua helburu horrekin alderatzen jarraitzen dute. Argitalpen-data falta duten edo baliogabea duten iritziak tarte osoan ager daitezke, baina ez dataren arabera mugatutako aldietan.
 
 Ordua eta ordu-eremua duten datak Europe/Madrid eremuan interpretatzen dira aldiak kalkulatzeko; ordu-eremurik gabeko data zibilak gordetzen dira. Uneko hilabetea aurrekoarekin alderatzean, aurrekoa hilabete osoa da, ez egun kopuru bera.
 

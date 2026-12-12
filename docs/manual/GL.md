@@ -26,7 +26,7 @@ As importacións novas precisan o `reviewId` orixinal de cada recensión. As fil
 
 ## 3. Ler o informe
 
-O período inicial é Últimos 30 días naturais, incluído hoxe. Podes escoller mes actual, meses dos datos ou Todo o intervalo importado. Os obxectivos mensuais non se ratean; o intervalo completo non ten comparación co obxectivo mensual. As datas ausentes ou non válidas poden aparecer no intervalo completo, pero non nos períodos delimitados.
+O período inicial é Últimos 30 días naturais, incluído hoxe. Podes escoller mes actual, meses dos datos ou Todo o intervalo importado. Os obxectivos mensuais non se ratean; no intervalo completo non se amosa a comparación co obxectivo mensual da tenda. A clasificación mantén o obxectivo mensual e a porcentaxe de cada comercial; as alertas seguen comparando o seu reconto con ese obxectivo. As datas ausentes ou non válidas poden aparecer no intervalo completo, pero non nos períodos delimitados.
 
 As datas con hora e zona interprétanse en Europe/Madrid para o cálculo de períodos; as datas civís sen zona consérvanse. Ao comparar o mes actual en curso co anterior, o anterior é completo, non o mesmo número de días.
 
