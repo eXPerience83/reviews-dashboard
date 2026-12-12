@@ -26,7 +26,7 @@ Les nouveaux imports exigent le `reviewId` d’origine de chaque avis. Les ligne
 
 ## 3. Lire le rapport
 
-La période initiale couvre les 30 derniers jours calendaires, aujourd'hui inclus. Choisissez le mois en cours, un mois présent dans les données ou Toute la période importée. Les objectifs mensuels ne sont pas calculés au prorata ; la période complète n'a pas de comparaison avec un objectif mensuel. Les dates absentes ou invalides peuvent apparaître dans la période complète, mais pas dans une période délimitée.
+La période initiale couvre les 30 derniers jours calendaires, aujourd'hui inclus. Choisissez le mois en cours, un mois présent dans les données ou Toute la période importée. Les objectifs mensuels ne sont pas calculés au prorata ; pour la période complète, la comparaison avec l’objectif mensuel du magasin n’est pas affichée. Le classement conserve l’objectif mensuel et le pourcentage de chaque conseiller ; les alertes continuent de comparer son nombre d’avis à cet objectif. Les dates absentes ou invalides peuvent apparaître dans la période complète, mais pas dans une période délimitée.
 
 Pour le calcul des périodes, les dates et heures avec fuseau sont interprétées dans Europe/Madrid ; les dates civiles sans fuseau sont conservées. Si le mois en cours est comparé au mois précédent, celui-ci est pris en entier, et non sur le même nombre de jours.
 
@@ -48,7 +48,7 @@ Actif et au classement : éligible au crédit individuel, visible même à zéro
 
 Les noms composés ambigus nécessitent une vérification manuelle. La configuration explicite est prioritaire sur le catalogue. N'utilisez pas le classement automatique comme évaluation professionnelle définitive.
 
-Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. Les six langues de l'interface sont expérimentales. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
+Modifiez la langue de l'interface ou le thème graphique dans la configuration, puis appliquez les changements. La v0.2.0 propose six langues d’interface expérimentales. Le candidat r55, postérieur à la v0.2.0 (#52), ajoute le valencien, le catalan, le basque et le galicien (dix langues au total). Dans r55, si Chrome ne prend pas en charge les formats régionaux Intl demandés, les dates et nombres utilisent es-ES, sans modifier la préférence linguistique ni le fuseau d'analyse Europe/Madrid. Elles ne modifient pas les données originales des avis. Le thème concerne le HTML et le JPG, pas les calculs. Cinq thèmes sont disponibles : bleu (par défaut), jaune, vert, orange chaud et violet.
 
 ![Configuration du personnel, de la langue et du thème](../images/dashboard-config.webp)
 

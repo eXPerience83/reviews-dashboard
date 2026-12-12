@@ -17,7 +17,7 @@ El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CD
 
 En el dashboard, abre **Actualizar datos** e importa JSONL/JSON de la misma tienda, o utiliza Apify opcionalmente con conexión a internet, tu token y tu cuenta. Obtener reseñas requiere consentimiento y límite en USD; Recuperar resultados usa un Run ID anterior sin iniciar otra extracción. Revisa la vista previa y pulsa Aplicar actualización, después Guarda el dashboard actualizado. Una captura parcial no confirma desapariciones ni elimina automáticamente las reseñas anteriores. El token no se guarda. Cerrar el HTML no cancela una ejecución remota. Para reemplazar manualmente el archivo anterior, activa la pregunta de ubicación de descarga en Chrome.
 
-El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La versión 0.2.0 se prepara para distribución estable; la publicación y validación del artefacto definitivo se gestionan en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12).
+El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La [versión estable v0.2.0](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.0) está publicada y aceptada en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12). Los cambios de mantenimiento posteriores siguen pendientes de publicación.
 
 ### Manuales de usuario
 
@@ -27,8 +27,12 @@ El candidato r52 superó las comprobaciones de aceptación de [#2](https://githu
 - [Deutsch — Benutzerhandbuch](docs/manual/DE.md)
 - [Português (Portugal) — manual do utilizador](docs/manual/PT.md)
 - [Italiano — manuale utente](docs/manual/IT.md)
+- [Valencià — manual d’usuari](docs/manual/VA.md)
+- [Català — manual d’usuari](docs/manual/CA.md)
+- [Euskara — erabiltzailearen eskuliburua](docs/manual/EU.md)
+- [Galego — manual de usuario](docs/manual/GL.md)
 
-Documentación de v0.2.0. Las pruebas de referencia en Chrome y la revisión de los seis idiomas están registradas en #10; no equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
+Documentación de v0.2.0 y mantenimiento posterior (#13/#52). Los cuatro nuevos manuales corresponden al candidato r55 aún no publicado. Las pruebas de referencia de los seis idiomas originales están registradas en #10; la revisión de los nuevos idiomas se gestiona en #52. No equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
 
 ### Demo ficticia sin Apify
 

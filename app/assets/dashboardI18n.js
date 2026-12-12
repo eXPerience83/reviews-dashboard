@@ -12,8 +12,2411 @@
     // Existing translations keep their fixed columns independently of the
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
+    const CATALAN_MESSAGES = Object.freeze({
+      "release.change.regionalLocales":
+        "Interfície en valencià, català, basc i gallec, amb paritat de catàleg.",
+      "identity.omitted":
+        "S’han omès {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada.",
+      "identity.legacy":
+        "Es conserven {count} ressenyes antigues amb identitat no verificada. No es fusionen automàticament amb identificadors nous.",
+      "error.captureNoOriginalIds":
+        "La captura no conté ressenyes amb identificador original; no s’apliquen canvis.",
+      "release.change.originalReviewIds":
+        "Identificadors originals obligatoris per a ressenyes noves; conservació de còpies antigues amb identitat no verificada.",
+      "release.change.commercialOccurrences":
+        "Coincidència dels àlies configurats amb els seus separadors i atribució conservadora en llistes i traduccions.",
+      "release.change.explicitServiceAttribution":
+        "Detecció automàtica d’atribucions explícites a la persona que ha prestat l’atenció.",
+      "release.change.observedComparison":
+        "Comparatives de dades disponibles després d’una actualització parcial, sense amagar la incertesa de cobertura.",
+      "release.change.noncommercialLicense":
+        "Llicència del programari PolyForm Noncommercial 1.0.0; es conserven les llicències de dades independents.",
+      "release.change.cspHashes":
+        "Política CSP amb resums criptogràfics SHA-256 per als scripts i bloqueig dels gestors en línia en tots dos HTML autònoms.",
+      "release.change.madridCalendar":
+        "Dates analítiques en Europe/Madrid i avís en comparar un mes en curs amb l’anterior complet.",
+      "release.change.nameFallbackAudit":
+        "Detecció automàtica de comercials més precisa davant d’homògrafs, marques i expressions comunes.",
+      "release.change.accessibleCorrections":
+        "Controls de correcció plegables, camps identificats i conservació del focus en editar ressenyes i comercials.",
+      "release.change.uiPolish":
+        "Indicadors ordenats per resultats, atribució i context de Google; millores de llegibilitat i navegació sense canvis de càlcul.",
+      "release.change.internalCleanup":
+        "Neteja de rutes internes heretades i validacions compartides d’identificadors i dates, sense canvis de comportament.",
+      "release.change.catalogVerification":
+        "Procedència de l’INE i Berlín verificada de nou; data de publicació de l’INE a l’atribució.",
+      "release.change.internationalNames":
+        "Pilot de noms internacionals amb context explícit i procedència separada.",
+      "release.berlinNamesCredit":
+        "Dades de noms de Berlín, 2023; selecció i normalització (60 candidats, 41 de nous habilitats al pilot)",
+      "release.change.multilingualContext":
+        "Contextos comercials en sis idiomes amb catàleg acreditat i textos separats.",
+      "release.change.editedMetadata":
+        "Metadades d’edició de ressenyes en sis idiomes; es conserven les dates i els textos originals.",
+      "release.change.nameMinimization":
+        "Minimització dels noms complets inferits; es conserven els àlies configurats.",
+      "error.dashboardBytes": "L’historial del tauler supera els 64 MiB.",
+      "error.dashboardSources": "L’historial supera les 1024 fonts.",
+      "error.dashboardReferences":
+        "L’historial supera les 250000 referències a captures.",
+      "error.configPeople": "La configuració supera els 1000 comercials.",
+      "error.configAliases": "La configuració supera els 10000 àlies.",
+      "error.configDepth":
+        "La configuració supera els 32 nivells de profunditat.",
+      "error.configNodes": "La configuració supera els 100000 elements.",
+      "release.change.historyLimits":
+        "Límits acumulats de l’historial i de l’estructura de configuració.",
+      "error.apiResponseLimit": "Una resposta d’Apify supera els 8 MiB.",
+      "error.apiDatasetBytes": "El conjunt de dades d’Apify supera els 24 MiB.",
+      "error.apiJsonlBytes": "El JSONL d’Apify supera els 32 MiB.",
+      "release.change.apiLimits":
+        "Lectura limitada de respostes i mida acumulada d’Apify.",
+      "error.limitReviewFile": "La captura supera els 32 MiB.",
+      "error.limitReviewBatch": "La selecció de captures supera els 64 MiB.",
+      "error.limitReviewFiles":
+        "La selecció supera els 128 fitxers de ressenyes.",
+      "error.limitReviewRows":
+        "La selecció supera les 50000 files de ressenyes.",
+      "error.limitConfig": "La configuració supera els 2 MiB.",
+      "error.limitBackup": "La còpia completa supera els 96 MiB.",
+      "release.change.localLimits":
+        "Límits de mida i files en importacions locals i restauració.",
+      "release.change.ptIt":
+        "Interfície en portuguès de Portugal i italià, amb paritat de catàleg.",
+      "release.change.catalogReady":
+        "Catàleg extensible preparat per a idiomes nous, amb control de paritat.",
+      "release.usage": "Versió estable",
+      "release.candidate": "Candidat {version}",
+      "release.unassembled": "Sense assemblar (desenvolupament)",
+      "release.build": "{build} · {channel} · compilació {fingerprint}",
+      "release.namesCredit":
+        "Dades de noms: INE, censos anuals de població, 01/01/2025 (publicat el 23/04/2026); selecció i normalització (113 noms)",
+      "gen.pageTitle": "Generador de taulers de ressenyes",
+      "jpg.downloadError": "No s’ha pogut generar el JPG.",
+      "release.change.metadata":
+        "Metadades de versió, atribució i avisos JPG traduïts.",
+      "release.change.validation":
+        "Errors parametritzats de configuració i importació traduïts.",
+      "release.change.diagnostics":
+        "Diagnòstics coneguts d’adquisició, captures i còpies traduïts.",
+      "release.change.generator":
+        "Selecció, resum, descàrregues i restauració del generador traduïts.",
+      "release.change.apiRedraw":
+        "Missatges d’Apify actualitzats en canviar l’idioma en tots dos HTML.",
+      "release.change.generatorApi":
+        "Missatges i resultats d’Apify del generador traduïts.",
+      "release.change.dashboardApi":
+        "Missatges d’adquisició d’Apify del tauler traduïts.",
+      "release.change.preview":
+        "Previsualitzacions, confirmacions i exportacions del tauler traduïdes.",
+      "release.change.capture":
+        "Indicadors de captura i recomptes traduïts en canviar l’idioma.",
+      "release.change.catalog":
+        "Procedència del catàleg de noms documentada; cobertura preservada.",
+      "release.change.license":
+        "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; aquesta versió utilitza PolyForm Noncommercial 1.0.0.",
+      "release.change.blue":
+        "Tema blau neutre per defecte en taulers nous; es conserven les preferències compatibles.",
+      "release.change.config":
+        "Missatges de configuració, assignació de comercials i desament traduïts.",
+      "release.change.comparison":
+        "Comparatives, dates visibles i diagnòstics coneguts traduïts sense alterar l’analítica.",
+      "release.change.tables":
+        "Taules de ressenyes i configuració, alertes i avisos de cobertura traduïts.",
+      "release.change.ranking":
+        "Rànquing HTML i JPG traduït a quatre idiomes (fase experimental).",
+      "release.change.firstLocale":
+        "Primera fase d’idiomes fora de línia: selectors, catàleg, textos estàtics i KPI (experimental).",
+      "release.change.themes":
+        "Cinc temes visuals reutilitzables per al tauler i el rànquing JPG.",
+      "release.change.identity":
+        "Protecció davant d’identitats de ressenya dubtoses i captures contradictòries.",
+      "release.change.version":
+        "Informació de versió i compilació integrada al tauler.",
+      "release.change.links":
+        "Enllaços individuals a Google i diagnòstic de possibles absències.",
+      "release.change.incremental":
+        "Actualització incremental per ID sense perdre les ressenyes anteriors.",
+      "release.change.history":
+        "Importació múltiple d’historials i còpia completa JSON restaurable.",
+      "release.change.merge":
+        "Grups de comercials fusionats: ignorar i reactivar conservant els àlies.",
+      "release.change.apify":
+        "Actualització autoritzada amb Apify, recuperació de captures i desament en HTML autònom.",
+      "validation.object": "ha de ser un objecte",
+      "validation.text": "ha de ser un text no buit",
+      "validation.nonNegative": "ha de ser un enter major o igual que zero",
+      "validation.textList": "ha de ser una llista de textos",
+      "validation.bool": "ha de ser true o false",
+      "validation.ignoredOnly": "només es permet en comercials ignorats",
+      "validation.notIgnored": "no es permet en comercials ignorats",
+      "validation.selfMerge": "no pot apuntar al mateix comercial",
+      "validation.mergeCycle": "s’ha detectat un cicle de fusions",
+      "validation.mergeMissing": "el comercial de destinació no existeix",
+      "validation.mergeChain":
+        "el comercial de destinació no pot estar fusionat",
+      "validation.acquisition": "període, màxim o pressupost no vàlid",
+      "validation.list": "ha de ser una llista",
+      "validation.status": "estat no vàlid: {value}",
+      "validation.duplicate": "ID duplicat: {value}",
+      "validation.expected": "ha de ser {value}",
+      "validation.json": "JSON no vàlid: {detail}",
+      "importError.json": "JSON no vàlid ({detail})",
+      "importError.jsonl": "JSONL no vàlid a la línia {line} ({detail})",
+      "importError.objectList": "s’esperava un objecte o una llista JSON",
+      "importError.backup":
+        "restaura aquesta còpia des del generador, no com una captura",
+      "importError.empty": "el fitxer és buit",
+      "importError.format": "format no compatible ({value})",
+      "importError.noReviews": "el fitxer no conté ressenyes",
+      "importError.rowObject": "{location} ha de ser un objecte",
+      "importError.rowIdentity":
+        "{location} no conté placeId, cid, store.id ni title + address per identificar la botiga",
+      "importError.identity": "identitat de botiga contradictòria",
+      "importError.acquisition": "metadades d’adquisició no vàlides",
+      "importError.date": "data de captura no vàlida",
+      "importError.dates": "dates de captura incompatibles",
+      "importError.acquisitionConflict": "metadades d’adquisició incompatibles",
+      "importError.line": "línia {number}",
+      "importError.item": "element {number}",
+      "importError.review": "ressenya {number}",
+      "importError.object": "objecte {number}",
+      "error.configUnavailable": "ConfigCodec no està disponible",
+      "error.configStoreMismatch":
+        "La configuració carregada sembla d’una altra botiga. Tria la configuració corresponent a aquest tauler.",
+      "error.configMissing": "El tauler no conté botiga i configuració",
+      "error.fileStoreId": "store.id no és vàlid per al nom del fitxer",
+      "error.aliasEmpty": "L’àlies no pot estar buit",
+      "error.aliasInactive": "L’àlies només es pot afegir a un comercial actiu",
+      "error.nameId": "El nom no permet crear un identificador vàlid",
+      "error.nameEmpty": "El nom del comercial no pot estar buit",
+      "error.ignoreInactive": "Només es pot ignorar un comercial actiu",
+      "error.reactivateMerged":
+        "Només es pot reactivar un comercial ignorat no fusionat",
+      "error.selfMerge": "Un comercial no es pot fusionar amb si mateix",
+      "error.sourceInactive": "El comercial d’origen ha d’estar actiu",
+      "error.targetInactive": "El comercial de destinació ha d’estar actiu",
+      "error.rankingCanvas": "Chrome no ha pogut crear el llenç del rànquing",
+      "error.mapsTarget":
+        "Introdueix un URL de Google Maps o un Place ID vàlid.",
+      "error.mapsLink":
+        "Utilitza un enllaç de Compartir, una fitxa de Google Maps o un Place ID.",
+      "error.apiOptions":
+        "Revisa el període, el màxim de ressenyes i el pressupost en USD.",
+      "error.apiPricing": "Model de preus d’Apify no verificable; no s’inicia.",
+      "error.apiMinimum": "Pressupost inferior al mínim d’Apify.",
+      "error.apiIdentifier":
+        "Identificador no vàlid. Consulta Apify abans de repetir-ho.",
+      "error.apiPending": "Recupera primer l’execució pendent.",
+      "error.apiRunIdentity": "No s’ha verificat la identitat de l’execució.",
+      "error.apiRow": "Fila no vàlida.",
+      "error.apiField": "Camp de ressenya no vàlid.",
+      "error.apiToken": "Introdueix el teu token personal d’Apify.",
+      "error.apiNetwork":
+        "Error de xarxa o de resposta d’Apify. Consulta la consola abans de repetir-ho.",
+      "error.apiAccount": "L’execució no pertany al compte del token.",
+      "error.apiRemoteCancel":
+        "Cancel·la les execucions recuperades des d’Apify.",
+      "error.apiBudget":
+        "Límit no confirmat. Revisa l’estat i el cost a Apify.",
+      "error.apiAttempted":
+        "Ja s’ha intentat iniciar una execució. Recupera’n el Run ID.",
+      "error.apiActor": "Actor no verificat.",
+      "error.apiDataset":
+        "Conjunt de dades buit, no verificable o superior al màxim.",
+      "error.apiBusy": "Ja hi ha una operació en curs.",
+      "error.apiOriginalAccount":
+        "Utilitza el compte original de l’execució pendent.",
+      "error.apiTimeout":
+        "Execució no reeixida o temps de seguiment esgotat. Conserva el Run ID.",
+      "error.apiFailed": "Execució no reeixida.",
+      "error.apiPartialPage":
+        "Pàgina incompleta; no s’importen dades parcials.",
+      "error.apiChangedDataset":
+        "El conjunt de dades ha canviat durant la descàrrega.",
+      "error.apiStoreIdentity": "Identitat de botiga no vàlida.",
+      "error.apiFinishedDate": "Data de finalització d’Apify no verificable.",
+      "error.captureStore":
+        "La captura pertany a una altra botiga o no se’n pot verificar la identitat",
+      "error.captureReplayUnknown":
+        "Captura ja registrada sense empremta verificable; no se’n pot confirmar el contingut. Conserva les dades actuals.",
+      "error.captureReplayConflict":
+        "Captura repetida amb contingut incompatible: observacions contradictòries",
+      "error.captureIdentity":
+        "Identitat de ressenyes no verificable entre captures: falten identificadors originals de Google. No s’apliquen canvis per evitar duplicats o fusions incorrectes. Conserva l’HTML i revisa els fitxers originals.",
+      "error.captureEmpty": "La captura és buida o incompleta",
+      "error.captureOlder": "La captura és anterior a l’actual",
+      "error.captureAudit":
+        "La captura conté files d’auditoria, no observacions",
+      "error.captureDuplicates":
+        "La captura conté duplicats amb dades incompatibles",
+      "error.captureStars":
+        "La captura no conté ressenyes amb estrelles vàlides",
+      "error.historyEmpty":
+        "Captura buida, incompleta o amb observacions incompatibles",
+      "error.historyDateConflict":
+        "Observacions incompatibles sense una data posterior fiable; utilitza una captura datada",
+      "error.historyCurrent":
+        "No es pot determinar la captura vigent o falten fitxers",
+      "error.historyDates":
+        "L’historial requereix dates reals anteriors o iguals a la captura vigent",
+      "error.historyContradiction":
+        "Observacions històriques contradictòries de la mateixa data",
+      "error.backupAcquisition": "Metadades d’adquisició no vàlides a la còpia",
+      "error.backupDate": "Data de captura no vàlida a la còpia",
+      "error.backupMode": "Mode de captura no vàlid a la còpia",
+      "error.backupStore":
+        "La configuració de la còpia pertany a una altra botiga",
+      "error.backupSources": "La còpia no conté ressenyes o fonts vàlides",
+      "error.backupDuplicates":
+        "La còpia conté identificadors de ressenya duplicats",
+      "error.backupAudit": "Estat d’auditoria no vàlid a la còpia",
+      "error.backupNotice": "Avís d’absència incomplet a la còpia",
+      "error.backupFormat": "Format o versió de còpia no compatible",
+      "error.importFiles": "Selecciona almenys un fitxer JSONL o JSON",
+      "error.importStoreIdentity":
+        "Identificadors de botiga incompatibles a la captura",
+      "api.invalidRunId": "Run ID no vàlid.",
+      "api.validateGenerator":
+        "S’està validant la botiga i preparant els resultats…",
+      "api.generatorResult":
+        "Resultats preparats, encara no incorporats. Comprova la fitxa i prem Confirma la botiga i utilitza les ressenyes per continuar. Conjunt de dades descarregat complet; la cobertura de Google no està garantida.",
+      "api.generatorPreview":
+        "{store} · {address} · {count} ressenyes · cost: {cost}",
+      "api.storeFallback": "Botiga",
+      "api.addressUnknown": "Adreça no indicada",
+      "api.fixConfig":
+        "Corregeix o retira el fitxer de configuració no vàlid abans d’aplicar-ho.",
+      "api.configMismatch":
+        "La configuració no coincideix amb la botiga. No s’han canviat les ressenyes.",
+      "api.invalidCapture": "Captura no vàlida.",
+      "api.generatorApplied": "Ressenyes incorporades. Pots generar el tauler.",
+      "api.confirmStore": "Confirmes que la fitxa mostrada és correcta?",
+      "api.unavailable":
+        "API no disponible: manca un Place ID o CID verificable.",
+      "api.checkRun": "S’està consultant l’execució a Apify…",
+      "api.preflight": "S’estan comprovant el compte, l’actor i el pressupost…",
+      "api.targetMissing":
+        "Aquesta botiga no té un Place ID o CID verificable.",
+      "api.confirmRecovery":
+        "Has comprovat a Apify que aquest Run ID correspon a l’extracció pendent? No s’atribuirà l’interval original sense verificar-lo.",
+      "api.consentRequired": "Confirma la despesa abans d’iniciar.",
+      "api.starting":
+        "S’està iniciant l’extracció; no ho repeteixis si falla la connexió.",
+      "api.runStatus": "Estat d’Apify: {status}",
+      "api.cancelRemote": " · Cancel·la des d’Apify.",
+      "api.cancelledResults":
+        "Cancel·lació sol·licitada; resultats no aplicats.",
+      "api.validateUpdate":
+        "S’està validant la botiga i preparant l’actualització…",
+      "api.costUnknown": "no indicat",
+      "api.updateResult":
+        "{count} files · cost: {cost}. Conjunt de dades complet, cobertura de Google no verificada. Resultats preparats, encara no integrats. Prem Aplica l’actualització sota la previsualització.",
+      "api.windowUnknown": "Interval original no comprovat.",
+      "api.limitReached": "S’ha assolit el límit de ressenyes.",
+      "api.duplicates": "ID repetits: {count}.",
+      "api.invalidDates": "Dates no vàlides: {count}.",
+      "api.outsideWindow": "Fora de l’interval: {count}.",
+      "api.keepRun": "{detail} Conserva el Run ID abans de repetir-ho.",
+      "api.confirmCancel":
+        "Vols cancel·lar l’execució remota? Pot haver-hi càrrecs.",
+      "api.cancelRequested": "Cancel·lació sol·licitada.",
+      "api.downloadProgress":
+        "S’estan descarregant ressenyes: {loaded} de {total}.",
+      "api.settling":
+        "Extracció finalitzada. S’està esperant que Apify consolidi els resultats…",
+      "api.counting": "S’està comprovant el nombre de ressenyes disponibles…",
+      "api.validating": "S’està validant el lot descarregat…",
+      "api.querying": "S’està consultant Apify…",
+      "update.oneStore": "El fitxer ha de contenir una única botiga",
+      "update.historyOneStore": "Cada fitxer ha de contenir una única botiga",
+      "update.replay":
+        "Captura ja registrada i verificada. No s’han modificat les dades.",
+      "update.preview":
+        "{added} noves · {changed} modificades · {repeated} repetides · {retained} anteriors conservades · {flagged} possibles absències per revisar (sense excloure per mera absència). {diagnostic}. Data de captura: {date}. Revisa-ho abans d’aplicar-ho.",
+      "update.unknownDate": "desconeguda",
+      "update.pending":
+        "Identitat de la botiga validada. Actualització pendent: prem Aplica l’actualització per integrar les ressenyes. Les dades actuals continuen sense canvis.",
+      "update.discarded": "Actualització descartada.",
+      "update.reading": "S’està llegint el fitxer…",
+      "update.importError": "No s’ha pogut importar: {detail}",
+      "update.historyReading": "S’estan llegint els fitxers històrics…",
+      "update.historyPreview":
+        "{count} fitxers històrics · {added} ressenyes afegides · {updated} observacions històriques actualitzades · {repeated} coincidències conservades. La captura vigent no canvia. Cobertura no verificada.",
+      "update.historyPending":
+        "Historial preparat. Prem Aplica l’actualització per incorporar-lo; les dades actuals continuen sense canvis.",
+      "update.historyError": "No s’ha pogut importar l’historial: {detail}",
+      "update.personPending": "Afegeix o esborra el comercial pendent.",
+      "update.confirmUnknownDate":
+        "La data real de captura és desconeguda. Vols aplicar igualment les dades observades?",
+      "update.applied":
+        "Dades actualitzades. Desa l’HTML per conservar els canvis.",
+      "update.noReviews": "No hi ha ressenyes observades per exportar",
+      "update.jsonlRequested": "Descàrrega JSONL sol·licitada.",
+      "update.exportError": "No s’ha pogut exportar: {detail}",
+      "update.backupPendingPerson":
+        "Afegeix o esborra el comercial pendent abans d’exportar.",
+      "update.backupInvalid": "Revisa la configuració abans d’exportar.",
+      "update.backupRequested":
+        "Còpia completa sol·licitada. Comprova la descàrrega.",
+      "update.backupError": "No s’ha pogut exportar la còpia: {detail}",
+      "capture.local": "Captura local",
+      "status.unsaved": "Canvis pendents de desar.",
+      "status.saved": "Sense canvis pendents.",
+      "status.savePendingUpdate":
+        "Aplica o descarta l’actualització pendent abans de desar.",
+      "status.savePendingPerson":
+        "Afegeix o esborra el nou comercial pendent abans de desar.",
+      "status.saveInvalid": "No es pot desar: revisa la configuració pendent.",
+      "status.saveRequested":
+        "Descàrrega sol·licitada. Comprova que l’HTML s’ha desat abans de tancar.",
+      "status.saveError": "No s’ha pogut preparar l’HTML: {detail}",
+      "status.aliasConfirm":
+        "L’àlies «{alias}» sembla una paraula genèrica o una marca i no es pot afegir automàticament. Vols afegir-lo manualment de tota manera?",
+      "status.aliasBlocked":
+        "Aquest àlies sembla una paraula genèrica o una marca i no s’ha afegit. Revisa el nom o utilitza un àlies més específic.",
+      "status.applyError": "No s’ha pogut aplicar el canvi: {detail}",
+      "status.applied": "Canvis aplicats.",
+      "status.mergeTarget": "Tria el comercial de destinació de la fusió.",
+      "status.ignored": "{name} s’ha marcat com a Ignorat.",
+      "status.reactivated": "{name} s’ha reactivat i entra al rànquing.",
+      "status.merged": "{name} s’ha fusionat dins de {target}.",
+      "status.personRequired": "Escriu el nom del nou comercial.",
+      "status.personAdded": "{name} afegit i activat al rànquing.",
+      "status.aliasRequired": "Selecciona un comercial i escriu l’àlies exacte",
+      "status.aliasAdded":
+        "Àlies «{alias}» afegit. Exporta la configuració per conservar-lo.",
+      "status.personFromReview":
+        "{name} creat des de la ressenya. Exporta la configuració per conservar-lo.",
+      "status.configExported": "Configuració descarregada: {file}",
+      "status.configExportError": "No s’ha pogut exportar: {detail}",
+      "status.configReplace":
+        "Vols substituir la configuració actual i els seus canvis pendents?",
+      "status.configImported": "Configuració importada: {file}",
+      "status.configImportedDetected":
+        "Configuració importada; comercials nous detectats automàticament: {count}.",
+      "status.configImportError": "No s’ha pogut importar: {detail}",
+      "status.detected":
+        "Comercials detectats automàticament: {count}. Exporta la configuració per conservar-los.",
+      "comparison.unverified":
+        "Comparativa de dades disponibles; cobertura no verificada.",
+      "comparison.title": "Comparació amb {period}",
+      "comparison.detail":
+        "{count} ressenyes ({delta}) i {average} de mitjana ({averageDelta}).",
+      "comparison.detailOne":
+        "{count} ressenya ({delta}) i {average} de mitjana ({averageDelta}).",
+      "comparison.partialMonth":
+        "Mes en curs fins avui en comparació amb el mes anterior complet.",
+      "comparison.none": "Comparació no disponible",
+      "comparison.noneDetail":
+        "No hi ha dades anteriors computables per comparar; no equival a zero ressenyes.",
+      "comparison.last30": "30 dies anteriors",
+      "audit.edited": "editada",
+      "audit.excluded": "exclosa",
+      "audit.invalidStars": "estrelles no vàlides",
+      "audit.check": "per revisar",
+      "audit.missing":
+        "Possible ressenya absent: apareixia en una captura anterior i no apareix a la captura comparable més recent. Revisa-la manualment.",
+      "audit.incomparable":
+        "Per revisar: apareixia en una captura anterior, però no es pot confirmar si ha desaparegut perquè la captura nova podria no ser comparable o completa.",
+      "audit.unobserved":
+        "No observada a la captura nova; cobertura no verificada.",
+      "audit.provisional":
+        "Per revisar: no observada dins de l’interval comparable. Google pot haver-la omès o amagat; no se’n confirma la desaparició.",
+      "audit.window": "No avaluades: interval original desconegut",
+      "audit.limit": "No avaluades: límit de ressenyes assolit o desconegut",
+      "audit.budget":
+        "No avaluades: cost o pressupost insuficientment acreditat",
+      "audit.anomalies": "No avaluades: anomalies d’ID o dates a l’extracció",
+      "audit.dates": "No avaluades: dates de publicació no comparables",
+      "audit.ids": "No avaluades: falten identificadors originals de Google",
+      "audit.interval": "No avaluades: interval observat insuficient",
+      "audit.previous":
+        "No avaluades: no hi ha una captura anterior amb data comparable",
+      "audit.noReviews":
+        "No avaluades: no hi ha ressenyes anteriors comparables a l’interval",
+      "audit.counts":
+        "Ressenyes anteriors comparables: {evaluated}; possibles absències en aquesta actualització: {flagged}. Cobertura no verificada.",
+      "review.noDate": "Sense data",
+      "review.noText": "Sense text",
+      "review.date": "Data",
+      "review.score": "Nota",
+      "review.assignment": "Assignació",
+      "review.text": "Ressenya",
+      "review.correct": "Corregir la identificació",
+      "review.empty": "No hi ha ressenyes per a aquest filtre.",
+      "review.results":
+        "Resultats: {count} · Possibles absències per revisar en aquest període: {pending}",
+      "review.identified": "Identificada",
+      "review.excluded": "Editada/exclosa",
+      "review.check": "Per revisar",
+      "review.missing": "Possiblement absent",
+      "review.historical": "Observació històrica",
+      "review.noLink": "Enllaç individual no disponible",
+      "review.link": "Veure a Google ↗",
+      "review.linkTitle":
+        "Enllaç derivat de l’identificador; Google pot no mostrar una ressenya retirada",
+      "review.existing": "Comercial existent",
+      "review.exactAlias": "Àlies exacte",
+      "review.addAlias": "Afegir àlies",
+      "review.create": "Crear",
+      "config.merged": "Fusionat dins de {id}",
+      "config.ranked": "Al rànquing",
+      "config.ignored": "Ignorat",
+      "config.detected": "Detectat automàticament",
+      "config.nameOf": "Nom de {name}",
+      "config.aliasesOf": "Àlies de {name}",
+      "config.include": "Incloure al rànquing/KPI",
+      "config.goalOf": "Objectiu de {name}",
+      "config.ignore": "Ignorar",
+      "config.reactivate": "Reactivar",
+      "config.mergeOf": "Fusionar {name} dins de",
+      "config.mergeInto": "Fusionar dins de…",
+      "config.merge": "Fusionar",
+      "config.aliases": "Àlies",
+      "config.actions": "Accions",
+      "config.empty": "Encara no hi ha comercials configurats.",
+      "config.count": "{count} comercials",
+      "config.countOne": "{count} comercial",
+      "alert.low": "Ressenyes ≤3★",
+      "alert.provisional": "Possibles absències (sense excloure)",
+      "alert.noEvaluation":
+        "Avaluació no registrada; zero avisos no implica cobertura completa.",
+      "alert.belowGoal": "Per sota de l’objectiu",
+      "alert.none": "cap",
+      "alert.empty": "No hi ha alertes de puntuació baixa.",
+      "coverage.good": "Cobertura recomanada disponible.",
+      "coverage.goodDetail":
+        "Les dades abasten des de {date} i inclouen el mes actual.",
+      "coverage.partial": "Cobertura parcial.",
+      "coverage.partialDetail":
+        "Per obtenir comparacions fiables, importa des de {date} i inclou dades del mes actual. Aquest avís no bloqueja l’informe.",
+      "coverage.invalidTitle": "Dates de publicació per revisar",
+      "coverage.invalidOne":
+        "{count} ressenya té una data de publicació absent o no vàlida. Es conserva a «Tot l’interval importat», però no s’inclou en períodes delimitats per data. Aquest avís no bloqueja l’informe.",
+      "coverage.invalidMany":
+        "{count} ressenyes tenen una data de publicació absent o no vàlida. Es conserven a «Tot l’interval importat», però no s’inclouen en períodes delimitats per data. Aquest avís no bloqueja l’informe.",
+      "coverage.unverified":
+        "Cobertura no verificada: els indicadors reflecteixen les ressenyes computables disponibles, inclòs l’historial conservat, no un cens complet.",
+      "rank.person": "Comercial",
+      "rank.previous": "Període ant.",
+      "rank.trend": "Tendència",
+      "rank.average": "Mitjana",
+      "rank.goal": "Objectiu",
+      "rank.status": "Estat",
+      "rank.empty": "No hi ha comercials al rànquing.",
+      "rank.emptyHelp":
+        "No hi ha comercials al rànquing. Afegeix-ne o importa una configuració.",
+      "rank.legend": "Semàfor",
+      "rank.legendTitle": "Semàfor de l’objectiu",
+      "rank.legendNote":
+        "Percentatge de ressenyes respecte de l’objectiu individual.",
+      "rank.band.danger": "Crític",
+      "rank.band.warn": "Risc",
+      "rank.band.near": "A prop",
+      "rank.band.good": "Assolit",
+      "rank.band.excellent": "Excel·lent",
+      "rank.top": "Els {shown} primers de {total} comercials",
+      "rank.count": "{count} comercials al rànquing",
+      "rank.countOne": "{count} comercial al rànquing",
+      "jpg.summary": "Resum del període",
+      "jpg.unverified": "Cobertura no verificada",
+      "jpg.noComparison": "Sense dades anteriors computables",
+      "jpg.snapshotMissing": "Captura: data no disponible",
+      "jpg.snapshot": "Captura: {date}",
+      "jpg.localSource": "Font: importació local",
+      "jpg.localSession": "HTML autònom · sessió local",
+      "jpg.consolidated": "{count} captures consolidades",
+      "jpg.consolidatedOne": "{count} captura consolidada",
+      "jpg.observed": "{count} observacions conservades · {audit} en auditoria",
+      "jpg.observedOne": "{count} observació conservada · {audit} en auditoria",
+      "jpg.imported": "{count} ressenyes importades",
+      "jpg.importedOne": "{count} ressenya importada",
+      "jpg.storeOnly":
+        "Les ressenyes amb diversos comercials compten només per a la botiga.",
+      language: "Idioma",
+      "gen.title": "Genera un tauler local, sense instal·lar res.",
+      "gen.intro":
+        "Obre fitxers locals o obtén ressenyes mitjançant Apify. L’anàlisi i el tauler funcionen sense connexió, sense servidor ni instal·lació.",
+      "gen.source": "1. Origen de les ressenyes",
+      "gen.origin": "Origen",
+      "gen.local": "Obrir fitxer (sense connexió)",
+      "gen.apify": "Obtenir ressenyes mitjançant Apify (en línia)",
+      "gen.billing":
+        "Apify factura en USD al teu compte. No s’inicia cap extracció automàticament. Tancar el navegador no cancel·la una execució remota.",
+      "api.token": "Token personal d’Apify",
+      "gen.target": "Enllaç de Google Maps o Place ID",
+      "gen.targetPlaceholder": "Enllaç de Compartir o fitxa",
+      "gen.days": "Dies naturals (avui inclòs)",
+      "api.days": "Dies naturals",
+      "api.max": "Màxim de ressenyes",
+      "api.budget": "Límit sol·licitat (USD)",
+      "gen.budgetNote":
+        "El límit se sol·licita a Apify; no equival a un import exacte en euros. Les dates utilitzen la zona Europe/Madrid.",
+      "gen.consent":
+        "Autoritzo una execució amb aquests paràmetres i el cost indicat.",
+      "dash.consent":
+        "Autoritzo una execució amb aquests paràmetres i possibles càrrecs.",
+      "api.start": "Obtenir ressenyes",
+      "api.cancel": "Cancel·lar execució",
+      "gen.run": "Run ID (recuperar sense repetir l’extracció)",
+      "dash.run": "Run ID (recuperar sense iniciar una altra extracció)",
+      "api.resume": "Recuperar resultats",
+      "api.progress": "Progrés de l’adquisició amb Apify",
+      "gen.confirm": "Confirma la botiga i utilitza les ressenyes",
+      "download.jsonl": "Descarregar JSONL",
+      "gen.downloadCopy": "Descarregar còpia",
+      "gen.config": "2. Configuració opcional",
+      "gen.configNote":
+        "És opcional, però recomanem exportar-la des del primer tauler per conservar els comercials, els àlies i els objectius. Només s’aplica quan correspon a la botiga detectada.",
+      "gen.noConfig": "Continuar sense configuració",
+      "gen.restore": "Restaurar còpia completa (opcional)",
+      "gen.backupFile": "Còpia JSON del tauler",
+      "gen.restoreNote":
+        "Genera un HTML amb el codi d’aquest generador, conservant les ressenyes, l’historial, els avisos i la configuració de la còpia. No barreja els fitxers de la selecció normal.",
+      "gen.restoreButton": "Restaurar i generar el tauler",
+      "gen.selection": "3. Selecció",
+      store: "Botiga",
+      "gen.chooseStore": "Tria una botiga",
+      "gen.multiStore":
+        "S’han detectat diverses botigues. Tria una botiga per generar-ne el tauler.",
+      "gen.captureMode": "Ús de captures",
+      "gen.consolidate": "Consolidar captures",
+      "gen.latest": "Utilitzar l’última captura",
+      "gen.single": "Utilitzar la captura triada",
+      "gen.fullCapture": "Captura completa",
+      summary: "Resum",
+      "gen.files": "Fitxers seleccionats",
+      "gen.detectedStore": "Botiga detectada",
+      "gen.selectedCapture": "Captura seleccionada",
+      config: "Configuració",
+      "gen.importedReviews": "Ressenyes importades",
+      "gen.generate": "Generar el tauler",
+      "download.dashboard": "Descarregar el tauler",
+      "dash.brand": "Tauler de ressenyes de Google",
+      "dash.local": "HTML autònom · sessió local",
+      "period.report": "Període de l’informe",
+      "period.goals": "Els objectius mensuals no es prorrategen.",
+      "dash.save": "Desar el tauler actualitzat",
+      "dash.saved": "He desat el fitxer",
+      "dash.mainIndicators": "Indicadors principals",
+      "dash.sections": "Seccions",
+      ranking: "Rànquing",
+      reviews: "Ressenyes",
+      alerts: "Alertes",
+      "dash.update": "Actualitzar dades",
+      info: "Informació",
+      "dash.storeSummary": "Resum de la botiga",
+      "dash.metrics": "Mètriques recalculades per al període seleccionat.",
+      "dash.distribution": "Distribució de puntuacions",
+      "dash.ranking": "Rànquing comercial",
+      "dash.rankingRule":
+        "Una ressenya només compta al rànquing quan esmenta exactament un comercial del rànquing.",
+      "dash.exportJpg": "Exportar el rànquing en JPG",
+      "dash.downloadJpg": "Descarregar JPG",
+      "dash.explorer": "Explorador de ressenyes",
+      filter: "Filtre",
+      all: "Totes",
+      identified: "Identificades",
+      unidentified: "Sense identificar",
+      multiple: "Diversos comercials",
+      outside: "Fora del rànquing",
+      excluded: "Editades/excloses",
+      "dash.audit": "Per revisar / possibles absents",
+      "dash.history": "Observacions històriques",
+      "dash.low": "≤3 estrelles",
+      search: "Cerca",
+      "dash.searchPlaceholder": "Text o comercial",
+      "dash.assignNote":
+        "Crear un comercial o afegir un àlies modifica la configuració global i recalcula totes les ressenyes. Si es detecten diversos comercials en una ressenya, no suma al rànquing individual.",
+      "dash.sessionAlerts": "Alertes de sessió",
+      "dash.sessionNote":
+        "No es desen al navegador ni persisteixen en tancar el fitxer.",
+      "dash.lowReviews": "Ressenyes ≤3★",
+      "dash.updateTitle": "Actualitzar les ressenyes d’aquesta botiga",
+      "dash.updateNote":
+        "Importa una captura JSON o JSONL de la mateixa botiga. Les ressenyes conegudes es conserven i les observades s’actualitzen per ID. Les possibles absències es marquen per revisar sense descomptar-les automàticament. La cobertura de Google no està verificada.",
+      "dash.import": "Importar JSON/JSONL",
+      "dash.extend": "Ampliar l’historial (diversos JSON/JSONL)",
+      "dash.historyNote":
+        "L’historial admet captures anteriors d’aquesta botiga. Conserva la captura vigent, actualitza les observacions antigues només si hi ha una data fiable més recent i no confirma desaparicions.",
+      "dash.api": "Actualitzar mitjançant Apify (opcional, en línia)",
+      "dash.apiNote":
+        "Només s’inicia per una acció expressa. Utilitza el teu compte i pressupost; tancar l’HTML no cancel·la l’execució. El token no es desa. Les execucions recuperades són de només lectura; cancel·la-les a Apify.",
+      "dash.identity": "Identitat d’aquesta botiga",
+      "dash.applyUpdate": "Aplica l’actualització",
+      discard: "Descartar",
+      "dash.exportObserved": "Descarregar JSONL de ressenyes observades",
+      "dash.exportFull": "Descarregar còpia completa del tauler (JSON)",
+      "dash.downloadFull": "Descarregar còpia completa",
+      "dash.fullNote":
+        "La còpia completa conserva l’historial, els avisos i la configuració. Restaura-la des del generador actualitzat; no és una captura JSONL. Mantén aquest fitxer privat.",
+      "dash.config": "Configuració de la botiga",
+      "dash.configNote":
+        "Desa el tauler per conservar els canvis o exporta una còpia de configuració JSON.",
+      "dash.importConfig": "Importar config_tienda.json",
+      "dash.applyAll": "Aplica tots els canvis",
+      "dash.exportConfig": "Exportar configuració",
+      "dash.downloadConfig": "Descarregar configuració",
+      "dash.theme": "Tema visual",
+      "theme.blue": "Blau",
+      "theme.yellow": "Groc",
+      "theme.green": "Verd",
+      "theme.warm-orange": "Taronja càlid",
+      "theme.violet": "Violeta",
+      "dash.themeNote":
+        "S’aplica al tauler i al rànquing JPG en prémer Aplica tots els canvis.",
+      "dash.storeGoal": "Objectiu mensual de la botiga",
+      "dash.staffGoal": "Objectiu comercial per defecte",
+      "dash.newStaff": "Nou comercial",
+      name: "Nom",
+      "dash.aliases": "Àlies separats per comes",
+      "dash.aliasPlaceholder": "àlies, sobrenom",
+      "dash.addStaff": "Afegir actiu i al rànquing",
+      "dash.info": "Informació del tauler",
+      "dash.infoNote":
+        "Identificació de la versió instal·lada, independent de la data de les ressenyes.",
+      "dash.version": "Versió del codi i revisió",
+      "dash.channel": "Canal",
+      "dash.fingerprint": "Empremta de compilació",
+      "dash.changes": "Canvis destacats de la versió",
+      "dash.changeHistory": "Historial de desenvolupament",
+      "dash.fingerprintNote":
+        "L’empremta identifica el codi assemblat, no la botiga ni les ressenyes. Desar l’HTML o importar captures no canvia la versió. Per actualitzar el codi, restaura una còpia completa amb el generador més recent.",
+      "dash.internal":
+        "Protegeix els fitxers exportats: poden contenir dades personals.",
+      "dash.localeNote":
+        "Idioma de la interfície (experimental). Les dades originals i els diagnòstics externs desconeguts no es tradueixen.",
+      "period.last30": "Últims 30 dies",
+      "period.current": "Mes en curs",
+      "period.all": "Tot l’interval importat",
+      "kpi.average": "Nota mitjana",
+      "kpi.googleTotal": "Total de ressenyes de Google",
+      "kpi.googleScore": "Puntuació de Google",
+      "kpi.storeGoal": "Objectiu de la botiga",
+      "kpi.low": "Alertes ≤3★",
+      "kpi.audit": "Per revisar",
+      "kpi.observed": "Ressenyes observades · cobertura no verificada",
+      "kpi.allPeriod": "Totes les ressenyes del període",
+      "kpi.periodReviews": "Ressenyes del període",
+      "kpi.periodRating": "Nota del període",
+      "kpi.googleUnavailable": "Dada global no disponible",
+      "kpi.exclusions": "Excloses",
+      "kpi.exclusionsHint": "Edició, diversos comercials o altres causes",
+      "filter.excludedEdited": "Excloses per edició",
+      "filter.excludedMultiple": "Excloses del rànquing: diversos comercials",
+      "filter.excludedOther": "Altres exclusions del còmput",
+      "filter.computable": "Computables del període",
+      "filter.exclusionsAll": "Totes les exclusions",
+      "review.exclusionsNote":
+        "Les exclusions agrupen ressenyes no computables i ressenyes fora del rànquing per diversos comercials o per la configuració. Aquestes últimes continuen comptant per a la botiga. Les alertes i les ressenyes per revisar es poden solapar amb altres filtres.",
+      "kpi.listing": "Fitxa de Google",
+      "kpi.session": "Revisió durant aquesta sessió",
+      "kpi.one": "Un comercial computable",
+      "kpi.storeOnly": "Compten només per a la botiga",
+      "kpi.noName": "Sense nom ni àlies reconegut",
+      "kpi.auditOnly": "Visibles només per a auditoria",
+      "kpi.missing": "{count} possibles absents",
+      "kpi.noGoal": "No s’aplica a tot l’interval",
+      "gen.reviewOne": "{count} ressenya",
+      "gen.reviewMany": "{count} ressenyes",
+      "gen.untitledStore": "Botiga sense títol",
+      "gen.unknownCaptureDate": "data desconeguda",
+      "gen.consolidatedSummary":
+        "{captures} captures consolidades · {current} ressenyes actuals · {missing} possibles absents · {review} per revisar",
+      "gen.compatible": "Compatible · {count} comercials",
+      "gen.importSummary":
+        "{files} fitxers · {stores} botigues · {captures} captures",
+      "gen.invalidConfig": "Configuració no vàlida. Corregeix-la o retira-la.",
+      "gen.invalidConfigDetail": "Configuració no vàlida: {detail}",
+      "gen.generateError": "No s’ha pogut generar el tauler: {detail}",
+      "gen.downloaded": "Descarregat: {name}",
+      "gen.restoreConfirm":
+        "Vols restaurar {store}: {count} ressenyes, amb la configuració i l’historial de la còpia?",
+      "gen.restoreReady": "Restauració preparada. Obre l’HTML descarregat.",
+      "gen.restoreError": "No s’ha pogut restaurar la còpia: {detail}",
+      "gen.selectStoreError":
+        "S’han detectat diverses botigues. Tria una botiga per generar-ne el tauler.",
+      "gen.selectCaptureNotice":
+        "S’han detectat diverses captures. Pots consolidar-les o utilitzar una captura completa sense barrejar botigues.",
+      "gen.configStoreError":
+        "La configuració carregada sembla d’una altra botiga. Pots continuar sense configuració o triar una altra botiga o fitxer.",
+      "gen.duplicateConflict":
+        "La captura conté duplicats amb dades incompatibles.",
+      "gen.storeConflict":
+        "Les captures contenen identificadors de botiga incompatibles. Selecciona una captura individual.",
+      "gen.identityConflict":
+        "Identitat de ressenya no verificable entre captures: falten identificadors originals de Google. Selecciona una captura individual.",
+      "gen.pending": "Pendent",
+      "gen.unloaded": "Sense carregar",
+      "gen.configMismatch": "No coincideix amb la botiga",
+      "gen.configWaiting": "Carregada · pendent de botiga",
+      "dash.jsonlNote":
+        "La còpia JSONL inclou únicament les observacions de l’última actualització incremental, no l’historial ni les files d’auditoria. Desa l’HTML per conservar tot l’historial, els avisos i la configuració. La cobertura de la còpia no està verificada.",
+      "dash.replaceNote":
+        "Per substituir l’HTML anterior, activa a Chrome l’opció de preguntar on desar cada descàrrega i confirma la substitució.",
+      "dash.configExportNote":
+        "Exportar la configuració també aplica abans els canvis pendents.",
+      "gen.recommended": "Interval recomanat:",
+      "gen.recommendedNote":
+        "carrega el mes en curs i els 2 mesos anteriors complets per disposar de dades suficients per a comparacions posteriors.",
+      "gen.fileNote":
+        "Exporta el conjunt de dades en JSONL si pots; JSON també és compatible. Admet exportacions de l’actor d’Apify",
+      "gen.fileNoteEnd": ", llistes JSON i",
+    });
     const ADDITIONAL_MESSAGES = Object.freeze({
+      "ca-ES": CATALAN_MESSAGES,
+      "ca-ES-valencia": Object.freeze({
+        ...CATALAN_MESSAGES,
+        "identity.omitted":
+          "S’han omés {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada.",
+        "release.change.license":
+          "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; esta versió utilitza PolyForm Noncommercial 1.0.0.",
+        "validation.mergeMissing": "el comercial de destinació no existix",
+        "importError.backup":
+          "Restaura esta còpia des del generador, no com una captura",
+        "importError.empty": "el fitxer està buit",
+        "error.configStoreMismatch":
+          "La configuració carregada pareix d’una altra botiga. Tria la configuració corresponent a este tauler.",
+        "error.mapsTarget":
+          "Introduïx un URL de Google Maps o un Place ID vàlid.",
+        "error.apiToken": "Introduïx el teu token personal d’Apify.",
+        "error.apiAttempted":
+          "Ja s’ha intentat iniciar una execució. Recupera’n el Run ID.",
+        "error.captureEmpty": "La captura està buida o incompleta",
+        "api.fixConfig":
+          "Corregix o retira el fitxer de configuració no vàlid abans d’aplicar-ho.",
+        "api.configMismatch":
+          "La configuració no coincidix amb la botiga. No s’han canviat les ressenyes.",
+        "api.targetMissing": "Esta botiga no té un Place ID o CID verificable.",
+        "api.confirmRecovery":
+          "Has comprovat en Apify que este Run ID correspon a l’extracció pendent? No s’atribuirà l’interval original sense verificar-lo.",
+        "api.starting":
+          "S’està iniciant l’extracció; no ho repetisques si falla la connexió.",
+        "api.settling":
+          "Extracció finalitzada. S’està esperant que Apify consolide els resultats…",
+        "update.oneStore": "El fitxer ha de contindre una única botiga",
+        "update.historyOneStore":
+          "Cada fitxer ha de contindre una única botiga",
+        "update.personPending": "Afig o esborra el comercial pendent.",
+        "update.applied":
+          "Dades actualitzades. Guarda l’HTML per conservar els canvis.",
+        "update.backupPendingPerson":
+          "Afig o esborra el comercial pendent abans d’exportar.",
+        "status.unsaved": "Canvis pendents de guardar.",
+        "status.savePendingUpdate":
+          "Aplica o descarta l’actualització pendent abans de guardar.",
+        "status.savePendingPerson":
+          "Afig o esborra el nou comercial pendent abans de guardar.",
+        "status.saveInvalid":
+          "No es pot guardar: revisa la configuració pendent.",
+        "status.saveRequested":
+          "Descàrrega sol·licitada. Comprova que l’HTML s’ha guardat abans de tancar.",
+        "status.aliasConfirm":
+          "L’àlies «{alias}» pareix una paraula genèrica o una marca i no es pot afegir automàticament. Vols afegir-lo manualment de tota manera?",
+        "status.aliasBlocked":
+          "Este àlies pareix una paraula genèrica o una marca i no s’ha afegit. Revisa el nom o utilitza un àlies més específic.",
+        "comparison.partialMonth":
+          "Mes en curs fins a hui en comparació amb el mes anterior complet.",
+        "audit.provisional":
+          "Per revisar: no observada dins de l’interval comparable. Google pot haver-la omés o amagat; no se’n confirma la desaparició.",
+        "audit.counts":
+          "Ressenyes anteriors comparables: {evaluated}; possibles absències en esta actualització: {flagged}. Cobertura no verificada.",
+        "review.empty": "No hi ha ressenyes per a este filtre.",
+        "review.results":
+          "Resultats: {count} · Possibles absències per revisar en este període: {pending}",
+        "review.link": "Vore en Google ↗",
+        "config.ranked": "En el rànquing",
+        "config.include": "Incloure en el rànquing/KPI",
+        "alert.belowGoal": "Per davall de l’objectiu",
+        "coverage.partialDetail":
+          "Per obtindre comparacions fiables, importa des de {date} i inclou dades del mes actual. Este avís no bloqueja l’informe.",
+        "coverage.invalidOne":
+          "{count} ressenya té una data de publicació absent o no vàlida. Es conserva a «Tot l’interval importat», però no s’inclou en períodes delimitats per data. Este avís no bloqueja l’informe.",
+        "coverage.invalidMany":
+          "{count} ressenyes tenen una data de publicació absent o no vàlida. Es conserven a «Tot l’interval importat», però no s’inclouen en períodes delimitats per data. Este avís no bloqueja l’informe.",
+        "coverage.unverified":
+          "Cobertura no verificada: els indicadors reflectixen les ressenyes computables disponibles, inclòs l’historial conservat, no un cens complet.",
+        "rank.empty": "No hi ha comercials en el rànquing.",
+        "rank.emptyHelp":
+          "No hi ha comercials en el rànquing. Afig-ne o importa una configuració.",
+        "rank.count": "{count} comercials en el rànquing",
+        "rank.countOne": "{count} comercial en el rànquing",
+        "gen.apify": "Obtindre ressenyes mitjançant Apify (en línia)",
+        "gen.days": "Dies naturals (hui inclòs)",
+        "gen.consent":
+          "Autoritze una execució amb estos paràmetres i el cost indicat.",
+        "dash.consent":
+          "Autoritze una execució amb estos paràmetres i possibles càrrecs.",
+        "api.start": "Obtindre ressenyes",
+        "gen.restoreNote":
+          "Genera un HTML amb el codi d’este generador, conservant les ressenyes, l’historial, els avisos i la configuració de la còpia. No mescla els fitxers de la selecció normal.",
+        "dash.save": "Guardar el tauler actualitzat",
+        "dash.saved": "He guardat el fitxer",
+        search: "Busca",
+        "dash.sessionNote":
+          "No es guarden en el navegador ni persistixen en tancar el fitxer.",
+        "dash.updateTitle": "Actualitzar les ressenyes d’esta botiga",
+        "dash.historyNote":
+          "L’historial admet captures anteriors d’esta botiga. Conserva la captura vigent, actualitza les observacions antigues només si hi ha una data fiable més recent i no confirma desaparicions.",
+        "dash.apiNote":
+          "Només s’inicia per una acció expressa. Utilitza el teu compte i pressupost; tancar l’HTML no cancel·la l’execució. El token no es guarda. Les execucions recuperades són de només lectura; cancel·la-les en Apify.",
+        "dash.identity": "Identitat d’esta botiga",
+        "dash.fullNote":
+          "La còpia completa conserva l’historial, els avisos i la configuració. Restaura-la des del generador actualitzat; no és una captura JSONL. Mantín este fitxer privat.",
+        "dash.configNote":
+          "Guarda el tauler per conservar els canvis o exporta una còpia de configuració JSON.",
+        "dash.addStaff": "Afegir actiu i en el rànquing",
+        "dash.fingerprintNote":
+          "L’empremta identifica el codi assemblat, no la botiga ni les ressenyes. Guardar l’HTML o importar captures no canvia la versió. Per actualitzar el codi, restaura una còpia completa amb el generador més recent.",
+        "dash.internal":
+          "Protegix els fitxers exportats: poden contindre dades personals.",
+        "dash.localeNote":
+          "Idioma de la interfície (experimental). Les dades originals i els diagnòstics externs desconeguts no es traduïxen.",
+        "review.exclusionsNote":
+          "Les exclusions agrupen ressenyes no computables i ressenyes fora del rànquing per diversos comercials o per la configuració. Estes últimes continuen comptant per a la botiga. Les alertes i les ressenyes per revisar es poden solapar amb altres filtres.",
+        "kpi.session": "Revisió durant esta sessió",
+        "gen.invalidConfig": "Configuració no vàlida. Corregix-la o retira-la.",
+        "gen.selectCaptureNotice":
+          "S’han detectat diverses captures. Pots consolidar-les o utilitzar una captura completa sense mesclar botigues.",
+        "gen.configStoreError":
+          "La configuració carregada pareix d’una altra botiga. Pots continuar sense configuració o triar una altra botiga o fitxer.",
+        "gen.configMismatch": "No coincidix amb la botiga",
+        "dash.jsonlNote":
+          "La còpia JSONL inclou únicament les observacions de l’última actualització incremental, no l’historial ni les files d’auditoria. Guarda l’HTML per conservar tot l’historial, els avisos i la configuració. La cobertura de la còpia no està verificada.",
+        "dash.replaceNote":
+          "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
+      }),
+      "eu-ES": Object.freeze({
+        "release.change.regionalLocales":
+          "Interfazea valentzieraz, katalanez, euskaraz eta galegoz, katalogo osoarekin.",
+        "identity.omitted":
+          "Jatorrizko identifikatzaile egiaztagarririk gabeko {count} errenkada baztertu dira. Ez dira zenbatzen; estaldura egiaztatu gabe.",
+        "identity.legacy":
+          "Identitate egiaztatu gabeko {count} iritzi zahar gordetzen dira. Ez dira automatikoki identifikatzaile berriekin bateratzen.",
+        "error.captureNoOriginalIds":
+          "Kapturak ez du jatorrizko identifikatzailea duen iritzirik; ez da aldaketarik aplikatzen.",
+        "release.change.originalReviewIds":
+          "Jatorrizko identifikatzaileak nahitaezkoak iritzi berrietarako; identitate egiaztatu gabeko kopia zaharrak gordetzea.",
+        "release.change.commercialOccurrences":
+          "Konfiguratutako aliasak beren bereizleekin parekatzea eta esleipen zuhurra zerrendetan eta itzulpenetan.",
+        "release.change.explicitServiceAttribution":
+          "Arreta eman duen pertsonari egindako esleipen esplizituak automatikoki detektatzea.",
+        "release.change.observedComparison":
+          "Eguneratze partzialaren ondoren erabilgarri dauden datuen konparazioak, estalduraren ziurgabetasuna ezkutatu gabe.",
+        "release.change.noncommercialLicense":
+          "Softwarearen PolyForm Noncommercial 1.0.0 lizentzia; datuen lizentzia independenteak mantentzen dira.",
+        "release.change.cspHashes":
+          "CSP politika, scriptetarako SHA-256 hashekin eta bi HTML autonomoetan lineako gertaera-kudeatzaileak blokeatuta.",
+        "release.change.madridCalendar":
+          "Analisi-datak Europe/Madrid ordu-eremuan eta oharra uneko hilabetea aurreko hilabete osoarekin alderatzean.",
+        "release.change.nameFallbackAudit":
+          "Saltzaileen detekzio automatiko zehatzagoa homografo, marka eta esamolde arrunten aurrean.",
+        "release.change.accessibleCorrections":
+          "Zuzenketa-kontrol tolesgarriak, eremu identifikatuak eta fokua mantentzea iritziak eta saltzaileak editatzean.",
+        "release.change.uiPolish":
+          "Adierazleak emaitzen, esleipenaren eta Google-ren testuinguruaren arabera ordenatuta; irakurgarritasuna eta nabigazioa hobetu dira kalkuluak aldatu gabe.",
+        "release.change.internalCleanup":
+          "Heredatutako barne-ibilbideak garbitzea eta identifikatzaileen eta daten baliozkotze partekatuak, portaera aldatu gabe.",
+        "release.change.catalogVerification":
+          "INEren eta Berlingo datuen jatorria berriz egiaztatuta; INEren argitalpen-data iturriaren aitorpenean.",
+        "release.change.internationalNames":
+          "Nazioarteko izenen proba pilotua, testuinguru esplizituarekin eta jatorri bereiziarekin.",
+        "release.berlinNamesCredit":
+          "Berlingo izenen datuak, 2023; hautaketa eta normalizazioa (60 hautagai, pilotuan gaitutako 41 berri)",
+        "release.change.multilingualContext":
+          "Saltzaileen testuinguruak sei hizkuntzatan, iturria aitortuta duen katalogoarekin eta testu bereiziekin.",
+        "release.change.editedMetadata":
+          "Iritzien edizio-metadatuak sei hizkuntzatan; jatorrizko datak eta testuak gordetzen dira.",
+        "release.change.nameMinimization":
+          "Ondorioztatutako izen osoak minimizatzea; konfiguratutako aliasak gordetzen dira.",
+        "error.dashboardBytes": "Panelaren historiak 64 MiB gainditzen ditu.",
+        "error.dashboardSources": "Historiak 1024 iturri gainditzen ditu.",
+        "error.dashboardReferences":
+          "Historiak kapturen 250000 erreferentzia gainditzen ditu.",
+        "error.configPeople": "Konfigurazioak 1000 saltzaile gainditzen ditu.",
+        "error.configAliases": "Konfigurazioak 10000 alias gainditzen ditu.",
+        "error.configDepth":
+          "Konfigurazioak 32 sakonera-maila gainditzen ditu.",
+        "error.configNodes": "Konfigurazioak 100000 elementu gainditzen ditu.",
+        "release.change.historyLimits":
+          "Historiaren eta konfigurazio-egituraren muga metatuak.",
+        "error.apiResponseLimit":
+          "Apify-ren erantzun batek 8 MiB gainditzen ditu.",
+        "error.apiDatasetBytes":
+          "Apify-ren datu multzoak 24 MiB gainditzen ditu.",
+        "error.apiJsonlBytes":
+          "Apify-ren JSONL fitxategiak 32 MiB gainditzen ditu.",
+        "release.change.apiLimits":
+          "Apify-ren erantzunen irakurketa eta tamaina metatua mugatuta.",
+        "error.limitReviewFile": "Kapturak 32 MiB gainditzen ditu.",
+        "error.limitReviewBatch": "Kapturen hautaketak 64 MiB gainditzen ditu.",
+        "error.limitReviewFiles":
+          "Hautaketak iritzien 128 fitxategi gainditzen ditu.",
+        "error.limitReviewRows":
+          "Hautaketak iritzien 50000 errenkada gainditzen ditu.",
+        "error.limitConfig": "Konfigurazioak 2 MiB gainditzen ditu.",
+        "error.limitBackup": "Kopia osoak 96 MiB gainditzen ditu.",
+        "release.change.localLimits":
+          "Tamainaren eta errenkaden mugak tokiko inportazioetan eta leheneratzean.",
+        "release.change.ptIt":
+          "Interfazea Portugalgo portugesez eta italieraz, katalogoaren parekotasunarekin.",
+        "release.change.catalogReady":
+          "Hizkuntza berrietarako katalogo hedagarria, parekotasun-kontrolarekin.",
+        "release.usage": "Bertsio egonkorra",
+        "release.candidate": "{version} hautagaia",
+        "release.unassembled": "Muntatu gabe (garapena)",
+        "release.build": "{build} · {channel} · konpilazioa {fingerprint}",
+        "release.namesCredit":
+          "Izenen datuak: INE, urteko biztanleria-erroldak, 01/01/2025 (23/04/2026an argitaratua); hautaketa eta normalizazioa (113 izen)",
+        "gen.pageTitle": "Iritzien panelen sortzailea",
+        "jpg.downloadError": "Ezin izan da JPGa sortu.",
+        "release.change.metadata":
+          "Bertsioaren metadatuak, iturrien aitorpena eta JPG oharrak itzulita.",
+        "release.change.validation":
+          "Konfigurazioaren eta inportazioaren errore parametrizatuak itzulita.",
+        "release.change.diagnostics":
+          "Eskuratzearen, kapturen eta kopien diagnostiko ezagunak itzulita.",
+        "release.change.generator":
+          "Sortzailearen hautaketa, laburpena, deskargak eta leheneratzea itzulita.",
+        "release.change.apiRedraw":
+          "Apify-ren mezuak bi HTMLetan eguneratzen dira hizkuntza aldatzean.",
+        "release.change.generatorApi":
+          "Sortzailearen Apify mezuak eta emaitzak itzulita.",
+        "release.change.dashboardApi":
+          "Panelaren Apify bidezko eskuratze-mezuak itzulita.",
+        "release.change.preview":
+          "Panelaren aurrebistak, baieztapenak eta esportazioak itzulita.",
+        "release.change.capture":
+          "Kapturaren adierazleak eta zenbaketak hizkuntza aldatzean itzulita.",
+        "release.change.catalog":
+          "Izenen katalogoaren jatorria dokumentatuta; estaldura mantenduta.",
+        "release.change.license":
+          "Historia: aurreko berrikuspen batean PolyForm Small Business 1.0.0 lizentzia erabili zen; bertsio honek PolyForm Noncommercial 1.0.0 erabiltzen du.",
+        "release.change.blue":
+          "Gai urdin neutroa lehenespenez panel berrietan; lehentasun bateragarriak mantentzen dira.",
+        "release.change.config":
+          "Konfigurazioaren, saltzaileen esleipenaren eta gordetzearen mezuak itzulita.",
+        "release.change.comparison":
+          "Konparazioak, ikusgai dauden datak eta diagnostiko ezagunak itzulita, analisia aldatu gabe.",
+        "release.change.tables":
+          "Iritzien eta konfigurazioaren taulak, alertak eta estaldura-oharrak itzulita.",
+        "release.change.ranking":
+          "HTML eta JPG sailkapena lau hizkuntzatara itzulita (fase esperimentala).",
+        "release.change.firstLocale":
+          "Lineaz kanpoko hizkuntzen lehen fasea: hautagailuak, katalogoa, testu estatikoak eta KPIak (esperimentala).",
+        "release.change.themes":
+          "Bost gai bisual berrerabilgarri panelerako eta JPG sailkapenerako.",
+        "release.change.identity":
+          "Iritzien identitate zalantzagarrien eta kaptura kontraesankorren aurkako babesa.",
+        "release.change.version":
+          "Bertsioaren eta konpilazioaren informazioa panelean integratuta.",
+        "release.change.links":
+          "Google-rako banakako estekak eta egon daitezkeen falten diagnostikoa.",
+        "release.change.incremental":
+          "IDaren araberako eguneratze inkrementala, aurreko iritziak galdu gabe.",
+        "release.change.history":
+          "Historia anitzen inportazioa eta leheneratu daitekeen JSON kopia osoa.",
+        "release.change.merge":
+          "Bateratutako saltzaile-taldeak: baztertu eta berraktibatu, aliasak gordez.",
+        "release.change.apify":
+          "Apify bidezko eguneratze baimendua, kapturak berreskuratzea eta HTML autonomoa gordetzea.",
+        "validation.object": "objektu bat izan behar du",
+        "validation.text": "hutsik ez dagoen testua izan behar du",
+        "validation.nonNegative":
+          "zero edo handiagoa den zenbaki osoa izan behar du",
+        "validation.textList": "testuen zerrenda izan behar du",
+        "validation.bool": "true edo false izan behar du",
+        "validation.ignoredOnly":
+          "baztertutako saltzaileetan soilik onartzen da",
+        "validation.notIgnored": "ez da onartzen baztertutako saltzaileetan",
+        "validation.selfMerge": "ezin du saltzaile bera helburu izan",
+        "validation.mergeCycle": "bateratze-ziklo bat detektatu da",
+        "validation.mergeMissing": "helburuko saltzailea ez da existitzen",
+        "validation.mergeChain": "helburuko saltzailea ezin da bateratuta egon",
+        "validation.acquisition":
+          "aldi, gehieneko kopuru edo aurrekontu baliogabea",
+        "validation.list": "zerrenda bat izan behar du",
+        "validation.status": "egoera baliogabea: {value}",
+        "validation.duplicate": "ID bikoiztua: {value}",
+        "validation.expected": "{value} izan behar du",
+        "validation.json": "JSON baliogabea: {detail}",
+        "importError.json": "JSON baliogabea ({detail})",
+        "importError.jsonl": "JSONL baliogabea {line} lerroan ({detail})",
+        "importError.objectList": "JSON objektu edo zerrenda bat espero zen",
+        "importError.backup":
+          "leheneratu kopia hau sortzailetik, ez kaptura gisa",
+        "importError.empty": "fitxategia hutsik dago",
+        "importError.format": "formatu bateraezina ({value})",
+        "importError.noReviews": "fitxategiak ez du iritzirik",
+        "importError.rowObject": "{location} objektu bat izan behar du",
+        "importError.rowIdentity":
+          "{location} ez dauka denda identifikatzeko placeId, cid, store.id edo title + address eremurik",
+        "importError.identity": "dendaren identitate kontraesankorra",
+        "importError.acquisition": "eskuratzearen metadatu baliogabeak",
+        "importError.date": "kapturaren data baliogabea",
+        "importError.dates": "kapturaren data bateraezinak",
+        "importError.acquisitionConflict":
+          "eskuratzearen metadatu bateraezinak",
+        "importError.line": "{number}. lerroa",
+        "importError.item": "{number}. elementua",
+        "importError.review": "{number}. iritzia",
+        "importError.object": "{number}. objektua",
+        "error.configUnavailable": "ConfigCodec ez dago erabilgarri",
+        "error.configStoreMismatch":
+          "Kargatutako konfigurazioa beste denda batekoa dela dirudi. Aukeratu panel honi dagokion konfigurazioa.",
+        "error.configMissing": "Panelak ez dauka dendarik eta konfiguraziorik",
+        "error.fileStoreId": "store.id ez da baliozkoa fitxategi-izenerako",
+        "error.aliasEmpty": "Aliasak ezin du hutsik egon",
+        "error.aliasInactive":
+          "Aliasa saltzaile aktibo bati soilik gehi dakioke",
+        "error.nameId":
+          "Izenak ez du baliozko identifikatzailerik sortzeko aukerarik ematen",
+        "error.nameEmpty": "Saltzailearen izenak ezin du hutsik egon",
+        "error.ignoreInactive": "Saltzaile aktibo bat soilik bazter daiteke",
+        "error.reactivateMerged":
+          "Baztertutako eta bateratu gabeko saltzaile bat soilik berraktiba daiteke",
+        "error.selfMerge": "Saltzaile bat ezin da bere buruarekin bateratu",
+        "error.sourceInactive": "Jatorriko saltzaileak aktibo egon behar du",
+        "error.targetInactive": "Helburuko saltzaileak aktibo egon behar du",
+        "error.rankingCanvas":
+          "Chrome-k ezin izan du sailkapenaren marrazki-eremua sortu",
+        "error.mapsTarget":
+          "Sartu Google Maps-eko URL edo Place ID baliozko bat.",
+        "error.mapsLink":
+          "Erabili partekatzeko esteka, Google Maps-eko fitxa edo Place ID bat.",
+        "error.apiOptions":
+          "Berrikusi aldia, gehieneko iritzi kopurua eta USDtan ezarritako aurrekontua.",
+        "error.apiPricing":
+          "Apify-ren prezio-eredua ezin da egiaztatu; ez da abiarazten.",
+        "error.apiMinimum":
+          "Aurrekontua Apify-ren gutxienekoa baino txikiagoa da.",
+        "error.apiIdentifier":
+          "Identifikatzaile baliogabea. Kontsultatu Apify berriro saiatu aurretik.",
+        "error.apiPending": "Berreskuratu lehenik zain dagoen exekuzioa.",
+        "error.apiRunIdentity": "Exekuzioaren identitatea ez da egiaztatu.",
+        "error.apiRow": "Errenkada baliogabea.",
+        "error.apiField": "Iritziaren eremu baliogabea.",
+        "error.apiToken": "Sartu zure Apify token pertsonala.",
+        "error.apiNetwork":
+          "Sareko edo Apify-ren erantzuneko errorea. Kontsultatu kontsola berriro saiatu aurretik.",
+        "error.apiAccount": "Exekuzioa ez dagokio tokenaren kontuari.",
+        "error.apiRemoteCancel":
+          "Utzi bertan behera berreskuratutako exekuzioak Apify-tik.",
+        "error.apiBudget":
+          "Muga ez da baieztatu. Berrikusi egoera eta kostua Apify-n.",
+        "error.apiAttempted":
+          "Exekuzio bat abiarazten saiatu da dagoeneko. Berreskuratu haren Run IDa.",
+        "error.apiActor": "Actor-a egiaztatu gabe.",
+        "error.apiDataset":
+          "Datu multzoa hutsik dago, ezin da egiaztatu edo gehienekoa gainditzen du.",
+        "error.apiBusy": "Eragiketa bat martxan dago dagoeneko.",
+        "error.apiOriginalAccount":
+          "Erabili zain dagoen exekuzioaren jatorrizko kontua.",
+        "error.apiTimeout":
+          "Exekuzioa ez da arrakastatsua izan edo jarraipen-denbora amaitu da. Gorde Run IDa.",
+        "error.apiFailed": "Exekuzioa ez da arrakastatsua izan.",
+        "error.apiPartialPage":
+          "Orria osatu gabe; ez dira datu partzialak inportatzen.",
+        "error.apiChangedDataset": "Datu multzoa deskargan zehar aldatu da.",
+        "error.apiStoreIdentity": "Dendaren identitate baliogabea.",
+        "error.apiFinishedDate": "Apify-ren amaiera-data ezin da egiaztatu.",
+        "error.captureStore":
+          "Kaptura beste denda batekoa da edo ezin da haren identitatea egiaztatu",
+        "error.captureReplayUnknown":
+          "Aurretik erregistratutako kaptura, aztarna egiaztagarririk gabe; ezin da edukia baieztatu. Gorde uneko datuak.",
+        "error.captureReplayConflict":
+          "Eduki bateraezineko kaptura errepikatua: behaketa kontraesankorrak",
+        "error.captureIdentity":
+          "Iritzien identitatea ezin da kapturen artean egiaztatu: Google-ren jatorrizko identifikatzaileak falta dira. Ez da aldaketarik aplikatzen bikoizketak edo bateratze okerrak saihesteko. Gorde HTMLa eta berrikusi jatorrizko fitxategiak.",
+        "error.captureEmpty": "Kaptura hutsik edo osatu gabe dago",
+        "error.captureOlder": "Kaptura unekoa baino lehenagokoa da",
+        "error.captureAudit":
+          "Kapturak auditoretza-errenkadak ditu, ez behaketak",
+        "error.captureDuplicates":
+          "Kapturak datu bateraezineko bikoiztuak ditu",
+        "error.captureStars": "Kapturak ez du baliozko izarrik duen iritzirik",
+        "error.historyEmpty":
+          "Kaptura hutsik, osatu gabe edo behaketa bateraezinekin",
+        "error.historyDateConflict":
+          "Behaketa bateraezinak, ondorengo data fidagarririk gabe; erabili datatutako kaptura bat",
+        "error.historyCurrent":
+          "Ezin da indarreko kaptura zehaztu edo fitxategiak falta dira",
+        "error.historyDates":
+          "Historiak indarreko kapturaren data baino lehenagokoak edo berdinak diren benetako datak behar ditu",
+        "error.historyContradiction":
+          "Data bereko behaketa historiko kontraesankorrak",
+        "error.backupAcquisition": "Eskuratzearen metadatu baliogabeak kopian",
+        "error.backupDate": "Kapturaren data baliogabea kopian",
+        "error.backupMode": "Kaptura-modu baliogabea kopian",
+        "error.backupStore": "Kopiaren konfigurazioa beste denda batekoa da",
+        "error.backupSources": "Kopiak ez du baliozko iritzi edo iturririk",
+        "error.backupDuplicates":
+          "Kopiak iritzien identifikatzaile bikoiztuak ditu",
+        "error.backupAudit": "Auditoretza-egoera baliogabea kopian",
+        "error.backupNotice": "Faltaren oharra osatu gabe kopian",
+        "error.backupFormat": "Kopiaren formatu edo bertsio bateraezina",
+        "error.importFiles": "Hautatu gutxienez JSONL edo JSON fitxategi bat",
+        "error.importStoreIdentity":
+          "Dendaren identifikatzaile bateraezinak kapturan",
+        "api.invalidRunId": "Run ID baliogabea.",
+        "api.validateGenerator": "Denda baliozkotzen eta emaitzak prestatzen…",
+        "api.generatorResult":
+          "Emaitzak prest daude, baina oraindik ez dira gehitu. Egiaztatu fitxa eta sakatu Denda baieztatu eta iritziak erabili jarraitzeko. Datu multzo osoa deskargatu da; Google-ren estaldura ez dago bermatuta.",
+        "api.generatorPreview":
+          "{store} · {address} · {count} iritzi · kostua: {cost}",
+        "api.storeFallback": "Denda",
+        "api.addressUnknown": "Helbidea zehaztu gabe",
+        "api.fixConfig":
+          "Zuzendu edo kendu konfigurazio-fitxategi baliogabea aplikatu aurretik.",
+        "api.configMismatch":
+          "Konfigurazioa ez dator bat dendarekin. Iritziak ez dira aldatu.",
+        "api.invalidCapture": "Kaptura baliogabea.",
+        "api.generatorApplied": "Iritziak gehitu dira. Panela sor dezakezu.",
+        "api.confirmStore": "Erakutsitako fitxa zuzena dela baieztatzen duzu?",
+        "api.unavailable":
+          "APIa ez dago erabilgarri: Place ID edo CID egiaztagarria falta da.",
+        "api.checkRun": "Exekuzioa Apify-n kontsultatzen…",
+        "api.preflight": "Kontua, actor-a eta aurrekontua egiaztatzen…",
+        "api.targetMissing":
+          "Denda honek ez du Place ID edo CID egiaztagarririk.",
+        "api.confirmRecovery":
+          "Apify-n egiaztatu duzu Run ID hau zain dagoen erauzketari dagokiola? Jatorrizko denbora-tartea ez da esleituko egiaztatu gabe.",
+        "api.consentRequired": "Baieztatu gastua hasi aurretik.",
+        "api.starting":
+          "Erauzketa abiarazten; ez errepikatu konexioak huts egiten badu.",
+        "api.runStatus": "Apify-ren egoera: {status}",
+        "api.cancelRemote": " · Utzi bertan behera Apify-tik.",
+        "api.cancelledResults":
+          "Bertan behera uztea eskatu da; emaitzak ez dira aplikatu.",
+        "api.validateUpdate": "Denda baliozkotzen eta eguneratzea prestatzen…",
+        "api.costUnknown": "zehaztu gabe",
+        "api.updateResult":
+          "{count} errenkada · kostua: {cost}. Datu multzo osoa, Google-ren estaldura egiaztatu gabe. Emaitzak prest daude, baina oraindik ez dira gehitu. Sakatu Aplikatu eguneratzea aurrebistaren azpian.",
+        "api.windowUnknown": "Jatorrizko denbora-tartea egiaztatu gabe.",
+        "api.limitReached": "Iritzien mugara iritsi da.",
+        "api.duplicates": "ID errepikatuak: {count}.",
+        "api.invalidDates": "Data baliogabeak: {count}.",
+        "api.outsideWindow": "Denbora-tartetik kanpo: {count}.",
+        "api.keepRun": "{detail} Gorde Run IDa berriro saiatu aurretik.",
+        "api.confirmCancel":
+          "Urruneko exekuzioa bertan behera utzi nahi duzu? Kostuak egon daitezke.",
+        "api.cancelRequested": "Bertan behera uztea eskatu da.",
+        "api.downloadProgress": "Iritziak deskargatzen: {loaded}/{total}.",
+        "api.settling":
+          "Erauzketa amaitu da. Apify-k emaitzak bateratu arte zain…",
+        "api.counting": "Eskuragarri dauden iritzien kopurua egiaztatzen…",
+        "api.validating": "Deskargatutako sorta baliozkotzen…",
+        "api.querying": "Apify kontsultatzen…",
+        "update.oneStore": "Fitxategiak denda bakarra izan behar du",
+        "update.historyOneStore":
+          "Fitxategi bakoitzak denda bakarra izan behar du",
+        "update.replay":
+          "Kaptura aurretik erregistratuta eta egiaztatuta dago. Datuak ez dira aldatu.",
+        "update.preview":
+          "{added} berri · {changed} aldatu · {repeated} errepikatu · {retained} aurreko gordeta · {flagged} falta posible berrikusteko (faltagatik bakarrik baztertu gabe). {diagnostic}. Kapturaren data: {date}. Berrikusi aplikatu aurretik.",
+        "update.unknownDate": "ezezaguna",
+        "update.pending":
+          "Dendaren identitatea baliozkotuta. Eguneratzea zain: sakatu Aplikatu eguneratzea iritziak gehitzeko. Uneko datuak aldatu gabe daude.",
+        "update.discarded": "Eguneratzea baztertu da.",
+        "update.reading": "Fitxategia irakurtzen…",
+        "update.importError": "Ezin izan da inportatu: {detail}",
+        "update.historyReading": "Fitxategi historikoak irakurtzen…",
+        "update.historyPreview":
+          "{count} fitxategi historiko · {added} iritzi gehitu · {updated} behaketa historiko eguneratu · {repeated} bat-etortze gordeta. Indarreko kaptura ez da aldatzen. Estaldura egiaztatu gabe.",
+        "update.historyPending":
+          "Historia prest dago. Sakatu Aplikatu eguneratzea gehitzeko; uneko datuak aldatu gabe daude.",
+        "update.historyError": "Ezin izan da historia inportatu: {detail}",
+        "update.personPending": "Gehitu edo ezabatu zain dagoen saltzailea.",
+        "update.confirmUnknownDate":
+          "Kapturaren benetako data ezezaguna da. Behatutako datuak hala ere aplikatu nahi dituzu?",
+        "update.applied":
+          "Datuak eguneratu dira. Gorde HTMLa aldaketak mantentzeko.",
+        "update.noReviews": "Ez dago esportatzeko behatutako iritzirik",
+        "update.jsonlRequested": "JSONL deskarga eskatu da.",
+        "update.exportError": "Ezin izan da esportatu: {detail}",
+        "update.backupPendingPerson":
+          "Gehitu edo ezabatu zain dagoen saltzailea esportatu aurretik.",
+        "update.backupInvalid": "Berrikusi konfigurazioa esportatu aurretik.",
+        "update.backupRequested": "Kopia osoa eskatu da. Egiaztatu deskarga.",
+        "update.backupError": "Ezin izan da kopia esportatu: {detail}",
+        "capture.local": "Tokiko kaptura",
+        "status.unsaved": "Gorde gabeko aldaketak.",
+        "status.saved": "Ez dago zain dagoen aldaketarik.",
+        "status.savePendingUpdate":
+          "Aplikatu edo baztertu zain dagoen eguneratzea gorde aurretik.",
+        "status.savePendingPerson":
+          "Gehitu edo ezabatu zain dagoen saltzaile berria gorde aurretik.",
+        "status.saveInvalid":
+          "Ezin da gorde: berrikusi zain dagoen konfigurazioa.",
+        "status.saveRequested":
+          "Deskarga eskatu da. Egiaztatu HTMLa gorde dela itxi aurretik.",
+        "status.saveError": "Ezin izan da HTMLa prestatu: {detail}",
+        "status.aliasConfirm":
+          "«{alias}» aliasak hitz generikoa edo marka dirudi, eta ezin da automatikoki gehitu. Eskuz gehitu nahi duzu hala ere?",
+        "status.aliasBlocked":
+          "Alias horrek hitz generikoa edo marka dirudi eta ez da gehitu. Berrikusi izena edo erabili alias zehatzagoa.",
+        "status.applyError": "Ezin izan da aldaketa aplikatu: {detail}",
+        "status.applied": "Aldaketak aplikatu dira.",
+        "status.mergeTarget": "Aukeratu bateratzearen helburuko saltzailea.",
+        "status.ignored": "{name} baztertutzat markatu da.",
+        "status.reactivated":
+          "{name} berraktibatu da eta sailkapenean sartu da.",
+        "status.merged": "{name} {target}(r)en barruan bateratu da.",
+        "status.personRequired": "Idatzi saltzaile berriaren izena.",
+        "status.personAdded": "{name} gehitu eta sailkapenean aktibatu da.",
+        "status.aliasRequired":
+          "Hautatu saltzaile bat eta idatzi alias zehatza",
+        "status.aliasAdded":
+          "«{alias}» aliasa gehitu da. Esportatu konfigurazioa gordetzeko.",
+        "status.personFromReview":
+          "{name} iritzitik sortu da. Esportatu konfigurazioa gordetzeko.",
+        "status.configExported": "Konfigurazioa deskargatu da: {file}",
+        "status.configExportError": "Ezin izan da esportatu: {detail}",
+        "status.configReplace":
+          "Uneko konfigurazioa eta zain dauden aldaketak ordeztu nahi dituzu?",
+        "status.configImported": "Konfigurazioa inportatu da: {file}",
+        "status.configImportedDetected":
+          "Konfigurazioa inportatu da; automatikoki detektatutako saltzaile berriak: {count}.",
+        "status.configImportError": "Ezin izan da inportatu: {detail}",
+        "status.detected":
+          "Automatikoki detektatutako saltzaileak: {count}. Esportatu konfigurazioa gordetzeko.",
+        "comparison.unverified":
+          "Eskuragarri dauden datuen konparazioa; estaldura egiaztatu gabe.",
+        "comparison.title": "{period} aldiarekiko konparazioa",
+        "comparison.detail":
+          "{count} iritzi ({delta}) eta {average} batez beste ({averageDelta}).",
+        "comparison.detailOne":
+          "{count} iritzi ({delta}) eta {average} batez beste ({averageDelta}).",
+        "comparison.partialMonth":
+          "Uneko hilabetea gaur arte, aurreko hilabete osoarekin alderatuta.",
+        "comparison.none": "Konparazioa ez dago erabilgarri",
+        "comparison.noneDetail":
+          "Ez dago alderatzeko zenbatu daitekeen aurreko daturik; horrek ez du esan nahi zero iritzi daudenik.",
+        "comparison.last30": "Aurreko 30 egunak",
+        "audit.edited": "editatua",
+        "audit.excluded": "baztertua",
+        "audit.invalidStars": "izar baliogabeak",
+        "audit.check": "berrikustekoa",
+        "audit.missing":
+          "Falta izan daitekeen iritzia: aurreko kaptura batean agertzen zen eta ez da agertzen azken kaptura konparagarrian. Berrikusi eskuz.",
+        "audit.incomparable":
+          "Berrikustekoa: aurreko kaptura batean agertzen zen, baina ezin da baieztatu desagertu denik, kaptura berria agian ez delako konparagarria edo osoa.",
+        "audit.unobserved":
+          "Kaptura berrian ez da behatu; estaldura egiaztatu gabe.",
+        "audit.provisional":
+          "Berrikustekoa: ez da tarte konparagarrian behatu. Baliteke Google-k baztertu edo ezkutatu izana; desagertzea ez da baieztatu.",
+        "audit.window": "Ebaluatu gabe: jatorrizko denbora-tartea ezezaguna",
+        "audit.limit":
+          "Ebaluatu gabe: iritzien mugara iritsi da edo muga ezezaguna da",
+        "audit.budget":
+          "Ebaluatu gabe: kostua edo aurrekontua ez dago behar bezala egiaztatuta",
+        "audit.anomalies": "Ebaluatu gabe: IDen edo daten anomaliak erauzketan",
+        "audit.dates": "Ebaluatu gabe: argitalpen-data konparaezinak",
+        "audit.ids":
+          "Ebaluatu gabe: Google-ren jatorrizko identifikatzaileak falta dira",
+        "audit.interval": "Ebaluatu gabe: behatutako tartea ez da nahikoa",
+        "audit.previous":
+          "Ebaluatu gabe: ez dago data konparagarria duen aurreko kapturarik",
+        "audit.noReviews":
+          "Ebaluatu gabe: ez dago tarteko aurreko iritzi konparagarririk",
+        "audit.counts":
+          "Aurreko iritzi konparagarriak: {evaluated}; eguneratze honetan falta izan daitezkeenak: {flagged}. Estaldura egiaztatu gabe.",
+        "review.noDate": "Datarik gabe",
+        "review.noText": "Testurik gabe",
+        "review.date": "Data",
+        "review.score": "Puntuazioa",
+        "review.assignment": "Esleipena",
+        "review.text": "Iritzia",
+        "review.correct": "Identifikazioa zuzendu",
+        "review.empty": "Ez dago iritzirik iragazki honetarako.",
+        "review.results":
+          "Emaitzak: {count} · Aldi honetan berrikusteko egon daitezkeen faltak: {pending}",
+        "review.identified": "Identifikatua",
+        "review.excluded": "Editatua/baztertua",
+        "review.check": "Berrikustekoa",
+        "review.missing": "Baliteke falta izatea",
+        "review.historical": "Ohar historikoa",
+        "review.noLink": "Banakako esteka ez dago erabilgarri",
+        "review.link": "Google-n ikusi ↗",
+        "review.linkTitle":
+          "Identifikatzailetik eratorritako esteka; baliteke Google-k kendutako iritzia ez erakustea",
+        "review.existing": "Lehendik dagoen saltzailea",
+        "review.exactAlias": "Alias zehatza",
+        "review.addAlias": "Aliasa gehitu",
+        "review.create": "Sortu",
+        "config.merged": "{id} barruan bateratua",
+        "config.ranked": "Sailkapenean",
+        "config.ignored": "Baztertua",
+        "config.detected": "Automatikoki detektatua",
+        "config.nameOf": "{name}(r)en izena",
+        "config.aliasesOf": "{name}(r)en aliasak",
+        "config.include": "Sailkapenean/KPIetan sartu",
+        "config.goalOf": "{name}(r)en helburua",
+        "config.ignore": "Baztertu",
+        "config.reactivate": "Berraktibatu",
+        "config.mergeOf": "{name} honen barruan bateratu",
+        "config.mergeInto": "Honen barruan bateratu…",
+        "config.merge": "Bateratu",
+        "config.aliases": "Aliasak",
+        "config.actions": "Ekintzak",
+        "config.empty": "Oraindik ez dago saltzailerik konfiguratuta.",
+        "config.count": "{count} saltzaile",
+        "config.countOne": "{count} saltzaile",
+        "alert.low": "Iritziak ≤3★",
+        "alert.provisional": "Falta posibleak (baztertu gabe)",
+        "alert.noEvaluation":
+          "Ebaluazioa erregistratu gabe; zero oharrek ez dute estaldura osoa bermatzen.",
+        "alert.belowGoal": "Helburutik behera",
+        "alert.none": "bat ere ez",
+        "alert.empty": "Ez dago puntuazio baxuko alertarik.",
+        "coverage.good": "Gomendatutako estaldura eskuragarri.",
+        "coverage.goodDetail":
+          "Datuek {date} datatik aurrerakoa hartzen dute eta uneko hilabetea barne dute.",
+        "coverage.partial": "Estaldura partziala.",
+        "coverage.partialDetail":
+          "Konparazio fidagarriak egiteko, inportatu {date} datatik aurrera eta sartu uneko hilabeteko datuak. Ohar honek ez du txostena blokeatzen.",
+        "coverage.invalidTitle": "Argitalpen-datak berrikusteko",
+        "coverage.invalidOne":
+          "{count} iritzik argitalpen-data falta du edo baliogabea du. «Inportatutako tarte osoa» aukeran gordetzen da, baina ez da data bidez mugatutako aldietan sartzen. Ohar honek ez du txostena blokeatzen.",
+        "coverage.invalidMany":
+          "{count} iritzik argitalpen-data falta dute edo baliogabea dute. «Inportatutako tarte osoa» aukeran gordetzen dira, baina ez dira data bidez mugatutako aldietan sartzen. Ohar honek ez du txostena blokeatzen.",
+        "coverage.unverified":
+          "Estaldura egiaztatu gabe: adierazleek eskuragarri dauden iritzi zenbagarriak islatzen dituzte, gordetako historia barne, ez errolda oso bat.",
+        "rank.person": "Saltzailea",
+        "rank.previous": "Aurreko aldia",
+        "rank.trend": "Joera",
+        "rank.average": "Batezbestekoa",
+        "rank.goal": "Helburua",
+        "rank.status": "Egoera",
+        "rank.empty": "Ez dago saltzailerik sailkapenean.",
+        "rank.emptyHelp":
+          "Ez dago saltzailerik sailkapenean. Gehitu saltzaileak edo inportatu konfigurazio bat.",
+        "rank.legend": "Semaforoa",
+        "rank.legendTitle": "Helburuaren semaforoa",
+        "rank.legendNote": "Banakako helburuarekiko iritzien ehunekoa.",
+        "rank.band.danger": "Kritikoa",
+        "rank.band.warn": "Arriskua",
+        "rank.band.near": "Gertu",
+        "rank.band.good": "Beteta",
+        "rank.band.excellent": "Bikaina",
+        "rank.top": "{total} saltzailetik lehen {shown}",
+        "rank.count": "{count} saltzaile sailkapenean",
+        "rank.countOne": "{count} saltzaile sailkapenean",
+        "jpg.summary": "Aldiaren laburpena",
+        "jpg.unverified": "Estaldura egiaztatu gabe",
+        "jpg.noComparison": "Aurreko datu zenbagarririk gabe",
+        "jpg.snapshotMissing": "Kaptura: data ez dago erabilgarri",
+        "jpg.snapshot": "Kaptura: {date}",
+        "jpg.localSource": "Iturria: tokiko inportazioa",
+        "jpg.localSession": "HTML autonomoa · tokiko saioa",
+        "jpg.consolidated": "{count} kaptura bateratuta",
+        "jpg.consolidatedOne": "{count} kaptura bateratuta",
+        "jpg.observed": "{count} behaketa gordeta · {audit} auditoretzan",
+        "jpg.observedOne": "{count} behaketa gordeta · {audit} auditoretzan",
+        "jpg.imported": "{count} iritzi inportatuta",
+        "jpg.importedOne": "{count} iritzi inportatuta",
+        "jpg.storeOnly":
+          "Hainbat saltzaile aipatzen dituzten iritziak dendarako soilik zenbatzen dira.",
+        language: "Hizkuntza",
+        "gen.title": "Sortu tokiko panel bat, ezer instalatu gabe.",
+        "gen.intro":
+          "Ireki tokiko fitxategiak edo eskuratu iritziak Apify bidez. Analisiak eta panelak konexiorik, zerbitzaririk eta instalaziorik gabe funtzionatzen dute.",
+        "gen.source": "1. Iritzien jatorria",
+        "gen.origin": "Jatorria",
+        "gen.local": "Ireki fitxategia (lineaz kanpo)",
+        "gen.apify": "Eskuratu iritziak Apify bidez (linean)",
+        "gen.billing":
+          "Apify-k zure kontuan fakturatzen du USDtan. Ez da erauzketarik automatikoki abiarazten. Nabigatzailea ixteak ez du urruneko exekuzioa bertan behera uzten.",
+        "api.token": "Apify-ren token pertsonala",
+        "gen.target": "Google Maps-eko esteka edo Place ID",
+        "gen.targetPlaceholder": "Partekatzeko esteka edo fitxa",
+        "gen.days": "Egun naturalak (gaur barne)",
+        "api.days": "Egun naturalak",
+        "api.max": "Gehieneko iritzi kopurua",
+        "api.budget": "Eskatutako muga (USD)",
+        "gen.budgetNote":
+          "Muga Apify-ri eskatzen zaio; ez da eurotan zenbateko zehatz baten baliokidea. Datek Europe/Madrid ordu-eremua erabiltzen dute.",
+        "gen.consent":
+          "Exekuzio bat baimentzen dut parametro hauekin eta adierazitako kostuarekin.",
+        "dash.consent":
+          "Exekuzio bat baimentzen dut parametro hauekin eta egon daitezkeen kostuekin.",
+        "api.start": "Eskuratu iritziak",
+        "api.cancel": "Utzi exekuzioa bertan behera",
+        "gen.run": "Run ID (berreskuratu erauzketa errepikatu gabe)",
+        "dash.run": "Run ID (berreskuratu beste erauzketa bat hasi gabe)",
+        "api.resume": "Berreskuratu emaitzak",
+        "api.progress": "Apify bidezko eskuratzearen aurrerapena",
+        "gen.confirm": "Denda baieztatu eta iritziak erabili",
+        "download.jsonl": "Deskargatu JSONL",
+        "gen.downloadCopy": "Deskargatu kopia",
+        "gen.config": "2. Aukerako konfigurazioa",
+        "gen.configNote":
+          "Aukerakoa da, baina lehen paneletik esportatzea gomendatzen dugu saltzaileak, aliasak eta helburuak gordetzeko. Detektatutako dendari dagokionean soilik aplikatzen da.",
+        "gen.noConfig": "Jarraitu konfiguraziorik gabe",
+        "gen.restore": "Leheneratu kopia osoa (aukerakoa)",
+        "gen.backupFile": "Panelaren JSON kopia",
+        "gen.restoreNote":
+          "Sortzailea honen kodearekin HTML bat sortzen du, kopiaren iritziak, historia, oharrak eta konfigurazioa gordez. Ez ditu hautaketa arrunteko fitxategiak nahasten.",
+        "gen.restoreButton": "Leheneratu eta sortu panela",
+        "gen.selection": "3. Hautaketa",
+        store: "Denda",
+        "gen.chooseStore": "Aukeratu denda bat",
+        "gen.multiStore":
+          "Hainbat denda detektatu dira. Aukeratu denda bat haren panela sortzeko.",
+        "gen.captureMode": "Kapturen erabilera",
+        "gen.consolidate": "Bateratu kapturak",
+        "gen.latest": "Erabili azken kaptura",
+        "gen.single": "Erabili aukeratutako kaptura",
+        "gen.fullCapture": "Kaptura osoa",
+        summary: "Laburpena",
+        "gen.files": "Hautatutako fitxategiak",
+        "gen.detectedStore": "Detektatutako denda",
+        "gen.selectedCapture": "Hautatutako kaptura",
+        config: "Konfigurazioa",
+        "gen.importedReviews": "Inportatutako iritziak",
+        "gen.generate": "Sortu panela",
+        "download.dashboard": "Deskargatu panela",
+        "dash.brand": "Google-ko iritzien panela",
+        "dash.local": "HTML autonomoa · tokiko saioa",
+        "period.report": "Txostenaren aldia",
+        "period.goals": "Hileko helburuak ez dira hainbanatzen.",
+        "dash.save": "Gorde eguneratutako panela",
+        "dash.saved": "Fitxategia gorde dut",
+        "dash.mainIndicators": "Adierazle nagusiak",
+        "dash.sections": "Atalak",
+        ranking: "Sailkapena",
+        reviews: "Iritziak",
+        alerts: "Alertak",
+        "dash.update": "Eguneratu datuak",
+        info: "Informazioa",
+        "dash.storeSummary": "Dendaren laburpena",
+        "dash.metrics": "Metrikak hautatutako aldirako berriz kalkulatuta.",
+        "dash.distribution": "Puntuazioen banaketa",
+        "dash.ranking": "Saltzaileen sailkapena",
+        "dash.rankingRule":
+          "Iritzi bat sailkapenean zenbatzen da soilik sailkapeneko saltzaile bakarra aipatzen duenean.",
+        "dash.exportJpg": "Esportatu sailkapena JPG formatuan",
+        "dash.downloadJpg": "Deskargatu JPG",
+        "dash.explorer": "Iritzien arakatzailea",
+        filter: "Iragazkia",
+        all: "Guztiak",
+        identified: "Identifikatuak",
+        unidentified: "Identifikatu gabe",
+        multiple: "Hainbat saltzaile",
+        outside: "Sailkapenetik kanpo",
+        excluded: "Editatuak/baztertuak",
+        "dash.audit": "Berrikustekoak / falta posibleak",
+        "dash.history": "Behaketa historikoak",
+        "dash.low": "≤3 izar",
+        search: "Bilatu",
+        "dash.searchPlaceholder": "Testua edo saltzailea",
+        "dash.assignNote":
+          "Saltzaile bat sortzeak edo alias bat gehitzeak konfigurazio orokorra aldatzen du eta iritzi guztiak berriz kalkulatzen ditu. Iritzi batean hainbat saltzaile detektatzen badira, ez da banakako sailkapenean zenbatzen.",
+        "dash.sessionAlerts": "Saioko alertak",
+        "dash.sessionNote":
+          "Ez dira nabigatzailean gordetzen eta fitxategia ixtean ez dira mantentzen.",
+        "dash.lowReviews": "Iritziak ≤3★",
+        "dash.updateTitle": "Denda honetako iritziak eguneratu",
+        "dash.updateNote":
+          "Inportatu denda bereko JSON edo JSONL kaptura bat. Ezagututako iritziak gordetzen dira eta behatutakoak IDaren arabera eguneratzen dira. Falta posibleak berrikusteko markatzen dira, automatikoki kendu gabe. Google-ren estaldura ez dago egiaztatuta.",
+        "dash.import": "Inportatu JSON/JSONL",
+        "dash.extend": "Zabaldu historia (hainbat JSON/JSONL)",
+        "dash.historyNote":
+          "Historiak denda honetako aurreko kapturak onartzen ditu. Indarreko kaptura gordetzen du, behaketa zaharrak data fidagarri berriagoa badago soilik eguneratzen ditu eta ez du desagertzerik baieztatzen.",
+        "dash.api": "Eguneratu Apify bidez (aukerakoa, linean)",
+        "dash.apiNote":
+          "Berariazko ekintza baten bidez soilik abiarazten da. Zure kontua eta aurrekontua erabiltzen ditu; HTMLa ixteak ez du exekuzioa bertan behera uzten. Tokena ez da gordetzen. Berreskuratutako exekuzioak irakurtzeko soilik dira; utzi bertan behera Apify-n.",
+        "dash.identity": "Denda honen identitatea",
+        "dash.applyUpdate": "Aplikatu eguneratzea",
+        discard: "Baztertu",
+        "dash.exportObserved": "Deskargatu behatutako iritzien JSONL",
+        "dash.exportFull": "Deskargatu panelaren kopia osoa (JSON)",
+        "dash.downloadFull": "Deskargatu kopia osoa",
+        "dash.fullNote":
+          "Kopia osoak historia, oharrak eta konfigurazioa gordetzen ditu. Leheneratu sortzaile eguneratutik; ez da JSONL kaptura bat. Mantendu fitxategi hau pribatuan.",
+        "dash.config": "Dendaren konfigurazioa",
+        "dash.configNote":
+          "Gorde panela aldaketak mantentzeko edo esportatu konfigurazioaren JSON kopia bat.",
+        "dash.importConfig": "Inportatu config_tienda.json",
+        "dash.applyAll": "Aplikatu aldaketa guztiak",
+        "dash.exportConfig": "Esportatu konfigurazioa",
+        "dash.downloadConfig": "Deskargatu konfigurazioa",
+        "dash.theme": "Gai bisuala",
+        "theme.blue": "Urdina",
+        "theme.yellow": "Horia",
+        "theme.green": "Berdea",
+        "theme.warm-orange": "Laranja beroa",
+        "theme.violet": "Morea",
+        "dash.themeNote":
+          "Aplikatu aldaketa guztiak sakatzean panelari eta JPG sailkapenari aplikatzen zaie.",
+        "dash.storeGoal": "Dendaren hileko helburua",
+        "dash.staffGoal": "Saltzailearen lehenetsitako helburua",
+        "dash.newStaff": "Saltzaile berria",
+        name: "Izena",
+        "dash.aliases": "Komaz bereizitako aliasak",
+        "dash.aliasPlaceholder": "aliasa, ezizena",
+        "dash.addStaff": "Gehitu aktibo eta sailkapenean",
+        "dash.info": "Panelaren informazioa",
+        "dash.infoNote":
+          "Instalatutako bertsioaren identifikazioa, iritzien datarekiko independentea.",
+        "dash.version": "Kodearen bertsioa eta berrikuspena",
+        "dash.channel": "Kanala",
+        "dash.fingerprint": "Konpilazioaren aztarna",
+        "dash.changes": "Bertsioaren aldaketa nagusiak",
+        "dash.changeHistory": "Garapenaren historia",
+        "dash.fingerprintNote":
+          "Aztarnak muntatutako kodea identifikatzen du, ez denda edo iritziak. HTMLa gordetzeak edo kapturak inportatzeak ez du bertsioa aldatzen. Kodea eguneratzeko, leheneratu kopia osoa azken sortzailearekin.",
+        "dash.internal":
+          "Babestu esportatutako fitxategiak: datu pertsonalak izan ditzakete.",
+        "dash.localeNote":
+          "Interfazearen hizkuntza (esperimentala). Jatorrizko datuak eta kanpoko diagnostiko ezezagunak ez dira itzultzen.",
+        "period.last30": "Azken 30 egunak",
+        "period.current": "Uneko hilabetea",
+        "period.all": "Inportatutako tarte osoa",
+        "kpi.average": "Batez besteko puntuazioa",
+        "kpi.googleTotal": "Google-ko iritziak guztira",
+        "kpi.googleScore": "Google-ko puntuazioa",
+        "kpi.storeGoal": "Dendaren helburua",
+        "kpi.low": "Alertak ≤3★",
+        "kpi.audit": "Berrikustekoak",
+        "kpi.observed": "Behatutako iritziak · estaldura egiaztatu gabe",
+        "kpi.allPeriod": "Aldiko iritzi guztiak",
+        "kpi.periodReviews": "Aldiko iritziak",
+        "kpi.periodRating": "Aldiko puntuazioa",
+        "kpi.googleUnavailable": "Datu orokorra ez dago erabilgarri",
+        "kpi.exclusions": "Baztertuak",
+        "kpi.exclusionsHint":
+          "Edizioa, hainbat saltzaile edo beste arrazoi batzuk",
+        "filter.excludedEdited": "Edizioagatik baztertuak",
+        "filter.excludedMultiple":
+          "Sailkapenetik baztertuak: hainbat saltzaile",
+        "filter.excludedOther": "Zenbaketaren beste bazterketa batzuk",
+        "filter.computable": "Aldiko zenbagarriak",
+        "filter.exclusionsAll": "Bazterketa guztiak",
+        "review.exclusionsNote":
+          "Bazterketek zenbatu ezin diren iritziak eta hainbat saltzaile edo konfigurazioa direla eta sailkapenetik kanpo dauden iritziak biltzen dituzte. Azken horiek dendarako zenbatzen jarraitzen dute. Alertak eta berrikusteko iritziak beste iragazki batzuekin gainjar daitezke.",
+        "kpi.listing": "Google-ko fitxa",
+        "kpi.session": "Saio honetako berrikuspena",
+        "kpi.one": "Zenbatzeko saltzaile bat",
+        "kpi.storeOnly": "Dendarako soilik zenbatzen dira",
+        "kpi.noName": "Izen edo alias ezagunik gabe",
+        "kpi.auditOnly": "Auditoretzarako soilik ikusgai",
+        "kpi.missing": "{count} falta izan daitezke",
+        "kpi.noGoal": "Ez zaio tarte osoari aplikatzen",
+        "gen.reviewOne": "{count} iritzi",
+        "gen.reviewMany": "{count} iritzi",
+        "gen.untitledStore": "Izenik gabeko denda",
+        "gen.unknownCaptureDate": "data ezezaguna",
+        "gen.consolidatedSummary":
+          "{captures} kaptura bateratuta · {current} uneko iritzi · {missing} falta posible · {review} berrikusteko",
+        "gen.compatible": "Bateragarria · {count} saltzaile",
+        "gen.importSummary":
+          "{files} fitxategi · {stores} denda · {captures} kaptura",
+        "gen.invalidConfig": "Konfigurazio baliogabea. Zuzendu edo kendu.",
+        "gen.invalidConfigDetail": "Konfigurazio baliogabea: {detail}",
+        "gen.generateError": "Ezin izan da panela sortu: {detail}",
+        "gen.downloaded": "Deskargatuta: {name}",
+        "gen.restoreConfirm":
+          "{store} leheneratu nahi duzu: {count} iritzi, kopiaren konfigurazioarekin eta historiarekin?",
+        "gen.restoreReady":
+          "Leheneratzea prest dago. Ireki deskargatutako HTMLa.",
+        "gen.restoreError": "Ezin izan da kopia leheneratu: {detail}",
+        "gen.selectStoreError":
+          "Hainbat denda detektatu dira. Aukeratu denda bat haren panela sortzeko.",
+        "gen.selectCaptureNotice":
+          "Hainbat kaptura detektatu dira. Bateratu ditzakezu edo kaptura oso bat erabili dendak nahastu gabe.",
+        "gen.configStoreError":
+          "Kargatutako konfigurazioa beste denda batekoa dela dirudi. Konfiguraziorik gabe jarrai dezakezu edo beste denda edo fitxategi bat aukeratu.",
+        "gen.duplicateConflict": "Kapturak datu bateraezineko bikoiztuak ditu.",
+        "gen.storeConflict":
+          "Kapturek dendaren identifikatzaile bateraezinak dituzte. Hautatu banakako kaptura bat.",
+        "gen.identityConflict":
+          "Iritzien identitatea ezin da kapturen artean egiaztatu: Google-ren jatorrizko identifikatzaileak falta dira. Hautatu banakako kaptura bat.",
+        "gen.pending": "Zain",
+        "gen.unloaded": "Kargatu gabe",
+        "gen.configMismatch": "Ez dator bat dendarekin",
+        "gen.configWaiting": "Kargatuta · dendaren zain",
+        "dash.jsonlNote":
+          "JSONL kopiak azken eguneratze inkrementaleko behaketak soilik ditu, ez historia edo auditoretza-errenkadak. Gorde HTMLa historia osoa, oharrak eta konfigurazioa mantentzeko. Kopiaren estaldura ez dago egiaztatuta.",
+        "dash.replaceNote":
+          "Aurreko HTMLa ordezteko, aktibatu Chrome-n deskarga bakoitza non gorde galdetzeko aukera eta baieztatu ordezkapena.",
+        "dash.configExportNote":
+          "Konfigurazioa esportatzeak zain dauden aldaketak ere aurrez aplikatzen ditu.",
+        "gen.recommended": "Gomendatutako tartea:",
+        "gen.recommendedNote":
+          "kargatu uneko hilabetea eta aurreko 2 hilabete osoak ondorengo konparazioetarako datu nahikoak izateko.",
+        "gen.fileNote":
+          "Esportatu datu multzoa JSONL formatuan ahal baduzu; JSON ere bateragarria da. Apify actor-aren esportazioak onartzen ditu",
+        "gen.fileNoteEnd": ", JSON zerrendak eta",
+      }),
+      "gl-ES": Object.freeze({
+        "release.change.regionalLocales":
+          "Interface en valenciano, catalán, éuscaro e galego, con paridade de catálogo.",
+        "identity.omitted":
+          "Omitíronse {count} filas sen identificador orixinal verificable. Non se computan; cobertura non verificada.",
+        "identity.legacy":
+          "Consérvanse {count} recensións antigas con identidade non verificada. Non se fusionan automaticamente con identificadores novos.",
+        "error.captureNoOriginalIds":
+          "A captura non contén recensións con identificador orixinal; non se aplican cambios.",
+        "release.change.originalReviewIds":
+          "Identificadores orixinais obrigatorios para recensións novas; conservación de copias antigas con identidade non verificada.",
+        "release.change.commercialOccurrences":
+          "Coincidencia dos alias configurados cos seus separadores e atribución conservadora en listas e traducións.",
+        "release.change.explicitServiceAttribution":
+          "Detección automática das atribucións explícitas á persoa que prestou a atención.",
+        "release.change.observedComparison":
+          "Comparativas dos datos dispoñibles tras unha actualización parcial, sen agochar a incerteza da cobertura.",
+        "release.change.noncommercialLicense":
+          "Licenza do software PolyForm Noncommercial 1.0.0; consérvanse as licenzas de datos independentes.",
+        "release.change.cspHashes":
+          "Política CSP con resumos criptográficos SHA-256 para scripts e bloqueo de xestores en liña nos dous HTML autónomos.",
+        "release.change.madridCalendar":
+          "Datas analíticas en Europe/Madrid e aviso ao comparar un mes en curso co anterior completo.",
+        "release.change.nameFallbackAudit":
+          "Detección automática de comerciais máis precisa ante homógrafos, marcas e expresións comúns.",
+        "release.change.accessibleCorrections":
+          "Controis de corrección pregables, campos identificados e conservación do foco ao editar recensións e comerciais.",
+        "release.change.uiPolish":
+          "Indicadores ordenados por resultados, atribución e contexto de Google; melloras de lexibilidade e navegación sen cambios de cálculo.",
+        "release.change.internalCleanup":
+          "Limpeza de rutas internas herdadas e validacións compartidas de identificadores e datas, sen cambios de comportamento.",
+        "release.change.catalogVerification":
+          "Procedencia do INE e de Berlín verificada de novo; data de publicación do INE na atribución.",
+        "release.change.internationalNames":
+          "Piloto de nomes internacionais con contexto explícito e procedencia separada.",
+        "release.berlinNamesCredit":
+          "Datos de nomes de Berlín, 2023; selección e normalización (60 candidatos, 41 novos habilitados no piloto)",
+        "release.change.multilingualContext":
+          "Contextos comerciais en seis idiomas con catálogo acreditado e textos separados.",
+        "release.change.editedMetadata":
+          "Metadatos de edición de recensións en seis idiomas; consérvanse as datas e os textos orixinais.",
+        "release.change.nameMinimization":
+          "Minimización dos nomes completos inferidos; consérvanse os alias configurados.",
+        "error.dashboardBytes": "O historial do panel supera os 64 MiB.",
+        "error.dashboardSources": "O historial supera as 1024 fontes.",
+        "error.dashboardReferences":
+          "O historial supera as 250000 referencias a capturas.",
+        "error.configPeople": "A configuración supera os 1000 comerciais.",
+        "error.configAliases": "A configuración supera os 10000 alias.",
+        "error.configDepth":
+          "A configuración supera os 32 niveis de profundidade.",
+        "error.configNodes": "A configuración supera os 100000 elementos.",
+        "release.change.historyLimits":
+          "Límites acumulados do historial e da estrutura de configuración.",
+        "error.apiResponseLimit": "Unha resposta de Apify supera os 8 MiB.",
+        "error.apiDatasetBytes":
+          "O conxunto de datos de Apify supera os 24 MiB.",
+        "error.apiJsonlBytes": "O JSONL de Apify supera os 32 MiB.",
+        "release.change.apiLimits":
+          "Lectura limitada de respostas e tamaño acumulado de Apify.",
+        "error.limitReviewFile": "A captura supera os 32 MiB.",
+        "error.limitReviewBatch": "A selección de capturas supera os 64 MiB.",
+        "error.limitReviewFiles":
+          "A selección supera os 128 ficheiros de recensións.",
+        "error.limitReviewRows":
+          "A selección supera as 50000 filas de recensións.",
+        "error.limitConfig": "A configuración supera os 2 MiB.",
+        "error.limitBackup": "A copia completa supera os 96 MiB.",
+        "release.change.localLimits":
+          "Límites de tamaño e filas nas importacións locais e na restauración.",
+        "release.change.ptIt":
+          "Interface en portugués de Portugal e italiano, con paridade de catálogo.",
+        "release.change.catalogReady":
+          "Catálogo extensible preparado para novos idiomas, con control de paridade.",
+        "release.usage": "Versión estable",
+        "release.candidate": "Candidato {version}",
+        "release.unassembled": "Sen ensamblar (desenvolvemento)",
+        "release.build": "{build} · {channel} · compilación {fingerprint}",
+        "release.namesCredit":
+          "Datos de nomes: INE, censos anuais de poboación, 01/01/2025 (publicado o 23/04/2026); selección e normalización (113 nomes)",
+        "gen.pageTitle": "Xerador de paneis de recensións",
+        "jpg.downloadError": "Non se puido xerar o JPG.",
+        "release.change.metadata":
+          "Metadatos de versión, atribución e avisos JPG localizados.",
+        "release.change.validation":
+          "Erros parametrizados de configuración e importación localizados.",
+        "release.change.diagnostics":
+          "Diagnósticos coñecidos de adquisición, capturas e copias localizados.",
+        "release.change.generator":
+          "Selección, resumo, descargas e restauración do xerador localizados.",
+        "release.change.apiRedraw":
+          "Mensaxes de Apify actualizadas ao cambiar o idioma nos dous HTML.",
+        "release.change.generatorApi":
+          "Mensaxes e resultados de Apify do xerador localizados.",
+        "release.change.dashboardApi":
+          "Mensaxes de adquisición de Apify do panel localizadas.",
+        "release.change.preview":
+          "Vistas previas, confirmacións e exportacións do panel localizadas.",
+        "release.change.capture":
+          "Indicadores de captura e recontos localizados ao cambiar o idioma.",
+        "release.change.catalog":
+          "Procedencia do catálogo de nomes documentada; cobertura preservada.",
+        "release.change.license":
+          "Histórico: a licenza PolyForm Small Business 1.0.0 utilizouse nunha revisión anterior; esta versión utiliza PolyForm Noncommercial 1.0.0.",
+        "release.change.blue":
+          "Tema azul neutro por defecto nos paneis novos; consérvanse as preferencias compatibles.",
+        "release.change.config":
+          "Mensaxes de configuración, asignación de comerciais e gardado localizadas.",
+        "release.change.comparison":
+          "Comparativas, datas visibles e diagnósticos coñecidos localizados sen alterar a analítica.",
+        "release.change.tables":
+          "Táboas de recensións e configuración, alertas e avisos de cobertura localizados.",
+        "release.change.ranking":
+          "Clasificación HTML e JPG localizada en catro idiomas (fase experimental).",
+        "release.change.firstLocale":
+          "Primeira fase de idiomas sen conexión: selectores, catálogo, textos estáticos e KPI (experimental).",
+        "release.change.themes":
+          "Cinco temas visuais reutilizables para o panel e a clasificación JPG.",
+        "release.change.identity":
+          "Protección fronte a identidades de recensión dubidosas e capturas contraditorias.",
+        "release.change.version":
+          "Información de versión e compilación integrada no panel.",
+        "release.change.links":
+          "Ligazóns individuais a Google e diagnóstico de posibles ausencias.",
+        "release.change.incremental":
+          "Actualización incremental por ID sen perder as recensións anteriores.",
+        "release.change.history":
+          "Importación múltiple de historiais e copia completa JSON restaurable.",
+        "release.change.merge":
+          "Grupos de comerciais fusionados: ignorar e reactivar conservando os alias.",
+        "release.change.apify":
+          "Actualización autorizada con Apify, recuperación de capturas e gardado HTML autónomo.",
+        "validation.object": "debe ser un obxecto",
+        "validation.text": "debe ser un texto non baleiro",
+        "validation.nonNegative": "debe ser un enteiro maior ou igual ca cero",
+        "validation.textList": "debe ser unha lista de textos",
+        "validation.bool": "debe ser true ou false",
+        "validation.ignoredOnly": "só se permite en comerciais ignorados",
+        "validation.notIgnored": "non se permite en comerciais ignorados",
+        "validation.selfMerge": "non pode apuntar ao propio comercial",
+        "validation.mergeCycle": "detectouse un ciclo de fusións",
+        "validation.mergeMissing": "o comercial de destino non existe",
+        "validation.mergeChain":
+          "o comercial de destino non pode estar fusionado",
+        "validation.acquisition": "período, máximo ou orzamento non válido",
+        "validation.list": "debe ser unha lista",
+        "validation.status": "estado non válido: {value}",
+        "validation.duplicate": "ID duplicado: {value}",
+        "validation.expected": "debe ser {value}",
+        "validation.json": "JSON non válido: {detail}",
+        "importError.json": "JSON non válido ({detail})",
+        "importError.jsonl": "JSONL non válido na liña {line} ({detail})",
+        "importError.objectList": "agardábase un obxecto ou unha lista JSON",
+        "importError.backup":
+          "restaura esta copia desde o xerador, non como unha captura",
+        "importError.empty": "o ficheiro está baleiro",
+        "importError.format": "formato non compatible ({value})",
+        "importError.noReviews": "o ficheiro non contén recensións",
+        "importError.rowObject": "{location} debe ser un obxecto",
+        "importError.rowIdentity":
+          "{location} non contén placeId, cid, store.id nin title + address para identificar a tenda",
+        "importError.identity": "identidade de tenda contraditoria",
+        "importError.acquisition": "metadatos de adquisición non válidos",
+        "importError.date": "data de captura non válida",
+        "importError.dates": "datas de captura incompatibles",
+        "importError.acquisitionConflict":
+          "metadatos de adquisición incompatibles",
+        "importError.line": "liña {number}",
+        "importError.item": "elemento {number}",
+        "importError.review": "recensión {number}",
+        "importError.object": "obxecto {number}",
+        "error.configUnavailable": "ConfigCodec non está dispoñible",
+        "error.configStoreMismatch":
+          "A configuración cargada parece ser doutra tenda. Escolle a configuración correspondente a este panel.",
+        "error.configMissing": "O panel non contén tenda e configuración",
+        "error.fileStoreId": "store.id non é válido para o nome do ficheiro",
+        "error.aliasEmpty": "O alias non pode estar baleiro",
+        "error.aliasInactive":
+          "O alias só se pode engadir a un comercial activo",
+        "error.nameId": "O nome non permite crear un identificador válido",
+        "error.nameEmpty": "O nome do comercial non pode estar baleiro",
+        "error.ignoreInactive": "Só se pode ignorar un comercial activo",
+        "error.reactivateMerged":
+          "Só se pode reactivar un comercial ignorado non fusionado",
+        "error.selfMerge": "Un comercial non se pode fusionar consigo mesmo",
+        "error.sourceInactive": "O comercial de orixe debe estar activo",
+        "error.targetInactive": "O comercial de destino debe estar activo",
+        "error.rankingCanvas":
+          "Chrome non puido crear o lenzo da clasificación",
+        "error.mapsTarget":
+          "Introduce un URL de Google Maps ou un Place ID válido.",
+        "error.mapsLink":
+          "Usa unha ligazón de Compartir, unha ficha de Google Maps ou un Place ID.",
+        "error.apiOptions":
+          "Revisa o período, o máximo de recensións e o orzamento en USD.",
+        "error.apiPricing":
+          "Modelo de prezos de Apify non verificable; non se inicia.",
+        "error.apiMinimum": "Orzamento inferior ao mínimo de Apify.",
+        "error.apiIdentifier":
+          "Identificador non válido. Consulta Apify antes de repetir.",
+        "error.apiPending": "Recupera primeiro a execución pendente.",
+        "error.apiRunIdentity": "Non se verificou a identidade da execución.",
+        "error.apiRow": "Fila non válida.",
+        "error.apiField": "Campo de recensión non válido.",
+        "error.apiToken": "Introduce o teu token persoal de Apify.",
+        "error.apiNetwork":
+          "Erro de rede ou de resposta de Apify. Consulta a consola antes de repetir.",
+        "error.apiAccount": "A execución non pertence á conta do token.",
+        "error.apiRemoteCancel":
+          "Cancela as execucións recuperadas desde Apify.",
+        "error.apiBudget":
+          "Límite non confirmado. Revisa o estado e o custo en Apify.",
+        "error.apiAttempted":
+          "Xa se intentou iniciar unha execución. Recupera o seu Run ID.",
+        "error.apiActor": "Actor non verificado.",
+        "error.apiDataset":
+          "Conxunto de datos baleiro, non verificable ou superior ao máximo.",
+        "error.apiBusy": "Xa hai unha operación en curso.",
+        "error.apiOriginalAccount":
+          "Usa a conta orixinal da execución pendente.",
+        "error.apiTimeout":
+          "Execución non exitosa ou seguimento esgotado. Conserva o Run ID.",
+        "error.apiFailed": "Execución non exitosa.",
+        "error.apiPartialPage":
+          "Páxina incompleta; non se importan datos parciais.",
+        "error.apiChangedDataset":
+          "O conxunto de datos cambiou durante a descarga.",
+        "error.apiStoreIdentity": "Identidade de tenda non válida.",
+        "error.apiFinishedDate":
+          "Data de finalización de Apify non verificable.",
+        "error.captureStore":
+          "A captura pertence a outra tenda ou non se pode verificar a súa identidade",
+        "error.captureReplayUnknown":
+          "Captura xa rexistrada sen pegada verificable; non se pode confirmar o seu contido. Conserva os datos actuais.",
+        "error.captureReplayConflict":
+          "Captura repetida con contido incompatible: observacións contraditorias",
+        "error.captureIdentity":
+          "Identidade de recensións non verificable entre capturas: faltan identificadores orixinais de Google. Non se aplican cambios para evitar duplicados ou fusións incorrectas. Conserva o HTML e revisa os ficheiros orixinais.",
+        "error.captureEmpty": "A captura está baleira ou incompleta",
+        "error.captureOlder": "A captura é anterior á actual",
+        "error.captureAudit":
+          "A captura contén filas de auditoría, non observacións",
+        "error.captureDuplicates":
+          "A captura contén duplicados con datos incompatibles",
+        "error.captureStars":
+          "A captura non contén recensións con estrelas válidas",
+        "error.historyEmpty":
+          "Captura baleira, incompleta ou con observacións incompatibles",
+        "error.historyDateConflict":
+          "Observacións incompatibles sen unha data posterior fiable; usa unha captura datada",
+        "error.historyCurrent":
+          "Non se pode determinar a captura vixente ou faltan ficheiros",
+        "error.historyDates":
+          "O historial require datas reais anteriores ou iguais á captura vixente",
+        "error.historyContradiction":
+          "Observacións históricas contraditorias da mesma data",
+        "error.backupAcquisition":
+          "Metadatos de adquisición non válidos na copia",
+        "error.backupDate": "Data de captura non válida na copia",
+        "error.backupMode": "Modo de captura non válido na copia",
+        "error.backupStore": "A configuración da copia pertence a outra tenda",
+        "error.backupSources":
+          "A copia non contén recensións ou fontes válidas",
+        "error.backupDuplicates":
+          "A copia contén identificadores de recensión duplicados",
+        "error.backupAudit": "Estado de auditoría non válido na copia",
+        "error.backupNotice": "Aviso de ausencia incompleto na copia",
+        "error.backupFormat": "Formato ou versión de copia non compatible",
+        "error.importFiles": "Selecciona polo menos un ficheiro JSONL ou JSON",
+        "error.importStoreIdentity":
+          "Identificadores de tenda incompatibles na captura",
+        "api.invalidRunId": "Run ID non válido.",
+        "api.validateGenerator":
+          "Validando a tenda e preparando os resultados…",
+        "api.generatorResult":
+          "Resultados preparados, aínda non incorporados. Comproba a ficha e preme Confirmar tenda e usar recensións para continuar. Conxunto de datos descargado completo; a cobertura de Google non está garantida.",
+        "api.generatorPreview":
+          "{store} · {address} · {count} recensións · custo: {cost}",
+        "api.storeFallback": "Tenda",
+        "api.addressUnknown": "Enderezo non indicado",
+        "api.fixConfig":
+          "Corrixe ou retira o ficheiro de configuración non válido antes de aplicar.",
+        "api.configMismatch":
+          "A configuración non coincide coa tenda. Non se cambiaron as recensións.",
+        "api.invalidCapture": "Captura non válida.",
+        "api.generatorApplied": "Recensións incorporadas. Podes xerar o panel.",
+        "api.confirmStore": "Confirmas que a ficha amosada é correcta?",
+        "api.unavailable":
+          "API non dispoñible: falta un Place ID ou CID verificable.",
+        "api.checkRun": "Consultando a execución en Apify…",
+        "api.preflight": "Comprobando a conta, o actor e o orzamento…",
+        "api.targetMissing":
+          "Esta tenda non ten un Place ID ou CID verificable.",
+        "api.confirmRecovery":
+          "Comprobaches en Apify que este Run ID corresponde á extracción pendente? Non se atribuirá o intervalo orixinal sen verificalo.",
+        "api.consentRequired": "Confirma o gasto antes de iniciar.",
+        "api.starting":
+          "Iniciando a extracción; non repitas se falla a conexión.",
+        "api.runStatus": "Estado de Apify: {status}",
+        "api.cancelRemote": " · Cancela desde Apify.",
+        "api.cancelledResults":
+          "Cancelación solicitada; resultados non aplicados.",
+        "api.validateUpdate": "Validando a tenda e preparando a actualización…",
+        "api.costUnknown": "non indicado",
+        "api.updateResult":
+          "{count} filas · custo: {cost}. Conxunto de datos completo, cobertura de Google non verificada. Resultados preparados, aínda non integrados. Preme Aplicar actualización debaixo da vista previa.",
+        "api.windowUnknown": "Intervalo orixinal non comprobado.",
+        "api.limitReached": "Límite de recensións acadado.",
+        "api.duplicates": "ID repetidos: {count}.",
+        "api.invalidDates": "Datas non válidas: {count}.",
+        "api.outsideWindow": "Fóra do intervalo: {count}.",
+        "api.keepRun": "{detail} Conserva o Run ID antes de repetir.",
+        "api.confirmCancel": "Cancelar a execución remota? Pode haber cargos.",
+        "api.cancelRequested": "Cancelación solicitada.",
+        "api.downloadProgress": "Descargando recensións: {loaded} de {total}.",
+        "api.settling":
+          "Extracción finalizada. Agardando a que Apify consolide os resultados…",
+        "api.counting": "Comprobando o número de recensións dispoñibles…",
+        "api.validating": "Validando o lote descargado…",
+        "api.querying": "Consultando Apify…",
+        "update.oneStore": "O ficheiro debe conter unha única tenda",
+        "update.historyOneStore": "Cada ficheiro debe conter unha única tenda",
+        "update.replay":
+          "Captura xa rexistrada e verificada. Non se modificaron os datos.",
+        "update.preview":
+          "{added} novas · {changed} modificadas · {repeated} repetidas · {retained} anteriores conservadas · {flagged} posibles ausencias por revisar (sen excluír pola mera ausencia). {diagnostic}. Data de captura: {date}. Revisa antes de aplicar.",
+        "update.unknownDate": "descoñecida",
+        "update.pending":
+          "Identidade da tenda validada. Actualización pendente: preme Aplicar actualización para integrar as recensións. Os datos actuais seguen sen cambios.",
+        "update.discarded": "Actualización descartada.",
+        "update.reading": "Lendo o ficheiro…",
+        "update.importError": "Non se puido importar: {detail}",
+        "update.historyReading": "Lendo os ficheiros históricos…",
+        "update.historyPreview":
+          "{count} ficheiros históricos · {added} recensións engadidas · {updated} observacións históricas actualizadas · {repeated} coincidencias conservadas. A captura vixente non cambia. Cobertura non verificada.",
+        "update.historyPending":
+          "Historial preparado. Preme Aplicar actualización para incorporalo; os datos actuais seguen sen cambios.",
+        "update.historyError": "Non se puido importar o historial: {detail}",
+        "update.personPending": "Engade ou borra o comercial pendente.",
+        "update.confirmUnknownDate":
+          "A data real de captura é descoñecida. Aplicar igualmente os datos observados?",
+        "update.applied":
+          "Datos actualizados. Garda o HTML para conservar os cambios.",
+        "update.noReviews": "Non hai recensións observadas para exportar",
+        "update.jsonlRequested": "Descarga JSONL solicitada.",
+        "update.exportError": "Non se puido exportar: {detail}",
+        "update.backupPendingPerson":
+          "Engade ou borra o comercial pendente antes de exportar.",
+        "update.backupInvalid": "Revisa a configuración antes de exportar.",
+        "update.backupRequested":
+          "Copia completa solicitada. Comproba a descarga.",
+        "update.backupError": "Non se puido exportar a copia: {detail}",
+        "capture.local": "Captura local",
+        "status.unsaved": "Cambios pendentes de gardar.",
+        "status.saved": "Sen cambios pendentes.",
+        "status.savePendingUpdate":
+          "Aplica ou descarta a actualización pendente antes de gardar.",
+        "status.savePendingPerson":
+          "Engade ou borra o novo comercial pendente antes de gardar.",
+        "status.saveInvalid":
+          "Non se pode gardar: revisa a configuración pendente.",
+        "status.saveRequested":
+          "Descarga solicitada. Comproba que o HTML se gardou antes de pechar.",
+        "status.saveError": "Non se puido preparar o HTML: {detail}",
+        "status.aliasConfirm":
+          "O alias «{alias}» parece unha palabra xenérica ou marca e non se pode engadir automaticamente. Queres engadilo manualmente de todos os xeitos?",
+        "status.aliasBlocked":
+          "Ese alias parece unha palabra xenérica ou marca e non se engadiu. Revisa o nome ou usa un alias máis específico.",
+        "status.applyError": "Non se puido aplicar o cambio: {detail}",
+        "status.applied": "Cambios aplicados.",
+        "status.mergeTarget": "Escolle o comercial de destino da fusión.",
+        "status.ignored": "{name} marcouse como Ignorado.",
+        "status.reactivated": "{name} reactivouse e entra na clasificación.",
+        "status.merged": "{name} fusionouse dentro de {target}.",
+        "status.personRequired": "Escribe o nome do novo comercial.",
+        "status.personAdded": "{name} engadido e activado na clasificación.",
+        "status.aliasRequired":
+          "Selecciona un comercial e escribe o alias exacto",
+        "status.aliasAdded":
+          "Alias «{alias}» engadido. Exporta a configuración para conservalo.",
+        "status.personFromReview":
+          "{name} creado desde a recensión. Exporta a configuración para conservalo.",
+        "status.configExported": "Configuración descargada: {file}",
+        "status.configExportError": "Non se puido exportar: {detail}",
+        "status.configReplace":
+          "Substituír a configuración actual e os seus cambios pendentes?",
+        "status.configImported": "Configuración importada: {file}",
+        "status.configImportedDetected":
+          "Configuración importada; novos comerciais detectados automaticamente: {count}.",
+        "status.configImportError": "Non se puido importar: {detail}",
+        "status.detected":
+          "Comerciais detectados automaticamente: {count}. Exporta a configuración para conservalos.",
+        "comparison.unverified":
+          "Comparativa de datos dispoñibles; cobertura non verificada.",
+        "comparison.title": "Comparación con {period}",
+        "comparison.detail":
+          "{count} recensións ({delta}) e {average} de media ({averageDelta}).",
+        "comparison.detailOne":
+          "{count} recensión ({delta}) e {average} de media ({averageDelta}).",
+        "comparison.partialMonth":
+          "Mes en curso ata hoxe fronte ao mes anterior completo.",
+        "comparison.none": "Comparación non dispoñible",
+        "comparison.noneDetail":
+          "Non hai datos anteriores computables para comparar; non equivale a cero recensións.",
+        "comparison.last30": "30 días anteriores",
+        "audit.edited": "editada",
+        "audit.excluded": "excluída",
+        "audit.invalidStars": "estrelas non válidas",
+        "audit.check": "por revisar",
+        "audit.missing":
+          "Posible recensión ausente: aparecía nunha captura anterior e non aparece na captura comparable máis recente. Revisa manualmente.",
+        "audit.incomparable":
+          "Por revisar: aparecía nunha captura anterior, pero non se pode confirmar se desapareceu porque a captura nova podería non ser comparable ou completa.",
+        "audit.unobserved":
+          "Non observada na nova captura; cobertura non verificada.",
+        "audit.provisional":
+          "Por revisar: non observada dentro do intervalo comparable. Google pode omitila ou ocultala; non se confirma a súa desaparición.",
+        "audit.window": "Non avaliadas: intervalo orixinal descoñecido",
+        "audit.limit":
+          "Non avaliadas: límite de recensións acadado ou descoñecido",
+        "audit.budget":
+          "Non avaliadas: custo ou orzamento insuficientemente acreditado",
+        "audit.anomalies":
+          "Non avaliadas: anomalías de ID ou datas na extracción",
+        "audit.dates": "Non avaliadas: datas de publicación non comparables",
+        "audit.ids":
+          "Non avaliadas: faltan identificadores orixinais de Google",
+        "audit.interval": "Non avaliadas: intervalo observado insuficiente",
+        "audit.previous":
+          "Non avaliadas: non hai unha captura anterior con data comparable",
+        "audit.noReviews":
+          "Non avaliadas: non hai recensións previas comparables no intervalo",
+        "audit.counts":
+          "Recensións previas comparables: {evaluated}; posibles ausencias nesta actualización: {flagged}. Cobertura non verificada.",
+        "review.noDate": "Sen data",
+        "review.noText": "Sen texto",
+        "review.date": "Data",
+        "review.score": "Nota",
+        "review.assignment": "Asignación",
+        "review.text": "Recensión",
+        "review.correct": "Corrixir a identificación",
+        "review.empty": "Non hai recensións para este filtro.",
+        "review.results":
+          "Resultados: {count} · Posibles ausencias por revisar neste período: {pending}",
+        "review.identified": "Identificada",
+        "review.excluded": "Editada/excluída",
+        "review.check": "Por revisar",
+        "review.missing": "Posiblemente ausente",
+        "review.historical": "Observación histórica",
+        "review.noLink": "Ligazón individual non dispoñible",
+        "review.link": "Ver en Google ↗",
+        "review.linkTitle":
+          "Ligazón derivada do identificador; Google pode non amosar unha recensión retirada",
+        "review.existing": "Comercial existente",
+        "review.exactAlias": "Alias exacto",
+        "review.addAlias": "Engadir alias",
+        "review.create": "Crear",
+        "config.merged": "Fusionado dentro de {id}",
+        "config.ranked": "Na clasificación",
+        "config.ignored": "Ignorado",
+        "config.detected": "Detectado automaticamente",
+        "config.nameOf": "Nome de {name}",
+        "config.aliasesOf": "Alias de {name}",
+        "config.include": "Incluír na clasificación/KPI",
+        "config.goalOf": "Obxectivo de {name}",
+        "config.ignore": "Ignorar",
+        "config.reactivate": "Reactivar",
+        "config.mergeOf": "Fusionar {name} dentro de",
+        "config.mergeInto": "Fusionar dentro de…",
+        "config.merge": "Fusionar",
+        "config.aliases": "Alias",
+        "config.actions": "Accións",
+        "config.empty": "Aínda non hai comerciais configurados.",
+        "config.count": "{count} comerciais",
+        "config.countOne": "{count} comercial",
+        "alert.low": "Recensións ≤3★",
+        "alert.provisional": "Posibles ausencias (sen excluír)",
+        "alert.noEvaluation":
+          "Avaliación non rexistrada; cero avisos non implica cobertura completa.",
+        "alert.belowGoal": "Por debaixo do obxectivo",
+        "alert.none": "ningún",
+        "alert.empty": "Non hai alertas de puntuación baixa.",
+        "coverage.good": "Cobertura recomendada dispoñible.",
+        "coverage.goodDetail":
+          "Os datos abranguen desde {date} e inclúen o mes actual.",
+        "coverage.partial": "Cobertura parcial.",
+        "coverage.partialDetail":
+          "Para comparacións fiables, importa desde {date} e inclúe datos do mes actual. Este aviso non bloquea o informe.",
+        "coverage.invalidTitle": "Datas de publicación por revisar",
+        "coverage.invalidOne":
+          "{count} recensión ten unha data de publicación ausente ou non válida. Consérvase en «Todo o intervalo importado», pero non se inclúe en períodos delimitados por data. Este aviso non bloquea o informe.",
+        "coverage.invalidMany":
+          "{count} recensións teñen unha data de publicación ausente ou non válida. Consérvanse en «Todo o intervalo importado», pero non se inclúen en períodos delimitados por data. Este aviso non bloquea o informe.",
+        "coverage.unverified":
+          "Cobertura non verificada: os indicadores reflicten as recensións computables dispoñibles, incluído o historial conservado, non un censo completo.",
+        "rank.person": "Comercial",
+        "rank.previous": "Período ant.",
+        "rank.trend": "Tendencia",
+        "rank.average": "Media",
+        "rank.goal": "Obxectivo",
+        "rank.status": "Estado",
+        "rank.empty": "Non hai comerciais na clasificación.",
+        "rank.emptyHelp":
+          "Non hai comerciais na clasificación. Engádeos ou importa unha configuración.",
+        "rank.legend": "Semáforo",
+        "rank.legendTitle": "Semáforo do obxectivo",
+        "rank.legendNote":
+          "Porcentaxe de recensións respecto do obxectivo individual.",
+        "rank.band.danger": "Crítico",
+        "rank.band.warn": "Risco",
+        "rank.band.near": "Preto",
+        "rank.band.good": "Cumprido",
+        "rank.band.excellent": "Excelente",
+        "rank.top": "Os {shown} primeiros de {total} comerciais",
+        "rank.count": "{count} comerciais na clasificación",
+        "rank.countOne": "{count} comercial na clasificación",
+        "jpg.summary": "Resumo do período",
+        "jpg.unverified": "Cobertura non verificada",
+        "jpg.noComparison": "Sen datos anteriores computables",
+        "jpg.snapshotMissing": "Captura: data non dispoñible",
+        "jpg.snapshot": "Captura: {date}",
+        "jpg.localSource": "Fonte: importación local",
+        "jpg.localSession": "HTML autónomo · sesión local",
+        "jpg.consolidated": "{count} capturas consolidadas",
+        "jpg.consolidatedOne": "{count} captura consolidada",
+        "jpg.observed":
+          "{count} observacións conservadas · {audit} en auditoría",
+        "jpg.observedOne":
+          "{count} observación conservada · {audit} en auditoría",
+        "jpg.imported": "{count} recensións importadas",
+        "jpg.importedOne": "{count} recensión importada",
+        "jpg.storeOnly":
+          "As recensións con varios comerciais computan só para a tenda.",
+        language: "Idioma",
+        "gen.title": "Xera un panel local, sen instalar nada.",
+        "gen.intro":
+          "Abre ficheiros locais ou obtén recensións mediante Apify. A análise e o panel funcionan sen conexión, sen servidor nin instalación.",
+        "gen.source": "1. Orixe das recensións",
+        "gen.origin": "Orixe",
+        "gen.local": "Abrir ficheiro (sen conexión)",
+        "gen.apify": "Obter recensións mediante Apify (en liña)",
+        "gen.billing":
+          "Apify factura en USD á túa conta. Non se inicia ningunha extracción automaticamente. Pechar o navegador non cancela unha execución remota.",
+        "api.token": "Token persoal de Apify",
+        "gen.target": "Ligazón de Google Maps ou Place ID",
+        "gen.targetPlaceholder": "Ligazón de Compartir ou ficha",
+        "gen.days": "Días naturais (incluído hoxe)",
+        "api.days": "Días naturais",
+        "api.max": "Máximo de recensións",
+        "api.budget": "Límite solicitado (USD)",
+        "gen.budgetNote":
+          "O límite solicítase a Apify; non equivale a un importe exacto en euros. As datas usan a zona Europe/Madrid.",
+        "gen.consent":
+          "Autorizo unha execución con estes parámetros e o custo indicado.",
+        "dash.consent":
+          "Autorizo unha execución con estes parámetros e posibles cargos.",
+        "api.start": "Obter recensións",
+        "api.cancel": "Cancelar execución",
+        "gen.run": "Run ID (recuperar sen repetir a extracción)",
+        "dash.run": "Run ID (recuperar sen iniciar outra extracción)",
+        "api.resume": "Recuperar resultados",
+        "api.progress": "Progreso da adquisición con Apify",
+        "gen.confirm": "Confirmar tenda e usar recensións",
+        "download.jsonl": "Descargar JSONL",
+        "gen.downloadCopy": "Descargar copia",
+        "gen.config": "2. Configuración opcional",
+        "gen.configNote":
+          "É opcional, pero recomendamos exportala desde o primeiro panel para conservar comerciais, alias e obxectivos. Só se aplica cando corresponde á tenda detectada.",
+        "gen.noConfig": "Continuar sen configuración",
+        "gen.restore": "Restaurar copia completa (opcional)",
+        "gen.backupFile": "Copia JSON do panel",
+        "gen.restoreNote":
+          "Xera un HTML co código deste xerador conservando recensións, historial, avisos e configuración da copia. Non mestura os ficheiros da selección normal.",
+        "gen.restoreButton": "Restaurar e xerar panel",
+        "gen.selection": "3. Selección",
+        store: "Tenda",
+        "gen.chooseStore": "Escolle unha tenda",
+        "gen.multiStore":
+          "Detectáronse varias tendas. Escolle unha tenda para xerar o seu panel.",
+        "gen.captureMode": "Uso de capturas",
+        "gen.consolidate": "Consolidar capturas",
+        "gen.latest": "Usar a última captura",
+        "gen.single": "Usar a captura escollida",
+        "gen.fullCapture": "Captura completa",
+        summary: "Resumo",
+        "gen.files": "Ficheiros seleccionados",
+        "gen.detectedStore": "Tenda detectada",
+        "gen.selectedCapture": "Captura seleccionada",
+        config: "Configuración",
+        "gen.importedReviews": "Recensións importadas",
+        "gen.generate": "Xerar panel",
+        "download.dashboard": "Descargar panel",
+        "dash.brand": "Panel de recensións de Google",
+        "dash.local": "HTML autónomo · sesión local",
+        "period.report": "Período do informe",
+        "period.goals": "Os obxectivos mensuais non se ratean.",
+        "dash.save": "Gardar panel actualizado",
+        "dash.saved": "Gardei o ficheiro",
+        "dash.mainIndicators": "Indicadores principais",
+        "dash.sections": "Seccións",
+        ranking: "Clasificación",
+        reviews: "Recensións",
+        alerts: "Alertas",
+        "dash.update": "Actualizar datos",
+        info: "Información",
+        "dash.storeSummary": "Resumo da tenda",
+        "dash.metrics": "Métricas recalculadas para o período seleccionado.",
+        "dash.distribution": "Distribución de puntuacións",
+        "dash.ranking": "Clasificación comercial",
+        "dash.rankingRule":
+          "Unha recensión só computa na clasificación cando menciona exactamente un comercial da clasificación.",
+        "dash.exportJpg": "Exportar clasificación en JPG",
+        "dash.downloadJpg": "Descargar JPG",
+        "dash.explorer": "Explorador de recensións",
+        filter: "Filtro",
+        all: "Todas",
+        identified: "Identificadas",
+        unidentified: "Sen identificar",
+        multiple: "Varios comerciais",
+        outside: "Fóra da clasificación",
+        excluded: "Editadas/excluídas",
+        "dash.audit": "Por revisar / posibles ausentes",
+        "dash.history": "Observacións históricas",
+        "dash.low": "≤3 estrelas",
+        search: "Buscar",
+        "dash.searchPlaceholder": "Texto ou comercial",
+        "dash.assignNote":
+          "Crear un comercial ou engadir un alias modifica a configuración global e recalcula todas as recensións. Se se detectan varios comerciais nunha recensión, non suma á clasificación individual.",
+        "dash.sessionAlerts": "Alertas de sesión",
+        "dash.sessionNote":
+          "Non se gardan no navegador nin persisten ao pechar o ficheiro.",
+        "dash.lowReviews": "Recensións ≤3★",
+        "dash.updateTitle": "Actualizar recensións desta tenda",
+        "dash.updateNote":
+          "Importa unha captura JSON ou JSONL da mesma tenda. As recensións coñecidas consérvanse e as observadas actualízanse por ID. As posibles ausencias márcanse para revisión sen descontalas automaticamente. A cobertura de Google non está verificada.",
+        "dash.import": "Importar JSON/JSONL",
+        "dash.extend": "Ampliar historial (varios JSON/JSONL)",
+        "dash.historyNote":
+          "O historial admite capturas anteriores desta tenda. Conserva a captura vixente, actualiza observacións antigas só se hai unha data fiable máis recente e non confirma desaparicións.",
+        "dash.api": "Actualizar mediante Apify (opcional, en liña)",
+        "dash.apiNote":
+          "Só se inicia por acción expresa. Usa a túa conta e orzamento; pechar o HTML non cancela a execución. O token non se garda. As execucións recuperadas son de só lectura; cancélaas en Apify.",
+        "dash.identity": "Identidade desta tenda",
+        "dash.applyUpdate": "Aplicar actualización",
+        discard: "Descartar",
+        "dash.exportObserved": "Descargar JSONL de recensións observadas",
+        "dash.exportFull": "Descargar copia completa do panel (JSON)",
+        "dash.downloadFull": "Descargar copia completa",
+        "dash.fullNote":
+          "A copia completa conserva o historial, os avisos e a configuración. Restáuraa desde o xerador actualizado; non é unha captura JSONL. Mantén este ficheiro privado.",
+        "dash.config": "Configuración da tenda",
+        "dash.configNote":
+          "Garda o panel para conservar os cambios ou exporta unha copia de configuración JSON.",
+        "dash.importConfig": "Importar config_tienda.json",
+        "dash.applyAll": "Aplicar todos os cambios",
+        "dash.exportConfig": "Exportar configuración",
+        "dash.downloadConfig": "Descargar configuración",
+        "dash.theme": "Tema visual",
+        "theme.blue": "Azul",
+        "theme.yellow": "Amarelo",
+        "theme.green": "Verde",
+        "theme.warm-orange": "Laranxa cálida",
+        "theme.violet": "Violeta",
+        "dash.themeNote":
+          "Aplícase ao panel e á clasificación JPG ao premer Aplicar todos os cambios.",
+        "dash.storeGoal": "Obxectivo mensual da tenda",
+        "dash.staffGoal": "Obxectivo comercial por defecto",
+        "dash.newStaff": "Novo comercial",
+        name: "Nome",
+        "dash.aliases": "Alias separados por comas",
+        "dash.aliasPlaceholder": "alias, alcume",
+        "dash.addStaff": "Engadir activo e na clasificación",
+        "dash.info": "Información do panel",
+        "dash.infoNote":
+          "Identificación da versión instalada, independente da data das recensións.",
+        "dash.version": "Versión do código e revisión",
+        "dash.channel": "Canle",
+        "dash.fingerprint": "Pegada de compilación",
+        "dash.changes": "Cambios destacados da versión",
+        "dash.changeHistory": "Historial de desenvolvemento",
+        "dash.fingerprintNote":
+          "A pegada identifica o código ensamblado, non a tenda nin as recensións. Gardar o HTML ou importar capturas non cambia a versión. Para actualizar o código, restaura unha copia completa co xerador máis recente.",
+        "dash.internal":
+          "Protexe os ficheiros exportados: poden conter datos persoais.",
+        "dash.localeNote":
+          "Idioma da interface (experimental). Os datos orixinais e os diagnósticos externos descoñecidos non se traducen.",
+        "period.last30": "Últimos 30 días",
+        "period.current": "Mes en curso",
+        "period.all": "Todo o intervalo importado",
+        "kpi.average": "Nota media",
+        "kpi.googleTotal": "Total de recensións de Google",
+        "kpi.googleScore": "Puntuación de Google",
+        "kpi.storeGoal": "Obxectivo da tenda",
+        "kpi.low": "Alertas ≤3★",
+        "kpi.audit": "Por revisar",
+        "kpi.observed": "Recensións observadas · cobertura non verificada",
+        "kpi.allPeriod": "Todas as recensións do período",
+        "kpi.periodReviews": "Recensións do período",
+        "kpi.periodRating": "Nota do período",
+        "kpi.googleUnavailable": "Dato global non dispoñible",
+        "kpi.exclusions": "Excluídas",
+        "kpi.exclusionsHint": "Edición, varios comerciais ou outras causas",
+        "filter.excludedEdited": "Excluídas por edición",
+        "filter.excludedMultiple":
+          "Excluídas da clasificación: varios comerciais",
+        "filter.excludedOther": "Outras exclusións do cómputo",
+        "filter.computable": "Computables do período",
+        "filter.exclusionsAll": "Todas as exclusións",
+        "review.exclusionsNote":
+          "As exclusións agrupan recensións non computables e recensións fóra da clasificación por varios comerciais ou pola configuración. Estas últimas seguen contando para a tenda. As alertas e as recensións por revisar poden solaparse con outros filtros.",
+        "kpi.listing": "Ficha de Google",
+        "kpi.session": "Revisión durante esta sesión",
+        "kpi.one": "Un comercial computable",
+        "kpi.storeOnly": "Computan só para a tenda",
+        "kpi.noName": "Sen nome nin alias recoñecido",
+        "kpi.auditOnly": "Visibles só para auditoría",
+        "kpi.missing": "{count} posibles ausentes",
+        "kpi.noGoal": "Non se aplica ao intervalo completo",
+        "gen.reviewOne": "{count} recensión",
+        "gen.reviewMany": "{count} recensións",
+        "gen.untitledStore": "Tenda sen título",
+        "gen.unknownCaptureDate": "data descoñecida",
+        "gen.consolidatedSummary":
+          "{captures} capturas consolidadas · {current} recensións actuais · {missing} posibles ausentes · {review} por revisar",
+        "gen.compatible": "Compatible · {count} comerciais",
+        "gen.importSummary":
+          "{files} ficheiros · {stores} tendas · {captures} capturas",
+        "gen.invalidConfig": "Configuración non válida. Corríxea ou retíraa.",
+        "gen.invalidConfigDetail": "Configuración non válida: {detail}",
+        "gen.generateError": "Non se puido xerar o panel: {detail}",
+        "gen.downloaded": "Descargado: {name}",
+        "gen.restoreConfirm":
+          "Restaurar {store}: {count} recensións, coa configuración e o historial da copia?",
+        "gen.restoreReady": "Restauración preparada. Abre o HTML descargado.",
+        "gen.restoreError": "Non se puido restaurar a copia: {detail}",
+        "gen.selectStoreError":
+          "Detectáronse varias tendas. Escolle unha tenda para xerar o seu panel.",
+        "gen.selectCaptureNotice":
+          "Detectáronse varias capturas. Podes consolidalas ou usar unha captura completa sen mesturar tendas.",
+        "gen.configStoreError":
+          "A configuración cargada parece ser doutra tenda. Podes continuar sen configuración ou escoller outra tenda ou ficheiro.",
+        "gen.duplicateConflict":
+          "A captura contén duplicados con datos incompatibles.",
+        "gen.storeConflict":
+          "As capturas conteñen identificadores de tenda incompatibles. Selecciona unha captura individual.",
+        "gen.identityConflict":
+          "Identidade de recensión non verificable entre capturas: faltan identificadores orixinais de Google. Selecciona unha captura individual.",
+        "gen.pending": "Pendente",
+        "gen.unloaded": "Sen cargar",
+        "gen.configMismatch": "Non coincide coa tenda",
+        "gen.configWaiting": "Cargada · pendente de tenda",
+        "dash.jsonlNote":
+          "A copia JSONL inclúe unicamente as observacións da última actualización incremental, non o historial nin as filas de auditoría. Garda o HTML para conservar todo o historial, os avisos e a configuración. A cobertura da copia non está verificada.",
+        "dash.replaceNote":
+          "Para substituír o HTML anterior, activa en Chrome a opción de preguntar onde gardar cada descarga e confirma a substitución.",
+        "dash.configExportNote":
+          "Exportar a configuración tamén aplica antes os cambios pendentes.",
+        "gen.recommended": "Intervalo recomendado:",
+        "gen.recommendedNote":
+          "carga o mes en curso e os 2 meses anteriores completos para dispoñer de datos suficientes para comparacións posteriores.",
+        "gen.fileNote":
+          "Exporta o conxunto de datos en JSONL se podes; JSON tamén é compatible. Admite exportacións do actor de Apify",
+        "gen.fileNoteEnd": ", listas JSON e",
+      }),
       "pt-PT": Object.freeze({
+        "release.change.regionalLocales":
+          "Interface em valenciano, catalão, basco e galego, com paridade de catálogo.",
         "identity.omitted":
           "Foram omitidas {count} linhas sem identificador original verificável. Não são contabilizadas; cobertura não verificada.",
         "identity.legacy":
@@ -770,6 +3173,8 @@
           "Interface em português de Portugal e italiano, com paridade do catálogo.",
       }),
       "it-IT": Object.freeze({
+        "release.change.regionalLocales":
+          "Interfaccia in valenciano, catalano, basco e galiziano, con parità del catalogo.",
         "identity.omitted":
           "Sono state omesse {count} righe senza identificativo originale verificabile. Non vengono conteggiate; copertura non verificata.",
         "identity.legacy":
@@ -1541,6 +3946,12 @@
       }),
     });
     const MESSAGES = {
+      "release.change.regionalLocales": [
+        "Interfaz en valenciano, catalán, euskera y gallego, con paridad de catálogo.",
+        "Interface in Valencian, Catalan, Basque and Galician, with full catalogue coverage.",
+        "Interface en valencien, catalan, basque et galicien, avec parité du catalogue.",
+        "Oberfläche auf Valencianisch, Katalanisch, Baskisch und Galicisch mit vollständigem Katalog.",
+      ],
       "identity.omitted": [
         "Se han omitido {count} filas sin identificador original verificable. No se computan; cobertura no verificada.",
         "{count} rows without a verifiable original ID were omitted. They are not counted; coverage is unverified.",
@@ -4684,6 +7095,15 @@
       return normalized === "en" ? "en-GB" : normalized;
     }
 
+    // Keep the UI language and persisted locale even if Chrome lacks Intl data.
+    function formatLocale(value) {
+      const tag = locale(value);
+      return Intl.NumberFormat.supportedLocalesOf([tag]).length &&
+        Intl.DateTimeFormat.supportedLocalesOf([tag]).length
+        ? tag
+        : "es-ES";
+    }
+
     function rawMessage(value, key) {
       if (!Object.hasOwn(MESSAGES, key)) return undefined;
       const index = BASE_LOCALES.indexOf(value);
@@ -4718,7 +7138,7 @@
 
     function apiProgressMessage(value, event) {
       const format = (count) =>
-        new Intl.NumberFormat(locale(value)).format(count);
+        new Intl.NumberFormat(formatLocale(value)).format(count);
       if (event.phase === "download") {
         return t(value, "api.downloadProgress", {
           loaded: format(event.loaded),
@@ -4739,7 +7159,7 @@
     function apiCost(value, cost) {
       return cost === null
         ? t(value, "api.costUnknown")
-        : new Intl.NumberFormat(locale(value), {
+        : new Intl.NumberFormat(formatLocale(value), {
             minimumFractionDigits: 5,
             maximumFractionDigits: 5,
           }).format(cost) + " USD";
@@ -4749,14 +7169,14 @@
       return t(value, "api.generatorPreview", {
         store: store.title || t(value, "api.storeFallback"),
         address: store.address || t(value, "api.addressUnknown"),
-        count: new Intl.NumberFormat(locale(value)).format(file.rowCount),
+        count: new Intl.NumberFormat(formatLocale(value)).format(file.rowCount),
         cost: apiCost(value, file.cost),
       });
     }
 
     function apiUpdateResult(value, file, messageKey = "api.updateResult") {
       const format = (count) =>
-        new Intl.NumberFormat(locale(value)).format(count);
+        new Intl.NumberFormat(formatLocale(value)).format(count);
       const messages = [
         t(value, messageKey, {
           count: format(file.rowCount),
@@ -4904,7 +7324,7 @@
 
     function generatorReviewCount(value, count) {
       return t(value, count === 1 ? "gen.reviewOne" : "gen.reviewMany", {
-        count: new Intl.NumberFormat(locale(value)).format(count),
+        count: new Intl.NumberFormat(formatLocale(value)).format(count),
       });
     }
 
@@ -5002,7 +7422,7 @@
       }
       if (/^month:\d{4}-(?:0[1-9]|1[0-2])$/.test(period?.id || "")) {
         const date = new Date(period.id.slice(6) + "-01T00:00:00Z");
-        const label = new Intl.DateTimeFormat(locale(value), {
+        const label = new Intl.DateTimeFormat(formatLocale(value), {
           month: "long",
           year: "numeric",
           timeZone: "UTC",
@@ -5020,6 +7440,7 @@
       applyStatic,
       catalogCoverage,
       diagnostic,
+      formatLocale,
       generatorCaptureLabel,
       generatorDiagnostic,
       generatorReviewCount,

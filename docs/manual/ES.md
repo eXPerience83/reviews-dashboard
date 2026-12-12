@@ -26,7 +26,7 @@ Las importaciones nuevas necesitan el `reviewId` original de cada reseña. Las f
 
 ## 3. Leer el informe
 
-El periodo inicial es Últimos 30 días naturales, incluido hoy. Puedes elegir mes actual, meses de los datos o Todo el rango importado. Los objetivos mensuales no se prorratean; el rango completo no tiene comparación con objetivo mensual. Las fechas ausentes o inválidas pueden aparecer en el rango completo pero no en los periodos acotados.
+El periodo inicial es Últimos 30 días naturales, incluido hoy. Puedes elegir mes actual, meses de los datos o Todo el rango importado. Los objetivos mensuales no se prorratean; en el rango completo no se muestra la comparación con el objetivo mensual de tienda. El ranking mantiene el objetivo mensual y el porcentaje de cada comercial; las alertas siguen comparando su recuento con ese objetivo. Las fechas ausentes o inválidas pueden aparecer en el rango completo pero no en los periodos acotados.
 
 Las fechas con hora y zona se interpretan en Europe/Madrid para el cálculo de periodos; las fechas civiles sin zona se conservan. Si comparas el mes actual en curso con el anterior, el anterior es un mes completo, no el mismo número de días.
 
@@ -51,7 +51,7 @@ Abre Configuración. Añade un comercial y aliases separados por comas (variante
 
 Los nombres compuestos ambiguos requieren revisión manual; una configuración explícita tiene prioridad sobre el catálogo. No uses el ranking como evaluación laboral definitiva.
 
-Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. Los seis idiomas de interfaz son experimentales. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
+Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. v0.2.0 ofrece seis idiomas de interfaz experimentales. El candidato r55, posterior a v0.2.0 (#52), añade valenciano, catalán, euskera y gallego (diez idiomas en total). En r55, si Chrome carece de soporte Intl para los formatos regionales, se usa el formato es-ES para fechas y números, sin cambiar la preferencia de idioma ni la zona analítica Europe/Madrid. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
 
 ![Configuración de comerciales, idioma y tema](../images/dashboard-config.webp)
 

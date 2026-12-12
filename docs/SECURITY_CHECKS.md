@@ -27,3 +27,7 @@ Comparison evidence: [isolated run 48085879277](https://github.com/eXPerience83/
 - CI runs every Monday at 05:43 UTC (and is manually dispatchable). Reuses the existing test job, including npm audit at moderate severity, license validation, development SBOM and release ZIP smoke. This does not publish or distribute a release. No duplicate audit job or new tool is introduced.
 - Scheduled runs do not depend on new commits, but GitHub can delay them or disable them after 60 days without repository activity. Review failed or missing runs via Actions and confirm workflow notification settings. A green run is not proof of complete coverage or a guarantee of proactive notifications; verify an actual scheduled run after merging. Directly downloaded binaries and CI tooling outside npm remain a separate coverage review.
 - Keep the existing required check names and main ruleset. Semgrep remains removed; Opengrep stays the only general-purpose SAST engine. No product, license or release changes.
+
+# Scanner timeout during regional catalogue expansion
+
+#52 expanded the locale catalogue. A candidate scan reported all 21 expected paths but one Timeout scanner error, zero findings, exit 2. Use the documented [per-rule/per-file timeout](https://www.opengrep.dev/docs/flags/timeout.html) of 20 seconds; job timeout remains 15 minutes. Do not ignore errors or exclude paths. Diagnostics additionally print only allowlisted source paths for scanner errors, never raw messages. Revalidate exact-head CI and fixture expectations.

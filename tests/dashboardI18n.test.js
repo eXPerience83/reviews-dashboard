@@ -511,3 +511,24 @@ test("Portuguese and Italian use their own locale and translated diagnostics", (
     "Inserisci il tuo token personale Apify.",
   );
 });
+
+test("regional locale tags preserve UI language and use an explicit Intl fallback", () => {
+  for (const tag of ["ca-ES-valencia", "ca-ES", "eu-ES", "gl-ES"]) {
+    assert.equal(ConfigCodec.normalizeLocale(tag), tag);
+    assert.deepEqual(Intl.getCanonicalLocales(tag), [tag]);
+    assert.equal(I18n.locale(tag), tag);
+    const supported =
+      Intl.NumberFormat.supportedLocalesOf([tag]).length &&
+      Intl.DateTimeFormat.supportedLocalesOf([tag]).length;
+    assert.equal(I18n.formatLocale(tag), supported ? tag : "es-ES");
+    assert.deepEqual(I18n.catalogCoverage(tag), { missing: [], extra: [] });
+  }
+  assert.equal(
+    I18n.t("ca-ES-valencia", "gen.days"),
+    "Dies naturals (hui inclòs)",
+  );
+  assert.equal(I18n.t("ca-ES", "gen.days"), "Dies naturals (avui inclòs)");
+  assert.equal(I18n.t("eu-ES", "reviews"), "Iritziak");
+  assert.equal(I18n.t("gl-ES", "reviews"), "Recensións");
+  assert.equal(I18n.formatLocale("unknown"), "es-ES");
+});

@@ -43,7 +43,7 @@
       <p class="eyebrow">Store Generator · Chrome-only</p>
       <h1 data-i18n="gen.title">Genera un dashboard local, sin instalar nada.</h1>
       <p id="generator-build" class="hint"></p>
-      <label for="generator-locale" data-i18n="language">Idioma</label><select id="generator-locale"><option value="es-ES">Español</option><option value="en">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português (Portugal)</option><option value="it-IT">Italiano</option></select>
+      <label for="generator-locale" data-i18n="language">Idioma</label><select id="generator-locale"><option value="es-ES">Español</option><option value="en">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português (Portugal)</option><option value="it-IT">Italiano</option><option value="ca-ES-valencia">Valencià</option><option value="ca-ES">Català</option><option value="eu-ES">Euskara</option><option value="gl-ES">Galego</option></select>
       <p class="hint" data-i18n="dash.localeNote">Idioma de interfaz (experimental). Los datos originales y los diagnósticos externos desconocidos no se traducen.</p>
       <p class="lede" data-i18n="gen.intro">Abre archivos locales o adquiere reseñas mediante Apify. El análisis y el dashboard funcionan sin conexión, sin servidor ni instalación.</p>
     </header>
@@ -193,7 +193,7 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     const localeSelector = document.getElementById("generator-locale");
     let uiLocale = "es-ES";
     const tr = (key, parameters) => DashboardI18n.t(uiLocale, key, parameters);
-    const formatCount = (count) => new Intl.NumberFormat(DashboardI18n.locale(uiLocale)).format(count);
+    const formatCount = (count) => new Intl.NumberFormat(DashboardI18n.formatLocale(uiLocale)).format(count);
     let downloadName = "";
     let backupFeedback = null;
     function renderGeneralFeedback() {

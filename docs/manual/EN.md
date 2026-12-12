@@ -26,7 +26,7 @@ New imports require the original `reviewId` of each review. Rows without a verif
 
 ## 3. Read the report
 
-The initial period is the last 30 calendar days including today. Select the current month, a month covered by the data, or Entire imported range. Monthly targets are not prorated; the full range has no monthly target comparison. Missing or invalid dates may appear in the full range but not in bounded periods.
+The initial period is the last 30 calendar days including today. Select the current month, a month covered by the data, or Entire imported range. Monthly targets are not prorated; the full range does not display a comparison with the monthly store target. The ranking still shows each salesperson’s monthly target and percentage, and alerts still compare each salesperson’s count with that target. Missing or invalid dates may appear in the full range but not in bounded periods.
 
 For period calculations, timestamps with a time zone are interpreted in Europe/Madrid; civil dates without a zone are preserved. When comparing the current month in progress with the previous month, the latter is the full month, not the same number of days.
 
@@ -48,7 +48,7 @@ Active and in ranking: eligible for individual credit and visible even with zero
 
 Ambiguous compound names require manual review. Explicit configuration takes priority over the catalog. Do not use automated rankings as definitive employee evaluations.
 
-Change the interface language or visual theme in Settings and apply changes. All six interface languages are experimental. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
+Change the interface language or visual theme in Settings and apply changes. v0.2.0 offers six experimental interface languages. The r55 candidate, after v0.2.0 (#52), adds Valencian, Catalan, Basque and Galician (ten languages in total). In r55, if Chrome lacks Intl support for the requested regional formats, dates and numbers use es-ES without changing the language preference or the Europe/Madrid analytical time zone. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
 
 ![Staff, language, and theme settings](../images/dashboard-config.webp)
 

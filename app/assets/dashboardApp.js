@@ -144,7 +144,7 @@
       if (value === null || value === undefined || !Number.isFinite(value)) {
         return "—";
       }
-      return new Intl.NumberFormat(DashboardI18n.locale(locale), {
+      return new Intl.NumberFormat(DashboardI18n.formatLocale(locale), {
         maximumFractionDigits: digits,
         minimumFractionDigits: digits,
       }).format(value);
@@ -187,7 +187,7 @@
       ) {
         return value;
       }
-      return new Intl.DateTimeFormat(DashboardI18n.locale(locale), {
+      return new Intl.DateTimeFormat(DashboardI18n.formatLocale(locale), {
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
@@ -217,7 +217,7 @@
         const date = new Date(raw);
         if (Number.isFinite(date.getTime())) {
           snapshotLabel = tr("jpg.snapshot", {
-            date: date.toLocaleString(DashboardI18n.locale(locale), {
+            date: date.toLocaleString(DashboardI18n.formatLocale(locale), {
               day: "2-digit",
               month: "2-digit",
               year: "numeric",
@@ -1760,7 +1760,7 @@
           if (!Number.isNaN(snapshotDate.getTime())) {
             snapshotLabel = tr("jpg.snapshot", {
               date: snapshotDate.toLocaleString(
-                DashboardI18n.locale(state.config.ui_locale),
+                DashboardI18n.formatLocale(state.config.ui_locale),
                 {
                   day: "2-digit",
                   month: "2-digit",

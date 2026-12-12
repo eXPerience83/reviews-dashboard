@@ -203,7 +203,7 @@ jobs:
               --mount "type=bind,source=$scratch/opengrep,target=/opengrep,readonly" \
               --mount "type=bind,source=$scratch/rules,target=/rules,readonly" \
               --mount "type=bind,source=$PWD,target=/workspace,readonly" --workdir /workspace \
-              --entrypoint /opengrep "$image" scan --strict --no-rewrite-rule-ids \
+              --entrypoint /opengrep "$image" scan --strict --no-rewrite-rule-ids --timeout 20 \
               --config /rules/javascript --config /rules/rules/lgpl/javascript \
               --config .github/sast/browser.yml "$@"
           }
@@ -289,6 +289,11 @@ jobs:
                   for e in errors
               )
               print("Scanner error categories:", dict(kinds))
+              for error in errors[:20]:
+                  value = error.get("path")
+                  name = relative_path(value) if isinstance(value, str) else ""
+                  if name in expected_paths:
+                      print("SCANNER_ERROR_PATH", name)
           if missing or results or errors or int(sys.argv[2]):
               raise SystemExit(1)
           PY

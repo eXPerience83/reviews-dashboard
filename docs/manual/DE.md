@@ -26,7 +26,7 @@ Neue Importe benötigen die ursprüngliche `reviewId` jeder Rezension. Zeilen oh
 
 ## 3. Bericht lesen
 
-Der Anfangszeitraum umfasst die letzten 30 Kalendertage einschließlich heute. Sie können den aktuellen Monat, einen Monat aus den Daten oder Gesamter importierter Zeitraum wählen. Monatsziele werden nicht anteilig berechnet; für den Gesamtzeitraum gibt es keinen Vergleich mit einem Monatsziel. Fehlende oder ungültige Datumswerte können im Gesamtzeitraum erscheinen, jedoch nicht in zeitlich begrenzten Ansichten.
+Der Anfangszeitraum umfasst die letzten 30 Kalendertage einschließlich heute. Sie können den aktuellen Monat, einen Monat aus den Daten oder Gesamter importierter Zeitraum wählen. Monatsziele werden nicht anteilig berechnet; für den Gesamtzeitraum wird der Vergleich mit dem monatlichen Filialziel nicht angezeigt. Die Rangliste zeigt weiterhin das Monatsziel und den Zielerreichungsgrad jedes Mitarbeiters; die Warnungen vergleichen weiterhin die jeweilige Anzahl mit diesem Ziel. Fehlende oder ungültige Datumswerte können im Gesamtzeitraum erscheinen, jedoch nicht in zeitlich begrenzten Ansichten.
 
 Für die Zeitraumrechnung werden Zeitstempel mit Zeitzone in Europe/Madrid interpretiert; Kalenderdaten ohne Zeitzone bleiben erhalten. Beim Vergleich des laufenden Monats mit dem Vormonat wird der vollständige Vormonat verwendet, nicht die gleiche Anzahl von Tagen.
 
@@ -48,7 +48,7 @@ Aktiv und in der Rangliste: individuell anrechenbar, auch bei null Rezensionen s
 
 Mehrdeutige zusammengesetzte Namen erfordern eine manuelle Prüfung. Eine ausdrückliche Konfiguration hat Vorrang vor dem Katalog. Verwenden Sie automatische Ranglisten nicht als abschließende Personalbewertung.
 
-Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. Alle sechs Oberflächensprachen sind experimentell. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
+Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. v0.2.0 bietet sechs experimentelle Oberflächensprachen. Der auf v0.2.0 folgende Kandidat r55 (#52) ergänzt Valencianisch, Katalanisch, Baskisch und Galicisch (insgesamt zehn Sprachen). Fehlt Chrome in r55 die Intl-Unterstützung für regionale Formate, verwenden Datum und Zahlen es-ES, ohne die Sprachpräferenz oder die Analysezeitzone Europe/Madrid zu ändern. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
 
 ![Personal-, Sprach- und Designeinstellungen](../images/dashboard-config.webp)
 

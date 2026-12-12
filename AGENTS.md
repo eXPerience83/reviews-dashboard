@@ -6,7 +6,7 @@ Mantener un generador Chrome-only que importa JSONL/JSON compatible con Apify y 
 
 ## Fase actual: mantenimiento posterior a v0.2.0
 
-Seguir [roadmap](docs/ROADMAP.md) y [contrato de adquisición](docs/REVIEW_ACQUISITION_CONTRACT.md). El flujo manual es offline; Apify es opcional y sólo por acción explícita. No introducir red fuera del adaptador autorizado, persistir secretos ni alterar las reglas comerciales al añadir proveedores. La reconciliación incremental conserva observaciones anteriores y su elegibilidad; las ausencias dudosas no descuentan datos. La primera estable v0.2.0 está publicada y aceptada (#2/#10/#12). Priorizar la regresión permanente en Chrome (#66) antes de #13; no reabrir la release.
+Seguir [roadmap](docs/ROADMAP.md) y [contrato de adquisición](docs/REVIEW_ACQUISITION_CONTRACT.md). El flujo manual es offline; Apify es opcional y sólo por acción explícita. No introducir red fuera del adaptador autorizado, persistir secretos ni alterar las reglas comerciales al añadir proveedores. La reconciliación incremental conserva observaciones anteriores y su elegibilidad; las ausencias dudosas no descuentan datos. La primera estable v0.2.0 está publicada y aceptada (#2/#10/#12). #66 y #13 completadas. #52 adelantada por el titular para aceptación manual conjunta; no fijar versión de publicación sin autorización. No reabrir v0.2.0.
 
 ## Contrato estable
 

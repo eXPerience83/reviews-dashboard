@@ -26,7 +26,7 @@ Le nuove importazioni richiedono il `reviewId` originale di ogni recensione. Le 
 
 ## 3. Leggere il report
 
-Il periodo iniziale comprende gli ultimi 30 giorni di calendario, oggi incluso. Puoi scegliere il mese corrente, un mese presente nei dati o Intero intervallo importato. Gli obiettivi mensili non vengono riproporzionati; per l'intero intervallo non c'è confronto con un obiettivo mensile. Le date mancanti o non valide possono apparire nell'intero intervallo, ma non nei periodi delimitati.
+Il periodo iniziale comprende gli ultimi 30 giorni di calendario, oggi incluso. Puoi scegliere il mese corrente, un mese presente nei dati o Intero intervallo importato. Gli obiettivi mensili non vengono riproporzionati; per l'intero intervallo non viene mostrato il confronto con l'obiettivo mensile del negozio. La classifica mantiene l'obiettivo mensile e la percentuale di ogni commerciale; gli avvisi continuano a confrontare il relativo conteggio con tale obiettivo. Le date mancanti o non valide possono apparire nell'intero intervallo, ma non nei periodi delimitati.
 
 Per il calcolo dei periodi, le date e ore con fuso orario sono interpretate in Europe/Madrid; le date civili senza fuso vengono conservate. Se si confronta il mese in corso con quello precedente, si considera l’intero mese precedente, non lo stesso numero di giorni.
 
@@ -48,7 +48,7 @@ Attivo e in classifica: idoneo al credito individuale, visibile anche a zero. At
 
 I nomi composti ambigui richiedono verifica manuale. La configurazione esplicita ha priorità sul catalogo. Non usare la classifica automatica come valutazione lavorativa definitiva.
 
-Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. Le sei lingue dell'interfaccia sono sperimentali. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
+Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. La v0.2.0 offre sei lingue di interfaccia sperimentali. Il candidato r55, successivo alla v0.2.0 (#52), aggiunge valenciano, catalano, basco e galiziano (dieci lingue in totale). In r55, se Chrome non supporta i formati regionali Intl richiesti, date e numeri usano es-ES, senza modificare la preferenza linguistica né il fuso orario di analisi Europe/Madrid. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
 
 ![Configurazione addetti, lingua e tema](../images/dashboard-config.webp)
 
