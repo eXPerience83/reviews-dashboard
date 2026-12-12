@@ -716,7 +716,7 @@
         )
         .join("");
       const prefix = controlPrefix("review", review.reviewId);
-      return `<details class="review-correction" data-review-id="${escapeHtml(review.reviewId)}"><summary id="${prefix}-summary">${tr("review.correct")}</summary><div class="assignment"><label for="${prefix}-person">${tr("review.existing")}</label><select id="${prefix}-person" name="${prefix}-person" data-assign-person><option value="">${tr("review.existing")}…</option>${options}</select><label for="${prefix}-alias">${tr("review.exactAlias")}</label><input id="${prefix}-alias" name="${prefix}-alias" data-assign-alias placeholder="${tr("review.exactAlias")}"><button id="${prefix}-assign" class="btn small-btn" data-action="assign-alias" type="button">${tr("review.addAlias")}</button><label for="${prefix}-new">${tr("dash.newStaff")}</label><input id="${prefix}-new" name="${prefix}-new" data-new-person placeholder="${tr("dash.newStaff")}"><button id="${prefix}-create" class="btn small-btn primary" data-action="create-from-review" type="button">${tr("review.create")}</button></div></details>`;
+      return `<details class="review-correction" data-review-key="${prefix}"><summary id="${prefix}-summary">${tr("review.correct")}</summary><div class="assignment"><label for="${prefix}-person">${tr("review.existing")}</label><select id="${prefix}-person" name="${prefix}-person" data-assign-person><option value="">${tr("review.existing")}…</option>${options}</select><label for="${prefix}-alias">${tr("review.exactAlias")}</label><input id="${prefix}-alias" name="${prefix}-alias" data-assign-alias placeholder="${tr("review.exactAlias")}"><button id="${prefix}-assign" class="btn small-btn" data-action="assign-alias" type="button">${tr("review.addAlias")}</button><label for="${prefix}-new">${tr("dash.newStaff")}</label><input id="${prefix}-new" name="${prefix}-new" data-new-person placeholder="${tr("dash.newStaff")}"><button id="${prefix}-create" class="btn small-btn primary" data-action="create-from-review" type="button">${tr("review.create")}</button></div></details>`;
     }
 
     function start(payload, runtimeSources) {
@@ -1104,7 +1104,7 @@
       // Keep transient correction inputs across filtering and re-rendering.
       // They are not exported or committed until the user applies an action.
       function rememberReviewDrafts(table) {
-        for (const row of table.querySelectorAll("[data-review-id]")) {
+        for (const row of table.querySelectorAll("[data-review-key]")) {
           const draft = {
             open: row.open,
             person: row.querySelector("[data-assign-person]").value,
@@ -1112,16 +1112,16 @@
             name: row.querySelector("[data-new-person]").value,
           };
           if (draft.open || draft.person || draft.alias || draft.name) {
-            reviewDrafts.set(row.dataset.reviewId, draft);
+            reviewDrafts.set(row.dataset.reviewKey, draft);
           } else {
-            reviewDrafts.delete(row.dataset.reviewId);
+            reviewDrafts.delete(row.dataset.reviewKey);
           }
         }
       }
 
       function restoreReviewDrafts(table) {
-        for (const row of table.querySelectorAll("[data-review-id]")) {
-          const draft = reviewDrafts.get(row.dataset.reviewId);
+        for (const row of table.querySelectorAll("[data-review-key]")) {
+          const draft = reviewDrafts.get(row.dataset.reviewKey);
           if (!draft) continue;
           row.open = draft.open;
           const person = row.querySelector("[data-assign-person]");
@@ -1474,9 +1474,9 @@
         }
       }
 
-      function finishReviewAssignment(reviewId) {
-        reviewDrafts.delete(reviewId);
-        const summary = byId(`${controlPrefix("review", reviewId)}-summary`);
+      function finishReviewAssignment(reviewKey) {
+        reviewDrafts.delete(reviewKey);
+        const summary = byId(`${reviewKey}-summary`);
         if (!summary) {
           byId("review-filter").focus({ preventScroll: true });
           return;
@@ -1490,7 +1490,7 @@
       }
 
       function handleReviewAssignment(button) {
-        const container = button.closest("[data-review-id]");
+        const container = button.closest("[data-review-key]");
         if (!container) {
           return;
         }
@@ -1516,7 +1516,7 @@
                 { alias },
               )
             ) {
-              finishReviewAssignment(container.dataset.reviewId);
+              finishReviewAssignment(container.dataset.reviewKey);
             }
           } else if (button.dataset.action === "create-from-review") {
             const name = container
@@ -1539,7 +1539,7 @@
                 { name },
               )
             ) {
-              finishReviewAssignment(container.dataset.reviewId);
+              finishReviewAssignment(container.dataset.reviewKey);
             }
           }
         } catch (error) {

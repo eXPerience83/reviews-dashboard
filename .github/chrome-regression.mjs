@@ -219,16 +219,18 @@ try {
  phase="dynamic form and attribution baseline";
  const correctionFile=path.join(tmp,"demo-attribution.jsonl");
  const correctionRows=rows.map(row=>row.reviewId==="demo-fictional-review-4"
-   ? {...row,text:"Comentario ficticio lunetademo."}
+   ? {...row,reviewId:"demo\ra",text:"Comentario ficticio lunetademo."}
    : row);
- const extraReview={...correctionRows.find(row=>row.reviewId==="demo-fictional-review-4"),
-   reviewId:"demo-fictional-review-attribution",text:"Comentario ficticio lucerodemo."};
+ const extraReview={...correctionRows.find(row=>row.reviewId==="demo\ra"),
+   reviewId:"demo\na",text:"Comentario ficticio lucerodemo."};
  correctionRows.push(extraReview);
  await fs.writeFile(correctionFile,correctionRows.map(row=>JSON.stringify(row)).join("\n")+"\n");
  await newTab();await navigate(gen);
  await file("#review-files",correctionFile);await wait(()=>ready("#generate-button"),"attribution fixture");
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"attribution config");
  const correctionHtml=await download(()=>click("#generate-button"),".html");
+ const originalIds=(await embedded(correctionHtml)).reviews.map(row=>row.reviewId);
+ assert(originalIds.includes("demo\ra")&&originalIds.includes("demo\na"));
  await newTab();await navigate(correctionHtml);await setAll();
  assert.equal(await text("[data-review-filter='computable'] strong"),"6");
  await tab("reviews");
@@ -236,17 +238,20 @@ try {
  assert(baseline.fields>0);
  assert.equal(baseline.withoutId,0);assert.equal(baseline.withoutName,0);assert.equal(baseline.withoutAccessibleLabel,0);assert.equal(baseline.duplicateIds,0);
  console.log("DYNAMIC_FORM_PASS",JSON.stringify(baseline));
- const aliasRow='[data-review-id="demo-fictional-review-4"]';
- const newRow='[data-review-id="demo-fictional-review-attribution"]';
+ const aliasRow='[data-review-key="review-64-65-6d-6f-d-61"]';
+ const newRow='[data-review-key="review-64-65-6d-6f-a-61"]';
+ assert.equal(await js("return document.querySelectorAll(arguments[0]).length",aliasRow),1);
+ assert.equal(await js("return document.querySelectorAll(arguments[0]).length",newRow),1);
  assert.equal(await text("[data-review-filter='identified'] strong"),"2");
  phase="disclosure and draft preservation";
  assert.equal(await js("return document.querySelectorAll('#reviews-table details[open]').length"),0);
  await nativeClick(aliasRow+" summary");
  await select(aliasRow+" [data-assign-person]","ana");
  await put(aliasRow+" [data-assign-alias]","lunetademo");
+ await nativeClick(newRow+" summary");await put(newRow+" [data-new-person]","Comercial Demo");await put(newRow+" [data-assign-alias]","lucerodemo");
  await put("#review-search","synthetic-no-match");await put("#review-search","");
  assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-assign-alias]').value==='lunetademo'&&row.querySelector('[data-assign-person]').value==='ana'",aliasRow));
- await nativeClick(newRow+" summary");await put(newRow+" [data-new-person]","Comercial Demo");
+ assert(await js("const row=document.querySelector(arguments[0]);return row.open&&row.querySelector('[data-new-person]').value==='Comercial Demo'&&row.querySelector('[data-assign-alias]').value==='lucerodemo'",newRow));
  phase="assign existing commercial from review";
  await select(aliasRow+" [data-assign-person]","ana");
  await put(aliasRow+" [data-assign-alias]","lunetademo");

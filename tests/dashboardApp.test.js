@@ -275,7 +275,7 @@ test("review controls localize without modifying identifiers or eligibility", ()
   for (const [index, locale] of locales.entries()) {
     const html = DashboardApp.reviewAssignmentMarkup(review, people, locale);
     assert.ok(html.includes(labels[index]));
-    assert.match(html, /demo-&quot;id/);
+    assert.match(html, /data-review-key="review-64-65-6d-6f-2d-22-69-64"/);
     assert.match(html, /&lt;Ana&gt;/);
     assert.match(html, /data-action="assign-alias"/);
     assert.match(html, /^<details class="review-correction"/);
@@ -298,6 +298,21 @@ test("review controls localize without modifying identifiers or eligibility", ()
       "—",
     );
   }
+});
+
+test("review correction keys survive HTML parsing without identity collisions", () => {
+  const keys = ["demo\ra", "demo\na", "demo\u0000a", "demo\ufffda"].map(
+    (reviewId) => {
+      const html = DashboardApp.reviewAssignmentMarkup(
+        { reviewId, computable: true },
+        [],
+      );
+      const key = html.match(/data-review-key="([a-f0-9-]+|review-[a-f0-9-]+)"/)[1];
+      assert.ok(html.includes(`id="${key}-summary"`));
+      return key;
+    },
+  );
+  assert.equal(new Set(keys).size, keys.length);
 });
 
 test("visible date formatting preserves canonical days and unknown evidence", () => {
