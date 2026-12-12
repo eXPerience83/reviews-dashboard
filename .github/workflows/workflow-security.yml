@@ -290,7 +290,8 @@ jobs:
               )
               print("Scanner error categories:", dict(kinds))
               for error in errors[:20]:
-                  name = relative_path(error.get("path", ""))
+                  value = error.get("path")
+                  name = relative_path(value) if isinstance(value, str) else ""
                   if name in expected_paths:
                       print("SCANNER_ERROR_PATH", name)
           if missing or results or errors or int(sys.argv[2]):

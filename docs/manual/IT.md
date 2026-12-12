@@ -48,7 +48,7 @@ Attivo e in classifica: idoneo al credito individuale, visibile anche a zero. At
 
 I nomi composti ambigui richiedono verifica manuale. La configurazione esplicita ha priorità sul catalogo. Non usare la classifica automatica come valutazione lavorativa definitiva.
 
-Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. Le sei lingue dell'interfaccia sono sperimentali. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
+Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. Le dieci lingue dell'interfaccia sono sperimentali. Se Chrome non supporta i formati regionali Intl richiesti, date e numeri usano es-ES, senza modificare la preferenza linguistica né il fuso orario di analisi Europe/Madrid. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
 
 ![Configurazione addetti, lingua e tema](../images/dashboard-config.webp)
 

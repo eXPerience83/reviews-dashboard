@@ -17,7 +17,7 @@ El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CD
 
 En el dashboard, abre **Actualizar datos** e importa JSONL/JSON de la misma tienda, o utiliza Apify opcionalmente con conexión a internet, tu token y tu cuenta. Obtener reseñas requiere consentimiento y límite en USD; Recuperar resultados usa un Run ID anterior sin iniciar otra extracción. Revisa la vista previa y pulsa Aplicar actualización, después Guarda el dashboard actualizado. Una captura parcial no confirma desapariciones ni elimina automáticamente las reseñas anteriores. El token no se guarda. Cerrar el HTML no cancela una ejecución remota. Para reemplazar manualmente el archivo anterior, activa la pregunta de ubicación de descarga en Chrome.
 
-El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La versión 0.2.0 se prepara para distribución estable; la publicación y validación del artefacto definitivo se gestionan en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12).
+El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La [versión estable v0.2.0](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.0) está publicada y aceptada en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12). Los cambios de mantenimiento posteriores siguen pendientes de publicación.
 
 ### Manuales de usuario
 
