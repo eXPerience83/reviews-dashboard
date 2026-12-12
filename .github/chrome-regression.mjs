@@ -42,9 +42,21 @@ async function file(selector,filename){
 const demo=name=>path.join(root,"docs","demo",name);
 async function navigate(filename){assert(verifyHashedScripts(await fs.readFile(filename,"utf8")),"CSP hashes cover executable scripts");await call("POST","/url",{url:pathToFileURL(filename).href});assert.equal(await js("return location.protocol"),"file:");const footer=await js("return document.querySelector('footer')?.innerText||''");assert(footer.includes(requiredNotice),"required copyright notice visible in footer");assert(footer.includes("PolyForm Noncommercial License 1.0.0"),"software license retained");assert(footer.includes("CC BY 4.0")&&footer.includes("CC BY 3.0 DE"),"independent data notices retained");assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);console.log("VISIBLE_NOTICES_PASS");}
 async function download(action,extension){
- const before=new Set(await fs.readdir(downloads));await action();
- const name=await wait(async()=>{const names=await fs.readdir(downloads);return names.find(x=>!before.has(x)&&x.endsWith(extension)&&!x.endsWith(".crdownload"));},"download "+extension,20000);
- const dest=path.join(received,String(++downloadIndex)+"-"+name);await fs.rename(path.join(downloads,name),dest);return dest;
+ // Isolate each download so repeated filenames and pending files cannot collide.
+ const index=++downloadIndex;
+ const directory=path.join(downloads,String(index));await fs.mkdir(directory);
+ await cdp("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:directory});
+ await action();
+ let name;
+ try{
+   name=await wait(async()=>{const names=await fs.readdir(directory);return names.find(x=>x.endsWith(extension)&&!x.endsWith(".crdownload"));},"download "+extension,30000);
+ }catch(error){
+   const entries=await fs.readdir(directory);
+   console.error("DOWNLOAD_TIMEOUT",index,extension,"files",entries.length,"partial",entries.filter(x=>x.endsWith(".crdownload")).length);
+   await logCheck();
+   throw error;
+ }
+ const dest=path.join(received,String(index)+"-"+name);await fs.rename(path.join(directory,name),dest);return dest;
 }
 async function check(total,ana,pablo){
  await wait(async()=>await text("[data-review-filter='computable'] strong")===String(total),"KPI "+total);
@@ -125,7 +137,7 @@ try {
  async function verifyJpg(filename){const data=await fs.readFile(filename);assert(data.length>1000);assert.equal(data.readUInt16BE(0),0xffd8);assert.equal(data.readUInt16BE(data.length-2),0xffd9);}
 
  const embedded=async f=>{const html=await fs.readFile(f,"utf8");return JSON.parse(html.match(/<script id="dashboard-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);};
- const exportConfig=async()=>{await tab("config");return readJson(await download(()=>click("#config-export"),".json"));};
+ const exportConfig=async()=>{await tab("config");return readJson(await download(()=>nativeClick("#config-export"),".json"));};
  const comparableConfig=cfg=>{const c=structuredClone(cfg);assert(Number.isFinite(Date.parse(c.metadata?.exported_at)),"valid export timestamp");delete c.metadata.exported_at;return c;};
  const getPerson=(cfg,id)=>cfg.salespeople.find(p=>p.id===id);
  const assertPayload=(p,count)=>{assert.equal(p.reviews.length,count);assert.equal(p.reviews.find(r=>r.reviewId==="demo-fictional-review-2").stars,4);};
@@ -156,6 +168,7 @@ try {
  await drillDown();
  phase="all themes";
  for(const theme of ["blue","yellow","green","warm-orange","violet"]){
+   phase="all themes: "+theme;
    await tab("config");await select("#theme-select",theme);await click("#apply-config");
    await verifyMetrics(5,1,0);assert.equal((await exportConfig()).theme_id??"blue",theme);
    await tab("ranking");await verifyJpg(await download(()=>nativeClick("#ranking-export"),".jpg"));

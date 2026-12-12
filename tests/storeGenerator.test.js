@@ -814,7 +814,10 @@ test("identified reviews allow new commercial and alias correction", () => {
     );
     assert.match(html, /data-action="create-from-review"/);
     assert.match(html, /data-action="assign-alias"/);
-    assert.match(html, /demo-&quot;review/);
+    assert.match(
+      html,
+      /data-review-key="review-64-65-6d-6f-2d-22-72-65-76-69-65-77"/,
+    );
     assert.match(html, /&lt;Ana&gt;/);
     assert.doesNotMatch(html, /demo-ignored/);
   }
