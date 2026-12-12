@@ -1509,5 +1509,496 @@
     "ca": "S’està validant la botiga i preparant l’actualització…",
     "eu": "Denda baliozkotzen eta eguneratzea prestatzen…",
     "gl": "Validando a tenda e preparando a actualización…"
+  },
+  "api.costUnknown": {
+    "ca": "no indicat",
+    "eu": "zehaztu gabe",
+    "gl": "non indicado"
+  },
+  "api.updateResult": {
+    "ca": "{count} files · cost: {cost}. Conjunt de dades complet, cobertura de Google no verificada. Resultats preparats, encara no integrats. Prem Aplica l’actualització sota la previsualització.",
+    "eu": "{count} errenkada · kostua: {cost}. Datu multzo osoa, Google-ren estaldura egiaztatu gabe. Emaitzak prest daude, baina oraindik ez dira gehitu. Sakatu Aplikatu eguneratzea aurrebistaren azpian.",
+    "gl": "{count} filas · custo: {cost}. Conxunto de datos completo, cobertura de Google non verificada. Resultados preparados, aínda non integrados. Preme Aplicar actualización debaixo da vista previa."
+  },
+  "api.windowUnknown": {
+    "ca": "Interval original no comprovat.",
+    "eu": "Jatorrizko denbora-tartea egiaztatu gabe.",
+    "gl": "Intervalo orixinal non comprobado."
+  },
+  "api.limitReached": {
+    "ca": "S’ha assolit el límit de ressenyes.",
+    "eu": "Iritzien mugara iritsi da.",
+    "gl": "Límite de recensións acadado."
+  },
+  "api.duplicates": {
+    "ca": "ID repetits: {count}.",
+    "eu": "ID errepikatuak: {count}.",
+    "gl": "ID repetidos: {count}."
+  },
+  "api.invalidDates": {
+    "ca": "Dates no vàlides: {count}.",
+    "eu": "Data baliogabeak: {count}.",
+    "gl": "Datas non válidas: {count}."
+  },
+  "api.outsideWindow": {
+    "ca": "Fora de l’interval: {count}.",
+    "eu": "Denbora-tartetik kanpo: {count}.",
+    "gl": "Fóra do intervalo: {count}."
+  },
+  "api.keepRun": {
+    "ca": "{detail} Conserva el Run ID abans de repetir-ho.",
+    "eu": "{detail} Gorde Run IDa berriro saiatu aurretik.",
+    "gl": "{detail} Conserva o Run ID antes de repetir."
+  },
+  "api.confirmCancel": {
+    "ca": "Vols cancel·lar l’execució remota? Pot haver-hi càrrecs.",
+    "eu": "Urruneko exekuzioa bertan behera utzi nahi duzu? Kostuak egon daitezke.",
+    "gl": "Cancelar a execución remota? Pode haber cargos."
+  },
+  "api.cancelRequested": {
+    "ca": "Cancel·lació sol·licitada.",
+    "eu": "Bertan behera uztea eskatu da.",
+    "gl": "Cancelación solicitada."
+  },
+  "api.downloadProgress": {
+    "ca": "S’estan descarregant ressenyes: {loaded} de {total}.",
+    "eu": "Iritziak deskargatzen: {loaded}/{total}.",
+    "gl": "Descargando recensións: {loaded} de {total}."
+  },
+  "api.settling": {
+    "ca": "Extracció finalitzada. S’està esperant que Apify consolidi els resultats…",
+    "eu": "Erauzketa amaitu da. Apify-k emaitzak bateratu arte zain…",
+    "gl": "Extracción finalizada. Agardando a que Apify consolide os resultados…",
+    "valencia": "Extracció finalitzada. S’està esperant que Apify consolide els resultats…"
+  },
+  "api.counting": {
+    "ca": "S’està comprovant el nombre de ressenyes disponibles…",
+    "eu": "Eskuragarri dauden iritzien kopurua egiaztatzen…",
+    "gl": "Comprobando o número de recensións dispoñibles…"
+  },
+  "api.validating": {
+    "ca": "S’està validant el lot descarregat…",
+    "eu": "Deskargatutako sorta baliozkotzen…",
+    "gl": "Validando o lote descargado…"
+  },
+  "api.querying": {
+    "ca": "S’està consultant Apify…",
+    "eu": "Apify kontsultatzen…",
+    "gl": "Consultando Apify…"
+  },
+  "update.oneStore": {
+    "ca": "El fitxer ha de contenir una única botiga",
+    "eu": "Fitxategiak denda bakarra izan behar du",
+    "gl": "O ficheiro debe conter unha única tenda",
+    "valencia": "El fitxer ha de contindre una única botiga"
+  },
+  "update.historyOneStore": {
+    "ca": "Cada fitxer ha de contenir una única botiga",
+    "eu": "Fitxategi bakoitzak denda bakarra izan behar du",
+    "gl": "Cada ficheiro debe conter unha única tenda",
+    "valencia": "Cada fitxer ha de contindre una única botiga"
+  },
+  "update.replay": {
+    "ca": "Captura ja registrada i verificada. No s’han modificat les dades.",
+    "eu": "Kaptura aurretik erregistratuta eta egiaztatuta dago. Datuak ez dira aldatu.",
+    "gl": "Captura xa rexistrada e verificada. Non se modificaron os datos."
+  },
+  "update.preview": {
+    "ca": "{added} noves · {changed} modificades · {repeated} repetides · {retained} anteriors conservades · {flagged} possibles absències per revisar (sense excloure per mera absència). {diagnostic}. Data de captura: {date}. Revisa-ho abans d’aplicar-ho.",
+    "eu": "{added} berri · {changed} aldatu · {repeated} errepikatu · {retained} aurreko gordeta · {flagged} falta posible berrikusteko (faltagatik bakarrik baztertu gabe). {diagnostic}. Kapturaren data: {date}. Berrikusi aplikatu aurretik.",
+    "gl": "{added} novas · {changed} modificadas · {repeated} repetidas · {retained} anteriores conservadas · {flagged} posibles ausencias por revisar (sen excluír pola mera ausencia). {diagnostic}. Data de captura: {date}. Revisa antes de aplicar."
+  },
+  "update.unknownDate": {
+    "ca": "desconeguda",
+    "eu": "ezezaguna",
+    "gl": "descoñecida"
+  },
+  "update.pending": {
+    "ca": "Identitat de la botiga validada. Actualització pendent: prem Aplica l’actualització per integrar les ressenyes. Les dades actuals continuen sense canvis.",
+    "eu": "Dendaren identitatea baliozkotuta. Eguneratzea zain: sakatu Aplikatu eguneratzea iritziak gehitzeko. Uneko datuak aldatu gabe daude.",
+    "gl": "Identidade da tenda validada. Actualización pendente: preme Aplicar actualización para integrar as recensións. Os datos actuais seguen sen cambios."
+  },
+  "update.discarded": {
+    "ca": "Actualització descartada.",
+    "eu": "Eguneratzea baztertu da.",
+    "gl": "Actualización descartada."
+  },
+  "update.reading": {
+    "ca": "S’està llegint el fitxer…",
+    "eu": "Fitxategia irakurtzen…",
+    "gl": "Lendo o ficheiro…"
+  },
+  "update.importError": {
+    "ca": "No s’ha pogut importar: {detail}",
+    "eu": "Ezin izan da inportatu: {detail}",
+    "gl": "Non se puido importar: {detail}"
+  },
+  "update.historyReading": {
+    "ca": "S’estan llegint els fitxers històrics…",
+    "eu": "Fitxategi historikoak irakurtzen…",
+    "gl": "Lendo os ficheiros históricos…"
+  },
+  "update.historyPreview": {
+    "ca": "{count} fitxers històrics · {added} ressenyes afegides · {updated} observacions històriques actualitzades · {repeated} coincidències conservades. La captura vigent no canvia. Cobertura no verificada.",
+    "eu": "{count} fitxategi historiko · {added} iritzi gehitu · {updated} behaketa historiko eguneratu · {repeated} bat-etortze gordeta. Indarreko kaptura ez da aldatzen. Estaldura egiaztatu gabe.",
+    "gl": "{count} ficheiros históricos · {added} recensións engadidas · {updated} observacións históricas actualizadas · {repeated} coincidencias conservadas. A captura vixente non cambia. Cobertura non verificada."
+  },
+  "update.historyPending": {
+    "ca": "Historial preparat. Prem Aplica l’actualització per incorporar-lo; les dades actuals continuen sense canvis.",
+    "eu": "Historia prest dago. Sakatu Aplikatu eguneratzea gehitzeko; uneko datuak aldatu gabe daude.",
+    "gl": "Historial preparado. Preme Aplicar actualización para incorporalo; os datos actuais seguen sen cambios."
+  },
+  "update.historyError": {
+    "ca": "No s’ha pogut importar l’historial: {detail}",
+    "eu": "Ezin izan da historia inportatu: {detail}",
+    "gl": "Non se puido importar o historial: {detail}"
+  },
+  "update.personPending": {
+    "ca": "Afegeix o esborra el comercial pendent.",
+    "eu": "Gehitu edo ezabatu zain dagoen saltzailea.",
+    "gl": "Engade ou borra o comercial pendente.",
+    "valencia": "Afig o esborra el comercial pendent."
+  },
+  "update.confirmUnknownDate": {
+    "ca": "La data real de captura és desconeguda. Vols aplicar igualment les dades observades?",
+    "eu": "Kapturaren benetako data ezezaguna da. Behatutako datuak hala ere aplikatu nahi dituzu?",
+    "gl": "A data real de captura é descoñecida. Aplicar igualmente os datos observados?"
+  },
+  "update.applied": {
+    "ca": "Dades actualitzades. Desa l’HTML per conservar els canvis.",
+    "eu": "Datuak eguneratu dira. Gorde HTMLa aldaketak mantentzeko.",
+    "gl": "Datos actualizados. Garda o HTML para conservar os cambios.",
+    "valencia": "Dades actualitzades. Guarda l’HTML per conservar els canvis."
+  },
+  "update.noReviews": {
+    "ca": "No hi ha ressenyes observades per exportar",
+    "eu": "Ez dago esportatzeko behatutako iritzirik",
+    "gl": "Non hai recensións observadas para exportar"
+  },
+  "update.jsonlRequested": {
+    "ca": "Descàrrega JSONL sol·licitada.",
+    "eu": "JSONL deskarga eskatu da.",
+    "gl": "Descarga JSONL solicitada."
+  },
+  "update.exportError": {
+    "ca": "No s’ha pogut exportar: {detail}",
+    "eu": "Ezin izan da esportatu: {detail}",
+    "gl": "Non se puido exportar: {detail}"
+  },
+  "update.backupPendingPerson": {
+    "ca": "Afegeix o esborra el comercial pendent abans d’exportar.",
+    "eu": "Gehitu edo ezabatu zain dagoen saltzailea esportatu aurretik.",
+    "gl": "Engade ou borra o comercial pendente antes de exportar.",
+    "valencia": "Afig o esborra el comercial pendent abans d’exportar."
+  },
+  "update.backupInvalid": {
+    "ca": "Revisa la configuració abans d’exportar.",
+    "eu": "Berrikusi konfigurazioa esportatu aurretik.",
+    "gl": "Revisa a configuración antes de exportar."
+  },
+  "update.backupRequested": {
+    "ca": "Còpia completa sol·licitada. Comprova la descàrrega.",
+    "eu": "Kopia osoa eskatu da. Egiaztatu deskarga.",
+    "gl": "Copia completa solicitada. Comproba a descarga."
+  },
+  "update.backupError": {
+    "ca": "No s’ha pogut exportar la còpia: {detail}",
+    "eu": "Ezin izan da kopia esportatu: {detail}",
+    "gl": "Non se puido exportar a copia: {detail}"
+  },
+  "capture.local": {
+    "ca": "Captura local",
+    "eu": "Tokiko kaptura",
+    "gl": "Captura local"
+  },
+  "status.unsaved": {
+    "ca": "Canvis pendents de desar.",
+    "eu": "Gorde gabeko aldaketak.",
+    "gl": "Cambios pendentes de gardar.",
+    "valencia": "Canvis pendents de guardar."
+  },
+  "status.saved": {
+    "ca": "Sense canvis pendents.",
+    "eu": "Ez dago zain dagoen aldaketarik.",
+    "gl": "Sen cambios pendentes."
+  },
+  "status.savePendingUpdate": {
+    "ca": "Aplica o descarta l’actualització pendent abans de desar.",
+    "eu": "Aplikatu edo baztertu zain dagoen eguneratzea gorde aurretik.",
+    "gl": "Aplica ou descarta a actualización pendente antes de gardar.",
+    "valencia": "Aplica o descarta l’actualització pendent abans de guardar."
+  },
+  "status.savePendingPerson": {
+    "ca": "Afegeix o esborra el nou comercial pendent abans de desar.",
+    "eu": "Gehitu edo ezabatu zain dagoen saltzaile berria gorde aurretik.",
+    "gl": "Engade ou borra o novo comercial pendente antes de gardar.",
+    "valencia": "Afig o esborra el nou comercial pendent abans de guardar."
+  },
+  "status.saveInvalid": {
+    "ca": "No es pot desar: revisa la configuració pendent.",
+    "eu": "Ezin da gorde: berrikusi zain dagoen konfigurazioa.",
+    "gl": "Non se pode gardar: revisa a configuración pendente.",
+    "valencia": "No es pot guardar: revisa la configuració pendent."
+  },
+  "status.saveRequested": {
+    "ca": "Descàrrega sol·licitada. Comprova que l’HTML s’ha desat abans de tancar.",
+    "eu": "Deskarga eskatu da. Egiaztatu HTMLa gorde dela itxi aurretik.",
+    "gl": "Descarga solicitada. Comproba que o HTML se gardou antes de pechar.",
+    "valencia": "Descàrrega sol·licitada. Comprova que l’HTML s’ha guardat abans de tancar."
+  },
+  "status.saveError": {
+    "ca": "No s’ha pogut preparar l’HTML: {detail}",
+    "eu": "Ezin izan da HTMLa prestatu: {detail}",
+    "gl": "Non se puido preparar o HTML: {detail}"
+  },
+  "status.aliasConfirm": {
+    "ca": "L’àlies «{alias}» sembla una paraula genèrica o una marca i no es pot afegir automàticament. Vols afegir-lo manualment de tota manera?",
+    "eu": "«{alias}» aliasak hitz generikoa edo marka dirudi, eta ezin da automatikoki gehitu. Eskuz gehitu nahi duzu hala ere?",
+    "gl": "O alias «{alias}» parece unha palabra xenérica ou marca e non se pode engadir automaticamente. Queres engadilo manualmente de todos os xeitos?",
+    "valencia": "L’àlies «{alias}» pareix una paraula genèrica o una marca i no es pot afegir automàticament. Vols afegir-lo manualment de tota manera?"
+  },
+  "status.aliasBlocked": {
+    "ca": "Aquest àlies sembla una paraula genèrica o una marca i no s’ha afegit. Revisa el nom o utilitza un àlies més específic.",
+    "eu": "Alias horrek hitz generikoa edo marka dirudi eta ez da gehitu. Berrikusi izena edo erabili alias zehatzagoa.",
+    "gl": "Ese alias parece unha palabra xenérica ou marca e non se engadiu. Revisa o nome ou usa un alias máis específico.",
+    "valencia": "Este àlies pareix una paraula genèrica o una marca i no s’ha afegit. Revisa el nom o utilitza un àlies més específic."
+  },
+  "status.applyError": {
+    "ca": "No s’ha pogut aplicar el canvi: {detail}",
+    "eu": "Ezin izan da aldaketa aplikatu: {detail}",
+    "gl": "Non se puido aplicar o cambio: {detail}"
+  },
+  "status.applied": {
+    "ca": "Canvis aplicats.",
+    "eu": "Aldaketak aplikatu dira.",
+    "gl": "Cambios aplicados."
+  },
+  "status.mergeTarget": {
+    "ca": "Tria el comercial de destinació de la fusió.",
+    "eu": "Aukeratu bateratzearen helburuko saltzailea.",
+    "gl": "Escolle o comercial de destino da fusión."
+  },
+  "status.ignored": {
+    "ca": "{name} s’ha marcat com a Ignorat.",
+    "eu": "{name} baztertutzat markatu da.",
+    "gl": "{name} marcouse como Ignorado."
+  },
+  "status.reactivated": {
+    "ca": "{name} s’ha reactivat i entra al rànquing.",
+    "eu": "{name} berraktibatu da eta sailkapenean sartu da.",
+    "gl": "{name} reactivouse e entra na clasificación."
+  },
+  "status.merged": {
+    "ca": "{name} s’ha fusionat dins de {target}.",
+    "eu": "{name} {target}(r)en barruan bateratu da.",
+    "gl": "{name} fusionouse dentro de {target}."
+  },
+  "status.personRequired": {
+    "ca": "Escriu el nom del nou comercial.",
+    "eu": "Idatzi saltzaile berriaren izena.",
+    "gl": "Escribe o nome do novo comercial."
+  },
+  "status.personAdded": {
+    "ca": "{name} afegit i activat al rànquing.",
+    "eu": "{name} gehitu eta sailkapenean aktibatu da.",
+    "gl": "{name} engadido e activado na clasificación."
+  },
+  "status.aliasRequired": {
+    "ca": "Selecciona un comercial i escriu l’àlies exacte",
+    "eu": "Hautatu saltzaile bat eta idatzi alias zehatza",
+    "gl": "Selecciona un comercial e escribe o alias exacto"
+  },
+  "status.aliasAdded": {
+    "ca": "Àlies «{alias}» afegit. Exporta la configuració per conservar-lo.",
+    "eu": "«{alias}» aliasa gehitu da. Esportatu konfigurazioa gordetzeko.",
+    "gl": "Alias «{alias}» engadido. Exporta a configuración para conservalo."
+  },
+  "status.personFromReview": {
+    "ca": "{name} creat des de la ressenya. Exporta la configuració per conservar-lo.",
+    "eu": "{name} iritzitik sortu da. Esportatu konfigurazioa gordetzeko.",
+    "gl": "{name} creado desde a recensión. Exporta a configuración para conservalo."
+  },
+  "status.configExported": {
+    "ca": "Configuració descarregada: {file}",
+    "eu": "Konfigurazioa deskargatu da: {file}",
+    "gl": "Configuración descargada: {file}"
+  },
+  "status.configExportError": {
+    "ca": "No s’ha pogut exportar: {detail}",
+    "eu": "Ezin izan da esportatu: {detail}",
+    "gl": "Non se puido exportar: {detail}"
+  },
+  "status.configReplace": {
+    "ca": "Vols substituir la configuració actual i els seus canvis pendents?",
+    "eu": "Uneko konfigurazioa eta zain dauden aldaketak ordeztu nahi dituzu?",
+    "gl": "Substituír a configuración actual e os seus cambios pendentes?"
+  },
+  "status.configImported": {
+    "ca": "Configuració importada: {file}",
+    "eu": "Konfigurazioa inportatu da: {file}",
+    "gl": "Configuración importada: {file}"
+  },
+  "status.configImportedDetected": {
+    "ca": "Configuració importada; comercials nous detectats automàticament: {count}.",
+    "eu": "Konfigurazioa inportatu da; automatikoki detektatutako saltzaile berriak: {count}.",
+    "gl": "Configuración importada; novos comerciais detectados automaticamente: {count}."
+  },
+  "status.configImportError": {
+    "ca": "No s’ha pogut importar: {detail}",
+    "eu": "Ezin izan da inportatu: {detail}",
+    "gl": "Non se puido importar: {detail}"
+  },
+  "status.detected": {
+    "ca": "Comercials detectats automàticament: {count}. Exporta la configuració per conservar-los.",
+    "eu": "Automatikoki detektatutako saltzaileak: {count}. Esportatu konfigurazioa gordetzeko.",
+    "gl": "Comerciais detectados automaticamente: {count}. Exporta a configuración para conservalos."
+  },
+  "comparison.unverified": {
+    "ca": "Comparativa de dades disponibles; cobertura no verificada.",
+    "eu": "Eskuragarri dauden datuen konparazioa; estaldura egiaztatu gabe.",
+    "gl": "Comparativa de datos dispoñibles; cobertura non verificada."
+  },
+  "comparison.title": {
+    "ca": "Comparació amb {period}",
+    "eu": "{period} aldiarekiko konparazioa",
+    "gl": "Comparación con {period}"
+  },
+  "comparison.detail": {
+    "ca": "{count} ressenyes ({delta}) i {average} de mitjana ({averageDelta}).",
+    "eu": "{count} iritzi ({delta}) eta {average} batez beste ({averageDelta}).",
+    "gl": "{count} recensións ({delta}) e {average} de media ({averageDelta})."
+  },
+  "comparison.detailOne": {
+    "ca": "{count} ressenya ({delta}) i {average} de mitjana ({averageDelta}).",
+    "eu": "{count} iritzi ({delta}) eta {average} batez beste ({averageDelta}).",
+    "gl": "{count} recensión ({delta}) e {average} de media ({averageDelta})."
+  },
+  "comparison.partialMonth": {
+    "ca": "Mes en curs fins avui en comparació amb el mes anterior complet.",
+    "eu": "Uneko hilabetea gaur arte, aurreko hilabete osoarekin alderatuta.",
+    "gl": "Mes en curso ata hoxe fronte ao mes anterior completo.",
+    "valencia": "Mes en curs fins a hui en comparació amb el mes anterior complet."
+  },
+  "comparison.none": {
+    "ca": "Comparació no disponible",
+    "eu": "Konparazioa ez dago erabilgarri",
+    "gl": "Comparación non dispoñible"
+  },
+  "comparison.noneDetail": {
+    "ca": "No hi ha dades anteriors computables per comparar; no equival a zero ressenyes.",
+    "eu": "Ez dago alderatzeko zenbatu daitekeen aurreko daturik; horrek ez du esan nahi zero iritzi daudenik.",
+    "gl": "Non hai datos anteriores computables para comparar; non equivale a cero recensións."
+  },
+  "comparison.last30": {
+    "ca": "30 dies anteriors",
+    "eu": "Aurreko 30 egunak",
+    "gl": "30 días anteriores"
+  },
+  "audit.edited": {
+    "ca": "editada",
+    "eu": "editatua",
+    "gl": "editada"
+  },
+  "audit.excluded": {
+    "ca": "exclosa",
+    "eu": "baztertua",
+    "gl": "excluída"
+  },
+  "audit.invalidStars": {
+    "ca": "estrelles no vàlides",
+    "eu": "izar baliogabeak",
+    "gl": "estrelas non válidas"
+  },
+  "audit.check": {
+    "ca": "per revisar",
+    "eu": "berrikustekoa",
+    "gl": "por revisar"
+  },
+  "audit.missing": {
+    "ca": "Possible ressenya absent: apareixia en una captura anterior i no apareix a la captura comparable més recent. Revisa-la manualment.",
+    "eu": "Falta izan daitekeen iritzia: aurreko kaptura batean agertzen zen eta ez da agertzen azken kaptura konparagarrian. Berrikusi eskuz.",
+    "gl": "Posible recensión ausente: aparecía nunha captura anterior e non aparece na captura comparable máis recente. Revisa manualmente."
+  },
+  "audit.incomparable": {
+    "ca": "Per revisar: apareixia en una captura anterior, però no es pot confirmar si ha desaparegut perquè la captura nova podria no ser comparable o completa.",
+    "eu": "Berrikustekoa: aurreko kaptura batean agertzen zen, baina ezin da baieztatu desagertu denik, kaptura berria agian ez delako konparagarria edo osoa.",
+    "gl": "Por revisar: aparecía nunha captura anterior, pero non se pode confirmar se desapareceu porque a captura nova podería non ser comparable ou completa."
+  },
+  "audit.unobserved": {
+    "ca": "No observada a la captura nova; cobertura no verificada.",
+    "eu": "Kaptura berrian ez da behatu; estaldura egiaztatu gabe.",
+    "gl": "Non observada na nova captura; cobertura non verificada."
+  },
+  "audit.provisional": {
+    "ca": "Per revisar: no observada dins de l’interval comparable. Google pot haver-la omès o amagat; no se’n confirma la desaparició.",
+    "eu": "Berrikustekoa: ez da tarte konparagarrian behatu. Baliteke Google-k baztertu edo ezkutatu izana; desagertzea ez da baieztatu.",
+    "gl": "Por revisar: non observada dentro do intervalo comparable. Google pode omitila ou ocultala; non se confirma a súa desaparición.",
+    "valencia": "Per revisar: no observada dins de l’interval comparable. Google pot haver-la omés o amagat; no se’n confirma la desaparició."
+  },
+  "audit.window": {
+    "ca": "No avaluades: interval original desconegut",
+    "eu": "Ebaluatu gabe: jatorrizko denbora-tartea ezezaguna",
+    "gl": "Non avaliadas: intervalo orixinal descoñecido"
+  },
+  "audit.limit": {
+    "ca": "No avaluades: límit de ressenyes assolit o desconegut",
+    "eu": "Ebaluatu gabe: iritzien mugara iritsi da edo muga ezezaguna da",
+    "gl": "Non avaliadas: límite de recensións acadado ou descoñecido"
+  },
+  "audit.budget": {
+    "ca": "No avaluades: cost o pressupost insuficientment acreditat",
+    "eu": "Ebaluatu gabe: kostua edo aurrekontua ez dago behar bezala egiaztatuta",
+    "gl": "Non avaliadas: custo ou orzamento insuficientemente acreditado"
+  },
+  "audit.anomalies": {
+    "ca": "No avaluades: anomalies d’ID o dates a l’extracció",
+    "eu": "Ebaluatu gabe: IDen edo daten anomaliak erauzketan",
+    "gl": "Non avaliadas: anomalías de ID ou datas na extracción"
+  },
+  "audit.dates": {
+    "ca": "No avaluades: dates de publicació no comparables",
+    "eu": "Ebaluatu gabe: argitalpen-data konparaezinak",
+    "gl": "Non avaliadas: datas de publicación non comparables"
+  },
+  "audit.ids": {
+    "ca": "No avaluades: falten identificadors originals de Google",
+    "eu": "Ebaluatu gabe: Google-ren jatorrizko identifikatzaileak falta dira",
+    "gl": "Non avaliadas: faltan identificadores orixinais de Google"
+  },
+  "audit.interval": {
+    "ca": "No avaluades: interval observat insuficient",
+    "eu": "Ebaluatu gabe: behatutako tartea ez da nahikoa",
+    "gl": "Non avaliadas: intervalo observado insuficiente"
+  },
+  "audit.previous": {
+    "ca": "No avaluades: no hi ha una captura anterior amb data comparable",
+    "eu": "Ebaluatu gabe: ez dago data konparagarria duen aurreko kapturarik",
+    "gl": "Non avaliadas: non hai unha captura anterior con data comparable"
+  },
+  "audit.noReviews": {
+    "ca": "No avaluades: no hi ha ressenyes anteriors comparables a l’interval",
+    "eu": "Ebaluatu gabe: ez dago tarteko aurreko iritzi konparagarririk",
+    "gl": "Non avaliadas: non hai recensións previas comparables no intervalo"
+  },
+  "audit.counts": {
+    "ca": "Ressenyes anteriors comparables: {evaluated}; possibles absències en aquesta actualització: {flagged}. Cobertura no verificada.",
+    "eu": "Aurreko iritzi konparagarriak: {evaluated}; eguneratze honetan falta izan daitezkeenak: {flagged}. Estaldura egiaztatu gabe.",
+    "gl": "Recensións previas comparables: {evaluated}; posibles ausencias nesta actualización: {flagged}. Cobertura non verificada.",
+    "valencia": "Ressenyes anteriors comparables: {evaluated}; possibles absències en esta actualització: {flagged}. Cobertura no verificada."
+  },
+  "alert.low": {
+    "ca": "Ressenyes ≤3★",
+    "eu": "Iritziak ≤3★",
+    "gl": "Recensións ≤3★"
+  },
+  "alert.provisional": {
+    "ca": "Possibles absències (sense excloure)",
+    "eu": "Falta posibleak (baztertu gabe)",
+    "gl": "Posibles ausencias (sen excluír)"
+  },
+  "alert.noEvaluation": {
+    "ca": "Avaluació no registrada; zero avisos no implica cobertura completa.",
+    "eu": "Ebaluazioa erregistratu gabe; zero oharrek ez dute estaldura osoa bermatzen.",
+    "gl": "Avaliación non rexistrada; cero avisos non implica cobertura completa."
   }
 }
