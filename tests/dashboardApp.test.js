@@ -307,7 +307,9 @@ test("review correction keys survive HTML parsing without identity collisions", 
         { reviewId, computable: true },
         [],
       );
-      const key = html.match(/data-review-key="([a-f0-9-]+|review-[a-f0-9-]+)"/)[1];
+      const key = html.match(
+        /data-review-key="([a-f0-9-]+|review-[a-f0-9-]+)"/,
+      )[1];
       assert.ok(html.includes(`id="${key}-summary"`));
       return key;
     },
