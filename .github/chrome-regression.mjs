@@ -103,7 +103,7 @@ try {
  for(const entry of regional){assert.equal(entry.canonical,entry.tag);assert.equal(entry.timeZone,"Europe/Madrid");assert(entry.number&&entry.date);}
  console.log("REGIONAL_INTL_PREFLIGHT",JSON.stringify(regional));
  const gen=path.join(root,"generar_dashboard.html");
- const locs=["es-ES","en","fr-FR","de-DE","pt-PT","it-IT"];
+ const locs=["es-ES","en","fr-FR","de-DE","pt-PT","it-IT","ca-ES-valencia","ca-ES","eu-ES","gl-ES"];
  const kpiKeys=["kpi.googleTotal","kpi.googleScore","kpi.periodReviews","kpi.periodRating","kpi.storeGoal","identified","unidentified","kpi.exclusions","kpi.low","kpi.audit"];
  async function kpiCheck(google=false) {
    const state=await js("return {rows:[...document.querySelectorAll('#summary-grid .summary-row')].map(e=>e.children.length),labels:[...document.querySelectorAll('#summary-grid .kpi-label')].map(e=>e.textContent),expected:arguments[0].map(k=>DashboardI18n.t(document.querySelector('#locale-select').value,k)),values:[...document.querySelectorAll('#summary-grid .kpi strong')].map(e=>e.textContent),overflow:[...document.querySelectorAll('#summary-grid .kpi, #summary-grid .kpi-link')].some(e=>e.scrollWidth>e.clientWidth+1),width:document.querySelector('#summary-grid').getBoundingClientRect().right,viewport:innerWidth}",kpiKeys);
@@ -159,6 +159,12 @@ try {
  async function verifyMetrics(count,ana,pablo){await setAll();await check(count,ana,pablo);}
  phase="demo generation and wrong configuration rejection";
  await navigate(gen);assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);
+ for(const entry of regional){
+   await select("#generator-locale",entry.tag);
+   assert(await js("return document.documentElement.lang===arguments[0]&&DashboardI18n.formatLocale(arguments[0])===arguments[1]",entry.tag,entry.numberSupported&&entry.dateSupported?entry.tag:"es-ES"));
+   assert(await js("return DashboardI18n.keys.every(key=>DashboardI18n.t(arguments[0],key)!==key)",entry.tag));
+ }
+ await select("#generator-locale","es-ES");
  await file("#review-files",demo("reviews.jsonl"));await wait(()=>ready("#generate-button"),"demo import");
  const wrong=path.join(tmp,"wrong-config.json");
  const cfg=await readJson(demo("config.json"));await fs.writeFile(wrong,JSON.stringify({...cfg,store:{id:"demo-other-store",title:"Otra tienda ficticia"}}));
@@ -177,6 +183,26 @@ try {
    console.log("KPI_LOCALE_PASS",locale);
    for(const name of ["summary","ranking","reviews","alerts","update","config","info"]){await tab(name);assert(await js("return !document.querySelector('[data-panel=\""+name+"\"]').hidden"));}
    await logCheck();
+ }
+ // Exercise portable language preferences on each of the four new locales.
+ for(const {tag} of regional){
+   phase="regional persistence: "+tag;
+   await tab("config");await select("#locale-select",tag);await click("#apply-config");
+   assert.equal((await exportConfig()).ui_locale,tag);
+   await tab("update");
+   const regionalBackup=await download(()=>nativeClick("#backup-export"),".json");
+   const regionalPayload=(await readJson(regionalBackup)).payload;assert.equal(regionalPayload.config.ui_locale,tag);assertPayload(regionalPayload,7);
+   const regionalHtml=await download(()=>nativeClick("#dashboard-save"),".html");await click("#dashboard-save-confirm");
+   assert.equal((await embedded(regionalHtml)).config.ui_locale,tag);
+   const originalHandle=await call("GET","/window");
+   await newTab();await navigate(regionalHtml);await verifyMetrics(5,1,0);assert(await js("return document.documentElement.lang===arguments[0]",tag));
+   await call("DELETE","/window");await call("POST","/window",{handle:originalHandle});
+   await newTab();await navigate(gen);await file("#backup-file",regionalBackup);await wait(()=>ready("#restore-backup"),"regional restore");
+   const regionalRestored=await download(async()=>{await nativeClick("#restore-backup");await confirm();},".html");
+   assert.equal((await embedded(regionalRestored)).config.ui_locale,tag);
+   await navigate(regionalRestored);await verifyMetrics(5,1,0);assert(await js("return document.documentElement.lang===arguments[0]",tag));
+   await logCheck();await call("DELETE","/window");await call("POST","/window",{handle:originalHandle});
+   console.log("REGIONAL_PERSISTENCE_PASS",tag);
  }
  await tab("config");await select("#locale-select","es-ES");await click("#apply-config");
  await responsive();

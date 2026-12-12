@@ -13,9 +13,10 @@
       appName: "Dashboard Reseñas Google",
       version: "0.2.0",
       channel: "Versión estable",
-      revision: "2026.12.12-r54",
+      revision: "2026.12.12-r55",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
+        "Interfaz en valenciano, catalán, euskera y gallego, con paridad de catálogo.",
         "Controles de corrección plegables, campos identificados y foco conservado al editar reseñas y comerciales.",
         "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
         "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",

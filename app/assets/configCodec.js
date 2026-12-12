@@ -28,6 +28,10 @@
       "de-DE",
       "pt-PT",
       "it-IT",
+      "ca-ES-valencia",
+      "ca-ES",
+      "eu-ES",
+      "gl-ES",
     ]);
 
     const IMPORT_LIMITS = Object.freeze({
