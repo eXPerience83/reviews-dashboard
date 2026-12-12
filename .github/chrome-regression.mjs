@@ -28,8 +28,18 @@ const js=(script,...args)=>call("POST","/execute/sync",{script,args});
 const cdp=(cmd,params)=>call("POST","/goog/cdp/execute",{cmd,params});
 const click=selector=>js("const e=document.querySelector(arguments[0]);if(!e||e.disabled)throw Error('control unavailable');e.click()",selector);
 async function nativeClick(selector){
- const e=await call("POST","/element",{using:"css selector",value:selector});
- await call("POST","/element/"+e["element-6066-11e4-a52e-4f735466cecf"]+"/click",{});
+ // WebDriver's edge scrolling may put a control underneath the sticky tabs.
+ // Center it as a user could by scrolling; retain the real pointer click.
+ await js("document.querySelector(arguments[0]).scrollIntoView({block:'center',inline:'center',behavior:'instant'})",selector);
+ const hit=()=>js("const e=document.querySelector(arguments[0]);const r=e.getBoundingClientRect();const x=(Math.max(0,r.left)+Math.min(innerWidth,r.right))/2,y=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2;const top=document.elementFromPoint(x,y);return {reachable:!!top&&e.contains(top)&&!e.disabled,blocker:top?.tagName||'NONE',sticky:!!top?.closest('.tabs')}",selector);
+ try{
+   await wait(async()=>(await hit()).reachable,"click target "+selector,3000);
+   const e=await call("POST","/element",{using:"css selector",value:selector});
+   await call("POST","/element/"+e["element-6066-11e4-a52e-4f735466cecf"]+"/click",{});
+ }catch(error){
+   console.error("CLICK_TARGET",selector,JSON.stringify(await hit()));
+   throw error;
+ }
 }
 const select=(selector,value)=>js("const e=document.querySelector(arguments[0]);e.value=arguments[1];if(e.value!==arguments[1])throw Error('option missing');e.dispatchEvent(new Event('change',{bubbles:true}));",selector,value);
 const text=selector=>js("return document.querySelector(arguments[0])?.textContent?.trim()||''",selector);
