@@ -519,5 +519,485 @@
     "ca": "No s’aplica a tot l’interval",
     "eu": "Ez zaio tarte osoari aplikatzen",
     "gl": "Non se aplica ao intervalo completo"
+  },
+  "identity.omitted": {
+    "ca": "S’han omès {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada.",
+    "eu": "Jatorrizko identifikatzaile egiaztagarririk gabeko {count} errenkada baztertu dira. Ez dira zenbatzen; estaldura egiaztatu gabe.",
+    "gl": "Omitíronse {count} filas sen identificador orixinal verificable. Non se computan; cobertura non verificada.",
+    "valencia": "S’han omés {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada."
+  },
+  "identity.legacy": {
+    "ca": "Es conserven {count} ressenyes antigues amb identitat no verificada. No es fusionen automàticament amb identificadors nous.",
+    "eu": "Identitate egiaztatu gabeko {count} iritzi zahar gordetzen dira. Ez dira automatikoki identifikatzaile berriekin bateratzen.",
+    "gl": "Consérvanse {count} recensións antigas con identidade non verificada. Non se fusionan automaticamente con identificadores novos."
+  },
+  "error.captureNoOriginalIds": {
+    "ca": "La captura no conté ressenyes amb identificador original; no s’apliquen canvis.",
+    "eu": "Kapturak ez du jatorrizko identifikatzailea duen iritzirik; ez da aldaketarik aplikatzen.",
+    "gl": "A captura non contén recensións con identificador orixinal; non se aplican cambios."
+  },
+  "release.change.originalReviewIds": {
+    "ca": "Identificadors originals obligatoris per a ressenyes noves; conservació de còpies antigues amb identitat no verificada.",
+    "eu": "Jatorrizko identifikatzaileak nahitaezkoak iritzi berrietarako; identitate egiaztatu gabeko kopia zaharrak gordetzea.",
+    "gl": "Identificadores orixinais obrigatorios para recensións novas; conservación de copias antigas con identidade non verificada."
+  },
+  "release.change.commercialOccurrences": {
+    "ca": "Coincidència dels àlies configurats amb els seus separadors i atribució conservadora en llistes i traduccions.",
+    "eu": "Konfiguratutako aliasak beren bereizleekin parekatzea eta esleipen zuhurra zerrendetan eta itzulpenetan.",
+    "gl": "Coincidencia dos alias configurados cos seus separadores e atribución conservadora en listas e traducións."
+  },
+  "release.change.explicitServiceAttribution": {
+    "ca": "Detecció automàtica d’atribucions explícites a la persona que ha prestat l’atenció.",
+    "eu": "Arreta eman duen pertsonari egindako esleipen esplizituak automatikoki detektatzea.",
+    "gl": "Detección automática das atribucións explícitas á persoa que prestou a atención."
+  },
+  "release.change.observedComparison": {
+    "ca": "Comparatives de dades disponibles després d’una actualització parcial, sense amagar la incertesa de cobertura.",
+    "eu": "Eguneratze partzialaren ondoren erabilgarri dauden datuen konparazioak, estalduraren ziurgabetasuna ezkutatu gabe.",
+    "gl": "Comparativas dos datos dispoñibles tras unha actualización parcial, sen agochar a incerteza da cobertura."
+  },
+  "release.change.noncommercialLicense": {
+    "ca": "Llicència del programari PolyForm Noncommercial 1.0.0; es conserven les llicències de dades independents.",
+    "eu": "Softwarearen PolyForm Noncommercial 1.0.0 lizentzia; datuen lizentzia independenteak mantentzen dira.",
+    "gl": "Licenza do software PolyForm Noncommercial 1.0.0; consérvanse as licenzas de datos independentes."
+  },
+  "release.change.cspHashes": {
+    "ca": "Política CSP amb resums criptogràfics SHA-256 per als scripts i bloqueig dels gestors en línia en tots dos HTML autònoms.",
+    "eu": "CSP politika, scriptetarako SHA-256 hashekin eta bi HTML autonomoetan lineako gertaera-kudeatzaileak blokeatuta.",
+    "gl": "Política CSP con resumos criptográficos SHA-256 para scripts e bloqueo de xestores en liña nos dous HTML autónomos."
+  },
+  "release.change.madridCalendar": {
+    "ca": "Dates analítiques en Europe/Madrid i avís en comparar un mes en curs amb l’anterior complet.",
+    "eu": "Analisi-datak Europe/Madrid ordu-eremuan eta oharra uneko hilabetea aurreko hilabete osoarekin alderatzean.",
+    "gl": "Datas analíticas en Europe/Madrid e aviso ao comparar un mes en curso co anterior completo."
+  },
+  "release.change.nameFallbackAudit": {
+    "ca": "Detecció automàtica de comercials més precisa davant d’homògrafs, marques i expressions comunes.",
+    "eu": "Saltzaileen detekzio automatiko zehatzagoa homografo, marka eta esamolde arrunten aurrean.",
+    "gl": "Detección automática de comerciais máis precisa ante homógrafos, marcas e expresións comúns."
+  },
+  "release.change.accessibleCorrections": {
+    "ca": "Controls de correcció plegables, camps identificats i conservació del focus en editar ressenyes i comercials.",
+    "eu": "Zuzenketa-kontrol tolesgarriak, eremu identifikatuak eta fokua mantentzea iritziak eta saltzaileak editatzean.",
+    "gl": "Controis de corrección pregables, campos identificados e conservación do foco ao editar recensións e comerciais."
+  },
+  "release.change.uiPolish": {
+    "ca": "Indicadors ordenats per resultats, atribució i context de Google; millores de llegibilitat i navegació sense canvis de càlcul.",
+    "eu": "Adierazleak emaitzen, esleipenaren eta Google-ren testuinguruaren arabera ordenatuta; irakurgarritasuna eta nabigazioa hobetu dira kalkuluak aldatu gabe.",
+    "gl": "Indicadores ordenados por resultados, atribución e contexto de Google; melloras de lexibilidade e navegación sen cambios de cálculo."
+  },
+  "release.change.internalCleanup": {
+    "ca": "Neteja de rutes internes heretades i validacions compartides d’identificadors i dates, sense canvis de comportament.",
+    "eu": "Heredatutako barne-ibilbideak garbitzea eta identifikatzaileen eta daten baliozkotze partekatuak, portaera aldatu gabe.",
+    "gl": "Limpeza de rutas internas herdadas e validacións compartidas de identificadores e datas, sen cambios de comportamento."
+  },
+  "release.change.catalogVerification": {
+    "ca": "Procedència de l’INE i Berlín verificada de nou; data de publicació de l’INE a l’atribució.",
+    "eu": "INEren eta Berlingo datuen jatorria berriz egiaztatuta; INEren argitalpen-data iturriaren aitorpenean.",
+    "gl": "Procedencia do INE e de Berlín verificada de novo; data de publicación do INE na atribución."
+  },
+  "release.change.internationalNames": {
+    "ca": "Pilot de noms internacionals amb context explícit i procedència separada.",
+    "eu": "Nazioarteko izenen proba pilotua, testuinguru esplizituarekin eta jatorri bereiziarekin.",
+    "gl": "Piloto de nomes internacionais con contexto explícito e procedencia separada."
+  },
+  "release.berlinNamesCredit": {
+    "ca": "Dades de noms de Berlín, 2023; selecció i normalització (60 candidats, 41 de nous habilitats al pilot)",
+    "eu": "Berlingo izenen datuak, 2023; hautaketa eta normalizazioa (60 hautagai, pilotuan gaitutako 41 berri)",
+    "gl": "Datos de nomes de Berlín, 2023; selección e normalización (60 candidatos, 41 novos habilitados no piloto)"
+  },
+  "release.change.multilingualContext": {
+    "ca": "Contextos comercials en sis idiomes amb catàleg acreditat i textos separats.",
+    "eu": "Saltzaileen testuinguruak sei hizkuntzatan, iturria aitortuta duen katalogoarekin eta testu bereiziekin.",
+    "gl": "Contextos comerciais en seis idiomas con catálogo acreditado e textos separados."
+  },
+  "release.change.editedMetadata": {
+    "ca": "Metadades d’edició de ressenyes en sis idiomes; es conserven les dates i els textos originals.",
+    "eu": "Iritzien edizio-metadatuak sei hizkuntzatan; jatorrizko datak eta testuak gordetzen dira.",
+    "gl": "Metadatos de edición de recensións en seis idiomas; consérvanse as datas e os textos orixinais."
+  },
+  "release.change.nameMinimization": {
+    "ca": "Minimització dels noms complets inferits; es conserven els àlies configurats.",
+    "eu": "Ondorioztatutako izen osoak minimizatzea; konfiguratutako aliasak gordetzen dira.",
+    "gl": "Minimización dos nomes completos inferidos; consérvanse os alias configurados."
+  },
+  "error.dashboardBytes": {
+    "ca": "L’historial del tauler supera els 64 MiB.",
+    "eu": "Panelaren historiak 64 MiB gainditzen ditu.",
+    "gl": "O historial do panel supera os 64 MiB."
+  },
+  "error.dashboardSources": {
+    "ca": "L’historial supera les 1024 fonts.",
+    "eu": "Historiak 1024 iturri gainditzen ditu.",
+    "gl": "O historial supera as 1024 fontes."
+  },
+  "error.dashboardReferences": {
+    "ca": "L’historial supera les 250000 referències a captures.",
+    "eu": "Historiak kapturen 250000 erreferentzia gainditzen ditu.",
+    "gl": "O historial supera as 250000 referencias a capturas."
+  },
+  "error.configPeople": {
+    "ca": "La configuració supera els 1000 comercials.",
+    "eu": "Konfigurazioak 1000 saltzaile gainditzen ditu.",
+    "gl": "A configuración supera os 1000 comerciais."
+  },
+  "error.configAliases": {
+    "ca": "La configuració supera els 10000 àlies.",
+    "eu": "Konfigurazioak 10000 alias gainditzen ditu.",
+    "gl": "A configuración supera os 10000 alias."
+  },
+  "error.configDepth": {
+    "ca": "La configuració supera els 32 nivells de profunditat.",
+    "eu": "Konfigurazioak 32 sakonera-maila gainditzen ditu.",
+    "gl": "A configuración supera os 32 niveis de profundidade."
+  },
+  "error.configNodes": {
+    "ca": "La configuració supera els 100000 elements.",
+    "eu": "Konfigurazioak 100000 elementu gainditzen ditu.",
+    "gl": "A configuración supera os 100000 elementos."
+  },
+  "release.change.historyLimits": {
+    "ca": "Límits acumulats de l’historial i de l’estructura de configuració.",
+    "eu": "Historiaren eta konfigurazio-egituraren muga metatuak.",
+    "gl": "Límites acumulados do historial e da estrutura de configuración."
+  },
+  "error.apiResponseLimit": {
+    "ca": "Una resposta d’Apify supera els 8 MiB.",
+    "eu": "Apify-ren erantzun batek 8 MiB gainditzen ditu.",
+    "gl": "Unha resposta de Apify supera os 8 MiB."
+  },
+  "error.apiDatasetBytes": {
+    "ca": "El conjunt de dades d’Apify supera els 24 MiB.",
+    "eu": "Apify-ren datu multzoak 24 MiB gainditzen ditu.",
+    "gl": "O conxunto de datos de Apify supera os 24 MiB."
+  },
+  "error.apiJsonlBytes": {
+    "ca": "El JSONL d’Apify supera els 32 MiB.",
+    "eu": "Apify-ren JSONL fitxategiak 32 MiB gainditzen ditu.",
+    "gl": "O JSONL de Apify supera os 32 MiB."
+  },
+  "release.change.apiLimits": {
+    "ca": "Lectura limitada de respostes i mida acumulada d’Apify.",
+    "eu": "Apify-ren erantzunen irakurketa eta tamaina metatua mugatuta.",
+    "gl": "Lectura limitada de respostas e tamaño acumulado de Apify."
+  },
+  "error.limitReviewFile": {
+    "ca": "La captura supera els 32 MiB.",
+    "eu": "Kapturak 32 MiB gainditzen ditu.",
+    "gl": "A captura supera os 32 MiB."
+  },
+  "error.limitReviewBatch": {
+    "ca": "La selecció de captures supera els 64 MiB.",
+    "eu": "Kapturen hautaketak 64 MiB gainditzen ditu.",
+    "gl": "A selección de capturas supera os 64 MiB."
+  },
+  "error.limitReviewFiles": {
+    "ca": "La selecció supera els 128 fitxers de ressenyes.",
+    "eu": "Hautaketak iritzien 128 fitxategi gainditzen ditu.",
+    "gl": "A selección supera os 128 ficheiros de recensións."
+  },
+  "error.limitReviewRows": {
+    "ca": "La selecció supera les 50000 files de ressenyes.",
+    "eu": "Hautaketak iritzien 50000 errenkada gainditzen ditu.",
+    "gl": "A selección supera as 50000 filas de recensións."
+  },
+  "error.limitConfig": {
+    "ca": "La configuració supera els 2 MiB.",
+    "eu": "Konfigurazioak 2 MiB gainditzen ditu.",
+    "gl": "A configuración supera os 2 MiB."
+  },
+  "error.limitBackup": {
+    "ca": "La còpia completa supera els 96 MiB.",
+    "eu": "Kopia osoak 96 MiB gainditzen ditu.",
+    "gl": "A copia completa supera os 96 MiB."
+  },
+  "release.change.localLimits": {
+    "ca": "Límits de mida i files en importacions locals i restauració.",
+    "eu": "Tamainaren eta errenkaden mugak tokiko inportazioetan eta leheneratzean.",
+    "gl": "Límites de tamaño e filas nas importacións locais e na restauración."
+  },
+  "release.change.ptIt": {
+    "ca": "Interfície en portuguès de Portugal i italià, amb paritat de catàleg.",
+    "eu": "Interfazea Portugalgo portugesez eta italieraz, katalogoaren parekotasunarekin.",
+    "gl": "Interface en portugués de Portugal e italiano, con paridade de catálogo."
+  },
+  "release.change.catalogReady": {
+    "ca": "Catàleg extensible preparat per a idiomes nous, amb control de paritat.",
+    "eu": "Hizkuntza berrietarako katalogo hedagarria, parekotasun-kontrolarekin.",
+    "gl": "Catálogo extensible preparado para novos idiomas, con control de paridade."
+  },
+  "release.usage": {
+    "ca": "Versió estable",
+    "eu": "Bertsio egonkorra",
+    "gl": "Versión estable"
+  },
+  "release.candidate": {
+    "ca": "Candidat {version}",
+    "eu": "{version} hautagaia",
+    "gl": "Candidato {version}"
+  },
+  "release.unassembled": {
+    "ca": "Sense assemblar (desenvolupament)",
+    "eu": "Muntatu gabe (garapena)",
+    "gl": "Sen ensamblar (desenvolvemento)"
+  },
+  "release.build": {
+    "ca": "{build} · {channel} · compilació {fingerprint}",
+    "eu": "{build} · {channel} · konpilazioa {fingerprint}",
+    "gl": "{build} · {channel} · compilación {fingerprint}"
+  },
+  "release.namesCredit": {
+    "ca": "Dades de noms: INE, censos anuals de població, 01/01/2025 (publicat el 23/04/2026); selecció i normalització (113 noms)",
+    "eu": "Izenen datuak: INE, urteko biztanleria-erroldak, 01/01/2025 (23/04/2026an argitaratua); hautaketa eta normalizazioa (113 izen)",
+    "gl": "Datos de nomes: INE, censos anuais de poboación, 01/01/2025 (publicado o 23/04/2026); selección e normalización (113 nomes)"
+  },
+  "gen.pageTitle": {
+    "ca": "Generador de taulers de ressenyes",
+    "eu": "Iritzien panelen sortzailea",
+    "gl": "Xerador de paneis de recensións"
+  },
+  "jpg.downloadError": {
+    "ca": "No s’ha pogut generar el JPG.",
+    "eu": "Ezin izan da JPGa sortu.",
+    "gl": "Non se puido xerar o JPG."
+  },
+  "release.change.metadata": {
+    "ca": "Metadades de versió, atribució i avisos JPG traduïts.",
+    "eu": "Bertsioaren metadatuak, iturrien aitorpena eta JPG oharrak itzulita.",
+    "gl": "Metadatos de versión, atribución e avisos JPG localizados."
+  },
+  "release.change.validation": {
+    "ca": "Errors parametritzats de configuració i importació traduïts.",
+    "eu": "Konfigurazioaren eta inportazioaren errore parametrizatuak itzulita.",
+    "gl": "Erros parametrizados de configuración e importación localizados."
+  },
+  "release.change.diagnostics": {
+    "ca": "Diagnòstics coneguts d’adquisició, captures i còpies traduïts.",
+    "eu": "Eskuratzearen, kapturen eta kopien diagnostiko ezagunak itzulita.",
+    "gl": "Diagnósticos coñecidos de adquisición, capturas e copias localizados."
+  },
+  "release.change.generator": {
+    "ca": "Selecció, resum, descàrregues i restauració del generador traduïts.",
+    "eu": "Sortzailearen hautaketa, laburpena, deskargak eta leheneratzea itzulita.",
+    "gl": "Selección, resumo, descargas e restauración do xerador localizados."
+  },
+  "release.change.apiRedraw": {
+    "ca": "Missatges d’Apify actualitzats en canviar l’idioma en tots dos HTML.",
+    "eu": "Apify-ren mezuak bi HTMLetan eguneratzen dira hizkuntza aldatzean.",
+    "gl": "Mensaxes de Apify actualizadas ao cambiar o idioma nos dous HTML."
+  },
+  "release.change.generatorApi": {
+    "ca": "Missatges i resultats d’Apify del generador traduïts.",
+    "eu": "Sortzailearen Apify mezuak eta emaitzak itzulita.",
+    "gl": "Mensaxes e resultados de Apify do xerador localizados."
+  },
+  "release.change.dashboardApi": {
+    "ca": "Missatges d’adquisició d’Apify del tauler traduïts.",
+    "eu": "Panelaren Apify bidezko eskuratze-mezuak itzulita.",
+    "gl": "Mensaxes de adquisición de Apify do panel localizadas."
+  },
+  "release.change.preview": {
+    "ca": "Previsualitzacions, confirmacions i exportacions del tauler traduïdes.",
+    "eu": "Panelaren aurrebistak, baieztapenak eta esportazioak itzulita.",
+    "gl": "Vistas previas, confirmacións e exportacións do panel localizadas."
+  },
+  "release.change.capture": {
+    "ca": "Indicadors de captura i recomptes traduïts en canviar l’idioma.",
+    "eu": "Kapturaren adierazleak eta zenbaketak hizkuntza aldatzean itzulita.",
+    "gl": "Indicadores de captura e recontos localizados ao cambiar o idioma."
+  },
+  "release.change.catalog": {
+    "ca": "Procedència del catàleg de noms documentada; cobertura preservada.",
+    "eu": "Izenen katalogoaren jatorria dokumentatuta; estaldura mantenduta.",
+    "gl": "Procedencia do catálogo de nomes documentada; cobertura preservada."
+  },
+  "release.change.license": {
+    "ca": "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; aquesta versió utilitza PolyForm Noncommercial 1.0.0.",
+    "eu": "Historia: aurreko berrikuspen batean PolyForm Small Business 1.0.0 lizentzia erabili zen; bertsio honek PolyForm Noncommercial 1.0.0 erabiltzen du.",
+    "gl": "Histórico: a licenza PolyForm Small Business 1.0.0 utilizouse nunha revisión anterior; esta versión utiliza PolyForm Noncommercial 1.0.0.",
+    "valencia": "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; esta versió utilitza PolyForm Noncommercial 1.0.0."
+  },
+  "release.change.blue": {
+    "ca": "Tema blau neutre per defecte en taulers nous; es conserven les preferències compatibles.",
+    "eu": "Gai urdin neutroa lehenespenez panel berrietan; lehentasun bateragarriak mantentzen dira.",
+    "gl": "Tema azul neutro por defecto nos paneis novos; consérvanse as preferencias compatibles."
+  },
+  "release.change.config": {
+    "ca": "Missatges de configuració, assignació de comercials i desament traduïts.",
+    "eu": "Konfigurazioaren, saltzaileen esleipenaren eta gordetzearen mezuak itzulita.",
+    "gl": "Mensaxes de configuración, asignación de comerciais e gardado localizadas."
+  },
+  "release.change.comparison": {
+    "ca": "Comparatives, dates visibles i diagnòstics coneguts traduïts sense alterar l’analítica.",
+    "eu": "Konparazioak, ikusgai dauden datak eta diagnostiko ezagunak itzulita, analisia aldatu gabe.",
+    "gl": "Comparativas, datas visibles e diagnósticos coñecidos localizados sen alterar a analítica."
+  },
+  "release.change.tables": {
+    "ca": "Taules de ressenyes i configuració, alertes i avisos de cobertura traduïts.",
+    "eu": "Iritzien eta konfigurazioaren taulak, alertak eta estaldura-oharrak itzulita.",
+    "gl": "Táboas de recensións e configuración, alertas e avisos de cobertura localizados."
+  },
+  "release.change.ranking": {
+    "ca": "Rànquing HTML i JPG traduït a quatre idiomes (fase experimental).",
+    "eu": "HTML eta JPG sailkapena lau hizkuntzatara itzulita (fase esperimentala).",
+    "gl": "Clasificación HTML e JPG localizada en catro idiomas (fase experimental)."
+  },
+  "release.change.firstLocale": {
+    "ca": "Primera fase d’idiomes fora de línia: selectors, catàleg, textos estàtics i KPI (experimental).",
+    "eu": "Lineaz kanpoko hizkuntzen lehen fasea: hautagailuak, katalogoa, testu estatikoak eta KPIak (esperimentala).",
+    "gl": "Primeira fase de idiomas sen conexión: selectores, catálogo, textos estáticos e KPI (experimental)."
+  },
+  "release.change.themes": {
+    "ca": "Cinc temes visuals reutilitzables per al tauler i el rànquing JPG.",
+    "eu": "Bost gai bisual berrerabilgarri panelerako eta JPG sailkapenerako.",
+    "gl": "Cinco temas visuais reutilizables para o panel e a clasificación JPG."
+  },
+  "release.change.identity": {
+    "ca": "Protecció davant d’identitats de ressenya dubtoses i captures contradictòries.",
+    "eu": "Iritzien identitate zalantzagarrien eta kaptura kontraesankorren aurkako babesa.",
+    "gl": "Protección fronte a identidades de recensión dubidosas e capturas contraditorias."
+  },
+  "release.change.version": {
+    "ca": "Informació de versió i compilació integrada al tauler.",
+    "eu": "Bertsioaren eta konpilazioaren informazioa panelean integratuta.",
+    "gl": "Información de versión e compilación integrada no panel."
+  },
+  "release.change.links": {
+    "ca": "Enllaços individuals a Google i diagnòstic de possibles absències.",
+    "eu": "Google-rako banakako estekak eta egon daitezkeen falten diagnostikoa.",
+    "gl": "Ligazóns individuais a Google e diagnóstico de posibles ausencias."
+  },
+  "release.change.incremental": {
+    "ca": "Actualització incremental per ID sense perdre les ressenyes anteriors.",
+    "eu": "IDaren araberako eguneratze inkrementala, aurreko iritziak galdu gabe.",
+    "gl": "Actualización incremental por ID sen perder as recensións anteriores."
+  },
+  "release.change.history": {
+    "ca": "Importació múltiple d’historials i còpia completa JSON restaurable.",
+    "eu": "Historia anitzen inportazioa eta leheneratu daitekeen JSON kopia osoa.",
+    "gl": "Importación múltiple de historiais e copia completa JSON restaurable."
+  },
+  "release.change.merge": {
+    "ca": "Grups de comercials fusionats: ignorar i reactivar conservant els àlies.",
+    "eu": "Bateratutako saltzaile-taldeak: baztertu eta berraktibatu, aliasak gordez.",
+    "gl": "Grupos de comerciais fusionados: ignorar e reactivar conservando os alias."
+  },
+  "release.change.apify": {
+    "ca": "Actualització autoritzada amb Apify, recuperació de captures i desament en HTML autònom.",
+    "eu": "Apify bidezko eguneratze baimendua, kapturak berreskuratzea eta HTML autonomoa gordetzea.",
+    "gl": "Actualización autorizada con Apify, recuperación de capturas e gardado HTML autónomo."
+  },
+  "validation.object": {
+    "ca": "ha de ser un objecte",
+    "eu": "objektu bat izan behar du",
+    "gl": "debe ser un obxecto"
+  },
+  "validation.text": {
+    "ca": "ha de ser un text no buit",
+    "eu": "hutsik ez dagoen testua izan behar du",
+    "gl": "debe ser un texto non baleiro"
+  },
+  "validation.nonNegative": {
+    "ca": "ha de ser un enter major o igual que zero",
+    "eu": "zero edo handiagoa den zenbaki osoa izan behar du",
+    "gl": "debe ser un enteiro maior ou igual ca cero"
+  },
+  "validation.textList": {
+    "ca": "ha de ser una llista de textos",
+    "eu": "testuen zerrenda izan behar du",
+    "gl": "debe ser unha lista de textos"
+  },
+  "validation.bool": {
+    "ca": "ha de ser true o false",
+    "eu": "true edo false izan behar du",
+    "gl": "debe ser true ou false"
+  },
+  "validation.ignoredOnly": {
+    "ca": "només es permet en comercials ignorats",
+    "eu": "baztertutako saltzaileetan soilik onartzen da",
+    "gl": "só se permite en comerciais ignorados"
+  },
+  "validation.notIgnored": {
+    "ca": "no es permet en comercials ignorats",
+    "eu": "ez da onartzen baztertutako saltzaileetan",
+    "gl": "non se permite en comerciais ignorados"
+  },
+  "validation.selfMerge": {
+    "ca": "no pot apuntar al mateix comercial",
+    "eu": "ezin du saltzaile bera helburu izan",
+    "gl": "non pode apuntar ao propio comercial"
+  },
+  "validation.mergeCycle": {
+    "ca": "s’ha detectat un cicle de fusions",
+    "eu": "bateratze-ziklo bat detektatu da",
+    "gl": "detectouse un ciclo de fusións"
+  },
+  "validation.mergeMissing": {
+    "ca": "el comercial de destinació no existeix",
+    "eu": "helburuko saltzailea ez da existitzen",
+    "gl": "o comercial de destino non existe",
+    "valencia": "el comercial de destinació no existix"
+  },
+  "validation.mergeChain": {
+    "ca": "el comercial de destinació no pot estar fusionat",
+    "eu": "helburuko saltzailea ezin da bateratuta egon",
+    "gl": "o comercial de destino non pode estar fusionado"
+  },
+  "validation.acquisition": {
+    "ca": "període, màxim o pressupost no vàlid",
+    "eu": "aldi, gehieneko kopuru edo aurrekontu baliogabea",
+    "gl": "período, máximo ou orzamento non válido"
+  },
+  "validation.list": {
+    "ca": "ha de ser una llista",
+    "eu": "zerrenda bat izan behar du",
+    "gl": "debe ser unha lista"
+  },
+  "validation.status": {
+    "ca": "estat no vàlid: {value}",
+    "eu": "egoera baliogabea: {value}",
+    "gl": "estado non válido: {value}"
+  },
+  "validation.duplicate": {
+    "ca": "ID duplicat: {value}",
+    "eu": "ID bikoiztua: {value}",
+    "gl": "ID duplicado: {value}"
+  },
+  "validation.expected": {
+    "ca": "ha de ser {value}",
+    "eu": "{value} izan behar du",
+    "gl": "debe ser {value}"
+  },
+  "validation.json": {
+    "ca": "JSON no vàlid: {detail}",
+    "eu": "JSON baliogabea: {detail}",
+    "gl": "JSON non válido: {detail}"
+  },
+  "importError.json": {
+    "ca": "JSON no vàlid ({detail})",
+    "eu": "JSON baliogabea ({detail})",
+    "gl": "JSON non válido ({detail})"
+  },
+  "importError.jsonl": {
+    "ca": "JSONL no vàlid a la línia {line} ({detail})",
+    "eu": "JSONL baliogabea {line} lerroan ({detail})",
+    "gl": "JSONL non válido na liña {line} ({detail})"
+  },
+  "importError.objectList": {
+    "ca": "s’esperava un objecte o una llista JSON",
+    "eu": "JSON objektu edo zerrenda bat espero zen",
+    "gl": "agardábase un obxecto ou unha lista JSON"
+  },
+  "importError.backup": {
+    "ca": "restaura aquesta còpia des del generador, no com una captura",
+    "eu": "leheneratu kopia hau sortzailetik, ez kaptura gisa",
+    "gl": "restaura esta copia desde o xerador, non como unha captura",
+    "valencia": "Restaura esta còpia des del generador, no com una captura"
+  },
+  "importError.empty": {
+    "ca": "el fitxer és buit",
+    "eu": "fitxategia hutsik dago",
+    "gl": "o ficheiro está baleiro",
+    "valencia": "el fitxer està buit"
   }
 }
