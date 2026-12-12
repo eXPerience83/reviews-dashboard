@@ -46,8 +46,8 @@ Obre Configuració. Afig un comercial i àlies separats per comes (variants, sob
 
 - Actiu i en el rànquing: pot rebre crèdit individual i apareix fins i tot a zero.
 - Actiu fora del rànquing: identificable, però sense crèdit individual.
-- Ignorat: no s’atribueix a esta identitat ni es recrea automàticament.
-- Fusionar dins de: agrupa àlies en una destinació activa, sense duplicar objectius. Ignorar/reactivar un grup conserva la fusió. No fusionis persones diferents només perquè coincidix un nom.
+- Ignorat: no s’atribuïx a esta identitat ni es recrea automàticament.
+- Fusionar dins de: agrupa àlies en una destinació activa, sense duplicar objectius. Ignorar/reactivar un grup conserva la fusió. No fusiones persones diferents només perquè coincidix un nom.
 
 Els noms compostos ambigus necessiten revisió manual; la configuració explícita preval sobre el catàleg. No utilitzes el rànquing com a avaluació laboral definitiva.
 
@@ -59,19 +59,19 @@ Canvia l’idioma o el tema visual a Configuració i aplica els canvis. Hi ha de
 
 A **Actualitzar dades**, utilitza **Importar JSON/JSONL** per a una captura nova de la mateixa botiga. Revisa la previsualització i prem **Aplica l’actualització** o Descartar. L’informe no canvia fins a confirmar. L’actualització per ID conserva observacions anteriors no rebudes i exclusions canòniques; no pressuposes cobertura total.
 
-Per a fitxers anteriors, utilitza **Ampliar l’historial (diversos JSON/JSONL)**. El lot es valida i aplica conjuntament. Una observació antiga no substitueix una de més recent ni canvia les mètriques globals de l’última captura. Dates i identitats han de ser fiables. Els ID locals ambigus, els conflictes d’identitat o els duplicats contradictoris poden fer rebutjar el lot per protegir els KPI. No editis els ID per forçar la importació.
+Per a fitxers anteriors, utilitza **Ampliar l’historial (diversos JSON/JSONL)**. El lot es valida i aplica conjuntament. Una observació antiga no substituïx una de més recent ni canvia les mètriques globals de l’última captura. Dates i identitats han de ser fiables. Els ID locals ambigus, els conflictes d’identitat o els duplicats contradictoris poden fer rebutjar el lot per protegir els KPI. No edites els ID per forçar la importació.
 
 ![Actualització incremental](../images/dashboard-update.webp)
 
 ## 6. Apify opcional (en línia)
 
-Utilitza el teu compte, un token personal i només botigues/dades per a les quals tinguis autorització i drets de tractament. Revisa els termes de Google i Apify. No compartisques tokens ni dades personals. Consulta la [documentació oficial d’Apify](https://docs.apify.com/integrations/api) per gestionar el token.
+Utilitza el teu compte, un token personal i només botigues/dades per a les quals tingues autorització i drets de tractament. Revisa els termes de Google i Apify. No compartisques tokens ni dades personals. Consulta la [documentació oficial d’Apify](https://docs.apify.com/integrations/api) per gestionar el token.
 
 Al generador, trien Apify com a origen i introduïx l’enllaç de Google Maps o el Place ID. Al tauler la destinació està vinculada a la botiga i no és editable. Els paràmetres inicials són 90 dies naturals, màxim 600 ressenyes i límit sol·licitat de 0,75 USD; ajusta’ls segons la necessitat. S’admeten 1–365 dies, 1–5000 ressenyes i 0,01–10 USD. L’idioma d’adquisició no és el d’interfície: el proveïdor actual sol·licita `es`, sense inferir l’idioma real del text.
 
 Abans de prémer **Obtindre ressenyes**, verifica preus vigents, compte, destinació, interval, màxim i límit en USD i marca el consentiment. Hi pot haver càrrecs amb poques ressenyes o cap; el cost final és l’informat pel servei o desconegut. No garanteix cost exacte ni cobertura. Si la comprovació prèvia no verifica les condicions, no forces l’extracció.
 
-Segueix el progrés. Si falla la connexió després d’iniciar, no repetisques el POST: verifica l’execució al teu compte. Amb un Run ID anterior i el token corresponent, **Recuperar resultats** descarrega els resultats sense iniciar una altra extracció. La cancel·lació es limita a execucions iniciades/controlades per la sessió; tancar la pestanya no cancel·la l’execució remota. Gestiona les altres execucions en Apify.
+Seguix el progrés. Si falla la connexió després d’iniciar, no repetisques el POST: verifica l’execució al teu compte. Amb un Run ID anterior i el token corresponent, **Recuperar resultats** descarrega els resultats sense iniciar una altra extracció. La cancel·lació es limita a execucions iniciades/controlades per la sessió; tancar la pestanya no cancel·la l’execució remota. Gestiona les altres execucions en Apify.
 
 Al generador, **Confirma la botiga i utilitza les ressenyes** abans de generar. Al tauler, revisa la previsualització i aplica l’actualització. Si falla l’API, conserva les dades vigents i importa manualment. No desactives CORS ni utilitzes servidors intermediaris públics. El token només s’utilitza en memòria i no es desa en HTML, configuració ni còpies.
 
@@ -83,9 +83,9 @@ Al generador, **Confirma la botiga i utilitza les ressenyes** abans de generar. 
 | Configuració JSON | Conserva comercials, àlies, objectius i preferències, no l’historial de ressenyes. |
 | JSONL de ressenyes observades | Observacions de l’última captura/actualització; no és una còpia completa de l’historial. |
 | Còpia completa JSON | Historial, procedència, avisos i configuració; restaura-la només al generador actualitzat. |
-| Rànquing JPG | Imatge del rànquing del període/tema; no és una còpia de dades ni configuració. Pot contindre noms i mètriques de comercials: comparteix-la només amb autorització. |
+| Rànquing JPG | Imatge del rànquing del període/tema; no és una còpia de dades ni configuració. Pot contindre noms i mètriques de comercials: compartix-la només amb autorització. |
 
-Exportar la configuració aplica primer els canvis pendents. No substitueix guardar l’HTML ni fer una còpia completa JSON per conservar l’historial.
+Exportar la configuració aplica primer els canvis pendents. No substituïx guardar l’HTML ni fer una còpia completa JSON per conservar l’historial.
 
 Després d’aplicar canvis, desa l’HTML actualitzat. Chrome descarrega fitxers pel diàleg habitual; no sobreescriu automàticament. Per reemplaçar l’anterior, activa la pregunta d’ubicació de descàrrega i comprova el nom. Reobre el fitxer descarregat abans d’esborrar la còpia anterior. El navegador no conserva per si sol els canvis de sessió.
 
