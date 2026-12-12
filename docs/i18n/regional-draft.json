@@ -999,5 +999,515 @@
     "eu": "fitxategia hutsik dago",
     "gl": "o ficheiro está baleiro",
     "valencia": "el fitxer està buit"
+  },
+  "importError.format": {
+    "ca": "format no compatible ({value})",
+    "eu": "formatu bateraezina ({value})",
+    "gl": "formato non compatible ({value})"
+  },
+  "importError.noReviews": {
+    "ca": "el fitxer no conté ressenyes",
+    "eu": "fitxategiak ez du iritzirik",
+    "gl": "o ficheiro non contén recensións"
+  },
+  "importError.rowObject": {
+    "ca": "{location} ha de ser un objecte",
+    "eu": "{location} objektu bat izan behar du",
+    "gl": "{location} debe ser un obxecto"
+  },
+  "importError.rowIdentity": {
+    "ca": "{location} no conté placeId, cid, store.id ni title + address per identificar la botiga",
+    "eu": "{location} ez dauka denda identifikatzeko placeId, cid, store.id edo title + address eremurik",
+    "gl": "{location} non contén placeId, cid, store.id nin title + address para identificar a tenda"
+  },
+  "importError.identity": {
+    "ca": "identitat de botiga contradictòria",
+    "eu": "dendaren identitate kontraesankorra",
+    "gl": "identidade de tenda contraditoria"
+  },
+  "importError.acquisition": {
+    "ca": "metadades d’adquisició no vàlides",
+    "eu": "eskuratzearen metadatu baliogabeak",
+    "gl": "metadatos de adquisición non válidos"
+  },
+  "importError.date": {
+    "ca": "data de captura no vàlida",
+    "eu": "kapturaren data baliogabea",
+    "gl": "data de captura non válida"
+  },
+  "importError.dates": {
+    "ca": "dates de captura incompatibles",
+    "eu": "kapturaren data bateraezinak",
+    "gl": "datas de captura incompatibles"
+  },
+  "importError.acquisitionConflict": {
+    "ca": "metadades d’adquisició incompatibles",
+    "eu": "eskuratzearen metadatu bateraezinak",
+    "gl": "metadatos de adquisición incompatibles"
+  },
+  "importError.line": {
+    "ca": "línia {number}",
+    "eu": "{number}. lerroa",
+    "gl": "liña {number}"
+  },
+  "importError.item": {
+    "ca": "element {number}",
+    "eu": "{number}. elementua",
+    "gl": "elemento {number}"
+  },
+  "importError.review": {
+    "ca": "ressenya {number}",
+    "eu": "{number}. iritzia",
+    "gl": "recensión {number}"
+  },
+  "importError.object": {
+    "ca": "objecte {number}",
+    "eu": "{number}. objektua",
+    "gl": "obxecto {number}"
+  },
+  "error.configUnavailable": {
+    "ca": "ConfigCodec no està disponible",
+    "eu": "ConfigCodec ez dago erabilgarri",
+    "gl": "ConfigCodec non está dispoñible"
+  },
+  "error.configStoreMismatch": {
+    "ca": "La configuració carregada sembla d’una altra botiga. Tria la configuració corresponent a aquest tauler.",
+    "eu": "Kargatutako konfigurazioa beste denda batekoa dela dirudi. Aukeratu panel honi dagokion konfigurazioa.",
+    "gl": "A configuración cargada parece ser doutra tenda. Escolle a configuración correspondente a este panel.",
+    "valencia": "La configuració carregada pareix d’una altra botiga. Tria la configuració corresponent a este tauler."
+  },
+  "error.configMissing": {
+    "ca": "El tauler no conté botiga i configuració",
+    "eu": "Panelak ez dauka dendarik eta konfiguraziorik",
+    "gl": "O panel non contén tenda e configuración"
+  },
+  "error.fileStoreId": {
+    "ca": "store.id no és vàlid per al nom del fitxer",
+    "eu": "store.id ez da baliozkoa fitxategi-izenerako",
+    "gl": "store.id non é válido para o nome do ficheiro"
+  },
+  "error.aliasEmpty": {
+    "ca": "L’àlies no pot estar buit",
+    "eu": "Aliasak ezin du hutsik egon",
+    "gl": "O alias non pode estar baleiro"
+  },
+  "error.aliasInactive": {
+    "ca": "L’àlies només es pot afegir a un comercial actiu",
+    "eu": "Aliasa saltzaile aktibo bati soilik gehi dakioke",
+    "gl": "O alias só se pode engadir a un comercial activo"
+  },
+  "error.nameId": {
+    "ca": "El nom no permet crear un identificador vàlid",
+    "eu": "Izenak ez du baliozko identifikatzailerik sortzeko aukerarik ematen",
+    "gl": "O nome non permite crear un identificador válido"
+  },
+  "error.nameEmpty": {
+    "ca": "El nom del comercial no pot estar buit",
+    "eu": "Saltzailearen izenak ezin du hutsik egon",
+    "gl": "O nome do comercial non pode estar baleiro"
+  },
+  "error.ignoreInactive": {
+    "ca": "Només es pot ignorar un comercial actiu",
+    "eu": "Saltzaile aktibo bat soilik bazter daiteke",
+    "gl": "Só se pode ignorar un comercial activo"
+  },
+  "error.reactivateMerged": {
+    "ca": "Només es pot reactivar un comercial ignorat no fusionat",
+    "eu": "Baztertutako eta bateratu gabeko saltzaile bat soilik berraktiba daiteke",
+    "gl": "Só se pode reactivar un comercial ignorado non fusionado"
+  },
+  "error.selfMerge": {
+    "ca": "Un comercial no es pot fusionar amb si mateix",
+    "eu": "Saltzaile bat ezin da bere buruarekin bateratu",
+    "gl": "Un comercial non se pode fusionar consigo mesmo"
+  },
+  "error.sourceInactive": {
+    "ca": "El comercial d’origen ha d’estar actiu",
+    "eu": "Jatorriko saltzaileak aktibo egon behar du",
+    "gl": "O comercial de orixe debe estar activo"
+  },
+  "error.targetInactive": {
+    "ca": "El comercial de destinació ha d’estar actiu",
+    "eu": "Helburuko saltzaileak aktibo egon behar du",
+    "gl": "O comercial de destino debe estar activo"
+  },
+  "error.rankingCanvas": {
+    "ca": "Chrome no ha pogut crear el llenç del rànquing",
+    "eu": "Chrome-k ezin izan du sailkapenaren marrazki-eremua sortu",
+    "gl": "Chrome non puido crear o lenzo da clasificación"
+  },
+  "error.mapsTarget": {
+    "ca": "Introdueix un URL de Google Maps o un Place ID vàlid.",
+    "eu": "Sartu Google Maps-eko URL edo Place ID baliozko bat.",
+    "gl": "Introduce un URL de Google Maps ou un Place ID válido.",
+    "valencia": "Introduïx un URL de Google Maps o un Place ID vàlid."
+  },
+  "error.mapsLink": {
+    "ca": "Utilitza un enllaç de Compartir, una fitxa de Google Maps o un Place ID.",
+    "eu": "Erabili partekatzeko esteka, Google Maps-eko fitxa edo Place ID bat.",
+    "gl": "Usa unha ligazón de Compartir, unha ficha de Google Maps ou un Place ID."
+  },
+  "error.apiOptions": {
+    "ca": "Revisa el període, el màxim de ressenyes i el pressupost en USD.",
+    "eu": "Berrikusi aldia, gehieneko iritzi kopurua eta USDtan ezarritako aurrekontua.",
+    "gl": "Revisa o período, o máximo de recensións e o orzamento en USD."
+  },
+  "error.apiPricing": {
+    "ca": "Model de preus d’Apify no verificable; no s’inicia.",
+    "eu": "Apify-ren prezio-eredua ezin da egiaztatu; ez da abiarazten.",
+    "gl": "Modelo de prezos de Apify non verificable; non se inicia."
+  },
+  "error.apiMinimum": {
+    "ca": "Pressupost inferior al mínim d’Apify.",
+    "eu": "Aurrekontua Apify-ren gutxienekoa baino txikiagoa da.",
+    "gl": "Orzamento inferior ao mínimo de Apify."
+  },
+  "error.apiIdentifier": {
+    "ca": "Identificador no vàlid. Consulta Apify abans de repetir-ho.",
+    "eu": "Identifikatzaile baliogabea. Kontsultatu Apify berriro saiatu aurretik.",
+    "gl": "Identificador non válido. Consulta Apify antes de repetir."
+  },
+  "error.apiPending": {
+    "ca": "Recupera primer l’execució pendent.",
+    "eu": "Berreskuratu lehenik zain dagoen exekuzioa.",
+    "gl": "Recupera primeiro a execución pendente."
+  },
+  "error.apiRunIdentity": {
+    "ca": "No s’ha verificat la identitat de l’execució.",
+    "eu": "Exekuzioaren identitatea ez da egiaztatu.",
+    "gl": "Non se verificou a identidade da execución."
+  },
+  "error.apiRow": {
+    "ca": "Fila no vàlida.",
+    "eu": "Errenkada baliogabea.",
+    "gl": "Fila non válida."
+  },
+  "error.apiField": {
+    "ca": "Camp de ressenya no vàlid.",
+    "eu": "Iritziaren eremu baliogabea.",
+    "gl": "Campo de recensión non válido."
+  },
+  "error.apiToken": {
+    "ca": "Introdueix el teu token personal d’Apify.",
+    "eu": "Sartu zure Apify token pertsonala.",
+    "gl": "Introduce o teu token persoal de Apify.",
+    "valencia": "Introduïx el teu token personal d’Apify."
+  },
+  "error.apiNetwork": {
+    "ca": "Error de xarxa o de resposta d’Apify. Consulta la consola abans de repetir-ho.",
+    "eu": "Sareko edo Apify-ren erantzuneko errorea. Kontsultatu kontsola berriro saiatu aurretik.",
+    "gl": "Erro de rede ou de resposta de Apify. Consulta a consola antes de repetir."
+  },
+  "error.apiAccount": {
+    "ca": "L’execució no pertany al compte del token.",
+    "eu": "Exekuzioa ez dagokio tokenaren kontuari.",
+    "gl": "A execución non pertence á conta do token."
+  },
+  "error.apiRemoteCancel": {
+    "ca": "Cancel·la les execucions recuperades des d’Apify.",
+    "eu": "Utzi bertan behera berreskuratutako exekuzioak Apify-tik.",
+    "gl": "Cancela as execucións recuperadas desde Apify."
+  },
+  "error.apiBudget": {
+    "ca": "Límit no confirmat. Revisa l’estat i el cost a Apify.",
+    "eu": "Muga ez da baieztatu. Berrikusi egoera eta kostua Apify-n.",
+    "gl": "Límite non confirmado. Revisa o estado e o custo en Apify."
+  },
+  "error.apiAttempted": {
+    "ca": "Ja s’ha intentat iniciar una execució. Recupera’n el Run ID.",
+    "eu": "Exekuzio bat abiarazten saiatu da dagoeneko. Berreskuratu haren Run IDa.",
+    "gl": "Xa se intentou iniciar unha execución. Recupera o seu Run ID.",
+    "valencia": "Ja s’ha intentat iniciar una execució. Recupera’n el Run ID."
+  },
+  "error.apiActor": {
+    "ca": "Actor no verificat.",
+    "eu": "Actor-a egiaztatu gabe.",
+    "gl": "Actor non verificado."
+  },
+  "error.apiDataset": {
+    "ca": "Conjunt de dades buit, no verificable o superior al màxim.",
+    "eu": "Datu multzoa hutsik dago, ezin da egiaztatu edo gehienekoa gainditzen du.",
+    "gl": "Conxunto de datos baleiro, non verificable ou superior ao máximo."
+  },
+  "error.apiBusy": {
+    "ca": "Ja hi ha una operació en curs.",
+    "eu": "Eragiketa bat martxan dago dagoeneko.",
+    "gl": "Xa hai unha operación en curso."
+  },
+  "error.apiOriginalAccount": {
+    "ca": "Utilitza el compte original de l’execució pendent.",
+    "eu": "Erabili zain dagoen exekuzioaren jatorrizko kontua.",
+    "gl": "Usa a conta orixinal da execución pendente."
+  },
+  "error.apiTimeout": {
+    "ca": "Execució no reeixida o temps de seguiment esgotat. Conserva el Run ID.",
+    "eu": "Exekuzioa ez da arrakastatsua izan edo jarraipen-denbora amaitu da. Gorde Run IDa.",
+    "gl": "Execución non exitosa ou seguimento esgotado. Conserva o Run ID."
+  },
+  "error.apiFailed": {
+    "ca": "Execució no reeixida.",
+    "eu": "Exekuzioa ez da arrakastatsua izan.",
+    "gl": "Execución non exitosa."
+  },
+  "error.apiPartialPage": {
+    "ca": "Pàgina incompleta; no s’importen dades parcials.",
+    "eu": "Orria osatu gabe; ez dira datu partzialak inportatzen.",
+    "gl": "Páxina incompleta; non se importan datos parciais."
+  },
+  "error.apiChangedDataset": {
+    "ca": "El conjunt de dades ha canviat durant la descàrrega.",
+    "eu": "Datu multzoa deskargan zehar aldatu da.",
+    "gl": "O conxunto de datos cambiou durante a descarga."
+  },
+  "error.apiStoreIdentity": {
+    "ca": "Identitat de botiga no vàlida.",
+    "eu": "Dendaren identitate baliogabea.",
+    "gl": "Identidade de tenda non válida."
+  },
+  "error.apiFinishedDate": {
+    "ca": "Data de finalització d’Apify no verificable.",
+    "eu": "Apify-ren amaiera-data ezin da egiaztatu.",
+    "gl": "Data de finalización de Apify non verificable."
+  },
+  "error.captureStore": {
+    "ca": "La captura pertany a una altra botiga o no se’n pot verificar la identitat",
+    "eu": "Kaptura beste denda batekoa da edo ezin da haren identitatea egiaztatu",
+    "gl": "A captura pertence a outra tenda ou non se pode verificar a súa identidade"
+  },
+  "error.captureReplayUnknown": {
+    "ca": "Captura ja registrada sense empremta verificable; no se’n pot confirmar el contingut. Conserva les dades actuals.",
+    "eu": "Aurretik erregistratutako kaptura, aztarna egiaztagarririk gabe; ezin da edukia baieztatu. Gorde uneko datuak.",
+    "gl": "Captura xa rexistrada sen pegada verificable; non se pode confirmar o seu contido. Conserva os datos actuais."
+  },
+  "error.captureReplayConflict": {
+    "ca": "Captura repetida amb contingut incompatible: observacions contradictòries",
+    "eu": "Eduki bateraezineko kaptura errepikatua: behaketa kontraesankorrak",
+    "gl": "Captura repetida con contido incompatible: observacións contraditorias"
+  },
+  "error.captureIdentity": {
+    "ca": "Identitat de ressenyes no verificable entre captures: falten identificadors originals de Google. No s’apliquen canvis per evitar duplicats o fusions incorrectes. Conserva l’HTML i revisa els fitxers originals.",
+    "eu": "Iritzien identitatea ezin da kapturen artean egiaztatu: Google-ren jatorrizko identifikatzaileak falta dira. Ez da aldaketarik aplikatzen bikoizketak edo bateratze okerrak saihesteko. Gorde HTMLa eta berrikusi jatorrizko fitxategiak.",
+    "gl": "Identidade de recensións non verificable entre capturas: faltan identificadores orixinais de Google. Non se aplican cambios para evitar duplicados ou fusións incorrectas. Conserva o HTML e revisa os ficheiros orixinais."
+  },
+  "error.captureEmpty": {
+    "ca": "La captura és buida o incompleta",
+    "eu": "Kaptura hutsik edo osatu gabe dago",
+    "gl": "A captura está baleira ou incompleta",
+    "valencia": "La captura està buida o incompleta"
+  },
+  "error.captureOlder": {
+    "ca": "La captura és anterior a l’actual",
+    "eu": "Kaptura unekoa baino lehenagokoa da",
+    "gl": "A captura é anterior á actual"
+  },
+  "error.captureAudit": {
+    "ca": "La captura conté files d’auditoria, no observacions",
+    "eu": "Kapturak auditoretza-errenkadak ditu, ez behaketak",
+    "gl": "A captura contén filas de auditoría, non observacións"
+  },
+  "error.captureDuplicates": {
+    "ca": "La captura conté duplicats amb dades incompatibles",
+    "eu": "Kapturak datu bateraezineko bikoiztuak ditu",
+    "gl": "A captura contén duplicados con datos incompatibles"
+  },
+  "error.captureStars": {
+    "ca": "La captura no conté ressenyes amb estrelles vàlides",
+    "eu": "Kapturak ez du baliozko izarrik duen iritzirik",
+    "gl": "A captura non contén recensións con estrelas válidas"
+  },
+  "error.historyEmpty": {
+    "ca": "Captura buida, incompleta o amb observacions incompatibles",
+    "eu": "Kaptura hutsik, osatu gabe edo behaketa bateraezinekin",
+    "gl": "Captura baleira, incompleta ou con observacións incompatibles"
+  },
+  "error.historyDateConflict": {
+    "ca": "Observacions incompatibles sense una data posterior fiable; utilitza una captura datada",
+    "eu": "Behaketa bateraezinak, ondorengo data fidagarririk gabe; erabili datatutako kaptura bat",
+    "gl": "Observacións incompatibles sen unha data posterior fiable; usa unha captura datada"
+  },
+  "error.historyCurrent": {
+    "ca": "No es pot determinar la captura vigent o falten fitxers",
+    "eu": "Ezin da indarreko kaptura zehaztu edo fitxategiak falta dira",
+    "gl": "Non se pode determinar a captura vixente ou faltan ficheiros"
+  },
+  "error.historyDates": {
+    "ca": "L’historial requereix dates reals anteriors o iguals a la captura vigent",
+    "eu": "Historiak indarreko kapturaren data baino lehenagokoak edo berdinak diren benetako datak behar ditu",
+    "gl": "O historial require datas reais anteriores ou iguais á captura vixente"
+  },
+  "error.historyContradiction": {
+    "ca": "Observacions històriques contradictòries de la mateixa data",
+    "eu": "Data bereko behaketa historiko kontraesankorrak",
+    "gl": "Observacións históricas contraditorias da mesma data"
+  },
+  "error.backupAcquisition": {
+    "ca": "Metadades d’adquisició no vàlides a la còpia",
+    "eu": "Eskuratzearen metadatu baliogabeak kopian",
+    "gl": "Metadatos de adquisición non válidos na copia"
+  },
+  "error.backupDate": {
+    "ca": "Data de captura no vàlida a la còpia",
+    "eu": "Kapturaren data baliogabea kopian",
+    "gl": "Data de captura non válida na copia"
+  },
+  "error.backupMode": {
+    "ca": "Mode de captura no vàlid a la còpia",
+    "eu": "Kaptura-modu baliogabea kopian",
+    "gl": "Modo de captura non válido na copia"
+  },
+  "error.backupStore": {
+    "ca": "La configuració de la còpia pertany a una altra botiga",
+    "eu": "Kopiaren konfigurazioa beste denda batekoa da",
+    "gl": "A configuración da copia pertence a outra tenda"
+  },
+  "error.backupSources": {
+    "ca": "La còpia no conté ressenyes o fonts vàlides",
+    "eu": "Kopiak ez du baliozko iritzi edo iturririk",
+    "gl": "A copia non contén recensións ou fontes válidas"
+  },
+  "error.backupDuplicates": {
+    "ca": "La còpia conté identificadors de ressenya duplicats",
+    "eu": "Kopiak iritzien identifikatzaile bikoiztuak ditu",
+    "gl": "A copia contén identificadores de recensión duplicados"
+  },
+  "error.backupAudit": {
+    "ca": "Estat d’auditoria no vàlid a la còpia",
+    "eu": "Auditoretza-egoera baliogabea kopian",
+    "gl": "Estado de auditoría non válido na copia"
+  },
+  "error.backupNotice": {
+    "ca": "Avís d’absència incomplet a la còpia",
+    "eu": "Faltaren oharra osatu gabe kopian",
+    "gl": "Aviso de ausencia incompleto na copia"
+  },
+  "error.backupFormat": {
+    "ca": "Format o versió de còpia no compatible",
+    "eu": "Kopiaren formatu edo bertsio bateraezina",
+    "gl": "Formato ou versión de copia non compatible"
+  },
+  "error.importFiles": {
+    "ca": "Selecciona almenys un fitxer JSONL o JSON",
+    "eu": "Hautatu gutxienez JSONL edo JSON fitxategi bat",
+    "gl": "Selecciona polo menos un ficheiro JSONL ou JSON"
+  },
+  "error.importStoreIdentity": {
+    "ca": "Identificadors de botiga incompatibles a la captura",
+    "eu": "Dendaren identifikatzaile bateraezinak kapturan",
+    "gl": "Identificadores de tenda incompatibles na captura"
+  },
+  "api.invalidRunId": {
+    "ca": "Run ID no vàlid.",
+    "eu": "Run ID baliogabea.",
+    "gl": "Run ID non válido."
+  },
+  "api.validateGenerator": {
+    "ca": "S’està validant la botiga i preparant els resultats…",
+    "eu": "Denda baliozkotzen eta emaitzak prestatzen…",
+    "gl": "Validando a tenda e preparando os resultados…"
+  },
+  "api.generatorResult": {
+    "ca": "Resultats preparats, encara no incorporats. Comprova la fitxa i prem Confirma la botiga i utilitza les ressenyes per continuar. Conjunt de dades descarregat complet; la cobertura de Google no està garantida.",
+    "eu": "Emaitzak prest daude, baina oraindik ez dira gehitu. Egiaztatu fitxa eta sakatu Denda baieztatu eta iritziak erabili jarraitzeko. Datu multzo osoa deskargatu da; Google-ren estaldura ez dago bermatuta.",
+    "gl": "Resultados preparados, aínda non incorporados. Comproba a ficha e preme Confirmar tenda e usar recensións para continuar. Conxunto de datos descargado completo; a cobertura de Google non está garantida."
+  },
+  "api.generatorPreview": {
+    "ca": "{store} · {address} · {count} ressenyes · cost: {cost}",
+    "eu": "{store} · {address} · {count} iritzi · kostua: {cost}",
+    "gl": "{store} · {address} · {count} recensións · custo: {cost}"
+  },
+  "api.storeFallback": {
+    "ca": "Botiga",
+    "eu": "Denda",
+    "gl": "Tenda"
+  },
+  "api.addressUnknown": {
+    "ca": "Adreça no indicada",
+    "eu": "Helbidea zehaztu gabe",
+    "gl": "Enderezo non indicado"
+  },
+  "api.fixConfig": {
+    "ca": "Corregeix o retira el fitxer de configuració no vàlid abans d’aplicar-ho.",
+    "eu": "Zuzendu edo kendu konfigurazio-fitxategi baliogabea aplikatu aurretik.",
+    "gl": "Corrixe ou retira o ficheiro de configuración non válido antes de aplicar.",
+    "valencia": "Corregix o retira el fitxer de configuració no vàlid abans d’aplicar-ho."
+  },
+  "api.configMismatch": {
+    "ca": "La configuració no coincideix amb la botiga. No s’han canviat les ressenyes.",
+    "eu": "Konfigurazioa ez dator bat dendarekin. Iritziak ez dira aldatu.",
+    "gl": "A configuración non coincide coa tenda. Non se cambiaron as recensións.",
+    "valencia": "La configuració no coincidix amb la botiga. No s’han canviat les ressenyes."
+  },
+  "api.invalidCapture": {
+    "ca": "Captura no vàlida.",
+    "eu": "Kaptura baliogabea.",
+    "gl": "Captura non válida."
+  },
+  "api.generatorApplied": {
+    "ca": "Ressenyes incorporades. Pots generar el tauler.",
+    "eu": "Iritziak gehitu dira. Panela sor dezakezu.",
+    "gl": "Recensións incorporadas. Podes xerar o panel."
+  },
+  "api.confirmStore": {
+    "ca": "Confirmes que la fitxa mostrada és correcta?",
+    "eu": "Erakutsitako fitxa zuzena dela baieztatzen duzu?",
+    "gl": "Confirmas que a ficha amosada é correcta?"
+  },
+  "api.unavailable": {
+    "ca": "API no disponible: manca un Place ID o CID verificable.",
+    "eu": "APIa ez dago erabilgarri: Place ID edo CID egiaztagarria falta da.",
+    "gl": "API non dispoñible: falta un Place ID ou CID verificable."
+  },
+  "api.checkRun": {
+    "ca": "S’està consultant l’execució a Apify…",
+    "eu": "Exekuzioa Apify-n kontsultatzen…",
+    "gl": "Consultando a execución en Apify…"
+  },
+  "api.preflight": {
+    "ca": "S’estan comprovant el compte, l’actor i el pressupost…",
+    "eu": "Kontua, actor-a eta aurrekontua egiaztatzen…",
+    "gl": "Comprobando a conta, o actor e o orzamento…"
+  },
+  "api.targetMissing": {
+    "ca": "Aquesta botiga no té un Place ID o CID verificable.",
+    "eu": "Denda honek ez du Place ID edo CID egiaztagarririk.",
+    "gl": "Esta tenda non ten un Place ID ou CID verificable.",
+    "valencia": "Esta botiga no té un Place ID o CID verificable."
+  },
+  "api.confirmRecovery": {
+    "ca": "Has comprovat a Apify que aquest Run ID correspon a l’extracció pendent? No s’atribuirà l’interval original sense verificar-lo.",
+    "eu": "Apify-n egiaztatu duzu Run ID hau zain dagoen erauzketari dagokiola? Jatorrizko denbora-tartea ez da esleituko egiaztatu gabe.",
+    "gl": "Comprobaches en Apify que este Run ID corresponde á extracción pendente? Non se atribuirá o intervalo orixinal sen verificalo.",
+    "valencia": "Has comprovat en Apify que este Run ID correspon a l’extracció pendent? No s’atribuirà l’interval original sense verificar-lo."
+  },
+  "api.consentRequired": {
+    "ca": "Confirma la despesa abans d’iniciar.",
+    "eu": "Baieztatu gastua hasi aurretik.",
+    "gl": "Confirma o gasto antes de iniciar."
+  },
+  "api.starting": {
+    "ca": "S’està iniciant l’extracció; no ho repeteixis si falla la connexió.",
+    "eu": "Erauzketa abiarazten; ez errepikatu konexioak huts egiten badu.",
+    "gl": "Iniciando a extracción; non repitas se falla a conexión.",
+    "valencia": "S’està iniciant l’extracció; no ho repetisques si falla la connexió."
+  },
+  "api.runStatus": {
+    "ca": "Estat d’Apify: {status}",
+    "eu": "Apify-ren egoera: {status}",
+    "gl": "Estado de Apify: {status}"
+  },
+  "api.cancelRemote": {
+    "ca": " · Cancel·la des d’Apify.",
+    "eu": " · Utzi bertan behera Apify-tik.",
+    "gl": " · Cancela desde Apify."
+  },
+  "api.cancelledResults": {
+    "ca": "Cancel·lació sol·licitada; resultats no aplicats.",
+    "eu": "Bertan behera uztea eskatu da; emaitzak ez dira aplikatu.",
+    "gl": "Cancelación solicitada; resultados non aplicados."
+  },
+  "api.validateUpdate": {
+    "ca": "S’està validant la botiga i preparant l’actualització…",
+    "eu": "Denda baliozkotzen eta eguneratzea prestatzen…",
+    "gl": "Validando a tenda e preparando a actualización…"
   }
 }
