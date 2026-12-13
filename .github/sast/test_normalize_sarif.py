@@ -78,6 +78,32 @@ class MappingTests(unittest.TestCase):
         self.assertEqual(len(run["results"]), len(self.report["runs"][0]["results"]))
         self.assertEqual(rules[0]["properties"]["security-severity"], "CRITICAL")
 
+    def test_info_retains_note_without_inventing_security_score(self):
+        for label in ("INFO", "Info", "info"):
+            with self.subTest(label=label):
+                rule = {
+                    "id": "informational",
+                    "properties": {"security-severity": label, "tags": ["security"]},
+                    "defaultConfiguration": {"level": "note"},
+                }
+                run = {"tool": {"driver": {"rules": [rule]}}}
+                self.assertEqual(normalize_rule_severity(run), 1)
+                self.assertEqual(rule["properties"], {
+                    "opengrep-original-security-severity": label,
+                    "tags": ["security"],
+                })
+                self.assertEqual(rule["defaultConfiguration"], {"level": "note"})
+                self.assertEqual(normalize_rule_severity(run), 0)
+
+    def test_info_with_noninformational_level_is_rejected(self):
+        for level in ("warning", "error", None):
+            with self.subTest(level=level), self.assertRaises(ValueError):
+                normalize_rule_severity({"tool": {"driver": {"rules": [{
+                    "id": "inconsistent",
+                    "properties": {"security-severity": "INFO"},
+                    "defaultConfiguration": {"level": level},
+                }]}}})
+
     def test_reject_invalid_security_severity(self):
         for value in ("UNKNOWN", "NaN", "Infinity", "0", "10.1", -1, True, None):
             with self.subTest(value=value), self.assertRaises(ValueError):

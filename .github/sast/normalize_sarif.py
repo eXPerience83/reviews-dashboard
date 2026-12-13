@@ -29,7 +29,15 @@ def normalize_rule_severity(run):
             raise ValueError("Invalid security severity type")
         text = str(value).strip()
         score = SEVERITY_BANDS.get(text.upper())
-        if score is not None:
+        if text.upper() == "INFO":
+            # GitHub has no numeric informational severity band.
+            # Accept INFO only for an existing informational default level.
+            if rule.get("defaultConfiguration", {}).get("level") != "note":
+                raise ValueError("INFO severity requires a note-level rule")
+            props["opengrep-original-security-severity"] = value
+            del props["security-severity"]
+            converted += 1
+        elif score is not None:
             props["opengrep-original-security-severity"] = value
             props["security-severity"] = score
             converted += 1
