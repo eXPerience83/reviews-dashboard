@@ -1,6 +1,6 @@
 """Offline primary-location parity for Opengrep JSON and SARIF.
 
-No upload, schema certification or template-location rewriting is performed here.
+No upload or schema certification is performed here.
 Keep messages bounded: do not print scanner payloads or source snippets.
 """
 
@@ -98,6 +98,7 @@ def verify_inline_map(manifest, inline, scanned):
     if mapped != templates:
         raise ValueError("Missing executable template")
     print(f"INLINE_MAP scripts={len(entries)} templates={len(mapped)}")
+    return entries
 
 
 def main():
@@ -111,7 +112,12 @@ def main():
         reports / "source.sarif",
         ("app/assets/", "scripts/", inline.as_posix() + "/"),
     )
-    verify_inline_map(scratch / "inline-map.json", inline, scanned)
+    entries = verify_inline_map(scratch / "inline-map.json", inline, scanned)
+    from normalize_sarif import prepare
+    import subprocess
+
+    tracked = {p.decode("utf-8") for p in subprocess.check_output(["git", "ls-files", "-z", "--", "app", "scripts"]).split(b"\0") if p}
+    prepare(scratch, entries, scanned, tracked)
 
 
 if __name__ == "__main__":

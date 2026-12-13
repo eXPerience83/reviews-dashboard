@@ -1,0 +1,137 @@
+"""Offline regression tests for template mapping; never upload fixture reports."""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from normalize_sarif import normalize
+from verify_sarif import load, source_path
+
+
+def loc(path, start, end=None):
+    return {"physicalLocation": {
+        "artifactLocation": {"uri": path, "uriBaseId": "%SRCROOT%"},
+        "region": {"startLine": start, "endLine": end or start, "startColumn": 2, "endColumn": 5},
+    }}
+
+
+class MappingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        cwd = Path.cwd()
+        self.addCleanup(os.chdir, cwd)
+        os.chdir(self.tmp.name)
+        self.script = "inline.random/script.js"
+        self.template = "app/templates/example.html"
+        self.module = "app/assets/module.js"
+        for path, content in (
+            (self.script, "const text = 'é';\nrender(text);\n"),
+            (self.template, "<html>\n<head>\n<script>const text = 'é';\nrender(text);\n</script>\n</head>\n</html>\n"),
+            (self.module, "function render(text) {}\n"),
+        ):
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(content, encoding="utf-8")
+        self.entries = {self.script: {"source": self.template, "line": 3}}
+        self.scanned = {self.script, self.module}
+        self.tracked = {self.template, self.module}
+        self.report = {"version": "2.1.0", "runs": [{"results": [{
+            "ruleId": "test-rule",
+            "message": {"text": "Synthetic finding"},
+            "locations": [loc(self.script, 1, 2)],
+            "fingerprints": {"matchBasedId/v1": "temporary-path"},
+            "fixes": [{"description": {"text": "Do not export a synthetic fix"}}],
+            "codeFlows": [{"threadFlows": [{"locations": [
+                {"location": loc(self.module, 1), "nestingLevel": 0},
+                {"location": loc(self.script, 2), "kinds": ["call"], "nestingLevel": 1},
+            ]}]}],
+        }]}]}
+
+    def run_mapping(self, report=None):
+        return normalize(report or self.report, self.entries, self.scanned, self.tracked)
+
+    def test_primary_and_cross_file_trace(self):
+        output = self.run_mapping()
+        result = output["runs"][0]["results"][0]
+        self.assertEqual(result["locations"][0]["physicalLocation"], {
+            "artifactLocation": {"uri": self.template, "uriBaseId": "%SRCROOT%"},
+            "region": {"startLine": 3, "endLine": 4},
+        })
+        steps = result["codeFlows"][0]["threadFlows"][0]["locations"]
+        self.assertEqual(steps[0]["location"]["physicalLocation"], loc(self.module, 1)["physicalLocation"])
+        self.assertEqual(steps[1]["location"]["physicalLocation"]["region"], {"startLine": 4, "endLine": 4})
+        self.assertEqual(steps[1]["kinds"], ["call"])
+        self.assertNotIn("fingerprints", result)
+        self.assertNotIn("fixes", result)
+        self.assertIn("fingerprints", self.report["runs"][0]["results"][0])
+
+    def test_reject_out_of_bounds_inline(self):
+        self.report["runs"][0]["results"][0]["locations"] = [loc(self.script, 99)]
+        with self.assertRaises(ValueError):
+            self.run_mapping()
+
+    def test_reject_untracked_destination(self):
+        self.tracked.remove(self.template)
+        with self.assertRaises(ValueError):
+            self.run_mapping()
+
+    def test_reject_unscanned_trace(self):
+        steps = self.report["runs"][0]["results"][0]["codeFlows"][0]["threadFlows"][0]["locations"]
+        steps[0]["location"] = loc("other.js", 1)
+        with self.assertRaises(ValueError):
+            self.run_mapping()
+
+    def test_reject_unknown_uri_base(self):
+        self.report["runs"][0]["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"]["uriBaseId"] = "elsewhere"
+        with self.assertRaises(ValueError):
+            self.run_mapping()
+
+    def test_standalone_primary_is_unchanged(self):
+        self.report["runs"][0]["results"][0]["locations"] = [loc(self.module, 1)]
+        result = self.run_mapping()["runs"][0]["results"][0]
+        self.assertEqual(result["locations"][0], loc(self.module, 1))
+
+
+def verify_actual_interfile(scratch):
+    # Exercise the pinned scanner's real ES-module result and trace structure.
+    # Wrap the existing synthetic modules in a synthetic HTML file, never app code.
+    report = load(scratch / "reports" / "interfile.sarif")
+    scanned = {source_path(p) for p in load(scratch / "interfile-enabled.json")["paths"]["scanned"]}
+    render = ".github/sast/fixtures/interfile/render.js"
+    caller = ".github/sast/fixtures/interfile/caller.js"
+    assert {caller, render} <= scanned
+    with tempfile.TemporaryDirectory(dir=".github/sast") as directory:
+        template = Path(directory) / "synthetic-template.html"
+        render_text = Path(render).read_text(encoding="utf-8")
+        template.write_text("<html>\n<script>" + render_text + "</script>\n</html>\n", encoding="utf-8")
+        dest = template.as_posix()
+        output = normalize(report, {render: {"source": dest, "line": 2}}, scanned, (scanned - {render}) | {dest})
+        hits = [h for h in output["runs"][0]["results"] if h["ruleId"] == "reviews-dashboard-imported-data-dom"]
+        if len(hits) != 1:
+            raise ValueError("Expected one real interfile fixture finding")
+        hit = hits[0]
+        primary = hit["locations"][0]["physicalLocation"]
+        if primary["artifactLocation"]["uri"] != dest or primary["region"]["startLine"] != 4:
+            raise ValueError("Unexpected relocated fixture primary location")
+        # A trace may cross from the caller to the relocated sink.
+        paths = {
+            step["location"]["physicalLocation"]["artifactLocation"]["uri"]
+            for flow in hit.get("codeFlows", [])
+            for thread in flow["threadFlows"]
+            for step in thread["locations"]
+        }
+        if not {caller, dest} <= paths or render in paths:
+            raise ValueError("Unexpected relocated fixture trace")
+    print("SARIF_REAL_FIXTURE primary and cross-file trace mapped")
+
+
+if __name__ == "__main__":
+    import sys
+
+    scratch = Path(sys.argv[1])
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(MappingTests)
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    if not result.wasSuccessful():
+        raise SystemExit(1)
+    verify_actual_interfile(scratch)
