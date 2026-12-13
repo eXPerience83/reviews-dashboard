@@ -154,7 +154,8 @@ jobs:
           # Scan the executable inline scripts as well as modules, not the generated HTML.
           inline="$(mktemp -d .github/sast/inline.XXXXXX)"
           trap 'rm -rf "$scratch" "$inline"' EXIT
-          python3 - "$scratch/rules" "$inline" <<'PY'
+          python3 - "$scratch/rules" "$inline" "$scratch/inline-map.json" <<'PY'
+          import json
           import pathlib
           import re
           import sys
@@ -173,28 +174,39 @@ jobs:
                   if p.is_symlink() or not re.search(r"^#\s*License:\s*" + expected, header, re.M | re.I):
                       raise SystemExit("Unexpected rule provenance: " + p.relative_to(root).as_posix())
               print("LICENSE_HEADERS", rel, len(files))
+          inline_map = {}
           for source, prefix in (
               ("app/generator/generar_dashboard.template.html", "generator"),
               ("app/templates/storeDashboard.template.html", "dashboard"),
           ):
               html = pathlib.Path(source).read_text(encoding="utf-8")
               count = 0
-              for index, (attrs, code) in enumerate(re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", html, re.I | re.S), 1):
+              for index, match in enumerate(re.finditer(r"<script\b([^>]*)>(.*?)</script\s*>", html, re.I | re.S), 1):
+                  attrs, code = match.groups()
                   if re.search(r'\btype\s*=\s*["\']application/json["\']', attrs, re.I):
                       continue
                   if re.fullmatch(r"/\*__[A-Z0-9_]+__\*/", code.strip()):
                       continue
                   if re.search(r"\bsrc\s*=", attrs, re.I):
                       raise SystemExit("Unexpected external script in " + source)
-                  (dest / f"{prefix}-inline-{index}.js").write_text(code, encoding="utf-8")
+                  target = dest / f"{prefix}-inline-{index}.js"
+                  target.write_text(code, encoding="utf-8")
+                  start, end = match.span(2)
+                  inline_map[target.as_posix()] = {
+                      "source": source, "start": start, "end": end,
+                      "line": html.count("\n", 0, start) + 1,
+                      "column": start - html.rfind("\n", 0, start),
+                  }
                   count += 1
               if not count:
                   raise SystemExit("No executable inline script in " + source)
               print("INLINE_SOURCE", source, count)
+          pathlib.Path(sys.argv[3]).write_text(json.dumps(inline_map), encoding="utf-8")
           PY
 
           image="python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
           docker pull "$image"
+          mkdir -m 700 "$scratch/reports"
           scan() {
             docker run --rm --pull never --network none --read-only --cap-drop ALL \
               --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
@@ -202,12 +214,13 @@ jobs:
               --env XDG_CACHE_HOME=/tmp \
               --mount "type=bind,source=$scratch/opengrep,target=/opengrep,readonly" \
               --mount "type=bind,source=$scratch/rules,target=/rules,readonly" \
+              --mount "type=bind,source=$scratch/reports,target=/reports" \
               --mount "type=bind,source=$PWD,target=/workspace,readonly" --workdir /workspace \
               --entrypoint /opengrep "$image" scan --strict --no-rewrite-rule-ids --timeout 20 \
               --config /rules/javascript --config /rules/rules/lgpl/javascript \
               --config .github/sast/browser.yml "$@"
           }
-          if ! scan --json .github/sast/fixtures/unsafe.js .github/sast/fixtures/safe.js \
+          if ! scan --json --sarif-output /reports/direct.sarif .github/sast/fixtures/unsafe.js .github/sast/fixtures/safe.js \
             >"$scratch/fixtures.json" 2>"$scratch/fixtures.log"; then
             echo "::error::Opengrep candidate fixture scan failed. Reproduce privately."
             exit 1
@@ -233,7 +246,7 @@ jobs:
           # Differential test of the existing local DOM rule with a named ES-module import.
           # Other pinned rules remain active; compare only the local taint rule here.
           scan --json .github/sast/fixtures/interfile >"$scratch/interfile-baseline.json" 2>"$scratch/interfile-baseline.log"
-          scan --enable-interfile --json .github/sast/fixtures/interfile >"$scratch/interfile-enabled.json" 2>"$scratch/interfile-enabled.log"
+          scan --enable-interfile --json --sarif-output /reports/interfile.sarif .github/sast/fixtures/interfile >"$scratch/interfile-enabled.json" 2>"$scratch/interfile-enabled.log"
           python3 - "$scratch/interfile-baseline.json" "$scratch/interfile-enabled.json" <<'PY'
           import json
           import pathlib
@@ -256,7 +269,7 @@ jobs:
           PY
 
           rc=0
-          scan --enable-interfile --json --error app/assets scripts "$inline" >"$scratch/scan.json" 2>"$scratch/scan.log" || rc=$?
+          scan --enable-interfile --json --sarif-output /reports/source.sarif --error app/assets scripts "$inline" >"$scratch/scan.json" 2>"$scratch/scan.log" || rc=$?
           # Only bounded rule IDs and known public source locations; never log snippets,
           # messages, metavariables, URLs, credentials or arbitrary scanner diagnostics.
           python3 - "$scratch/scan.json" "$rc" "$inline" <<'PY'
@@ -322,4 +335,5 @@ jobs:
           if missing or results or errors or int(sys.argv[2]):
               raise SystemExit(1)
           PY
+          python3 .github/sast/verify_sarif.py "$scratch" "$inline"
           echo "Opengrep completed without blocking findings."
