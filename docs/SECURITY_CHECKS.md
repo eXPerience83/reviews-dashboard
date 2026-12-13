@@ -13,6 +13,10 @@ The active main ruleset requires `test`, `pr-secrets`, `actionlint`, `zizmor` an
 
 ## Opengrep SAST configuration (08/12/2026)
 
+### SARIF publication compatibility
+
+Trusted-main publication uses only the validated source report, after template-location normalization. GitHub rejected the first upload ([run 49145298781](https://github.com/eXPerience83/reviews-dashboard/actions/runs/49145298781)) because the pinned external rules provide categorical `security-severity` values such as CRITICAL and High. The [GitHub SARIF contract](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support) requires numeric strings above zero through 10. The normalizer translates recognized categorical values to the conservative upper endpoints of the matching severity bands (critical 10.0, high 8.9, medium 6.9, low 3.9), preserving the original label in a custom property. These are compatibility scores, not calculated CVSS ratings. Existing numeric scores, rule identities, tags, default severity, findings and the blocking local gate remain unchanged; invalid or unknown scores fail closed. All rule descriptors are checked, including when the source report has no findings. No changes to the upstream rules or engine. Actual GitHub processing must still be verified after integration.
+
 ### Interfile coverage extension
 
 The project-owned imported-data-to-DOM taint rule opts into Opengrep 2.1.0 cross-file analysis (`options.taint_interfile: true`, `--enable-interfile`). Differential synthetic ES-module fixtures require one additional unsafe sink and no safe sink; existing direct fixtures and the full source inventory/error gate remain in place. The tagged [engine documentation](https://github.com/opengrep/opengrep/blob/v2.1.0/docs/interfile/04-language-quirks.md) describes module-resolution limits. ES-module fixture success is not proof of cross-file resolution for the dashboard's encapsulated browser globals, callbacks or separately extracted inline scripts; keep Chrome regression and explicit escaping/privacy contracts. No rule pack or engine version change. Actual CI and independent review are required before integration.
