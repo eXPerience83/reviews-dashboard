@@ -5,6 +5,8 @@ rules:
     severity: ERROR
     message: Imported or fetched data reaches an HTML injection sink without an explicit safe rendering step.
     mode: taint
+    options:
+      taint_interfile: true
     metadata:
       category: security
       cwe: "CWE-79"
