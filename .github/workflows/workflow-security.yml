@@ -230,8 +230,33 @@ jobs:
           print("Opengrep candidate positive and negative fixtures passed.")
           PY
 
+          # Differential test of the existing local DOM rule with a named ES-module import.
+          # Other pinned rules remain active; compare only the local taint rule here.
+          scan --json .github/sast/fixtures/interfile >"$scratch/interfile-baseline.json" 2>"$scratch/interfile-baseline.log"
+          scan --enable-interfile --json .github/sast/fixtures/interfile >"$scratch/interfile-enabled.json" 2>"$scratch/interfile-enabled.log"
+          python3 - "$scratch/interfile-baseline.json" "$scratch/interfile-enabled.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          def verify(filename, expected):
+              with open(filename, encoding="utf-8") as file:
+                  report = json.load(file)
+              hits = sorted(
+                  (pathlib.PurePosixPath(item["path"]).name, item["start"]["line"])
+                  for item in report["results"]
+                  if item["check_id"] == "reviews-dashboard-imported-data-dom"
+              )
+              if report["errors"] or hits != expected:
+                  raise SystemExit("Local DOM interfile fixture expectations failed")
+
+          verify(sys.argv[1], [])
+          verify(sys.argv[2], [("render.js", 3)])
+          print("DOM interfile fixture: exactly one additional unsafe sink, safe sink clean.")
+          PY
+
           rc=0
-          scan --json --error app/assets scripts "$inline" >"$scratch/scan.json" 2>"$scratch/scan.log" || rc=$?
+          scan --enable-interfile --json --error app/assets scripts "$inline" >"$scratch/scan.json" 2>"$scratch/scan.log" || rc=$?
           # Only bounded rule IDs and known public source locations; never log snippets,
           # messages, metavariables, URLs, credentials or arbitrary scanner diagnostics.
           python3 - "$scratch/scan.json" "$rc" "$inline" <<'PY'
