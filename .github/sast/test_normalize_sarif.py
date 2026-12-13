@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from normalize_sarif import normalize
+from normalize_sarif import normalize, normalize_rule_severity
 from verify_sarif import load, source_path
 
 
@@ -36,7 +36,7 @@ class MappingTests(unittest.TestCase):
         self.entries = {self.script: {"source": self.template, "line": 3}}
         self.scanned = {self.script, self.module}
         self.tracked = {self.template, self.module}
-        self.report = {"version": "2.1.0", "runs": [{"results": [{
+        self.report = {"version": "2.1.0", "runs": [{"tool": {"driver": {"rules": [{"id": "test-rule"}]}}, "results": [{
             "ruleId": "test-rule",
             "message": {"text": "Synthetic finding"},
             "locations": [loc(self.script, 1, 2)],
@@ -50,6 +50,66 @@ class MappingTests(unittest.TestCase):
 
     def run_mapping(self, report=None):
         return normalize(report or self.report, self.entries, self.scanned, self.tracked)
+
+    def test_severity_bands_without_changing_rules_or_findings(self):
+        rules = [
+            {"id": label, "properties": {"security-severity": label, "tags": ["security"]},
+             "defaultConfiguration": {"level": "error"}}
+            for label in ("CRITICAL", "High", "MEDIUM", "low")
+        ]
+        rules.extend([
+            {"id": "numeric", "properties": {"security-severity": "9.8"}},
+            {"id": "number", "properties": {"security-severity": 7.5}},
+            {"id": "unspecified", "properties": {"precision": "high"}},
+            {"id": "no-properties"},
+        ])
+        self.report["runs"][0]["tool"]["driver"]["rules"] = rules
+        run = self.run_mapping()["runs"][0]
+        updated = run["tool"]["driver"]["rules"]
+        self.assertEqual([r["id"] for r in updated], [r["id"] for r in rules])
+        self.assertEqual([r["properties"]["security-severity"] for r in updated[:6]],
+                         ["10.0", "8.9", "6.9", "3.9", "9.8", "7.5"])
+        for original, normalized in zip(rules[:4], updated[:4]):
+            self.assertEqual(normalized["properties"]["opengrep-original-security-severity"],
+                             original["properties"]["security-severity"])
+            self.assertEqual(normalized["defaultConfiguration"], original["defaultConfiguration"])
+            self.assertEqual(normalized["properties"]["tags"], original["properties"]["tags"])
+        self.assertEqual(updated[6:], rules[6:])
+        self.assertEqual(len(run["results"]), len(self.report["runs"][0]["results"]))
+        self.assertEqual(rules[0]["properties"]["security-severity"], "CRITICAL")
+
+    def test_info_retains_note_without_inventing_security_score(self):
+        for label in ("INFO", "Info", "info"):
+            with self.subTest(label=label):
+                rule = {
+                    "id": "informational",
+                    "properties": {"security-severity": label, "tags": ["security"]},
+                    "defaultConfiguration": {"level": "note"},
+                }
+                run = {"tool": {"driver": {"rules": [rule]}}}
+                self.assertEqual(normalize_rule_severity(run), 1)
+                self.assertEqual(rule["properties"], {
+                    "opengrep-original-security-severity": label,
+                    "tags": ["security"],
+                })
+                self.assertEqual(rule["defaultConfiguration"], {"level": "note"})
+                self.assertEqual(normalize_rule_severity(run), 0)
+
+    def test_info_with_noninformational_level_is_rejected(self):
+        for level in ("warning", "error", None):
+            with self.subTest(level=level), self.assertRaises(ValueError):
+                normalize_rule_severity({"tool": {"driver": {"rules": [{
+                    "id": "inconsistent",
+                    "properties": {"security-severity": "INFO"},
+                    "defaultConfiguration": {"level": level},
+                }]}}})
+
+    def test_reject_invalid_security_severity(self):
+        for value in ("UNKNOWN", "NaN", "Infinity", "0", "10.1", -1, True, None):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                normalize_rule_severity({"tool": {"driver": {"rules": [
+                    {"id": "bad", "properties": {"security-severity": value}},
+                ]}}})
 
     def test_primary_and_cross_file_trace(self):
         output = self.run_mapping()

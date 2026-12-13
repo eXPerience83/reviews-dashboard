@@ -1,9 +1,53 @@
 """Normalize Opengrep SARIF locations to tracked sources before future upload."""
 
 import copy
+import re
 from pathlib import Path
 
 from verify_sarif import source_path
+
+
+# GitHub expects numeric strings, while the pinned upstream pack uses labels.
+# Conservative upper endpoints of GitHub's documented severity bands.
+# These are compatibility scores, not independently calculated CVSS scores.
+SEVERITY_BANDS = {
+    "CRITICAL": "10.0",
+    "HIGH": "8.9",
+    "MEDIUM": "6.9",
+    "LOW": "3.9",
+}
+
+
+def normalize_rule_severity(run):
+    converted = 0
+    for rule in run["tool"]["driver"]["rules"]:
+        props = rule.get("properties", {})
+        if "security-severity" not in props:
+            continue
+        value = props["security-severity"]
+        if type(value) not in (str, int, float):
+            raise ValueError("Invalid security severity type")
+        text = str(value).strip()
+        score = SEVERITY_BANDS.get(text.upper())
+        if text.upper() == "INFO":
+            # GitHub has no numeric informational severity band.
+            # Accept INFO only for an existing informational default level.
+            if rule.get("defaultConfiguration", {}).get("level") != "note":
+                raise ValueError("INFO severity requires a note-level rule")
+            props["opengrep-original-security-severity"] = value
+            del props["security-severity"]
+            converted += 1
+        elif score is not None:
+            props["opengrep-original-security-severity"] = value
+            props["security-severity"] = score
+            converted += 1
+        else:
+            # Preserve genuine numeric scores; fail closed on unknown labels,
+            # non-finite numbers and values outside GitHub's documented range.
+            if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", text) or not 0 < float(text) <= 10:
+                raise ValueError("Unsupported SARIF security severity")
+            props["security-severity"] = text
+    return converted
 
 
 def mapped_region(region, entry, script):
@@ -25,6 +69,7 @@ def normalize(report, inline_map, scanned, tracked):
     """
     output = copy.deepcopy(report)
     run = output["runs"][0]
+    normalize_rule_severity(run)
     run["originalUriBaseIds"] = {"%SRCROOT%": {"uri": Path.cwd().resolve().as_uri() + "/"}}
     # The pinned emitter does not use a run artifact table or indexed references.
     if run.get("artifacts"):
