@@ -335,5 +335,6 @@ jobs:
           if missing or results or errors or int(sys.argv[2]):
               raise SystemExit(1)
           PY
+          python3 .github/sast/test_normalize_sarif.py "$scratch"
           python3 .github/sast/verify_sarif.py "$scratch" "$inline"
           echo "Opengrep completed without blocking findings."
