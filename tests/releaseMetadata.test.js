@@ -145,3 +145,33 @@ test("assembled generator has footer and no expiry controls", () => {
     /release-expiry|getReleaseStatus|isOperationalUseBlocked|Válido hasta/,
   );
 });
+
+test("both footer templates group licenses and data notices without hiding them", () => {
+  for (const file of [
+    "app/generator/generar_dashboard.template.html",
+    "app/templates/storeDashboard.template.html",
+  ]) {
+    const source = fs.readFileSync(path.resolve(__dirname, "..", file), "utf8");
+    const footer = source.slice(
+      source.indexOf("<footer"),
+      source.indexOf("</footer>"),
+    );
+    assert.match(footer, /class="release-footer"/);
+    assert.match(footer, /data-i18n="release.softwareHeading"/);
+    assert.match(footer, /data-i18n="release.dataHeading"/);
+    assert.equal(
+      [...footer.matchAll(/class="release-footer-section"/g)].length,
+      2,
+    );
+    assert.doesNotMatch(footer, /<details|\bhidden\b/);
+    for (const notice of [
+      "Required Notice: Copyright (c) 2026 Roberto Ribes",
+      "PolyForm Noncommercial License 1.0.0",
+      "CC BY 4.0",
+      "CC BY 3.0 DE",
+      "BerlinOnline GmbH",
+    ]) {
+      assert.ok(footer.includes(notice), file + ": " + notice);
+    }
+  }
+});

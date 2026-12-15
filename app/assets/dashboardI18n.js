@@ -13,6 +13,10 @@
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const CATALAN_MESSAGES = Object.freeze({
+      "release.softwareHeading": "Llicència del programari",
+      "release.dataHeading": "Fonts de dades i atribucions",
+      "release.change.footerOrganization":
+        "Organització de les llicències i atribucions als peus de pàgina del generador i del tauler.",
       "release.change.regionalLocales":
         "Interfície en valencià, català, basc i gallec, amb paritat de catàleg.",
       "identity.omitted":
@@ -888,6 +892,10 @@
           "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
       }),
       "eu-ES": Object.freeze({
+        "release.softwareHeading": "Softwarearen lizentzia",
+        "release.dataHeading": "Datu-iturriak eta aitortzak",
+        "release.change.footerOrganization":
+          "Lizentziak eta iturrien aitortzak sorgailuaren eta panelaren orri-oinean antolatuta.",
         "release.change.regionalLocales":
           "Interfazea valentzieraz, katalanez, euskaraz eta galegoz, katalogo osoarekin.",
         "identity.omitted":
@@ -1651,6 +1659,10 @@
         "gen.fileNoteEnd": ", JSON zerrendak eta",
       }),
       "gl-ES": Object.freeze({
+        "release.softwareHeading": "Licenza do software",
+        "release.dataHeading": "Fontes de datos e atribucións",
+        "release.change.footerOrganization":
+          "Organización das licenzas e atribucións nos pés de páxina do xerador e do panel.",
         "release.change.regionalLocales":
           "Interface en valenciano, catalán, éuscaro e galego, con paridade de catálogo.",
         "identity.omitted":
@@ -2415,6 +2427,10 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "pt-PT": Object.freeze({
+        "release.softwareHeading": "Licença do software",
+        "release.dataHeading": "Fontes de dados e atribuições",
+        "release.change.footerOrganization":
+          "Organização das licenças e atribuições nos rodapés do gerador e do painel.",
         "release.change.regionalLocales":
           "Interface em valenciano, catalão, basco e galego, com paridade de catálogo.",
         "identity.omitted":
@@ -3173,6 +3189,10 @@
           "Interface em português de Portugal e italiano, com paridade do catálogo.",
       }),
       "it-IT": Object.freeze({
+        "release.softwareHeading": "Licenza del software",
+        "release.dataHeading": "Fonti dei dati e attribuzioni",
+        "release.change.footerOrganization":
+          "Organizzazione delle licenze e delle attribuzioni nei piè di pagina del generatore e del dashboard.",
         "release.change.regionalLocales":
           "Interfaccia in valenciano, catalano, basco e galiziano, con parità del catalogo.",
         "identity.omitted":
@@ -3946,6 +3966,24 @@
       }),
     });
     const MESSAGES = {
+      "release.softwareHeading": [
+        "Licencia del software",
+        "Software license",
+        "Licence du logiciel",
+        "Softwarelizenz",
+      ],
+      "release.dataHeading": [
+        "Fuentes de datos y atribuciones",
+        "Data sources and attributions",
+        "Sources de données et attributions",
+        "Datenquellen und Quellenangaben",
+      ],
+      "release.change.footerOrganization": [
+        "Organización de las licencias y atribuciones en los pies del generador y dashboard.",
+        "Organized licenses and attributions in the generator and dashboard footers.",
+        "Organisation des licences et attributions dans les pieds de page du générateur et du tableau de bord.",
+        "Lizenzen und Quellenangaben in den Fußzeilen von Generator und Dashboard neu geordnet.",
+      ],
       "release.change.regionalLocales": [
         "Interfaz en valenciano, catalán, euskera y gallego, con paridad de catálogo.",
         "Interface in Valencian, Catalan, Basque and Galician, with full catalogue coverage.",
