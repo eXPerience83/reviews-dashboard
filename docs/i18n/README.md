@@ -6,4 +6,4 @@ El catálogo integrado tiene 567 claves (566 anteriores más el cambio destacado
 
 Chrome Windows 48939121188 verificó que los cuatro tags son canónicos; ca-ES-valencia y ca-ES resuelven formatos ca-ES; eu-ES y gl-ES no tenían soporte Intl de fecha/número en ese runner y resolvían en-US. El código preserva el idioma de la interfaz y usa es-ES explícitamente si falta soporte de formato. La zona analítica Europe/Madrid permanece independiente. No se modifica la adquisición ni el idioma original de la reseña.
 
-No publicar sin CI y aceptación manual conjunta con #13. La revisión lingüística nativa y la inspección visual de los JPG nuevos están pendientes; las pruebas automáticas de archivo no las sustituyen.
+El titular confirmó el funcionamiento general de r55 y autorizó v0.2.5 el 15/12/2026. No consta un resultado individual de cada JPG ni una revisión lingüística nativa exhaustiva; las pruebas automáticas de archivo no las sustituyen. Verificar los checks exactos del artefacto final antes de publicar.

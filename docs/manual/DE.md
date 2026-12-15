@@ -1,6 +1,6 @@
 # Benutzerhandbuch — Google Reviews Dashboard
 
-> Version v0.2.0, für die stabile Veröffentlichung vorbereitet. Der Kandidat hat die Abnahme in der Chrome-Referenzumgebung bestanden (#10); eine umfassende muttersprachliche Prüfung und installationsspezifische Validierung wurden nicht durchgeführt. Veröffentlichung und finales Artefakt: #12.
+> Version v0.2.5. Allgemeine Abnahme von r55 durch den Eigentümer (#13/#52); r56 synchronisiert die Version. Keine umfassende muttersprachliche Prüfung oder Validierung aller Chrome-Installationen.
 
 ## 1. Schnellstart
 
@@ -48,7 +48,7 @@ Aktiv und in der Rangliste: individuell anrechenbar, auch bei null Rezensionen s
 
 Mehrdeutige zusammengesetzte Namen erfordern eine manuelle Prüfung. Eine ausdrückliche Konfiguration hat Vorrang vor dem Katalog. Verwenden Sie automatische Ranglisten nicht als abschließende Personalbewertung.
 
-Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. v0.2.0 bietet sechs experimentelle Oberflächensprachen. Der auf v0.2.0 folgende Kandidat r55 (#52) ergänzt Valencianisch, Katalanisch, Baskisch und Galicisch (insgesamt zehn Sprachen). Fehlt Chrome in r55 die Intl-Unterstützung für regionale Formate, verwenden Datum und Zahlen es-ES, ohne die Sprachpräferenz oder die Analysezeitzone Europe/Madrid zu ändern. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
+Ändern Sie die Oberflächensprache oder das Design in den Einstellungen und wenden Sie die Änderungen an. v0.2.5 bietet zehn experimentelle Oberflächensprachen, darunter Valencianisch, Katalanisch, Baskisch und Galicisch (#52). Fehlt Chrome die Intl-Unterstützung für regionale Formate, verwenden Datum und Zahlen es-ES, ohne die Sprachpräferenz oder die Analysezeitzone Europe/Madrid zu ändern. Die Originaldaten der Rezensionen werden nicht verändert. Das Design betrifft HTML und JPG, nicht die Berechnungen. Fünf Designs stehen zur Auswahl: Blau (Standard), Gelb, Grün, warmes Orange und Violett.
 
 ![Personal-, Sprach- und Designeinstellungen](../images/dashboard-config.webp)
 

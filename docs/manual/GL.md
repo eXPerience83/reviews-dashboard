@@ -1,6 +1,6 @@
 # Manual de usuario — Panel de recensións de Google
 
-> Candidato de desenvolvemento r55, posterior a v0.2.0. Tradución pendente de revisión lingüística nativa exhaustiva e aceptación do HTML final; #52.
+> Versión v0.2.5. Aceptación xeral de r55 polo titular (#13/#52); r56 sincroniza a versión. Sen revisión lingüística nativa exhaustiva nin validación de todas as instalacións de Chrome.
 
 ## 1. Inicio rápido
 

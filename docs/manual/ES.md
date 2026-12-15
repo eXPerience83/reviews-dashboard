@@ -1,6 +1,6 @@
 # Manual de usuario — Dashboard Reseñas Google
 
-> Versión v0.2.0, preparada para distribución estable. Aceptación técnica del candidato en Chrome de referencia (#10); la revisión lingüística nativa exhaustiva y la validación de instalaciones específicas no se han realizado. Publicación y artefacto definitivo: #12.
+> Versión v0.2.5. Aceptación general de r55 por el titular (#13/#52); r56 sincroniza la versión. Sin revisión lingüística nativa exhaustiva ni validación de todas las instalaciones de Chrome.
 
 ## 1. Inicio rápido
 
@@ -51,7 +51,7 @@ Abre Configuración. Añade un comercial y aliases separados por comas (variante
 
 Los nombres compuestos ambiguos requieren revisión manual; una configuración explícita tiene prioridad sobre el catálogo. No uses el ranking como evaluación laboral definitiva.
 
-Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. v0.2.0 ofrece seis idiomas de interfaz experimentales. El candidato r55, posterior a v0.2.0 (#52), añade valenciano, catalán, euskera y gallego (diez idiomas en total). En r55, si Chrome carece de soporte Intl para los formatos regionales, se usa el formato es-ES para fechas y números, sin cambiar la preferencia de idioma ni la zona analítica Europe/Madrid. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
+Puedes cambiar idioma y tema visual desde Configuración; aplica los cambios. v0.2.5 ofrece diez idiomas de interfaz experimentales, incluidos valenciano, catalán, euskera y gallego (#52). Si Chrome carece de soporte Intl para los formatos regionales, se usa el formato es-ES para fechas y números, sin cambiar la preferencia de idioma ni la zona analítica Europe/Madrid. No cambian el idioma original de la reseña ni sus datos. El tema afecta al HTML y al JPG, no a los cálculos. Hay cinco temas: azul (predeterminado), amarillo, verde, naranja cálido y violeta.
 
 ![Configuración de comerciales, idioma y tema](../images/dashboard-config.webp)
 

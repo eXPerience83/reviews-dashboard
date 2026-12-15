@@ -1,6 +1,6 @@
 # Erabiltzailearen eskuliburua — Google-ko iritzien panela
 
-> r55 garapen-hautagaia, v0.2.0ren ondorengoa. Itzulpenaren jatorrizko hiztunen berrikuspen osoa eta azken HTMLaren onarpena egiteke daude; #52.
+> v0.2.5 bertsioa. Titularrak r55 oro har onartu du (#13/#52); r56k bertsioa sinkronizatzen du. Ez da jatorrizko hiztunen berrikuspen osoa egin, ezta Chrome-ren instalazio guztien baliozkotzea ere.
 
 ## 1. Hasiera azkarra
 
