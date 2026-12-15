@@ -1,6 +1,6 @@
 # Manuale utente — Google Reviews Dashboard
 
-> Versione v0.2.0, preparata per la distribuzione stabile. Il candidato ha superato la verifica in Chrome di riferimento (#10); non sono state eseguite una revisione linguistica madrelingua esaustiva né una validazione di installazioni specifiche. Pubblicazione e artefatto finale: #12.
+> Versione v0.2.5. Accettazione generale di r55 da parte del titolare (#13/#52); r56 sincronizza la versione. Nessuna revisione linguistica madrelingua esaustiva né validazione di tutte le installazioni di Chrome.
 
 ## 1. Avvio rapido
 
@@ -48,7 +48,7 @@ Attivo e in classifica: idoneo al credito individuale, visibile anche a zero. At
 
 I nomi composti ambigui richiedono verifica manuale. La configurazione esplicita ha priorità sul catalogo. Non usare la classifica automatica come valutazione lavorativa definitiva.
 
-Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. La v0.2.0 offre sei lingue di interfaccia sperimentali. Il candidato r55, successivo alla v0.2.0 (#52), aggiunge valenciano, catalano, basco e galiziano (dieci lingue in totale). In r55, se Chrome non supporta i formati regionali Intl richiesti, date e numeri usano es-ES, senza modificare la preferenza linguistica né il fuso orario di analisi Europe/Madrid. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
+Cambia la lingua dell'interfaccia o il tema grafico nella configurazione e applica le modifiche. La v0.2.5 offre dieci lingue di interfaccia sperimentali, tra cui valenciano, catalano, basco e galiziano (#52). Se Chrome non supporta i formati regionali Intl richiesti, date e numeri usano es-ES, senza modificare la preferenza linguistica né il fuso orario di analisi Europe/Madrid. Non modificano i dati originali delle recensioni. Il tema riguarda l'HTML e il JPG, non i calcoli. Sono disponibili cinque temi: blu (predefinito), giallo, verde, arancione caldo e viola.
 
 ![Configurazione addetti, lingua e tema](../images/dashboard-config.webp)
 

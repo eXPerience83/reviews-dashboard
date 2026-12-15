@@ -1,6 +1,6 @@
 # User guide — Google Reviews Dashboard
 
-> Version v0.2.0, prepared for stable distribution. The candidate passed reference Chrome acceptance (#10); exhaustive native linguistic review and installation-specific validation were not performed. Publication and final artifact: #12.
+> Version v0.2.5. Owner acceptance of r55 (#13/#52); r56 synchronizes the version. No exhaustive native linguistic review or validation of every Chrome installation.
 
 ## 1. Quick start
 
@@ -48,7 +48,7 @@ Active and in ranking: eligible for individual credit and visible even with zero
 
 Ambiguous compound names require manual review. Explicit configuration takes priority over the catalog. Do not use automated rankings as definitive employee evaluations.
 
-Change the interface language or visual theme in Settings and apply changes. v0.2.0 offers six experimental interface languages. The r55 candidate, after v0.2.0 (#52), adds Valencian, Catalan, Basque and Galician (ten languages in total). In r55, if Chrome lacks Intl support for the requested regional formats, dates and numbers use es-ES without changing the language preference or the Europe/Madrid analytical time zone. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
+Change the interface language or visual theme in Settings and apply changes. v0.2.5 offers ten experimental interface languages, including Valencian, Catalan, Basque and Galician (#52). If Chrome lacks Intl support for the requested regional formats, dates and numbers use es-ES without changing the language preference or the Europe/Madrid analytical time zone. The language does not alter original review data. The theme affects the HTML and JPG, not the calculations. Five themes are available: blue (default), yellow, green, warm orange and violet.
 
 ![Staff, language, and theme settings](../images/dashboard-config.webp)
 

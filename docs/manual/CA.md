@@ -1,6 +1,6 @@
 # Manual d’usuari — Tauler de ressenyes de Google
 
-> Candidat de desenvolupament r55, posterior a v0.2.0. Traducció pendent de revisió lingüística nativa exhaustiva i acceptació de l’HTML final; #52.
+> Versió v0.2.5. Acceptació general de r55 pel titular (#13/#52); r56 sincronitza la versió. Sense revisió lingüística nativa exhaustiva ni validació de totes les instal·lacions de Chrome.
 
 ## 1. Inici ràpid
 

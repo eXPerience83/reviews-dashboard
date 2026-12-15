@@ -1,6 +1,6 @@
 # Manual do utilizador — Google Reviews Dashboard
 
-> Versão v0.2.0, preparada para distribuição estável. O candidato passou a aceitação no Chrome de referência (#10); não foi realizada uma revisão linguística nativa exaustiva nem uma validação de instalações específicas. Publicação e artefacto final: #12.
+> Versão v0.2.5. Aceitação geral de r55 pelo titular (#13/#52); r56 sincroniza a versão. Sem revisão linguística nativa exaustiva nem validação de todas as instalações do Chrome.
 
 ## 1. Início rápido
 
@@ -48,7 +48,7 @@ Ativo e no ranking: pode receber crédito individual e aparece mesmo a zero. Ati
 
 Nomes compostos ambíguos exigem revisão manual. A configuração explícita tem prioridade sobre o catálogo. Não utilize o ranking automático como avaliação laboral definitiva.
 
-Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. A v0.2.0 oferece seis idiomas de interface experimentais. O candidato r55, posterior à v0.2.0 (#52), acrescenta valenciano, catalão, basco e galego (dez idiomas no total). No r55, se o Chrome não suportar os formatos regionais Intl pedidos, datas e números usam es-ES, sem alterar a preferência de idioma nem o fuso de análise Europe/Madrid. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
+Altere o idioma da interface ou o tema visual na configuração e aplique as alterações. A v0.2.5 oferece dez idiomas de interface experimentais, incluindo valenciano, catalão, basco e galego (#52). Se o Chrome não suportar os formatos regionais Intl pedidos, datas e números usam es-ES, sem alterar a preferência de idioma nem o fuso de análise Europe/Madrid. Não alteram os dados originais das avaliações. O tema afeta o HTML e o JPG, não os cálculos. Há cinco temas: azul (predefinido), amarelo, verde, laranja quente e violeta.
 
 ![Configuração de comerciais, idioma e tema](../images/dashboard-config.webp)
 
