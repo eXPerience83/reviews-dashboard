@@ -1,10 +1,12 @@
 # Changelog
 
-## Próxima versión (sin publicar)
+## v0.2.5 — idiomas y accesibilidad
 
 - Cuatro idiomas de interfaz adicionales: valenciano, catalán, euskera y gallego; formatos regionales con fallback explícito al español si Chrome no dispone del locale, sin cambiar la analítica (#52).
 
 - Controles de corrección por reseña plegables, identificadores y nombres únicos de campos dinámicos, conservación de borradores y foco (#13).
+
+- Regresión permanente Chrome offline y mantenimiento de controles de seguridad y dependencias de desarrollo. Sin cambios de analítica ni nuevas dependencias de ejecución.
 
 ## v0.2.0 — preparación de la primera versión estable
 
