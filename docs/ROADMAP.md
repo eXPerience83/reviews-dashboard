@@ -121,6 +121,8 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 
 ## Backlog próximo
 
+- [ ] [#82](https://github.com/eXPerience83/reviews-dashboard/issues/82): reorganizar los pies de página de licencias y atribuciones del generador y dashboard. Separar identidad/versión/autoría, licencia del software y fuentes de datos de terceros; conservar avisos obligatorios, textos, enlaces y procedencia completos. Validar legibilidad, traducciones, responsive y Chrome offline. Mejora de presentación posterior a v0.2.5, sin cambio de licencia ni de artefactos publicados.
+
 - Accesibilidad (#13, cerrada): plegado nativo de la corrección por reseña, id/name únicos, etiquetas, conservación de borradores y recuperación del foco implementados y verificados en #68; atribución y configuración preservadas. Aceptación manual conjunta con #52 confirmada por el titular. Las comprobaciones automatizadas no equivalen a una auditoría exhaustiva de accesibilidad o DevTools; cualquier defecto adicional demostrado se gestionará por separado.
 - Afinar catálogos y aliases genéricos, mensajes de error y onboarding. Fuentes adicionales FR/EN/IT/PT sólo con ediciones exactas, procedencia y derechos comprobados (#11); no son requisito de primera release. Separar idioma UI, adquisición y reseña; no inferir nacionalidad, apellidos ni identidad.
 - CSV robusto si aporta utilidad; lote multi-tienda y ZIP opcional manteniendo dashboard/configuración independientes; paquete de configuración multi-tienda.
