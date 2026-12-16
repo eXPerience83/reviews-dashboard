@@ -179,6 +179,18 @@ test("compact footer retains required notice and About preserves data credits", 
     assert.doesNotMatch(visible, /CC BY 4\.0|CC BY 3\.0 DE/);
     assert.match(about, /data-i18n="release.softwareHeading"/);
     assert.match(about, /data-i18n="release.dataHeading"/);
+    for (const link of [
+      "https://docs.apify.com/legal/general-terms-and-conditions",
+      "https://docs.apify.com/legal/actor-terms-and-conditions",
+      "https://docs.apify.com/legal/acceptable-use-policy",
+      "https://apify.com/compass/google-maps-reviews-scraper",
+      "https://www.google.com/intl/es/help/terms_maps/",
+      "https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md",
+    ]) {
+      assert.ok(about.includes('href="' + link + '"'), file + ": " + link);
+    }
+    assert.match(about, /data-i18n="release.privacyNotice"/);
+    assert.doesNotMatch(about, /info-change-history/);
     for (const notice of ["CC BY 4.0", "CC BY 3.0 DE", "BerlinOnline GmbH"]) {
       assert.ok(about.includes(notice), file + ": " + notice);
     }
@@ -187,4 +199,20 @@ test("compact footer retains required notice and About preserves data credits", 
       generator ? /id="generator-about"/ : /id="footer-about"/,
     );
   }
+});
+
+test("both About sections retain the same content", () => {
+  const sources = [
+    "app/generator/generar_dashboard.template.html",
+    "app/templates/storeDashboard.template.html",
+  ].map((file) => fs.readFileSync(path.resolve(__dirname, "..", file), "utf8"));
+  const contents = sources.map((source) => {
+    const start = source.indexOf(
+      '<p><a href="https://github.com/eXPerience83/reviews-dashboard"',
+    );
+    const end = source.indexOf("</div>", start);
+    assert.ok(start >= 0 && end > start);
+    return source.slice(start, end).replace(/\n\s*/g, "\n");
+  });
+  assert.equal(contents[0], contents[1]);
 });
