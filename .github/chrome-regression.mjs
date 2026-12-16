@@ -175,8 +175,16 @@ try {
  const cfg=await readJson(demo("config.json"));await fs.writeFile(wrong,JSON.stringify({...cfg,store:{id:"demo-other-store",title:"Otra tienda ficticia"}}));
  await file("#config-file",wrong);await wait(async()=>!(await ready("#generate-button")),"wrong config blocked");
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"correct config");
+ phase="generator local logo upload and reset";
+ const logoFile=path.join(tmp,"synthetic-logo.png");
+ await fs.writeFile(logoFile,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=","base64"));
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"logo preview");
+ assert(await js("return !document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-preview').width===1"));
+ const branded=await download(()=>click("#generate-button"),".html");assert((await embedded(branded)).config.logo_data_url.startsWith("data:image/png;base64,"));
+ await click("#logo-remove");assert(await js("return document.querySelector('#logo-preview').hidden"));
+ phase="demo generation and wrong configuration rejection";
  await logCheck();
- const initial=await download(()=>click("#generate-button"),".html");assertPayload(await embedded(initial),7);
+ const initial=await download(()=>click("#generate-button"),".html");assertPayload(await embedded(initial),7);assert.equal((await embedded(initial)).config.logo_data_url,undefined);
  phase="demo initial and localized UI";await newTab();await navigate(initial);assert(await js("return document.querySelector('#period-select').value===DashboardAnalytics.DEFAULT_PERIOD_ID"));await verifyMetrics(5,1,0);
  for(const locale of locs){
    await tab("config");await select("#locale-select",locale);await click("#apply-config");await verifyMetrics(5,1,0);
