@@ -190,7 +190,11 @@ try {
  await tab("ranking");const brandedJpg=await download(()=>nativeClick("#ranking-export"),".jpg");await verifyJpg(brandedJpg);
  const logoPixel=await call("POST","/execute/async",{script:"const done=arguments[arguments.length-1];(async()=>{const bytes=Uint8Array.from(atob(arguments[0]),c=>c.charCodeAt(0));const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();done(Array.from(ctx.getImageData(80,55,1,1).data));})().catch(e=>done({error:String(e)}));",args:[(await fs.readFile(brandedJpg)).toString("base64")]});
  assert(Array.isArray(logoPixel)&&Math.abs(logoPixel[0]-195)<30&&Math.abs(logoPixel[1]-64)<30&&Math.abs(logoPixel[2]-128)<30,"branded ranking includes synthetic logo pixels");
- await tab("config");await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"dashboard logo preview");
+ await tab("config");
+ await js("document.querySelector('#theme-select').focus()");
+ await call("POST","/actions",{actions:[{type:"key",id:"logo-keyboard",actions:[{type:"keyDown",value:"\uE004"},{type:"keyUp",value:"\uE004"}]}]});
+ assert(await js("const e=document.querySelector('#logo-file');const r=e.getBoundingClientRect();const s=getComputedStyle(e);return document.activeElement===e&&e.matches(':focus-visible')&&r.width>1&&r.height>1&&s.clip==='auto'&&s.outlineStyle!=='none'"),"native logo file input has visible keyboard focus");
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"dashboard logo preview");
  await click("#logo-remove");await click("#apply-config");assert(await js("return document.querySelector('#brand-logo').hidden&&!document.querySelector('#brand-mark').hidden"));
  await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"dashboard replacement logo");await click("#apply-config");
  const logoCfg=await exportConfig();assert(logoCfg.logo_data_url.startsWith("data:image/png;base64,"));
@@ -199,6 +203,28 @@ try {
  await newTab();await navigate(gen);await file("#backup-file",logoBackup);await wait(()=>ready("#restore-backup"),"logo restore available");const logoRestored=await download(async()=>{await click("#restore-backup");await confirm();},".html");assert.equal((await embedded(logoRestored)).config.logo_data_url,logoCfg.logo_data_url);
  await newTab();await navigate(logoRestored);assert(await js("return !document.querySelector('#brand-logo').hidden"));
  console.log("LOGO_PORTABILITY_PASS");
+ phase="logo isolation across distinct store selection identities";
+ await newTab();await navigate(gen);
+ const ambiguousStores=path.join(tmp,"synthetic-logo-store-isolation.jsonl");
+ const identityRows=[
+   {storeId:"demo-shared-local-id",title:"Synthetic local-only store",reviewId:"demo-logo-isolation-1",publishedAtDate:"2026-11-10T12:00:00.000Z",scrapedAt:"2026-11-28T12:00:00.000Z",stars:5,text:"Synthetic fixture"},
+   {storeId:"demo-shared-local-id",placeId:"demo-fictional-place-id",title:"Synthetic stable store",reviewId:"demo-logo-isolation-2",publishedAtDate:"2026-11-10T12:00:00.000Z",scrapedAt:"2026-11-28T12:00:00.000Z",stars:5,text:"Synthetic fixture"},
+ ];
+ await fs.writeFile(ambiguousStores,identityRows.map(row=>JSON.stringify(row)).join("\n")+"\n");
+ await file("#review-files",ambiguousStores);
+ await wait(()=>js("return document.querySelectorAll('#store-selector option').length===3"),"two distinct store identities");
+ const storeKeys=await js("return Array.from(document.querySelector('#store-selector').options).map(o=>o.value).filter(Boolean)");
+ assert.equal(storeKeys.length,2);
+ assert(storeKeys.includes("id:demo-shared-local-id")&&storeKeys.includes("placeId:demo-fictional-place-id"));
+ assert(await js("return ConfigCodec.sameStoreIdentity({id:'demo-shared-local-id'},{id:'demo-shared-local-id',placeId:'demo-fictional-place-id'})"),"legacy identity match would carry logo");
+ await select("#store-selector","id:demo-shared-local-id");await wait(()=>ready("#generate-button"),"local store selected");
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"first store logo preview");
+ const isolatedA=await download(()=>click("#generate-button"),".html");assert((await embedded(isolatedA)).config.logo_data_url);
+ await select("#store-selector","placeId:demo-fictional-place-id");await wait(()=>ready("#generate-button"),"stable store selected");
+ assert(await js("return document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-remove').disabled"),"logo draft cleared when store key changes");
+ const isolatedB=await download(()=>click("#generate-button"),".html");const bPayload=await embedded(isolatedB);assert.equal(bPayload.store.placeId,"demo-fictional-place-id");assert.equal(bPayload.config.logo_data_url,undefined);
+ await select("#store-selector","id:demo-shared-local-id");assert(await js("return document.querySelector('#logo-preview').hidden"),"old logo draft not revived");
+ console.log("LOGO_STORE_ISOLATION_PASS");
  phase="demo initial and localized UI";await newTab();await navigate(initial);assert(await js("return document.querySelector('#period-select').value===DashboardAnalytics.DEFAULT_PERIOD_ID"));await verifyMetrics(5,1,0);
  for(const locale of locs){
    await tab("config");await select("#locale-select",locale);await click("#apply-config");await verifyMetrics(5,1,0);
