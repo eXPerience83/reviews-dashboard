@@ -776,13 +776,11 @@
         byId("info-channel").textContent = info.channel;
         byId("info-fingerprint").textContent = info.fingerprint;
         const changes = byId("info-changes");
-        const history = byId("info-change-history");
         changes.replaceChildren();
-        history.replaceChildren();
-        for (const [index, change] of info.changes.entries()) {
+        for (const change of info.changes) {
           const item = document.createElement("li");
           item.textContent = change;
-          (index < 6 ? changes : history).append(item);
+          changes.append(item);
         }
       }
 
