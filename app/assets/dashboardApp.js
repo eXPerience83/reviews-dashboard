@@ -2840,6 +2840,10 @@
           handleReviewAssignment(button);
         }
       });
+      byId("footer-about").addEventListener("click", () => {
+        openTab("info");
+        document.querySelector('[data-tab="info"]').focus();
+      });
       byId("tabs").addEventListener("click", (event) => {
         const button = event.target.closest("button[data-tab]");
         if (button) {
