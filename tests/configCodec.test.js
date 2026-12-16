@@ -288,6 +288,36 @@ test("theme preference is optional, allowlisted and portable", () => {
   }
 });
 
+test("optional logo is bounded, portable and absent by default", () => {
+  const logo =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=";
+  assert.equal(parseConfig(validConfig()).logo_data_url, undefined);
+  const config = parseConfig(validConfig({ logo_data_url: logo }));
+  assert.equal(config.logo_data_url, logo);
+  assert.deepEqual(parseConfig(exportConfig(config)), config);
+
+  const oversized = Buffer.from(logo.split(",")[1], "base64");
+  oversized.writeUInt32BE(513, 16);
+  const invalidDimensions =
+    "data:image/png;base64," + oversized.toString("base64");
+  for (const logo_data_url of [
+    null,
+    {},
+    "https://example.test/logo.png",
+    "data:image/svg+xml;base64,PHN2Zy8+",
+    "data:image/jpeg;base64,AAAA",
+    "data:image/png;base64,AAAA",
+    logo + " ",
+    invalidDimensions,
+    "data:image/png;base64," + "A".repeat(700000),
+  ]) {
+    assert.equal(
+      parseConfig(validConfig({ logo_data_url })).logo_data_url,
+      undefined,
+    );
+  }
+});
+
 test("shared identifier normalization preserves accent and separator behavior", () => {
   assert.equal(
     normalizeIdentifier("  TIENDA Démo / CENTRO  "),
