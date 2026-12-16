@@ -287,9 +287,9 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
 
     function selectedLogo() {
       const selection = state.selection;
-      const store = selection?.selected_capture?.store;
-      if (!store || !selection.can_generate) return null;
-      if (logoOverride && ConfigCodec.sameStoreIdentity(logoOverride.store, store)) return logoOverride.canvas;
+      const storeId = selection?.selected_store_id;
+      if (!storeId || !selection.can_generate) return null;
+      if (logoOverride?.storeId === storeId) return logoOverride.canvas;
       return selection.config_matches ? configLogo : null;
     }
 
@@ -310,8 +310,8 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     async function changeLogo() {
       const file = logoInput.files?.[0];
       logoInput.value = "";
-      const store = state.selection?.selected_capture?.store;
-      if (!file || !store || logoInput.disabled) return;
+      const storeId = state.selection?.selected_store_id;
+      if (!file || !storeId || logoInput.disabled) return;
       configLoading = true;
       logoInvalid = false;
       apiControls();
@@ -319,9 +319,8 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
         const value = await ConfigCodec.normalizeLogoFile(file);
         const canvas = await ConfigCodec.decodeLogoDataUrl(value);
         if (!canvas) throw new Error("Invalid logo");
-        const current = state.selection?.selected_capture?.store;
-        if (current && ConfigCodec.sameStoreIdentity(store, current)) {
-          logoOverride = { store, value, canvas };
+        if (state.selection?.selected_store_id === storeId) {
+          logoOverride = { storeId, value, canvas };
           setDownloadFeedback("");
         }
       } catch {
@@ -333,9 +332,9 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     }
 
     function removeLogo() {
-      const store = state.selection?.selected_capture?.store;
-      if (!store || logoRemove.disabled) return;
-      logoOverride = { store, value: undefined, canvas: null };
+      const storeId = state.selection?.selected_store_id;
+      if (!storeId || logoRemove.disabled) return;
+      logoOverride = { storeId, value: undefined, canvas: null };
       logoInvalid = false;
       setDownloadFeedback("");
       renderLogo();
@@ -578,8 +577,7 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       state.selectedStoreId = state.selection.selected_store_id;
       state.selectedCaptureId = state.selection.selected_capture_id;
       state.selectedMode = state.selection.mode;
-      const selectedStore = state.selection.selected_capture?.store;
-      if (logoOverride && (!selectedStore || !ConfigCodec.sameStoreIdentity(logoOverride.store, selectedStore))) {
+      if (logoOverride && logoOverride.storeId !== state.selection.selected_store_id) {
         logoOverride = null;
         logoInvalid = false;
       }
@@ -743,7 +741,12 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
           state.selectedMode,
         );
         payload.config = payload.config || StoreGenerator.createDefaultConfig(payload.store);
-        if (logoOverride && ConfigCodec.sameStoreIdentity(logoOverride.store, payload.store)) {
+        if (
+          logoOverride &&
+          logoOverride.storeId === state.selectedStoreId &&
+          state.selection?.selected_store_id === state.selectedStoreId &&
+          state.selection?.selected_capture?.store_id === state.selectedStoreId
+        ) {
           payload.config = ConfigCodec.parseConfig({ ...payload.config, logo_data_url: logoOverride.value });
         }
         if (uiLocale !== "es-ES" || payload.config.ui_locale !== undefined) {
