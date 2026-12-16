@@ -11,9 +11,9 @@
   function createReleaseMetadata() {
     const METADATA = Object.freeze({
       appName: "Dashboard Reseñas Google",
-      version: "0.2.5",
+      version: "0.2.6",
       channel: "Versión estable",
-      revision: "2026.12.15-r57",
+      revision: "2026.12.16-r58",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Organización de las licencias y atribuciones en los pies del generador y dashboard.",

@@ -9,7 +9,7 @@ const StoreGenerator = require("../app/assets/storeGenerator.js");
 const pkg = require("../package.json");
 
 const EXPECTED_FOOTER =
-  "Dashboard Reseñas Google · v0.2.5 · Roberto Ribes, 2026 · Versión estable";
+  "Dashboard Reseñas Google · v0.2.6 · Roberto Ribes, 2026 · Versión estable";
 
 test("metadata version matches package.json", () => {
   assert.equal(ReleaseMetadata.METADATA.version, pkg.version);
@@ -23,7 +23,7 @@ test("build metadata exposes a reproducible fingerprint and release changes", as
   );
   assert.equal(buildFingerprint("demo"), buildFingerprint("demo"));
   assert.notEqual(buildFingerprint("demo"), buildFingerprint("demo2"));
-  assert.match(ReleaseMetadata.formatBuildLabel(), /v0\.2\.5/);
+  assert.match(ReleaseMetadata.formatBuildLabel(), /v0\.2\.6/);
   assert.equal(
     ReleaseMetadata.formatFingerprint(),
     "Sin ensamblar (desarrollo)",
