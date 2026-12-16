@@ -115,6 +115,51 @@
       return THEME_IDS.includes(value) ? value : "blue";
     }
 
+    // Only bounded PNG data URLs are portable. The browser must still decode
+    // and normalize uploaded raster images before displaying or saving them.
+    const LOGO_MAX_BYTES = 512 * 1024;
+    const LOGO_MAX_DIMENSION = 512;
+    const LOGO_PREFIX = "data:image/png;base64,";
+
+    function normalizeLogoDataUrl(value) {
+      if (
+        typeof value !== "string" ||
+        !value.startsWith(LOGO_PREFIX) ||
+        value.length > LOGO_PREFIX.length + Math.ceil(LOGO_MAX_BYTES / 3) * 4
+      ) {
+        return undefined;
+      }
+      const encoded = value.slice(LOGO_PREFIX.length);
+      let decoded;
+      try {
+        decoded = atob(encoded);
+      } catch {
+        return undefined;
+      }
+      if (
+        decoded.length < 45 ||
+        decoded.length > LOGO_MAX_BYTES ||
+        btoa(decoded) !== encoded ||
+        !decoded.startsWith("\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") ||
+        !decoded.endsWith("\x00\x00\x00\x00IEND\xaeB\x60\x82")
+      ) {
+        return undefined;
+      }
+      const bytes = Uint8Array.from(decoded, (char) => char.charCodeAt(0));
+      const view = new DataView(bytes.buffer);
+      const width = view.getUint32(16);
+      const height = view.getUint32(20);
+      if (
+        width < 1 ||
+        height < 1 ||
+        width > LOGO_MAX_DIMENSION ||
+        height > LOGO_MAX_DIMENSION
+      ) {
+        return undefined;
+      }
+      return value;
+    }
+
     class ConfigValidationError extends Error {
       constructor(message, diagnosticContext = null) {
         super(message);
@@ -607,6 +652,10 @@
       if (config.theme_id !== undefined) {
         normalized.theme_id = normalizeThemeId(config.theme_id);
       }
+      const logo = normalizeLogoDataUrl(config.logo_data_url);
+      if (logo !== undefined) {
+        normalized.logo_data_url = logo;
+      }
       if (config.acquisition !== undefined) {
         normalized.acquisition = normalizeAcquisition(config.acquisition);
       }
@@ -647,6 +696,9 @@
       normalizeLocale,
       exportConfig,
       normalizeThemeId,
+      normalizeLogoDataUrl,
+      LOGO_MAX_BYTES,
+      LOGO_MAX_DIMENSION,
       normalizeAlias,
       normalizeIdentifier,
       madridDateKey,
