@@ -88,7 +88,9 @@
     .btn.dark { border-color: var(--black); background: var(--black); color: #fff; }
     .btn.danger { color: var(--red); }
     .small-btn { padding: 6px 8px; font-size: .75rem; }
-    input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    input[type="file"]:not(#logo-file) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #logo-file { display: block; width: 100%; min-width: 0; max-width: 100%; }
+    #logo-file:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .config-box { padding: 14px; border-radius: 14px; background: var(--soft); }
     .config-box label { display: block; margin-bottom: 7px; font-weight: 750; }
