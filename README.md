@@ -99,11 +99,11 @@ No editar `generar_dashboard.html` manualmente: se regenera desde las fuentes de
 
 ### Build manual desde GitHub Actions
 
-También puede generarse sin entorno Node local desde **Actions → Release → Run workflow**, seleccionando `main` y dejando `dry_run` activado (opción predeterminada). Requiere CI, Workflow Security y Chrome regression correctos en el commit exacto. Valida fuentes, dependencias, licencias y ZIP.
+También puede generarse sin entorno Node local desde **Actions → Release → Run workflow**, seleccionando `main` y marcando `dry_run` para sólo construir y validar (está desactivado por defecto). Requiere CI, Workflow Security y Chrome regression correctos en el commit exacto. Valida fuentes, dependencias, licencias y ZIP.
 
 Descargar y descomprimir el artefacto `release-files.zip`, disponible durante 14 días: contiene `generar_dashboard.html`, el ZIP de distribución, su `.zip.sha256` y `manifest.sha256`. El ZIP interior es el paquete de distribución. En modo `dry_run` no modifica `main`, crea tags ni prepara releases. Las descargas deben aceptarse en Chrome real antes de distribución.
 
-Desactivar `dry_run` únicamente con autorización para preparar un borrador oficial. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
+El modo normal (`dry_run` desactivado por defecto, como en Pollen Levels) prepara un borrador oficial únicamente cuando el mantenedor ha autorizado esa versión. Si sólo se quieren descargar artefactos, marcar `dry_run`. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
 
 Para empaquetarlo como artefacto de distribución:
 

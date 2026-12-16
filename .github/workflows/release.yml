@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Validate and build only (disable only to prepare an authorized draft)"
+        description: "Validate and build only (do not create a release draft)"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
