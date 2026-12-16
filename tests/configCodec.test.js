@@ -8,6 +8,10 @@ const {
   exportConfig,
   parseConfig,
   normalizeIdentifier,
+  logoRasterInfo,
+  normalizeLogoFile,
+  decodeLogoDataUrl,
+  LOGO_UPLOAD_MAX_BYTES,
   reviewDateKey,
   validateAndNormalizeConfig,
 } = require("../app/assets/configCodec.js");
@@ -316,6 +320,54 @@ test("optional logo is bounded, portable and absent by default", () => {
       undefined,
     );
   }
+});
+
+test("raster preflight recognizes PNG and JPEG headers without decoding", () => {
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=",
+    "base64",
+  );
+  assert.deepEqual(logoRasterInfo(png), {
+    type: "image/png",
+    width: 1,
+    height: 1,
+  });
+  // Synthetic SOF header, intentionally not a complete decodable JPEG.
+  const jpeg = Buffer.from(
+    "ffd8ffe000040000ffc00011080010002003011100021100031100ffd9",
+    "hex",
+  );
+  assert.deepEqual(logoRasterInfo(jpeg), {
+    type: "image/jpeg",
+    width: 32,
+    height: 16,
+  });
+  assert.equal(logoRasterInfo(jpeg.subarray(0, 23)), undefined);
+  assert.equal(logoRasterInfo(Buffer.alloc(32)), undefined);
+});
+
+test("logo upload rejects oversized or disguised files before image decoding", async () => {
+  let read = false;
+  await assert.rejects(
+    normalizeLogoFile({
+      size: LOGO_UPLOAD_MAX_BYTES + 1,
+      arrayBuffer() {
+        read = true;
+      },
+    }),
+    /demasiado grande/,
+  );
+  assert.equal(read, false);
+  await assert.rejects(
+    normalizeLogoFile(
+      new Blob(["<svg>" + " ".repeat(30)], { type: "image/png" }),
+    ),
+    /PNG o JPEG/,
+  );
+  assert.equal(
+    await decodeLogoDataUrl("https://example.test/logo.png"),
+    null,
+  );
 });
 
 test("shared identifier normalization preserves accent and separator behavior", () => {
