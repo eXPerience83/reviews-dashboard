@@ -294,7 +294,7 @@ test("theme preference is optional, allowlisted and portable", () => {
 
 test("optional logo is bounded, portable and absent by default", () => {
   const logo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=";
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=";
   assert.equal(parseConfig(validConfig()).logo_data_url, undefined);
   const config = parseConfig(validConfig({ logo_data_url: logo }));
   assert.equal(config.logo_data_url, logo);
@@ -324,7 +324,7 @@ test("optional logo is bounded, portable and absent by default", () => {
 
 test("raster preflight recognizes PNG and JPEG headers without decoding", () => {
   const png = Buffer.from(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=",
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
     "base64",
   );
   assert.deepEqual(logoRasterInfo(png), {
