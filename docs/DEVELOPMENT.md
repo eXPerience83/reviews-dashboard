@@ -39,17 +39,14 @@ generar_dashboard.html
 
 ### Build manual desde GitHub Actions
 
-Existe un workflow manual para obtener tanto el generador suelto como el paquete ZIP sin preparar Node localmente:
+**Actions → Release → Run workflow** es la entrada manual normal de build y distribución (`.github/workflows/release.yml`). Seleccionar `main` y marcar `dry_run` si sólo se desea validar y descargar artefactos; está desactivado por defecto, como en Pollen Levels. CI, Workflow Security y Chrome regression deben haber terminado correctamente para ese SHA exacto de `main`.
 
-`GitHub → Actions → Build Store Generator → Run workflow`
-
-Workflow: `.github/workflows/build-store-generator.yml`.
-
-Ejecuta, **únicamente desde `main`**:
+El job de validación ejecuta:
 
 ```text
 npm ci
 npm audit --audit-level=moderate
+node scripts/check_dependency_licenses.mjs
 npm run js:check
 npm run release:zip
 bash scripts/verify_release_artifacts.sh
@@ -57,15 +54,16 @@ bash scripts/verify_release_artifacts.sh
 
 CI y distribución usan Node 26 y Ubuntu 26.04. La verificación independiente comprueba integridad del ZIP, entrada única, igualdad del HTML extraído, SHA-256 y que el build no haya alterado el generador versionado.
 
-`release:zip` regenera `generar_dashboard.html` antes de empaquetarlo. Si la validación termina correctamente, el workflow publica durante 14 días tres archivos descargables directamente:
+Descargar el artefacto `release-files.zip` del run correcto (retención de 14 días), descomprimirlo y verificar:
 
 - `generar_dashboard.html`.
 - `google-reviews-dashboard-v<version>.zip`.
 - `google-reviews-dashboard-v<version>.zip.sha256`.
+- `manifest.sha256` (huellas de los tres archivos anteriores).
 
-Los tres se suben sin un segundo envoltorio ZIP del artifact; el paquete de distribución que se descarga es el ZIP generado por el proyecto.
+El ZIP exterior es sólo el envoltorio de GitHub Actions; el ZIP interior es el paquete de distribución. No hay tres descargas duplicadas. El modo de validación usa permisos `contents: read` y `actions: read`; checkout no conserva credenciales. No hace commits ni prepara tags o releases. El modo normal (`dry_run: false`) prepara un borrador únicamente tras autorización expresa del mantenedor; el job separado conserva sus controles y permisos. **No sustituye la aceptación manual con el HTML descargado abierto en Chrome (`file://`).**
 
-El workflow usa `contents: read`, y checkout no conserva credenciales: no hace commits, no modifica `main`, no publica releases y no incorpora datos reales. Los artefactos de una rama distinta a `main` quedan bloqueados. **No sustituye la aceptación manual con el HTML descargado abierto en Chrome (`file://`).**
+Los workflows automáticos CI, Workflow Security, PR secret scan y Chrome regression permanecen independientes, con sus nombres, triggers y comprobaciones. Sus ejecuciones manuales de mantenimiento existentes no son una vía de publicación. Se conservan las ejecuciones históricas del antiguo Build Store Generator; no borrar sus artefactos ni reducir la retención.
 
 ## Mantenimiento automático de dependencias
 
@@ -155,7 +153,7 @@ npm run release:zip
 git diff --check
 ```
 
-El workflow de CI también ejecuta el empaquetado ZIP y `scripts/verify_release_artifacts.sh` como comprobación final, además de bloquear vulnerabilidades npm moderadas o superiores. El workflow manual `Build Store Generator` publica artefactos únicamente desde `main`, sin modificarlo.
+El workflow de CI también ejecuta el empaquetado ZIP y `scripts/verify_release_artifacts.sh` como comprobación final, además de bloquear vulnerabilidades npm moderadas o superiores. El workflow manual `Release` en modo `dry_run` genera artefactos únicamente desde `main` validado, sin modificarlo.
 
 ### Distribución
 
@@ -165,7 +163,7 @@ El código se distribuye bajo una licencia de código fuente disponible, no open
 
 1. Obtener autorización explícita del mantenedor para la versión y canal. Un merge o un build verde no autoriza crear tags ni publicar releases. Mantener versión, metadatos, changelog y manuales sincronizados; no incrementar versiones por mantenimiento de CI.
 2. Verificar el commit exacto de `main`, los checks de PR y CI posterior al merge, las revisiones de seguridad y licencias/procedencia. Ejecutar la aceptación real en Chrome `file://` de [SMOKE_TEST.md](SMOKE_TEST.md); documentar alcance, evidencias sintéticas y límites, sin publicar datos reales.
-3. Ejecutar **Actions → Release → Run workflow** desde `main`, después de CI y Workflow Security verdes para ese commit. Marcar `dry_run` (desactivada por defecto, como en Pollen Levels) para validar y construir sin preparar un borrador. Comparar los tres archivos y sus SHA-256 con el candidato aceptado; realizar la prueba offline del HTML descargado. No reutilizar artefactos incompatibles.
+3. Ejecutar **Actions → Release → Run workflow** desde `main`, después de CI, Workflow Security y Chrome regression verdes para ese commit. Marcar explícitamente `dry_run` (desactivado por defecto, como en Pollen Levels) para validar y construir sin preparar un borrador. Comparar los tres archivos y sus SHA-256 con el candidato aceptado; realizar la prueba offline del HTML descargado. No reutilizar artefactos incompatibles.
 4. Sólo tras autorización, ejecutar **Release** con `dry_run` desactivado. El workflow valida de nuevo el commit exacto y los archivos, obtiene la versión del paquete y prepara un borrador con HTML, ZIP y checksum. No modifica borradores o releases existentes. Si el tag aún no existe, el administrador lo crea al publicar el borrador, apuntando al SHA exacto validado; si GitHub exige crearlo antes, crearlo como administrador sobre ese SHA y repetir el workflow (sin relajar la protección de tags). Revisar notas, evidencias, destino y assets antes de pulsar **Publish release**. Las versiones con sufijo SemVer se marcan como preliminares. Las releases publicadas son inmutables: nunca mover tags ni reemplazar assets publicados.
 5. Verificar el tag, commit, canal y archivos publicados, comparando el checksum descargado con el aceptado. Conservar evidencia y referencia a la última versión estable conocida. No declarar una release aceptada hasta completar estos controles.
 
