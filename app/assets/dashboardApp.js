@@ -723,7 +723,9 @@
       requireDependencies();
       const initialSession = DashboardConfig.createSession(payload);
       const initialLogo = initialSession.config.logo_data_url
-        ? await ConfigCodec.decodeLogoDataUrl(initialSession.config.logo_data_url)
+        ? await ConfigCodec.decodeLogoDataUrl(
+            initialSession.config.logo_data_url,
+          )
         : null;
       let logoInvalid = Boolean(
         initialSession.config.logo_data_url && !initialLogo,
