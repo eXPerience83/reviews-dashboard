@@ -800,9 +800,7 @@
           brand.width = 1;
           brand.height = 1;
         }
-        byId("logo-status").textContent = logoInvalid
-          ? tr("logo.invalid")
-          : "";
+        byId("logo-status").textContent = logoInvalid ? tr("logo.invalid") : "";
         updateLogoControls();
       }
 
@@ -811,7 +809,6 @@
           logoLoading ||
           readingUpdate ||
           importingConfig ||
-          logoLoading ||
           apiBusy ||
           apiCancelling ||
           Boolean(stagedUpdate);
@@ -2303,9 +2300,7 @@
           const importedLogo = await ConfigCodec.decodeLogoDataUrl(
             imported.logo_data_url,
           );
-          const invalidLogo = Boolean(
-            imported.logo_data_url && !importedLogo,
-          );
+          const invalidLogo = Boolean(imported.logo_data_url && !importedLogo);
           if (invalidLogo) delete imported.logo_data_url;
           const enriched = DashboardAnalytics.enrichConfigWithFallback(
             payload.reviews.filter((review) => !review.audit_status),
