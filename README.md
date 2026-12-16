@@ -99,13 +99,11 @@ No editar `generar_dashboard.html` manualmente: se regenera desde las fuentes de
 
 ### Build manual desde GitHub Actions
 
-También puede generarse sin entorno Node local desde:
+También puede generarse sin entorno Node local desde **Actions → Release → Run workflow**, seleccionando `main` y dejando `dry_run` activado (opción predeterminada). Requiere CI, Workflow Security y Chrome regression correctos en el commit exacto. Valida fuentes, dependencias, licencias y ZIP.
 
-`GitHub → Actions → Build Store Generator → Run workflow`
+Descargar y descomprimir el artefacto `release-files.zip`, disponible durante 14 días: contiene `generar_dashboard.html`, el ZIP de distribución, su `.zip.sha256` y `manifest.sha256`. El ZIP interior es el paquete de distribución. En modo `dry_run` no modifica `main`, crea tags ni prepara releases. Las descargas deben aceptarse en Chrome real antes de distribución.
 
-Desde **`main`**, el workflow ejecuta `npm ci`, `npm audit --audit-level=moderate`, `npm run js:check`, `npm run release:zip` y `bash scripts/verify_release_artifacts.sh`. Si todo pasa, publica **tres archivos** descargables durante 14 días: `generar_dashboard.html`, el ZIP y su `.zip.sha256`. No hace commits, no modifica `main` ni publica una release. Las descargas deben aceptarse en Chrome real antes de distribución.
-
-Para preparar una versión oficial, usar **Actions → Release → Run workflow** desde `main` tras los checks verdes. Marcar `dry_run` para validar sin crear un borrador; está desactivado por defecto. Ejecutar sin `dry_run` sólo con autorización para preparar la release. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
+Desactivar `dry_run` únicamente con autorización para preparar un borrador oficial. La publicación final sigue siendo manual. Véase [procedimiento de release](docs/DEVELOPMENT.md#publicación-de-una-versión-aceptada).
 
 Para empaquetarlo como artefacto de distribución:
 
