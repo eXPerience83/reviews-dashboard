@@ -13,6 +13,8 @@
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const CATALAN_MESSAGES = Object.freeze({
+      "release.change.logo":
+        "Logotip local opcional per botiga en el generador, el tauler i el rànquing JPG.",
       "logo.label": "Logotip opcional",
       "logo.help":
         "PNG o JPEG, fins a 2 MiB i 2048 × 2048 px. Utilitza imatges autoritzades. El logotip acompanya els fitxers exportats.",
@@ -811,6 +813,8 @@
           "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
       }),
       "eu-ES": Object.freeze({
+        "release.change.logo":
+          "Aukerako logotipo lokala denda bakoitzerako sorgailuan, panelean eta JPG sailkapenean.",
         "logo.label": "Aukerako logotipoa",
         "logo.help":
           "PNG edo JPEG, gehienez 2 MiB eta 2048 × 2048 px. Erabili baimendutako irudiak. Logotipoa esportatutako fitxategiekin doa.",
@@ -1499,6 +1503,8 @@
         "gen.fileNoteEnd": ", JSON zerrendak eta",
       }),
       "gl-ES": Object.freeze({
+        "release.change.logo":
+          "Logotipo local opcional por tenda no xerador, no panel e na clasificación JPG.",
         "logo.label": "Logotipo opcional",
         "logo.help":
           "PNG ou JPEG, ata 2 MiB e 2048 × 2048 px. Usa imaxes autorizadas. O logotipo acompaña os ficheiros exportados.",
@@ -2188,6 +2194,8 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "pt-PT": Object.freeze({
+        "release.change.logo":
+          "Logótipo local opcional por loja no gerador, no painel e no ranking JPG.",
         "logo.label": "Logótipo opcional",
         "logo.help":
           "PNG ou JPEG, até 2 MiB e 2048 × 2048 px. Utilize imagens autorizadas. O logótipo acompanha os ficheiros exportados.",
@@ -2871,6 +2879,8 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "it-IT": Object.freeze({
+        "release.change.logo":
+          "Logo locale facoltativo per negozio nel generatore, nella dashboard e nella classifica JPG.",
         "logo.label": "Logo facoltativo",
         "logo.help":
           "PNG o JPEG, fino a 2 MiB e 2048 × 2048 px. Usa immagini autorizzate. Il logo accompagna i file esportati.",
@@ -3569,6 +3579,12 @@
       }),
     });
     const MESSAGES = {
+      "release.change.logo": [
+        "Logotipo local opcional por tienda en el generador, el dashboard y el ranking JPG.",
+        "Optional local logo per store in the generator, dashboard and JPG ranking.",
+        "Logo local facultatif par magasin dans le générateur, le tableau de bord et le classement JPG.",
+        "Optionales lokales Logo pro Geschäft im Generator, Dashboard und JPG-Ranking.",
+      ],
       "logo.label": [
         "Logotipo opcional",
         "Optional logo",
