@@ -122,11 +122,28 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 ## v0.2.6 — mantenimiento de presentación
 
 - [v0.2.5 estable](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.5) publicada el 15/12/2026, sin modificación del tag ni de sus artefactos.
-- Preparación autorizada el 16/12/2026: revisión r58, actualización de metadatos, changelog y HTML reproducible. Validar CI y Chrome del commit definitivo, preparar borrador de release y obtener aceptación del artefacto y autorización de publicación.
+- [v0.2.6 estable](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.6) publicada el 16/12/2026, revisión r58, commit `15589a8a1dc95080acfe7188f0830a8b8829129a` (#86). La presentación agrupada de #82/#84 fue aceptada como usable por el titular (#88); no reabrir el tag ni sus artefactos.
+
+## Orden de trabajo consolidado — 16/12/2026
+
+El producto sigue siendo HTML autónomo Chrome-only, con licencia PolyForm Noncommercial 1.0.0, importación local JSON/JSONL y adquisición Apify/Compass opcional por acción explícita. Los datos y servicios externos tienen condiciones independientes. No se modifica la licencia ni se autoriza el uso de datos por este roadmap.
+
+| Prioridad / orden | Issue | Alcance y criterio de avance |
+| --- | --- | --- |
+| P1 — 1 | [#88](https://github.com/eXPerience83/reviews-dashboard/issues/88) | Próximo candidato (v0.2.7 orientativa): footer compacto y desplegable nativo compartido por ambos HTML; conservar Required Notice y URL de licencia visibles, atribuciones completas, servicios Apify/Compass/Google y privacidad esencial. Diez idiomas, offline, accesibilidad y tests. No nuevos servicios, logos externos ni cambio de licencia. |
+| P1 — 2 | [#89](https://github.com/eXPerience83/reviews-dashboard/issues/89) | Logo local opcional en generador, dashboard y ranking JPG; añadir, previsualizar, sustituir, quitar o restablecer presentación genérica. Sin logo corporativo empaquetado ni descarga automática. Configuración compatible, persistencia/exportación y validación de imágenes rasterizadas acotadas. Desarrollo separado de #88, reutilizable por distribuciones derivadas. |
+| P1 mantenimiento separado | [#87](https://github.com/eXPerience83/reviews-dashboard/issues/87) | Simplificar workflows manuales sin perder validación, trazabilidad ni controles obligatorios; PR independiente. |
+| P2 | [#16](https://github.com/eXPerience83/reviews-dashboard/issues/16) | Históricos, cobertura y retención: estudiar hasta 12 meses de reseñas individuales, condicionado a permisos y finalidad; no es plazo autorizado. No purgar datos ahora ni añadir limpieza remota de datasets Apify. |
+| P2 | [#15](https://github.com/eXPerience83/reviews-dashboard/issues/15) | Investigar Google Business Profile para perfiles autorizados, OAuth, permisos, integración local viable y derechos de conservación/agregación. API Places descartada como proveedor de reseñas (máximo cinco sin paginación). Scraper propio aplazado: no resuelve restricciones de Google; no implementar hasta decisión go/no-go sobre derechos. |
+| Continuo | [#1](https://github.com/eXPerience83/reviews-dashboard/issues/1) | Renovate y mantenimiento de dependencias según política vigente. |
+
+**Frontera legal:** Google Maps restringe descarga masiva directa o por terceros ([términos](https://www.google.com/help/terms_maps/?hl=es)); usar Apify no concede derechos de origen ([condiciones Apify](https://docs.apify.com/legal/general-terms-and-conditions), [actor](https://apify.com/compass/google-maps-reviews-scraper)). No afirmar ilegalidad penal automática ni ausencia de riesgo contractual, de base de datos o de privacidad. Las condiciones de Business Profile restringen almacenamiento y agregación ([políticas](https://developers.google.com/my-business/content/policies)); confirmar autorización antes de implementar o recomendar un uso incompatible. Mantener pruebas sintéticas y flujo manual con datos autorizados. No modificar código ni iniciar extracción por esta planificación.
+
+**Entrega:** PR pequeño por bloque, Node/toolchain fijados, compilación y verificaciones locales según AGENTS, CI/seguridad/Chrome exactos, revisión independiente y aceptación antes de publicación expresamente autorizada. No comprometer fecha ni agrupar #89/#87 en el candidato #88 por defecto.
 
 ## Backlog próximo
 
-- [x] [#82](https://github.com/eXPerience83/reviews-dashboard/issues/82): reorganización de pies de licencias y atribuciones integrada por [#84](https://github.com/eXPerience83/reviews-dashboard/pull/84), commit `3353d2111d47242cec585ca21379e82bfc3c32af`, 366/366 pruebas, CI, seguridad y Chrome verdes, CodeRabbit aprobado. Conserva avisos, textos, enlaces y procedencia completos. Pendiente aceptación del artefacto de v0.2.6 y publicación expresa.
+- [x] [#82](https://github.com/eXPerience83/reviews-dashboard/issues/82): reorganización de pies de licencias y atribuciones integrada por [#84](https://github.com/eXPerience83/reviews-dashboard/pull/84), commit `3353d2111d47242cec585ca21379e82bfc3c32af`, 366/366 pruebas, CI, seguridad y Chrome verdes, CodeRabbit aprobado. Conserva avisos, textos, enlaces y procedencia completos. v0.2.6 publicada; #88 continúa el refinamiento de presentación y avisos. Reconciliar cierre administrativo de #82 con la evidencia, sin repetir desarrollo.
 
 - Accesibilidad (#13, cerrada): plegado nativo de la corrección por reseña, id/name únicos, etiquetas, conservación de borradores y recuperación del foco implementados y verificados en #68; atribución y configuración preservadas. Aceptación manual conjunta con #52 confirmada por el titular. Las comprobaciones automatizadas no equivalen a una auditoría exhaustiva de accesibilidad o DevTools; cualquier defecto adicional demostrado se gestionará por separado.
 - Afinar catálogos y aliases genéricos, mensajes de error y onboarding. Fuentes adicionales FR/EN/IT/PT sólo con ediciones exactas, procedencia y derechos comprobados (#11); no son requisito de primera release. Separar idioma UI, adquisición y reseña; no inferir nacionalidad, apellidos ni identidad.
@@ -137,7 +154,7 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 ## Backlog futuro
 
 - Estado persistente de alertas.
-- v0.4.0 orientativo (#15): proveedor/scraper propio separado, revisar términos y protección de datos, preferir API oficial Business Profile para tiendas autorizadas, salida compatible JSONL y alternativa Apify/manual. Docker/TrueNAS opcional; detener ante bloqueos, no eludir controles.
+- #15: priorizar investigación de API oficial Business Profile para tiendas autorizadas; scraper propio aplazado hasta resolver condiciones de origen. Si se autoriza algún proveedor auxiliar, mantenerlo separado y opcional, con salida JSONL compatible. Detener ante bloqueos, no eludir controles; Places API descartada.
 - Aranés y otras lenguas regionales: valorar más adelante según demanda y disponibilidad de traducción fiable; no forman parte del objetivo v0.2.5.
 - Android, Power BI, Excel/macros.
 - Backend/SaaS sólo si existe necesidad real.
