@@ -6721,7 +6721,9 @@
     }
 
     function releaseFooter(value, metadata) {
-      const candidate = /^Candidato (v\d+\.\d+\.\d+)$/.exec(metadata.usageLabel);
+      const candidate = /^Candidato (v\d+\.\d+\.\d+)$/.exec(
+        metadata.usageLabel,
+      );
       let usage = metadata.usageLabel;
       if (candidate) {
         usage = t(value, "release.candidate", { version: candidate[1] });
