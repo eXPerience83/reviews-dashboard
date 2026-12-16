@@ -719,9 +719,18 @@
       return `<details class="review-correction" data-review-key="${prefix}"><summary id="${prefix}-summary">${tr("review.correct")}</summary><div class="assignment"><label for="${prefix}-person">${tr("review.existing")}</label><select id="${prefix}-person" name="${prefix}-person" data-assign-person><option value="">${tr("review.existing")}…</option>${options}</select><label for="${prefix}-alias">${tr("review.exactAlias")}</label><input id="${prefix}-alias" name="${prefix}-alias" data-assign-alias placeholder="${tr("review.exactAlias")}"><button id="${prefix}-assign" class="btn small-btn" data-action="assign-alias" type="button">${tr("review.addAlias")}</button><label for="${prefix}-new">${tr("dash.newStaff")}</label><input id="${prefix}-new" name="${prefix}-new" data-new-person placeholder="${tr("dash.newStaff")}"><button id="${prefix}-create" class="btn small-btn primary" data-action="create-from-review" type="button">${tr("review.create")}</button></div></details>`;
     }
 
-    function start(payload, runtimeSources) {
+    async function start(payload, runtimeSources) {
       requireDependencies();
       const initialSession = DashboardConfig.createSession(payload);
+      const initialLogo = initialSession.config.logo_data_url
+        ? await ConfigCodec.decodeLogoDataUrl(
+            initialSession.config.logo_data_url,
+          )
+        : null;
+      let logoInvalid = Boolean(
+        initialSession.config.logo_data_url && !initialLogo,
+      );
+      if (logoInvalid) delete initialSession.config.logo_data_url;
       const initialEnrichment = DashboardAnalytics.enrichConfigWithFallback(
         payload.reviews.filter((review) => !review.audit_status),
         initialSession.config,
@@ -748,6 +757,10 @@
       let requestedConfig = null;
       let draftDirty = false;
       let importingConfig = false;
+      let logoLoading = false;
+      let logoDraft = state.config.logo_data_url;
+      let logoDraftCanvas = initialLogo;
+      let appliedLogo = initialLogo;
       let readingUpdate = false;
       let stagedUpdate = null;
       let updateFeedback = null;
@@ -763,6 +776,83 @@
       let apiFeedback = null;
       let apiClient = null;
       let apiCancelRequested = false;
+
+      function renderLogo() {
+        const preview = byId("logo-preview");
+        preview.hidden = !logoDraftCanvas;
+        preview.width = logoDraftCanvas?.width || 1;
+        preview.height = logoDraftCanvas?.height || 1;
+        if (logoDraftCanvas) {
+          preview.getContext("2d").drawImage(logoDraftCanvas, 0, 0);
+        }
+        const brand = byId("brand-logo");
+        brand.hidden = !appliedLogo;
+        byId("brand-mark").hidden = Boolean(appliedLogo);
+        if (appliedLogo) {
+          const scale = Math.min(
+            140 / appliedLogo.width,
+            42 / appliedLogo.height,
+          );
+          brand.width = Math.max(1, Math.round(appliedLogo.width * scale));
+          brand.height = Math.max(1, Math.round(appliedLogo.height * scale));
+          brand
+            .getContext("2d")
+            .drawImage(appliedLogo, 0, 0, brand.width, brand.height);
+        } else {
+          brand.width = 1;
+          brand.height = 1;
+        }
+        byId("logo-status").textContent = logoInvalid ? tr("logo.invalid") : "";
+        updateLogoControls();
+      }
+
+      function updateLogoControls() {
+        const busy =
+          logoLoading ||
+          readingUpdate ||
+          importingConfig ||
+          apiBusy ||
+          apiCancelling ||
+          Boolean(stagedUpdate);
+        byId("logo-file").disabled = busy;
+        byId("logo-remove").disabled = busy || !logoDraftCanvas;
+      }
+
+      function applyLogoConfig(config, canvas = logoDraftCanvas) {
+        logoDraft = config.logo_data_url;
+        appliedLogo = logoDraft ? canvas : null;
+        logoDraftCanvas = appliedLogo;
+      }
+
+      async function changeLogo(file) {
+        if (!file || byId("logo-file").disabled) return;
+        logoLoading = true;
+        logoInvalid = false;
+        updateControls();
+        try {
+          const value = await ConfigCodec.normalizeLogoFile(file);
+          const canvas = await ConfigCodec.decodeLogoDataUrl(value);
+          if (!canvas) throw new Error("Invalid logo");
+          logoDraft = value;
+          logoDraftCanvas = canvas;
+          markDraftDirty();
+        } catch {
+          logoInvalid = true;
+        } finally {
+          logoLoading = false;
+          renderLogo();
+          updateControls();
+        }
+      }
+
+      function removeLogo() {
+        if (byId("logo-remove").disabled) return;
+        logoDraft = undefined;
+        logoDraftCanvas = null;
+        logoInvalid = false;
+        markDraftDirty();
+        renderLogo();
+      }
 
       function renderReleaseInfo() {
         const info = DashboardI18n.releaseInfo(
@@ -838,6 +928,7 @@
       function saveDashboard() {
         if (
           importingConfig ||
+          logoLoading ||
           readingUpdate ||
           stagedUpdate ||
           apiBusy ||
@@ -1271,6 +1362,7 @@
         applyTheme(document.documentElement, state.config.theme_id);
         DashboardI18n.applyStatic(document, state.config.ui_locale);
         renderReleaseInfo();
+        renderLogo();
         renderRankingFeedback();
         renderCaptureBadges();
         renderUpdateFeedback();
@@ -1308,6 +1400,7 @@
         }
         return {
           ...state.config,
+          logo_data_url: logoDraft,
           ...(state.config.ui_locale !== undefined ||
           byId("locale-select").value !== "es-ES"
             ? { ui_locale: byId("locale-select").value }
@@ -1351,10 +1444,12 @@
       }
 
       function commitConfig(draft, messageKey, parameters = {}) {
+        if (logoLoading) return false;
         try {
           const config = ConfigCodec.parseConfig(draft);
           StoreGenerator.assertPayloadLimits({ ...payload, config });
           state.config = config;
+          applyLogoConfig(config);
           draftDirty = false;
           requestedConfig = null;
           updateSaveStatus();
@@ -1719,15 +1814,30 @@
         // Dashboard-style dark header.
         context.fillStyle = colors.dark;
         context.fillRect(0, 0, canvas.width, layout.headerHeight);
-        context.fillStyle = colors.accent;
-        roundRect(context, 48, 32, 46, 46, 8);
-        context.fill();
-        context.fillStyle = colors.black;
-        context.font = "700 28px Arial";
-        context.fillText("+", 62, 65);
+        let brandTextX = 112;
+        if (appliedLogo) {
+          const scale = Math.min(
+            132 / appliedLogo.width,
+            38 / appliedLogo.height,
+          );
+          const width = Math.max(1, Math.round(appliedLogo.width * scale));
+          const height = Math.max(1, Math.round(appliedLogo.height * scale));
+          context.fillStyle = colors.white;
+          roundRect(context, 48, 32, width + 8, 46, 6);
+          context.fill();
+          context.drawImage(appliedLogo, 52, 55 - height / 2, width, height);
+          brandTextX = 48 + width + 26;
+        } else {
+          context.fillStyle = colors.accent;
+          roundRect(context, 48, 32, 46, 46, 8);
+          context.fill();
+          context.fillStyle = colors.black;
+          context.font = "700 28px Arial";
+          context.fillText("+", 62, 65);
+        }
         context.fillStyle = colors.white;
         context.font = "700 18px Arial";
-        context.fillText(tr("dash.brand"), 112, 62);
+        context.fillText(tr("dash.brand"), brandTextX, 62);
 
         context.font = "700 50px Arial";
         context.fillText(
@@ -2172,6 +2282,7 @@
         if (
           !file ||
           importingConfig ||
+          logoLoading ||
           readingUpdate ||
           stagedUpdate ||
           apiBusy ||
@@ -2188,6 +2299,11 @@
             await ConfigCodec.readImportFile(file, "configBytes"),
             payload.store,
           );
+          const importedLogo = await ConfigCodec.decodeLogoDataUrl(
+            imported.logo_data_url,
+          );
+          const invalidLogo = Boolean(imported.logo_data_url && !importedLogo);
+          if (invalidLogo) delete imported.logo_data_url;
           const enriched = DashboardAnalytics.enrichConfigWithFallback(
             payload.reviews.filter((review) => !review.audit_status),
             imported,
@@ -2203,6 +2319,8 @@
             config: enriched.config,
           });
           state.config = enriched.config;
+          applyLogoConfig(enriched.config, importedLogo);
+          logoInvalid = invalidLogo;
           fillApiPreferences();
           draftDirty = false;
           requestedConfig = null;
@@ -2325,6 +2443,7 @@
           apiCancelling ||
           readingUpdate ||
           importingConfig ||
+          logoLoading ||
           stagedUpdate ||
           (!resume && (apiAttempted || apiUnresolved))
         ) {
@@ -2471,7 +2590,12 @@
 
       function updateControls() {
         const busy =
-          readingUpdate || importingConfig || apiBusy || apiCancelling;
+          readingUpdate ||
+          importingConfig ||
+          logoLoading ||
+          apiBusy ||
+          apiCancelling;
+        updateLogoControls();
         byId("update-file").disabled = busy || Boolean(stagedUpdate);
         byId("history-files").disabled = busy || Boolean(stagedUpdate);
         byId("backup-export").disabled = busy || Boolean(stagedUpdate);
@@ -2507,6 +2631,7 @@
           !file ||
           readingUpdate ||
           importingConfig ||
+          logoLoading ||
           apiBusy ||
           apiCancelling ||
           stagedUpdate
@@ -2537,6 +2662,7 @@
           !files.length ||
           readingUpdate ||
           importingConfig ||
+          logoLoading ||
           apiBusy ||
           apiCancelling ||
           stagedUpdate
@@ -2593,6 +2719,7 @@
           !stagedUpdate ||
           readingUpdate ||
           importingConfig ||
+          logoLoading ||
           apiBusy ||
           apiCancelling
         ) {
@@ -2636,6 +2763,7 @@
           });
           Object.assign(payload, next);
           state.config = enriched.config;
+          applyLogoConfig(enriched.config);
           fillApiPreferences();
           state.autoDetectedIds = new Set([
             ...state.autoDetectedIds,
@@ -2684,6 +2812,7 @@
         if (
           readingUpdate ||
           importingConfig ||
+          logoLoading ||
           apiBusy ||
           apiCancelling ||
           stagedUpdate
@@ -2798,12 +2927,19 @@
       });
       byId("locale-select").addEventListener("change", markDraftDirty);
       byId("theme-select").addEventListener("change", markDraftDirty);
+      byId("logo-file").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        await changeLogo(file);
+      });
+      byId("logo-remove").addEventListener("click", removeLogo);
       byId("store-goal").addEventListener("input", markDraftDirty);
       byId("default-person-goal").addEventListener("input", markDraftDirty);
       window.addEventListener("beforeunload", (event) => {
         if (
           hasUnsavedChanges() ||
           importingConfig ||
+          logoLoading ||
           readingUpdate ||
           apiBusy ||
           apiCancelling ||

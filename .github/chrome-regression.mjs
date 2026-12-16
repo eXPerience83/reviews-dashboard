@@ -50,7 +50,7 @@ async function file(selector,filename){
  await call("POST","/element/"+id+"/value",{text:filename,value:[filename]});
 }
 const demo=name=>path.join(root,"docs","demo",name);
-async function navigate(filename){assert(verifyHashedScripts(await fs.readFile(filename,"utf8")),"CSP hashes cover executable scripts");await call("POST","/url",{url:pathToFileURL(filename).href});assert.equal(await js("return location.protocol"),"file:");const footer=await js("return document.querySelector('footer')?.innerText||''");assert(footer.includes(requiredNotice),"required copyright notice visible in footer");assert(footer.includes("PolyForm Noncommercial License 1.0.0"),"software license retained");assert(!footer.includes("CC BY 4.0")&&!footer.includes("CC BY 3.0 DE"),"data credits not in compact footer");const generator=await js("return !!document.querySelector('#generator-about')");if(generator){await click("#generator-about summary");}else{await click("#footer-about");assert(await js("return document.activeElement?.dataset.tab==='info'&&!document.querySelector('[data-panel=info]').hidden"));}const about=await js("return document.querySelector('#generator-about,[data-panel=info]').innerText");assert(about.includes("CC BY 4.0")&&about.includes("CC BY 3.0 DE"),"independent data notices accessible in About");assert(await js("return ['release.apifyNotice','release.googleNotice','release.privacyNotice'].every(k=>!!document.querySelector('[data-i18n=\"'+k+'\"]')?.innerText.trim())&&!!document.querySelector('#info-fingerprint')?.innerText&&!!document.querySelector('#info-changes li')&&!!document.querySelector('a[href=\"https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md\"]')"),"complete About content available offline");if(generator){await click("#generator-about summary");}else{await click('[data-tab="summary"]');}assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);console.log("VISIBLE_NOTICES_PASS");}
+async function navigate(filename){assert(verifyHashedScripts(await fs.readFile(filename,"utf8")),"CSP hashes cover executable scripts");await call("POST","/url",{url:pathToFileURL(filename).href});await wait(()=>js("return !!document.querySelector('#release-footer')?.innerText.trim()"),"release metadata ready");assert.equal(await js("return location.protocol"),"file:");const footer=await js("return document.querySelector('footer')?.innerText||''");assert(footer.includes(requiredNotice),"required copyright notice visible in footer");assert(footer.includes("PolyForm Noncommercial License 1.0.0"),"software license retained");assert(!footer.includes("CC BY 4.0")&&!footer.includes("CC BY 3.0 DE"),"data credits not in compact footer");const generator=await js("return !!document.querySelector('#generator-about')");if(generator){await click("#generator-about summary");}else{await click("#footer-about");assert(await js("return document.activeElement?.dataset.tab==='info'&&!document.querySelector('[data-panel=info]').hidden"));}const about=await js("return document.querySelector('#generator-about,[data-panel=info]').innerText");assert(about.includes("CC BY 4.0")&&about.includes("CC BY 3.0 DE"),"independent data notices accessible in About");assert(await js("return ['release.apifyNotice','release.googleNotice','release.privacyNotice'].every(k=>!!document.querySelector('[data-i18n=\"'+k+'\"]')?.innerText.trim())&&!!document.querySelector('#info-fingerprint')?.innerText&&!!document.querySelector('#info-changes li')&&!!document.querySelector('a[href=\"https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md\"]')"),"complete About content available offline");if(generator){await click("#generator-about summary");}else{await click('[data-tab="summary"]');}assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);console.log("VISIBLE_NOTICES_PASS");}
 async function download(action,extension){
  // Isolate each download so repeated filenames and pending files cannot collide.
  const index=++downloadIndex;
@@ -159,6 +159,11 @@ try {
  async function verifyMetrics(count,ana,pablo){await setAll();await check(count,ana,pablo);}
  phase="demo generation and wrong configuration rejection";
  await navigate(gen);assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);
+ phase="local logo raster decoding";
+ const raster=await call("POST","/execute/async",{script:"const done=arguments[arguments.length-1];(async()=>{const c=document.createElement('canvas');c.width=800;c.height=400;const ctx=c.getContext('2d');ctx.fillStyle='#336699';ctx.fillRect(0,0,800,400);const result=[];for(const type of ['image/png','image/jpeg']){const blob=await new Promise(r=>c.toBlob(r,type));const url=await ConfigCodec.normalizeLogoFile(blob);const decoded=await ConfigCodec.decodeLogoDataUrl(url);result.push({type,width:decoded?.width,height:decoded?.height,png:url.startsWith('data:image/png;base64,')});}let rejected=false;try{await ConfigCodec.normalizeLogoFile(new Blob(['<svg>'+ ' '.repeat(30)],{type:'image/png'}));}catch{rejected=true;}done({result,rejected});})().catch(e=>done({error:String(e)}));",args:[]});
+ assert.deepEqual(raster,{result:[{type:"image/png",width:512,height:256,png:true},{type:"image/jpeg",width:512,height:256,png:true}],rejected:true});
+ console.log("LOGO_RASTER_DECODE_PASS");
+ phase="demo generation and wrong configuration rejection";
  for(const entry of regional){
    await select("#generator-locale",entry.tag);
    assert(await js("return document.documentElement.lang===arguments[0]&&DashboardI18n.formatLocale(arguments[0])===arguments[1]",entry.tag,entry.numberSupported&&entry.dateSupported?entry.tag:"es-ES"));
@@ -170,8 +175,56 @@ try {
  const cfg=await readJson(demo("config.json"));await fs.writeFile(wrong,JSON.stringify({...cfg,store:{id:"demo-other-store",title:"Otra tienda ficticia"}}));
  await file("#config-file",wrong);await wait(async()=>!(await ready("#generate-button")),"wrong config blocked");
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"correct config");
+ phase="generator local logo upload and reset";
+ const logoFile=path.join(tmp,"synthetic-logo.png");
+ await fs.writeFile(logoFile,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAIAAAD4YuoOAAAAIElEQVR4nGM87NDAQEvARFPTRy0YtWDUglELRi2gEgAAjwQBo+YyD88AAAAASUVORK5CYII=","base64"));
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"logo preview");
+ assert(await js("return !document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-preview').width===32&&document.querySelector('#logo-preview').height===16"));
+ const branded=await download(()=>click("#generate-button"),".html");assert((await embedded(branded)).config.logo_data_url.startsWith("data:image/png;base64,"));
+ await click("#logo-remove");assert(await js("return document.querySelector('#logo-preview').hidden"));
+ phase="demo generation and wrong configuration rejection";
  await logCheck();
- const initial=await download(()=>click("#generate-button"),".html");assertPayload(await embedded(initial),7);
+ const initial=await download(()=>click("#generate-button"),".html");assertPayload(await embedded(initial),7);assert.equal((await embedded(initial)).config.logo_data_url,undefined);
+ phase="dashboard local logo preview, persistence and reset";
+ await newTab();await navigate(branded);assert(await js("return !document.querySelector('#brand-logo').hidden&&document.querySelector('#brand-mark').hidden"));
+ await tab("ranking");const brandedJpg=await download(()=>nativeClick("#ranking-export"),".jpg");await verifyJpg(brandedJpg);
+ const logoPixel=await call("POST","/execute/async",{script:"const done=arguments[arguments.length-1];(async()=>{const bytes=Uint8Array.from(atob(arguments[0]),c=>c.charCodeAt(0));const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();done(Array.from(ctx.getImageData(80,55,1,1).data));})().catch(e=>done({error:String(e)}));",args:[(await fs.readFile(brandedJpg)).toString("base64")]});
+ assert(Array.isArray(logoPixel)&&Math.abs(logoPixel[0]-195)<30&&Math.abs(logoPixel[1]-64)<30&&Math.abs(logoPixel[2]-128)<30,"branded ranking includes synthetic logo pixels");
+ await tab("config");
+ await js("document.querySelector('#theme-select').focus()");
+ await call("POST","/actions",{actions:[{type:"key",id:"logo-keyboard",actions:[{type:"keyDown",value:"\uE004"},{type:"keyUp",value:"\uE004"}]}]});
+ assert(await js("const e=document.querySelector('#logo-file');const r=e.getBoundingClientRect();const s=getComputedStyle(e);return document.activeElement===e&&e.matches(':focus-visible')&&r.width>1&&r.height>1&&s.clip==='auto'&&s.outlineStyle!=='none'"),"native logo file input has visible keyboard focus");
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"dashboard logo preview");
+ await click("#logo-remove");await click("#apply-config");assert(await js("return document.querySelector('#brand-logo').hidden&&!document.querySelector('#brand-mark').hidden"));
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"dashboard replacement logo");await click("#apply-config");
+ const logoCfg=await exportConfig();assert(logoCfg.logo_data_url.startsWith("data:image/png;base64,"));
+ const logoSaved=await download(()=>click("#dashboard-save"),".html");await click("#dashboard-save-confirm");assert.equal((await embedded(logoSaved)).config.logo_data_url,logoCfg.logo_data_url);
+ await tab("update");const logoBackup=await download(()=>nativeClick("#backup-export"),".json");assert.equal((await readJson(logoBackup)).payload.config.logo_data_url,logoCfg.logo_data_url);
+ await newTab();await navigate(gen);await file("#backup-file",logoBackup);await wait(()=>ready("#restore-backup"),"logo restore available");const logoRestored=await download(async()=>{await click("#restore-backup");await confirm();},".html");assert.equal((await embedded(logoRestored)).config.logo_data_url,logoCfg.logo_data_url);
+ await newTab();await navigate(logoRestored);assert(await js("return !document.querySelector('#brand-logo').hidden"));
+ console.log("LOGO_PORTABILITY_PASS");
+ phase="logo isolation across distinct store selection identities";
+ await newTab();await navigate(gen);
+ const ambiguousStores=path.join(tmp,"synthetic-logo-store-isolation.jsonl");
+ const identityRows=[
+   {storeId:"demo-shared-local-id",title:"Synthetic local-only store",reviewId:"demo-logo-isolation-1",publishedAtDate:"2026-11-10T12:00:00.000Z",scrapedAt:"2026-11-28T12:00:00.000Z",stars:5,text:"Synthetic fixture"},
+   {storeId:"demo-shared-local-id",placeId:"demo-fictional-place-id",title:"Synthetic stable store",reviewId:"demo-logo-isolation-2",publishedAtDate:"2026-11-10T12:00:00.000Z",scrapedAt:"2026-11-28T12:00:00.000Z",stars:5,text:"Synthetic fixture"},
+ ];
+ await fs.writeFile(ambiguousStores,identityRows.map(row=>JSON.stringify(row)).join("\n")+"\n");
+ await file("#review-files",ambiguousStores);
+ await wait(()=>js("return document.querySelectorAll('#store-selector option').length===3"),"two distinct store identities");
+ const storeKeys=await js("return Array.from(document.querySelector('#store-selector').options).map(o=>o.value).filter(Boolean)");
+ assert.equal(storeKeys.length,2);
+ assert(storeKeys.includes("id:demo-shared-local-id")&&storeKeys.includes("placeId:demo-fictional-place-id"));
+ assert(await js("return ConfigCodec.sameStoreIdentity({id:'demo-shared-local-id'},{id:'demo-shared-local-id',placeId:'demo-fictional-place-id'})"),"legacy identity match would carry logo");
+ await select("#store-selector","id:demo-shared-local-id");await wait(()=>ready("#generate-button"),"local store selected");
+ await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"first store logo preview");
+ const isolatedA=await download(()=>click("#generate-button"),".html");assert((await embedded(isolatedA)).config.logo_data_url);
+ await select("#store-selector","placeId:demo-fictional-place-id");await wait(()=>ready("#generate-button"),"stable store selected");
+ assert(await js("return document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-remove').disabled"),"logo draft cleared when store key changes");
+ const isolatedB=await download(()=>click("#generate-button"),".html");const bPayload=await embedded(isolatedB);assert.equal(bPayload.store.placeId,"demo-fictional-place-id");assert.equal(bPayload.config.logo_data_url,undefined);
+ await select("#store-selector","id:demo-shared-local-id");assert(await js("return document.querySelector('#logo-preview').hidden"),"old logo draft not revived");
+ console.log("LOGO_STORE_ISOLATION_PASS");
  phase="demo initial and localized UI";await newTab();await navigate(initial);assert(await js("return document.querySelector('#period-select').value===DashboardAnalytics.DEFAULT_PERIOD_ID"));await verifyMetrics(5,1,0);
  for(const locale of locs){
    await tab("config");await select("#locale-select",locale);await click("#apply-config");await verifyMetrics(5,1,0);

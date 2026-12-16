@@ -115,6 +115,197 @@
       return THEME_IDS.includes(value) ? value : "blue";
     }
 
+    // Only bounded PNG data URLs are portable. The browser must still decode
+    // and normalize uploaded raster images before displaying or saving them.
+    const LOGO_MAX_BYTES = 512 * 1024;
+    const LOGO_MAX_DIMENSION = 512;
+    const LOGO_UPLOAD_MAX_BYTES = 2 * 1024 * 1024;
+    const LOGO_UPLOAD_MAX_DIMENSION = 2048;
+    const LOGO_PREFIX = "data:image/png;base64,";
+
+    function normalizeLogoDataUrl(value) {
+      if (
+        typeof value !== "string" ||
+        !value.startsWith(LOGO_PREFIX) ||
+        value.length > LOGO_PREFIX.length + Math.ceil(LOGO_MAX_BYTES / 3) * 4
+      ) {
+        return undefined;
+      }
+      const encoded = value.slice(LOGO_PREFIX.length);
+      let decoded;
+      try {
+        decoded = atob(encoded);
+      } catch {
+        return undefined;
+      }
+      if (
+        decoded.length < 45 ||
+        decoded.length > LOGO_MAX_BYTES ||
+        btoa(decoded) !== encoded ||
+        !decoded.startsWith("\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") ||
+        !decoded.endsWith("\x00\x00\x00\x00IEND\xaeB\x60\x82")
+      ) {
+        return undefined;
+      }
+      const bytes = Uint8Array.from(decoded, (char) => char.charCodeAt(0));
+      const view = new DataView(bytes.buffer);
+      const width = view.getUint32(16);
+      const height = view.getUint32(20);
+      if (
+        width < 1 ||
+        height < 1 ||
+        width > LOGO_MAX_DIMENSION ||
+        height > LOGO_MAX_DIMENSION
+      ) {
+        return undefined;
+      }
+      return value;
+    }
+
+    function logoRasterInfo(bytes) {
+      if (!(bytes instanceof Uint8Array) || bytes.length < 24) {
+        return undefined;
+      }
+      const view = new DataView(
+        bytes.buffer,
+        bytes.byteOffset,
+        bytes.byteLength,
+      );
+      // PNG signature and the mandatory first IHDR chunk.
+      if (
+        view.getUint32(0) === 0x89504e47 &&
+        view.getUint32(4) === 0x0d0a1a0a &&
+        view.getUint32(8) === 13 &&
+        view.getUint32(12) === 0x49484452
+      ) {
+        return {
+          type: "image/png",
+          width: view.getUint32(16),
+          height: view.getUint32(20),
+        };
+      }
+      // Walk JPEG segments, never entropy-coded data. Accept ordinary
+      // baseline and progressive JPEG only, not arbitrary image formats.
+      if (view.getUint16(0) !== 0xffd8) return undefined;
+      let offset = 2;
+      while (offset + 3 < bytes.length) {
+        if (bytes[offset++] !== 0xff) return undefined;
+        while (offset < bytes.length && bytes[offset] === 0xff) offset++;
+        const marker = bytes[offset++];
+        if (
+          marker === undefined ||
+          marker === 0xd9 ||
+          marker === 0xda ||
+          offset + 2 > bytes.length
+        ) {
+          return undefined;
+        }
+        const length = view.getUint16(offset);
+        if (length < 2 || offset + length > bytes.length) return undefined;
+        if (marker === 0xc0 || marker === 0xc2) {
+          if (length < 8) return undefined;
+          return {
+            type: "image/jpeg",
+            width: view.getUint16(offset + 5),
+            height: view.getUint16(offset + 3),
+          };
+        }
+        offset += length;
+      }
+      return undefined;
+    }
+
+    function logoFits(info, maximum) {
+      return (
+        info &&
+        info.width > 0 &&
+        info.height > 0 &&
+        info.width <= maximum &&
+        info.height <= maximum
+      );
+    }
+
+    async function decodeLogoRaster(bytes, maximum) {
+      const info = logoRasterInfo(bytes);
+      if (!logoFits(info, maximum)) {
+        throw new Error("Imagen de logotipo no válida o demasiado grande.");
+      }
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: info.type }),
+      );
+      try {
+        if (!logoFits(bitmap, maximum)) {
+          throw new Error("Dimensiones de logotipo no válidas.");
+        }
+        const scale = Math.min(
+          1,
+          LOGO_MAX_DIMENSION / Math.max(bitmap.width, bitmap.height),
+        );
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("No se pudo preparar el logotipo.");
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        return canvas;
+      } finally {
+        bitmap.close();
+      }
+    }
+
+    async function normalizeLogoFile(file) {
+      if (
+        !file ||
+        !Number.isSafeInteger(file.size) ||
+        file.size < 24 ||
+        file.size > LOGO_UPLOAD_MAX_BYTES
+      ) {
+        throw new Error("Archivo de logotipo no válido o demasiado grande.");
+      }
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (bytes.length !== file.size) {
+        throw new Error("Archivo de logotipo incompleto.");
+      }
+      const info = logoRasterInfo(bytes);
+      if (
+        !logoFits(info, LOGO_UPLOAD_MAX_DIMENSION) ||
+        (file.type && file.type !== info.type)
+      ) {
+        throw new Error("El logotipo debe ser una imagen PNG o JPEG válida.");
+      }
+      let canvas = await decodeLogoRaster(bytes, LOGO_UPLOAD_MAX_DIMENSION);
+      // A complex PNG can exceed the storage budget even at 512 pixels.
+      // Reduce both dimensions proportionally rather than crop or stretch.
+      for (;;) {
+        const url = normalizeLogoDataUrl(canvas.toDataURL("image/png"));
+        if (url !== undefined) return url;
+        if (canvas.width === 1 && canvas.height === 1) {
+          throw new Error("No se pudo normalizar el logotipo.");
+        }
+        const smaller = document.createElement("canvas");
+        smaller.width = Math.max(1, Math.round(canvas.width / 2));
+        smaller.height = Math.max(1, Math.round(canvas.height / 2));
+        const context = smaller.getContext("2d");
+        if (!context) throw new Error("No se pudo preparar el logotipo.");
+        context.drawImage(canvas, 0, 0, smaller.width, smaller.height);
+        canvas = smaller;
+      }
+    }
+
+    async function decodeLogoDataUrl(value) {
+      const url = normalizeLogoDataUrl(value);
+      if (url === undefined) return null;
+      try {
+        const bytes = Uint8Array.from(
+          atob(url.slice(LOGO_PREFIX.length)),
+          (char) => char.charCodeAt(0),
+        );
+        return await decodeLogoRaster(bytes, LOGO_MAX_DIMENSION);
+      } catch {
+        return null;
+      }
+    }
+
     class ConfigValidationError extends Error {
       constructor(message, diagnosticContext = null) {
         super(message);
@@ -607,6 +798,10 @@
       if (config.theme_id !== undefined) {
         normalized.theme_id = normalizeThemeId(config.theme_id);
       }
+      const logo = normalizeLogoDataUrl(config.logo_data_url);
+      if (logo !== undefined) {
+        normalized.logo_data_url = logo;
+      }
       if (config.acquisition !== undefined) {
         normalized.acquisition = normalizeAcquisition(config.acquisition);
       }
@@ -647,6 +842,14 @@
       normalizeLocale,
       exportConfig,
       normalizeThemeId,
+      normalizeLogoDataUrl,
+      logoRasterInfo,
+      normalizeLogoFile,
+      decodeLogoDataUrl,
+      LOGO_UPLOAD_MAX_BYTES,
+      LOGO_UPLOAD_MAX_DIMENSION,
+      LOGO_MAX_BYTES,
+      LOGO_MAX_DIMENSION,
       normalizeAlias,
       normalizeIdentifier,
       madridDateKey,

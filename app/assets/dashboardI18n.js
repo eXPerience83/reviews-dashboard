@@ -13,6 +13,14 @@
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const CATALAN_MESSAGES = Object.freeze({
+      "release.change.logo":
+        "Logotip local opcional per botiga en el generador, el tauler i el rànquing JPG.",
+      "logo.label": "Logotip opcional",
+      "logo.help":
+        "PNG o JPEG, fins a 2 MiB i 2048 × 2048 px. Utilitza imatges autoritzades. El logotip acompanya els fitxers exportats.",
+      "logo.remove": "Traure el logotip",
+      "logo.invalid":
+        "No s’ha pogut carregar el logotip. Utilitza una imatge PNG o JPEG vàlida dins dels límits.",
       "release.servicesHeading": "Serveis externs",
       "release.apifyNotice":
         "Apify i l’actor Compass Google Maps Reviews Scraper, mantingut per Apify, són serveis externs opcionals per a ús empresarial. Utilitza el teu compte i testimoni d’accés. El codi de l’actor no es distribueix amb aquest programari; les seues condicions i els drets de tercers són independents de PolyForm.",
@@ -805,6 +813,14 @@
           "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
       }),
       "eu-ES": Object.freeze({
+        "release.change.logo":
+          "Aukerako logotipo lokala denda bakoitzerako sorgailuan, panelean eta JPG sailkapenean.",
+        "logo.label": "Aukerako logotipoa",
+        "logo.help":
+          "PNG edo JPEG, gehienez 2 MiB eta 2048 × 2048 px. Erabili baimendutako irudiak. Logotipoa esportatutako fitxategiekin doa.",
+        "logo.remove": "Kendu logotipoa",
+        "logo.invalid":
+          "Ezin izan da logotipoa kargatu. Erabili mugak betetzen dituen PNG edo JPEG irudi baliozkoa.",
         "release.servicesHeading": "Kanpoko zerbitzuak",
         "release.apifyNotice":
           "Apify eta Apifyk mantentzen duen Compass Google Maps Reviews Scraper actorra enpresa-erabilerako aukerako kanpoko zerbitzuak dira. Erabili zure kontua eta tokena. Actorraren kodea ez da software honekin banatzen; haren baldintzak eta hirugarrenen eskubideak PolyFormetik bereizita daude.",
@@ -1487,6 +1503,14 @@
         "gen.fileNoteEnd": ", JSON zerrendak eta",
       }),
       "gl-ES": Object.freeze({
+        "release.change.logo":
+          "Logotipo local opcional por tenda no xerador, no panel e na clasificación JPG.",
+        "logo.label": "Logotipo opcional",
+        "logo.help":
+          "PNG ou JPEG, ata 2 MiB e 2048 × 2048 px. Usa imaxes autorizadas. O logotipo acompaña os ficheiros exportados.",
+        "logo.remove": "Quitar o logotipo",
+        "logo.invalid":
+          "Non se puido cargar o logotipo. Usa unha imaxe PNG ou JPEG válida dentro dos límites.",
         "release.servicesHeading": "Servizos externos",
         "release.apifyNotice":
           "Apify e o actor Compass Google Maps Reviews Scraper, mantido por Apify, son servizos externos opcionais de uso empresarial. Utiliza a túa propia conta e token. O código do actor non se distribúe con este software; as súas condicións e os dereitos de terceiros son independentes de PolyForm.",
@@ -2170,6 +2194,14 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "pt-PT": Object.freeze({
+        "release.change.logo":
+          "Logótipo local opcional por loja no gerador, no painel e no ranking JPG.",
+        "logo.label": "Logótipo opcional",
+        "logo.help":
+          "PNG ou JPEG, até 2 MiB e 2048 × 2048 px. Utilize imagens autorizadas. O logótipo acompanha os ficheiros exportados.",
+        "logo.remove": "Remover logótipo",
+        "logo.invalid":
+          "Não foi possível carregar o logótipo. Utilize uma imagem PNG ou JPEG válida dentro dos limites.",
         "release.servicesHeading": "Serviços externos",
         "release.apifyNotice":
           "Apify e o actor Compass Google Maps Reviews Scraper, mantido pela Apify, são serviços externos opcionais para uso empresarial. Utilize a sua própria conta e token. O código do actor não é distribuído com este software; as suas condições e os direitos de terceiros são independentes da PolyForm.",
@@ -2847,6 +2879,14 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "it-IT": Object.freeze({
+        "release.change.logo":
+          "Logo locale facoltativo per negozio nel generatore, nella dashboard e nella classifica JPG.",
+        "logo.label": "Logo facoltativo",
+        "logo.help":
+          "PNG o JPEG, fino a 2 MiB e 2048 × 2048 px. Usa immagini autorizzate. Il logo accompagna i file esportati.",
+        "logo.remove": "Rimuovi logo",
+        "logo.invalid":
+          "Impossibile caricare il logo. Usa un’immagine PNG o JPEG valida entro i limiti.",
         "release.servicesHeading": "Servizi esterni",
         "release.apifyNotice":
           "Apify e l’actor Compass Google Maps Reviews Scraper, mantenuto da Apify, sono servizi esterni facoltativi per uso aziendale. Usa il tuo account e token. Il codice dell’actor non è distribuito con questo software; le sue condizioni e i diritti di terzi sono indipendenti da PolyForm.",
@@ -3539,6 +3579,36 @@
       }),
     });
     const MESSAGES = {
+      "release.change.logo": [
+        "Logotipo local opcional por tienda en el generador, el dashboard y el ranking JPG.",
+        "Optional local logo per store in the generator, dashboard and JPG ranking.",
+        "Logo local facultatif par magasin dans le générateur, le tableau de bord et le classement JPG.",
+        "Optionales lokales Logo pro Geschäft im Generator, Dashboard und JPG-Ranking.",
+      ],
+      "logo.label": [
+        "Logotipo opcional",
+        "Optional logo",
+        "Logo facultatif",
+        "Optionales Logo",
+      ],
+      "logo.help": [
+        "PNG o JPEG, hasta 2 MiB y 2048 × 2048 px. Usa imágenes autorizadas. El logo viaja con los archivos exportados.",
+        "PNG or JPEG, up to 2 MiB and 2048 × 2048 px. Use authorized images. The logo travels with exported files.",
+        "PNG ou JPEG, jusqu’à 2 Mio et 2048 × 2048 px. Utilisez des images autorisées. Le logo accompagne les fichiers exportés.",
+        "PNG oder JPEG, bis zu 2 MiB und 2048 × 2048 px. Verwenden Sie autorisierte Bilder. Das Logo ist in exportierten Dateien enthalten.",
+      ],
+      "logo.remove": [
+        "Quitar logotipo",
+        "Remove logo",
+        "Retirer le logo",
+        "Logo entfernen",
+      ],
+      "logo.invalid": [
+        "No se ha podido cargar el logotipo. Usa una imagen PNG o JPEG válida dentro de los límites.",
+        "The logo could not be loaded. Use a valid PNG or JPEG image within the limits.",
+        "Impossible de charger le logo. Utilisez une image PNG ou JPEG valide respectant les limites.",
+        "Das Logo konnte nicht geladen werden. Verwenden Sie ein gültiges PNG oder JPEG innerhalb der Grenzen.",
+      ],
       "release.servicesHeading": [
         "Servicios externos",
         "External services",

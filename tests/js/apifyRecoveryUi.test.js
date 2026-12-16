@@ -79,6 +79,7 @@ function fixture(variant, status, bounded = false) {
     ${source.slice(start, end)}
     let apiBusy = false, apiCancelling = false, readingUpdate = false;
     let importingConfig = false, reviewLoading = false, configLoading = false;
+    let logoLoading = false;
     let stagedUpdate = null, apiStaged = null, apiAttempted = false;
     let apiUnresolved = false, apiCancelRequested = false, apiClient = null;
     let apiContext = null, apiRunContext = null, apiFeedback = null;
@@ -108,6 +109,10 @@ function fixture(variant, status, bounded = false) {
     };
     ({
       acquire: ${variant.handler},
+      setLogoLoading: (value) => {
+        logoLoading = value;
+        configLoading = value;
+      },
       changeLocale: (value) => {
         uiLocale = value;
         state.config.ui_locale = value;
@@ -139,6 +144,21 @@ function fixture(variant, status, bounded = false) {
     },
   );
   return { ...harness, calls, posts: () => posts };
+}
+
+for (const variant of variants) {
+  test(`${variant.handler} blocks acquisition while processing a logo`, async () => {
+    const f = fixture(variant, 403);
+    f.setLogoLoading(true);
+    await f.acquire(false);
+    await f.acquire(true);
+    assert.equal(f.posts(), 0);
+    assert.equal(f.calls.length, 0);
+    assert.equal(f.state().attempted, false);
+    f.setLogoLoading(false);
+    await f.acquire(false);
+    assert.equal(f.posts(), 1);
+  });
 }
 
 for (const variant of variants) {

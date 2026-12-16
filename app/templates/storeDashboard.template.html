@@ -14,6 +14,9 @@
     .hero { padding: 28px max(22px, calc((100% - 1440px) / 2)); background: var(--black); color: #fff; }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; }
     .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 9px; background: var(--theme-accent); color: #000; font-size: 1.4rem; }
+    .brand-mark[hidden], .brand-logo[hidden], .logo-preview[hidden] { display: none; }
+    .brand-logo { display: block; flex-shrink: 0; max-width: 148px; max-height: 50px; background: #fff; padding: 4px; border-radius: 6px; }
+    .logo-preview { display: block; max-width: 180px; max-height: 90px; width: auto; height: auto; margin: 8px 0; object-fit: contain; }
     h1 { margin: 26px 0 8px; max-width: 980px; font-size: clamp(2rem, 6vw, 4rem); line-height: 1; }
     .hero p { margin: 0; color: #d0d5dd; }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -85,7 +88,9 @@
     .btn.dark { border-color: var(--black); background: var(--black); color: #fff; }
     .btn.danger { color: var(--red); }
     .small-btn { padding: 6px 8px; font-size: .75rem; }
-    input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    input[type="file"]:not(#logo-file) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #logo-file { display: block; width: 100%; min-width: 0; max-width: 100%; }
+    #logo-file:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .config-box { padding: 14px; border-radius: 14px; background: var(--soft); }
     .config-box label { display: block; margin-bottom: 7px; font-weight: 750; }
@@ -113,7 +118,7 @@
 </head>
 <body>
   <header class="hero">
-    <div class="brand"><span class="brand-mark">+</span><span data-i18n="dash.brand">Dashboard reseñas Google</span></div>
+    <div class="brand"><span id="brand-mark" class="brand-mark">+</span><canvas id="brand-logo" class="brand-logo" aria-hidden="true" hidden></canvas><span data-i18n="dash.brand">Dashboard reseñas Google</span></div>
     <h1 id="store-title">Tienda</h1>
     <p id="store-address"></p>
     <div class="badges"><span id="capture-badge" class="badge"></span><span id="snapshot-badge" class="badge"></span><span id="source-badge" class="badge"></span><span id="build-badge" class="badge"></span><span class="badge" data-i18n="dash.local">HTML autónomo · sesión local</span></div>
@@ -202,6 +207,7 @@
       <div class="config-grid">
         <div class="config-box"><label for="locale-select" data-i18n="language">Idioma</label><select id="locale-select"><option value="es-ES">Español</option><option value="en">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português (Portugal)</option><option value="it-IT">Italiano</option><option value="ca-ES-valencia">Valencià</option><option value="ca-ES">Català</option><option value="eu-ES">Euskara</option><option value="gl-ES">Galego</option></select><p class="small muted" data-i18n="dash.localeNote">Idioma de interfaz (experimental). Los datos originales y los diagnósticos externos desconocidos no se traducen.</p></div>
         <div class="config-box"><label for="theme-select" data-i18n="dash.theme">Tema visual</label><select id="theme-select"><option value="blue" data-i18n="theme.blue" selected>Azul</option><option value="yellow" data-i18n="theme.yellow">Amarillo</option><option value="green" data-i18n="theme.green">Verde</option><option value="warm-orange" data-i18n="theme.warm-orange">Naranja cálido</option><option value="violet" data-i18n="theme.violet">Violeta</option></select><p class="small muted" data-i18n="dash.themeNote">Se aplica al dashboard y al ranking JPG al pulsar Aplicar todos los cambios.</p></div>
+        <div class="config-box"><label for="logo-file" data-i18n="logo.label">Logotipo opcional</label><input id="logo-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"><p class="small muted" data-i18n="logo.help">PNG o JPEG, hasta 2 MiB y 2048 × 2048 px. Usa imágenes autorizadas. El logo viaja con los archivos exportados.</p><canvas id="logo-preview" class="logo-preview" aria-hidden="true" hidden></canvas><button id="logo-remove" class="btn" type="button" disabled data-i18n="logo.remove">Quitar logotipo</button><p id="logo-status" class="small muted" role="status"></p></div>
         <div class="config-box"><label for="store-goal" data-i18n="dash.storeGoal">Objetivo mensual de tienda</label><input id="store-goal" type="number" min="0"><label for="default-person-goal" style="margin-top: 9px" data-i18n="dash.staffGoal">Objetivo comercial por defecto</label><input id="default-person-goal" type="number" min="0"></div>
         <div class="config-box"><label for="new-person-name" data-i18n="dash.newStaff">Nuevo comercial</label><input id="new-person-name" placeholder="Nombre" data-i18n-placeholder="name"><label for="new-person-aliases" style="margin-top: 9px" data-i18n="dash.aliases">Aliases separados por comas</label><input id="new-person-aliases" placeholder="alias, apodo" data-i18n-placeholder="dash.aliasPlaceholder"><button id="add-person" class="btn primary" type="button" style="margin-top: 10px" data-i18n="dash.addStaff">Añadir activo y en ranking</button></div>
       </div>

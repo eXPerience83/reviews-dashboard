@@ -42,6 +42,8 @@
     .release-about { overflow-wrap: anywhere; text-align: left; }
     .release-about summary { cursor: pointer; font-weight: 750; text-align: center; }
     .release-about summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .logo-preview { display: block; max-width: 180px; max-height: 90px; width: auto; height: auto; margin: 8px 0; object-fit: contain; }
+    .logo-preview[hidden] { display: none; }
     .release-footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
     .release-footer-section h2 { font-size: .9rem; font-weight: 750; margin: 0 0 6px; color: inherit; }
     .release-footer-section p + p { margin-top: 10px; }
@@ -146,6 +148,14 @@
         <li><span data-i18n="config">Configuración</span><strong id="config-summary">Sin cargar</strong></li>
         <li><span data-i18n="gen.importedReviews">Reseñas importadas</span><strong id="review-count">0</strong></li>
       </ul>
+      <div id="logo-controls" hidden>
+        <label for="logo-file" data-i18n="logo.label">Logotipo opcional</label>
+        <input id="logo-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+        <p class="hint" data-i18n="logo.help">PNG o JPEG, hasta 2 MiB y 2048 × 2048 px. Usa imágenes autorizadas. El logo viaja con los archivos exportados.</p>
+        <canvas id="logo-preview" class="logo-preview" aria-hidden="true" hidden></canvas>
+        <button id="logo-remove" type="button" disabled data-i18n="logo.remove">Quitar logotipo</button>
+        <p id="logo-status" class="hint" role="status"></p>
+      </div>
       <p id="error-message" class="error" role="alert"></p>
       <div class="actions">
         <button id="generate-button" type="button" disabled data-i18n="gen.generate">Generar dashboard</button>
@@ -217,6 +227,12 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     const backupInput = document.getElementById("backup-file");
     const restoreButton = document.getElementById("restore-backup");
     const configInput = document.getElementById("config-file");
+    const logoInput = document.getElementById("logo-file");
+    const logoRemove = document.getElementById("logo-remove");
+    const logoPreview = document.getElementById("logo-preview");
+    let configLogo = null;
+    let logoOverride = null;
+    let logoInvalid = false;
     const generateButton = document.getElementById("generate-button");
     const removeConfigButton = document.getElementById("remove-config-button");
     const selectionPanel = document.getElementById("selection-panel");
@@ -262,6 +278,76 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       renderApiFeedback();
       renderGeneralFeedback();
       renderReleaseInfo();
+      renderLogoStatus();
+    }
+
+    function renderLogoStatus() {
+      document.getElementById("logo-status").textContent = logoInvalid ? tr("logo.invalid") : "";
+    }
+
+    function selectedLogo() {
+      const selection = state.selection;
+      const storeId = selection?.selected_store_id;
+      if (!storeId || !selection.can_generate) return null;
+      if (logoOverride?.storeId === storeId) return logoOverride.canvas;
+      return selection.config_matches ? configLogo : null;
+    }
+
+    function renderLogo() {
+      const enabled = Boolean(state.selection?.can_generate);
+      const canvas = selectedLogo();
+      const busy = apiBusy || apiCancelling || reviewLoading || configLoading;
+      document.getElementById("logo-controls").hidden = !enabled;
+      logoInput.disabled = !enabled || busy;
+      logoRemove.disabled = !canvas || busy;
+      logoPreview.hidden = !canvas;
+      logoPreview.width = canvas?.width || 1;
+      logoPreview.height = canvas?.height || 1;
+      if (canvas) logoPreview.getContext("2d").drawImage(canvas, 0, 0);
+      renderLogoStatus();
+    }
+
+    async function changeLogo() {
+      const file = logoInput.files?.[0];
+      logoInput.value = "";
+      const storeId = state.selection?.selected_store_id;
+      if (!file || !storeId || logoInput.disabled) return;
+      configLoading = true;
+      logoInvalid = false;
+      apiControls();
+      try {
+        const value = await ConfigCodec.normalizeLogoFile(file);
+        const canvas = await ConfigCodec.decodeLogoDataUrl(value);
+        if (!canvas) throw new Error("Invalid logo");
+        if (state.selection?.selected_store_id === storeId) {
+          logoOverride = { storeId, value, canvas };
+          setDownloadFeedback("");
+        }
+      } catch {
+        logoInvalid = true;
+      } finally {
+        configLoading = false;
+        apiControls();
+      }
+    }
+
+    function removeLogo() {
+      const storeId = state.selection?.selected_store_id;
+      if (!storeId || logoRemove.disabled) return;
+      logoOverride = { storeId, value: undefined, canvas: null };
+      logoInvalid = false;
+      setDownloadFeedback("");
+      renderLogo();
+    }
+
+    async function verifyPortableLogo(config) {
+      if (!config?.logo_data_url) return null;
+      const canvas = await ConfigCodec.decodeLogoDataUrl(config.logo_data_url);
+      if (!canvas) {
+        delete config.logo_data_url;
+        logoInvalid = true;
+      }
+      return canvas;
     }
 
     function renderReleaseInfo() {
@@ -491,6 +577,10 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       state.selectedStoreId = state.selection.selected_store_id;
       state.selectedCaptureId = state.selection.selected_capture_id;
       state.selectedMode = state.selection.mode;
+      if (logoOverride && logoOverride.storeId !== state.selection.selected_store_id) {
+        logoOverride = null;
+        logoInvalid = false;
+      }
 
       selectionPanel.hidden = state.captures.length === 0;
       document.getElementById("store-selector-block").hidden = !state.selection.multiple_stores;
@@ -574,6 +664,7 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       errorMessage.textContent = (state.error ? state.error() : "") || (invalidConfig ? tr("gen.invalidConfig") : "") || DashboardI18n.generatorDiagnostic(uiLocale, selection.blocking_message);
       removeConfigButton.hidden = !state.config && !invalidConfig;
       generateButton.disabled = apiBusy || apiCancelling || reviewLoading || configLoading || invalidConfig || Boolean(state.error) || !selection.can_generate;
+      renderLogo();
     }
 
     async function readReviewFiles() {
@@ -621,9 +712,13 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       setDownloadFeedback("");
       const file = configInput.files?.[0];
       state.config = null;
+      configLogo = null;
+      logoOverride = null;
+      logoInvalid = false;
       try {
         if (file) {
           state.config = ConfigCodec.parseConfig(await ConfigCodec.readImportFile(file, "configBytes"));
+          configLogo = await verifyPortableLogo(state.config);
           if (state.config.ui_locale !== undefined) applyLocale(state.config.ui_locale);
         }
       } catch (error) {
@@ -646,6 +741,14 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
           state.selectedMode,
         );
         payload.config = payload.config || StoreGenerator.createDefaultConfig(payload.store);
+        if (
+          logoOverride &&
+          logoOverride.storeId === state.selectedStoreId &&
+          state.selection?.selected_store_id === state.selectedStoreId &&
+          state.selection?.selected_capture?.store_id === state.selectedStoreId
+        ) {
+          payload.config = ConfigCodec.parseConfig({ ...payload.config, logo_data_url: logoOverride.value });
+        }
         if (uiLocale !== "es-ES" || payload.config.ui_locale !== undefined) {
           payload.config = ConfigCodec.parseConfig({ ...payload.config, ui_locale: uiLocale });
         }
@@ -689,6 +792,7 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       apiControls();
       try {
         const payload = StoreGenerator.parseDashboardBackup(await ConfigCodec.readImportFile(file, "backupBytes"));
+        await verifyPortableLogo(payload.config);
         if (!window.confirm(tr("gen.restoreConfirm", { store: payload.store.title || payload.store.id, count: formatCount(payload.reviews.length) }))) return;
         downloadPayload(payload);
         setBackupFeedback(() => tr("gen.restoreReady"));
@@ -753,6 +857,8 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       restoreButton.addEventListener("click", restoreBackup);
       reviewInput.addEventListener("change", readReviewFiles);
       configInput.addEventListener("change", readConfigFile);
+      logoInput.addEventListener("change", changeLogo);
+      logoRemove.addEventListener("click", removeLogo);
       storeSelector.addEventListener("change", () => {
         state.error = "";
         setDownloadFeedback("");
@@ -776,6 +882,9 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       });
       removeConfigButton.addEventListener("click", () => {
         state.config = null;
+        configLogo = null;
+        logoOverride = null;
+        logoInvalid = false;
         state.error = "";
         configInput.value = "";
         refreshSelection();

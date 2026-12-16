@@ -8,6 +8,10 @@ const {
   exportConfig,
   parseConfig,
   normalizeIdentifier,
+  logoRasterInfo,
+  normalizeLogoFile,
+  decodeLogoDataUrl,
+  LOGO_UPLOAD_MAX_BYTES,
   reviewDateKey,
   validateAndNormalizeConfig,
 } = require("../app/assets/configCodec.js");
@@ -286,6 +290,81 @@ test("theme preference is optional, allowlisted and portable", () => {
   ]) {
     assert.equal(parseConfig(validConfig({ theme_id })).theme_id, "blue");
   }
+});
+
+test("optional logo is bounded, portable and absent by default", () => {
+  const logo =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=";
+  assert.equal(parseConfig(validConfig()).logo_data_url, undefined);
+  const config = parseConfig(validConfig({ logo_data_url: logo }));
+  assert.equal(config.logo_data_url, logo);
+  assert.deepEqual(parseConfig(exportConfig(config)), config);
+
+  const oversized = Buffer.from(logo.split(",")[1], "base64");
+  oversized.writeUInt32BE(513, 16);
+  const invalidDimensions =
+    "data:image/png;base64," + oversized.toString("base64");
+  for (const logo_data_url of [
+    null,
+    {},
+    "https://example.test/logo.png",
+    "data:image/svg+xml;base64,PHN2Zy8+",
+    "data:image/jpeg;base64,AAAA",
+    "data:image/png;base64,AAAA",
+    logo + " ",
+    invalidDimensions,
+    "data:image/png;base64," + "A".repeat(700000),
+  ]) {
+    assert.equal(
+      parseConfig(validConfig({ logo_data_url })).logo_data_url,
+      undefined,
+    );
+  }
+});
+
+test("raster preflight recognizes PNG and JPEG headers without decoding", () => {
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
+    "base64",
+  );
+  assert.deepEqual(logoRasterInfo(png), {
+    type: "image/png",
+    width: 1,
+    height: 1,
+  });
+  // Synthetic SOF header, intentionally not a complete decodable JPEG.
+  const jpeg = Buffer.from(
+    "ffd8ffe000040000ffc00011080010002003011100021100031100ffd9",
+    "hex",
+  );
+  assert.deepEqual(logoRasterInfo(jpeg), {
+    type: "image/jpeg",
+    width: 32,
+    height: 16,
+  });
+  assert.equal(logoRasterInfo(jpeg.subarray(0, 23)), undefined);
+  assert.equal(logoRasterInfo(Buffer.alloc(32)), undefined);
+});
+
+test("logo upload rejects oversized or disguised files before image decoding", async () => {
+  let read = false;
+  await assert.rejects(
+    normalizeLogoFile({
+      size: LOGO_UPLOAD_MAX_BYTES + 1,
+      arrayBuffer() {
+        read = true;
+      },
+    }),
+    /demasiado grande/,
+  );
+  assert.equal(read, false);
+  await assert.rejects(
+    normalizeLogoFile(
+      new Blob(["<svg>" + " ".repeat(30)], { type: "image/png" }),
+    ),
+    /PNG o JPEG/,
+  );
+  assert.equal(await decodeLogoDataUrl("https://example.test/logo.png"), null);
 });
 
 test("shared identifier normalization preserves accent and separator behavior", () => {
