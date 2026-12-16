@@ -35,6 +35,13 @@
     #apify-progress { width: 100%; height: 12px; accent-color: #2867d8; margin-top: 12px; }
     .error { min-height: 24px; margin: 14px 0 0; color: #a32626; font-weight: 700; }
     code { padding: 2px 5px; border-radius: 5px; background: #eaf0fa; }
+    .release-footer { overflow-wrap: anywhere; line-height: 1.5; text-align: left; }
+    .release-footer #release-footer { display: block; font-weight: 750; margin-bottom: 8px; }
+    .release-footer p { margin: 6px 0; }
+    .release-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
+    .release-footer-section h2 { font-size: .9rem; font-weight: 750; margin: 0 0 6px; color: inherit; }
+    .release-footer-section p + p { margin-top: 10px; }
+    @media (max-width: 640px) { .release-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
   </style>
 </head>
 <body>
@@ -144,9 +151,23 @@
     </section>
   </main>
 
-  <footer style="width:min(960px,calc(100% - 32px));margin:0 auto 48px;padding-top:16px;border-top:1px solid #dbe3ef;color:#5b667a;font-size:.82rem"><span id="release-footer"></span><p style="overflow-wrap:anywhere">
+  <footer class="release-footer" style="width:min(960px,calc(100% - 32px));margin:0 auto 48px;padding-top:16px;border-top:1px solid #dbe3ef;color:#5b667a;font-size:.82rem">
+    <span id="release-footer"></span>
+    <p>
 Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience83/reviews-dashboard)
-</p><p style="overflow-wrap:anywhere">Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p><p style="overflow-wrap:anywhere"><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p><p style="overflow-wrap:anywhere"><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p></footer>
+</p>
+    <div class="release-footer-grid">
+      <section class="release-footer-section">
+        <h2 data-i18n="release.softwareHeading">Licencia del software</h2>
+        <p>Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p>
+      </section>
+      <section class="release-footer-section">
+        <h2 data-i18n="release.dataHeading">Fuentes de datos y atribuciones</h2>
+        <p><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p>
+        <p><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p>
+      </section>
+    </div>
+  </footer>
 
   <script id="apify-provider">/*__APIFY_PROVIDER_SOURCE__*/</script>
   <script id="generator-review-importer">/*__APIFY_REVIEW_IMPORTER_SOURCE__*/</script>
