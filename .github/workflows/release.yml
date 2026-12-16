@@ -12,7 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: prepare-release
+  # Keep read-only validation from replacing a queued draft preparation.
+  group: ${{ inputs.dry_run && 'validate-release-only' || 'prepare-release' }}
   cancel-in-progress: false
 
 jobs:
