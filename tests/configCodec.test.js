@@ -364,10 +364,7 @@ test("logo upload rejects oversized or disguised files before image decoding", a
     ),
     /PNG o JPEG/,
   );
-  assert.equal(
-    await decodeLogoDataUrl("https://example.test/logo.png"),
-    null,
-  );
+  assert.equal(await decodeLogoDataUrl("https://example.test/logo.png"), null);
 });
 
 test("shared identifier normalization preserves accent and separator behavior", () => {
