@@ -13,6 +13,17 @@
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const CATALAN_MESSAGES = Object.freeze({
+      "release.servicesHeading": "Serveis externs",
+      "release.apifyNotice":
+        "Apify i l’actor Compass Google Maps Reviews Scraper, mantingut per Apify, són serveis externs opcionals per a ús empresarial. Utilitza el teu compte i testimoni d’accés. El codi de l’actor no es distribueix amb aquest programari; les seues condicions i els drets de tercers són independents de PolyForm.",
+      "release.googleNotice":
+        "Google Maps és la font de les ressenyes. Aquesta aplicació és independent i no està afiliada ni avalada per Google. Els seus termes restringeixen la descàrrega massiva directa o mitjançant tercers. Utilitzar Apify no atorga per si sol drets d’extracció ni reutilització.",
+      "release.privacyHeading": "Privadesa",
+      "release.privacyNotice":
+        "El tractament és local excepte en l’adquisició externa sol·licitada expressament. No es conserven el testimoni d’Apify ni els camps de nom i perfil de l’autor de la ressenya; l’adquisició sol·licita personalData=false. El text, els identificadors i les estadístiques de comercials poden contindre informació personal. Protegeix els fitxers exportats.",
+      "release.changelogLink": "Historial complet de canvis",
+      "release.change.about":
+        "Peu de pàgina compacte i secció Quant a amb llicències, serveis externs, privadesa i novetats de la versió.",
       "release.softwareHeading": "Llicència del programari",
       "release.dataHeading": "Fonts de dades i atribucions",
       "release.change.footerOrganization":
@@ -892,6 +903,17 @@
           "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
       }),
       "eu-ES": Object.freeze({
+        "release.servicesHeading": "Kanpoko zerbitzuak",
+        "release.apifyNotice":
+          "Apify eta Apifyk mantentzen duen Compass Google Maps Reviews Scraper actorra enpresa-erabilerako aukerako kanpoko zerbitzuak dira. Erabili zure kontua eta tokena. Actorraren kodea ez da software honekin banatzen; haren baldintzak eta hirugarrenen eskubideak PolyFormetik bereizita daude.",
+        "release.googleNotice":
+          "Google Maps da iritzien iturria. Aplikazio hau independentea da, eta ez du Googlerekin loturarik edo haren babesik. Baldintzek deskarga masiboa mugatzen dute, zuzenean edo hirugarrenen bidez. Apify erabiltzeak ez du berez erauzteko edo berrerabiltzeko eskubiderik ematen.",
+        "release.privacyHeading": "Pribatutasuna",
+        "release.privacyNotice":
+          "Prozesamendua lokala da, berariaz eskatutako kanpoko eskuratzean izan ezik. Apifyren tokena eta iritzi-egilearen izen eta profil eremuak ez dira gordetzen; eskuratzeak personalData=false eskatzen du. Testuak, identifikatzaileak eta saltzaileen estatistikak datu pertsonalak izan daitezke. Babestu esportatutako fitxategiak.",
+        "release.changelogLink": "Aldaketen historia osoa",
+        "release.change.about":
+          "Orri-oin trinkoa eta Honi buruz atala, lizentziekin, kanpoko zerbitzuekin, pribatutasunarekin eta bertsioaren berritasunekin.",
         "release.softwareHeading": "Softwarearen lizentzia",
         "release.dataHeading": "Datu-iturriak eta aitortzak",
         "release.change.footerOrganization":
@@ -1659,6 +1681,17 @@
         "gen.fileNoteEnd": ", JSON zerrendak eta",
       }),
       "gl-ES": Object.freeze({
+        "release.servicesHeading": "Servizos externos",
+        "release.apifyNotice":
+          "Apify e o actor Compass Google Maps Reviews Scraper, mantido por Apify, son servizos externos opcionais de uso empresarial. Utiliza a túa propia conta e token. O código do actor non se distribúe con este software; as súas condicións e os dereitos de terceiros son independentes de PolyForm.",
+        "release.googleNotice":
+          "Google Maps é a fonte das recensións. Esta aplicación é independente e non está afiliada nin avalada por Google. Os seus termos restrinxen a descarga masiva directa ou mediante terceiros. Utilizar Apify non concede por si só dereitos de extracción nin reutilización.",
+        "release.privacyHeading": "Privacidade",
+        "release.privacyNotice":
+          "O tratamento é local agás a adquisición externa solicitada expresamente. Non se conservan o token de Apify nin os campos de nome e perfil do autor da recensión; a adquisición solicita personalData=false. O texto, os identificadores e as estatísticas dos comerciais poden conter información persoal. Protexe os ficheiros exportados.",
+        "release.changelogLink": "Historial completo de cambios",
+        "release.change.about":
+          "Pé de páxina compacto e sección Acerca de con licenzas, servizos externos, privacidade e novidades da versión.",
         "release.softwareHeading": "Licenza do software",
         "release.dataHeading": "Fontes de datos e atribucións",
         "release.change.footerOrganization":
@@ -2427,6 +2460,17 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "pt-PT": Object.freeze({
+        "release.servicesHeading": "Serviços externos",
+        "release.apifyNotice":
+          "Apify e o actor Compass Google Maps Reviews Scraper, mantido pela Apify, são serviços externos opcionais para uso empresarial. Utilize a sua própria conta e token. O código do actor não é distribuído com este software; as suas condições e os direitos de terceiros são independentes da PolyForm.",
+        "release.googleNotice":
+          "O Google Maps é a fonte das avaliações. Esta aplicação é independente e não está afiliada nem é apoiada pela Google. Os seus termos restringem a transferência em massa direta ou através de terceiros. Utilizar a Apify não concede por si só direitos de extração ou reutilização.",
+        "release.privacyHeading": "Privacidade",
+        "release.privacyNotice":
+          "O processamento é local, exceto na aquisição externa solicitada expressamente. O token da Apify e os campos de nome e perfil do autor da avaliação não são conservados; a aquisição solicita personalData=false. O texto, os identificadores e as estatísticas dos comerciais podem conter informações pessoais. Proteja os ficheiros exportados.",
+        "release.changelogLink": "Histórico completo de alterações",
+        "release.change.about":
+          "Rodapé compacto e secção Sobre com licenças, serviços externos, privacidade e novidades da versão.",
         "release.softwareHeading": "Licença do software",
         "release.dataHeading": "Fontes de dados e atribuições",
         "release.change.footerOrganization":
@@ -3189,6 +3233,17 @@
           "Interface em português de Portugal e italiano, com paridade do catálogo.",
       }),
       "it-IT": Object.freeze({
+        "release.servicesHeading": "Servizi esterni",
+        "release.apifyNotice":
+          "Apify e l’actor Compass Google Maps Reviews Scraper, mantenuto da Apify, sono servizi esterni facoltativi per uso aziendale. Usa il tuo account e token. Il codice dell’actor non è distribuito con questo software; le sue condizioni e i diritti di terzi sono indipendenti da PolyForm.",
+        "release.googleNotice":
+          "Google Maps è la fonte delle recensioni. Questa applicazione è indipendente e non è affiliata né approvata da Google. I suoi termini limitano il download massivo diretto o tramite terzi. L’uso di Apify non conferisce di per sé diritti di estrazione o riutilizzo.",
+        "release.privacyHeading": "Privacy",
+        "release.privacyNotice":
+          "Il trattamento è locale salvo acquisizione esterna richiesta espressamente. Il token Apify e i campi del nome e del profilo del recensore non vengono conservati; l’acquisizione richiede personalData=false. Testo, identificativi e statistiche degli addetti alle vendite possono contenere dati personali. Proteggi i file esportati.",
+        "release.changelogLink": "Cronologia completa delle modifiche",
+        "release.change.about":
+          "Piè di pagina compatto e sezione Informazioni con licenze, servizi esterni, privacy e novità della versione.",
         "release.softwareHeading": "Licenza del software",
         "release.dataHeading": "Fonti dei dati e attribuzioni",
         "release.change.footerOrganization":
@@ -3966,6 +4021,48 @@
       }),
     });
     const MESSAGES = {
+      "release.servicesHeading": [
+        "Servicios externos",
+        "External services",
+        "Services externes",
+        "Externe Dienste",
+      ],
+      "release.apifyNotice": [
+        "Apify y el actor Compass Google Maps Reviews Scraper, mantenido por Apify, son servicios externos opcionales para uso empresarial. Utiliza tu propia cuenta y token. El código del actor no se distribuye con este software; sus condiciones y los derechos de terceros son independientes de PolyForm.",
+        "Apify and the Compass Google Maps Reviews Scraper actor, maintained by Apify, are optional external services for business use. Use your own account and token. The actor code is not distributed with this software; its terms and third-party rights are separate from PolyForm.",
+        "Apify et l’actor Compass Google Maps Reviews Scraper, maintenu par Apify, sont des services externes facultatifs à usage professionnel. Utilisez votre propre compte et jeton. Le code de l’actor n’est pas distribué avec ce logiciel ; ses conditions et les droits des tiers sont distincts de PolyForm.",
+        "Apify und der von Apify gepflegte Actor Compass Google Maps Reviews Scraper sind optionale externe Dienste für die geschäftliche Nutzung. Verwenden Sie Ihr eigenes Konto und Token. Der Actor-Code wird nicht mit dieser Software verbreitet; seine Bedingungen und Rechte Dritter sind von PolyForm unabhängig.",
+      ],
+      "release.googleNotice": [
+        "Google Maps es la fuente de las reseñas. Esta aplicación es independiente y no está afiliada ni respaldada por Google. Sus términos restringen la descarga masiva directa o mediante terceros. Utilizar Apify no concede por sí solo derechos de extracción ni reutilización.",
+        "Google Maps is the review source. This application is independent and is not affiliated with or endorsed by Google. Its terms restrict bulk downloading directly or through third parties. Using Apify does not itself grant extraction or reuse rights.",
+        "Google Maps est la source des avis. Cette application est indépendante, sans affiliation ni approbation de Google. Ses conditions limitent le téléchargement en masse, directement ou par des tiers. Utiliser Apify ne confère pas en soi de droits d’extraction ou de réutilisation.",
+        "Google Maps ist die Quelle der Rezensionen. Diese Anwendung ist unabhängig und weder mit Google verbunden noch von Google unterstützt. Die Bedingungen beschränken Massendownloads direkt oder über Dritte. Die Nutzung von Apify gewährt an sich keine Rechte zur Extraktion oder Wiederverwendung.",
+      ],
+      "release.privacyHeading": [
+        "Privacidad",
+        "Privacy",
+        "Confidentialité",
+        "Datenschutz",
+      ],
+      "release.privacyNotice": [
+        "El procesamiento es local salvo adquisición externa solicitada expresamente. No se conservan el token de Apify ni los campos de nombre y perfil del reseñador; la adquisición solicita personalData=false. El texto, los identificadores y las estadísticas de comerciales pueden contener información personal. Protege los archivos exportados.",
+        "Processing is local except for explicitly requested external acquisition. The Apify token and reviewer name and profile fields are not retained; acquisition requests personalData=false. Text, identifiers and salesperson statistics may contain personal information. Protect exported files.",
+        "Le traitement est local sauf acquisition externe expressément demandée. Le jeton Apify et les champs de nom et de profil de l’auteur de l’avis ne sont pas conservés ; l’acquisition demande personalData=false. Le texte, les identifiants et les statistiques des commerciaux peuvent contenir des données personnelles. Protégez les fichiers exportés.",
+        "Die Verarbeitung erfolgt lokal, außer bei ausdrücklich angeforderter externer Beschaffung. Apify-Token sowie Namens- und Profilfelder der Rezensenten werden nicht gespeichert; die Beschaffung fordert personalData=false an. Texte, Kennungen und Mitarbeiterstatistiken können personenbezogene Daten enthalten. Schützen Sie exportierte Dateien.",
+      ],
+      "release.changelogLink": [
+        "Historial completo de cambios",
+        "Full changelog",
+        "Historique complet des modifications",
+        "Vollständiger Änderungsverlauf",
+      ],
+      "release.change.about": [
+        "Footer compacto y sección Acerca de con licencias, servicios externos, privacidad y novedades de la versión.",
+        "Compact footer and About section with licenses, external services, privacy and version highlights.",
+        "Pied de page compact et section À propos avec licences, services externes, confidentialité et nouveautés.",
+        "Kompakte Fußzeile und Info-Bereich mit Lizenzen, externen Diensten, Datenschutz und Versionsneuigkeiten.",
+      ],
       "release.softwareHeading": [
         "Licencia del software",
         "Software license",
@@ -7394,10 +7491,13 @@
     }
 
     function releaseFooter(value, metadata) {
-      const usage =
-        metadata.usageLabel === t("es-ES", "release.usage")
-          ? t(value, "release.usage")
-          : metadata.usageLabel;
+      const candidate = /^Candidato (v\d+\.\d+\.\d+)$/.exec(metadata.usageLabel);
+      let usage = metadata.usageLabel;
+      if (candidate) {
+        usage = t(value, "release.candidate", { version: candidate[1] });
+      } else if (usage === t("es-ES", "release.usage")) {
+        usage = t(value, "release.usage");
+      }
       return [
         metadata.appName,
         "v" + metadata.version,
