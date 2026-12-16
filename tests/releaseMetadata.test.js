@@ -9,7 +9,7 @@ const StoreGenerator = require("../app/assets/storeGenerator.js");
 const pkg = require("../package.json");
 
 const EXPECTED_FOOTER =
-  "Dashboard Reseñas Google · v0.2.6 · Roberto Ribes, 2026 · Versión estable";
+  "Dashboard Reseñas Google · v0.2.6 · Roberto Ribes, 2026 · Candidato v0.3.0";
 
 test("metadata version matches package.json", () => {
   assert.equal(ReleaseMetadata.METADATA.version, pkg.version);
@@ -172,7 +172,9 @@ test("compact footer retains required notice and About preserves data credits", 
     );
     assert.ok(visible.includes("PolyForm Noncommercial License 1.0.0"));
     assert.ok(
-      visible.includes("https://polyformproject.org/licenses/noncommercial/1.0.0"),
+      visible.includes(
+        "https://polyformproject.org/licenses/noncommercial/1.0.0",
+      ),
     );
     assert.doesNotMatch(visible, /CC BY 4\.0|CC BY 3\.0 DE/);
     assert.match(about, /data-i18n="release.softwareHeading"/);
