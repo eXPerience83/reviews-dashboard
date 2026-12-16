@@ -119,9 +119,14 @@ v0.2.0 ya está publicada; #2, #10 y #12 cerradas con evidencia y limitaciones r
 - Traducción completa de generador, dashboard, ranking JPG, mensajes dinámicos, avisos y manuales; paridad de claves/parámetros, formatos Intl en Chrome, persistencia de idioma y fallback. Revisar calidad lingüística y legibilidad con demo ficticia en cinco temas, sin alterar KPIs, identidad, idioma de adquisición ni texto original de reseñas.
 - Mantener runtime offline sin dependencias nuevas. Catálogos de nombres y gramática de autodetección adicionales son trabajo separado; no inferir identidad ni nacionalidad. Aranés y otras lenguas quedan como posibles ampliaciones posteriores. Preparación de v0.2.5 autorizada el 15/12/2026; no modifica la publicación anterior de v0.2.0.
 
+## v0.2.6 — mantenimiento de presentación
+
+- [v0.2.5 estable](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.5) publicada el 15/12/2026, sin modificación del tag ni de sus artefactos.
+- Preparación autorizada el 16/12/2026: revisión r58, actualización de metadatos, changelog y HTML reproducible. Validar CI y Chrome del commit definitivo, preparar borrador de release y obtener aceptación del artefacto y autorización de publicación.
+
 ## Backlog próximo
 
-- [ ] [#82](https://github.com/eXPerience83/reviews-dashboard/issues/82): reorganizar los pies de página de licencias y atribuciones del generador y dashboard. Separar identidad/versión/autoría, licencia del software y fuentes de datos de terceros; conservar avisos obligatorios, textos, enlaces y procedencia completos. Validar legibilidad, traducciones, responsive y Chrome offline. Mejora de presentación posterior a v0.2.5, sin cambio de licencia ni de artefactos publicados.
+- [x] [#82](https://github.com/eXPerience83/reviews-dashboard/issues/82): reorganización de pies de licencias y atribuciones integrada por [#84](https://github.com/eXPerience83/reviews-dashboard/pull/84), commit `3353d2111d47242cec585ca21379e82bfc3c32af`, 366/366 pruebas, CI, seguridad y Chrome verdes, CodeRabbit aprobado. Conserva avisos, textos, enlaces y procedencia completos. Pendiente aceptación del artefacto de v0.2.6 y publicación expresa.
 
 - Accesibilidad (#13, cerrada): plegado nativo de la corrección por reseña, id/name únicos, etiquetas, conservación de borradores y recuperación del foco implementados y verificados en #68; atribución y configuración preservadas. Aceptación manual conjunta con #52 confirmada por el titular. Las comprobaciones automatizadas no equivalen a una auditoría exhaustiva de accesibilidad o DevTools; cualquier defecto adicional demostrado se gestionará por separado.
 - Afinar catálogos y aliases genéricos, mensajes de error y onboarding. Fuentes adicionales FR/EN/IT/PT sólo con ediciones exactas, procedencia y derechos comprobados (#11); no son requisito de primera release. Separar idioma UI, adquisición y reseña; no inferir nacionalidad, apellidos ni identidad.

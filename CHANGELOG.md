@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.6 — organización de licencias y atribuciones
+
+- Pies del generador y dashboard con secciones separadas de licencia del software y fuentes de datos, encabezados localizados en diez idiomas y disposición adaptable a pantallas estrechas (#82/#84).
+- Se conservan todos los avisos obligatorios, atribuciones, enlaces y licencias vigentes. Sin cambios de analítica, datos ni dependencias de ejecución.
+
 ## v0.2.5 — idiomas y accesibilidad
 
 - Cuatro idiomas de interfaz adicionales: valenciano, catalán, euskera y gallego; formatos regionales con fallback explícito al español si Chrome no dispone del locale, sin cambiar la analítica (#52).
