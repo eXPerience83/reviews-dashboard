@@ -410,7 +410,7 @@ test("release metadata is localized without changing attribution or identity", (
   const before = JSON.stringify(METADATA);
   const fingerprint = "0123456789abcdef";
   const en = I18n.releaseInfo("en", METADATA, fingerprint);
-  assert.equal(en.channel, "Stable version");
+  assert.equal(en.channel, "Candidate v0.3.0");
   assert.equal(en.fingerprint, fingerprint);
   assert.equal(
     en.footer,
@@ -418,14 +418,17 @@ test("release metadata is localized without changing attribution or identity", (
       METADATA.appName,
       "v" + METADATA.version,
       METADATA.authorLine,
-      "Stable version",
+      "Candidate v0.3.0",
     ].join(" · "),
   );
   for (const locale of ConfigCodec.LOCALES) {
     const info = I18n.releaseInfo(locale, METADATA, fingerprint);
     assert.equal(info.changes.length, METADATA.changes.length);
     assert.equal(info.fingerprint, fingerprint);
-    assert.equal(info.channel, I18n.t(locale, "release.usage"));
+    assert.equal(
+      info.channel,
+      I18n.t(locale, "release.candidate", { version: "v0.3.0" }),
+    );
     assert.ok(info.footer.includes(METADATA.authorLine));
     for (const [index, change] of METADATA.changes.entries()) {
       const key = I18n.keys.find(

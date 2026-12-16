@@ -276,8 +276,8 @@ test("generator is standalone and uses Blob plus anchor download", () => {
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /<link[^>]+(?:stylesheet|preload)/i);
   assert.match(html, /connect-src https:\/\/api\.apify\.com;/);
-  // The exact static copyright notice is allowed in both HTML documents.
-  // Do not widen the URL allowlist for executable or remote resources.
+  // The exact copyright and static navigation destinations are allowed.
+  // Remote resources and network calls remain restricted by the contract.
   const noticeUrl = "https://github.com/eXPerience83/reviews-dashboard";
   const notice = `Required Notice: Copyright (c) 2026 Roberto Ribes (${noticeUrl})`;
   assert.equal(
@@ -287,7 +287,10 @@ test("generator is standalone and uses Blob plus anchor download", () => {
   assert.equal(html.split(notice).length - 1, 2);
   assert.ok(html.includes(`\n${notice}\n</p>`));
   assert.ok(buildDashboardHtml(demoPayload()).includes(`\n${notice}\n</p>`));
-  const urls = html.replaceAll(notice, "").match(/https?:\/\/[^\s"'\x60]+/gi);
+  // Stop at HTML markup and JSON escaping, not at arbitrary URL characters.
+  const urls = html
+    .replaceAll(notice, "")
+    .match(/https?:\/\/[^\s"'\\<\x60]+/gi);
   assert.ok(
     urls.every((url) =>
       [
@@ -298,7 +301,15 @@ test("generator is standalone and uses Blob plus anchor download", () => {
         "https://creativecommons.org/licenses/by/4.0/",
         "https://github.com/berlin/haeufige-vornamen-berlin",
         "https://creativecommons.org/licenses/by/3.0/de/",
-        "https://www.google.com/maps?cid=\\",
+        "https://www.google.com/maps?cid=",
+        "https://github.com/eXPerience83/reviews-dashboard",
+        "https://github.com/eXPerience83/reviews-dashboard/releases",
+        "https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md",
+        "https://docs.apify.com/legal/general-terms-and-conditions",
+        "https://docs.apify.com/legal/actor-terms-and-conditions",
+        "https://docs.apify.com/legal/acceptable-use-policy",
+        "https://apify.com/compass/google-maps-reviews-scraper",
+        "https://www.google.com/intl/es/help/terms_maps/",
         "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1s",
       ].includes(url),
     ),

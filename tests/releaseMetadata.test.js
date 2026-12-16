@@ -9,7 +9,7 @@ const StoreGenerator = require("../app/assets/storeGenerator.js");
 const pkg = require("../package.json");
 
 const EXPECTED_FOOTER =
-  "Dashboard Reseñas Google · v0.2.6 · Roberto Ribes, 2026 · Versión estable";
+  "Dashboard Reseñas Google · v0.2.6 · Roberto Ribes, 2026 · Candidato v0.3.0";
 
 test("metadata version matches package.json", () => {
   assert.equal(ReleaseMetadata.METADATA.version, pkg.version);
@@ -146,7 +146,7 @@ test("assembled generator has footer and no expiry controls", () => {
   );
 });
 
-test("both footer templates group licenses and data notices without hiding them", () => {
+test("compact footer retains required notice and About preserves data credits", () => {
   for (const file of [
     "app/generator/generar_dashboard.template.html",
     "app/templates/storeDashboard.template.html",
@@ -156,22 +156,63 @@ test("both footer templates group licenses and data notices without hiding them"
       source.indexOf("<footer"),
       source.indexOf("</footer>"),
     );
-    assert.match(footer, /class="release-footer"/);
-    assert.match(footer, /data-i18n="release.softwareHeading"/);
-    assert.match(footer, /data-i18n="release.dataHeading"/);
-    assert.equal(
-      [...footer.matchAll(/class="release-footer-section"/g)].length,
-      2,
+    const generator = file.includes("/generator/");
+    const visible = generator ? footer.split("<details")[0] : footer;
+    const about = generator
+      ? footer.slice(footer.indexOf("<details"))
+      : source.slice(
+          source.indexOf('data-panel="info"'),
+          source.indexOf("</main>"),
+        );
+    assert.match(visible, /class="release-footer"/);
+    assert.ok(
+      visible.includes(
+        fs.readFileSync(path.resolve(__dirname, "../NOTICE"), "utf8").trim(),
+      ),
     );
-    assert.doesNotMatch(footer, /<details|\bhidden\b/);
-    for (const notice of [
-      "Required Notice: Copyright (c) 2026 Roberto Ribes",
-      "PolyForm Noncommercial License 1.0.0",
-      "CC BY 4.0",
-      "CC BY 3.0 DE",
-      "BerlinOnline GmbH",
+    assert.ok(visible.includes("PolyForm Noncommercial License 1.0.0"));
+    assert.ok(
+      visible.includes(
+        "https://polyformproject.org/licenses/noncommercial/1.0.0",
+      ),
+    );
+    assert.doesNotMatch(visible, /CC BY 4\.0|CC BY 3\.0 DE/);
+    assert.match(about, /data-i18n="release.softwareHeading"/);
+    assert.match(about, /data-i18n="release.dataHeading"/);
+    for (const link of [
+      "https://docs.apify.com/legal/general-terms-and-conditions",
+      "https://docs.apify.com/legal/actor-terms-and-conditions",
+      "https://docs.apify.com/legal/acceptable-use-policy",
+      "https://apify.com/compass/google-maps-reviews-scraper",
+      "https://www.google.com/intl/es/help/terms_maps/",
+      "https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md",
     ]) {
-      assert.ok(footer.includes(notice), file + ": " + notice);
+      assert.ok(about.includes('href="' + link + '"'), file + ": " + link);
     }
+    assert.match(about, /data-i18n="release.privacyNotice"/);
+    assert.doesNotMatch(about, /info-change-history/);
+    for (const notice of ["CC BY 4.0", "CC BY 3.0 DE", "BerlinOnline GmbH"]) {
+      assert.ok(about.includes(notice), file + ": " + notice);
+    }
+    assert.match(
+      footer,
+      generator ? /id="generator-about"/ : /id="footer-about"/,
+    );
   }
+});
+
+test("both About sections retain the same content", () => {
+  const sources = [
+    "app/generator/generar_dashboard.template.html",
+    "app/templates/storeDashboard.template.html",
+  ].map((file) => fs.readFileSync(path.resolve(__dirname, "..", file), "utf8"));
+  const contents = sources.map((source) => {
+    const start = source.indexOf(
+      '<p><a href="https://github.com/eXPerience83/reviews-dashboard"',
+    );
+    const end = source.indexOf("</div>", start);
+    assert.ok(start >= 0 && end > start);
+    return source.slice(start, end).replace(/\n\s*/g, "\n");
+  });
+  assert.equal(contents[0], contents[1]);
 });

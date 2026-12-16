@@ -776,13 +776,11 @@
         byId("info-channel").textContent = info.channel;
         byId("info-fingerprint").textContent = info.fingerprint;
         const changes = byId("info-changes");
-        const history = byId("info-change-history");
         changes.replaceChildren();
-        history.replaceChildren();
-        for (const [index, change] of info.changes.entries()) {
+        for (const change of info.changes) {
           const item = document.createElement("li");
           item.textContent = change;
-          (index < 6 ? changes : history).append(item);
+          changes.append(item);
         }
       }
 
@@ -2839,6 +2837,10 @@
         if (button) {
           handleReviewAssignment(button);
         }
+      });
+      byId("footer-about").addEventListener("click", () => {
+        openTab("info");
+        document.querySelector('[data-tab="info"]').focus();
       });
       byId("tabs").addEventListener("click", (event) => {
         const button = event.target.closest("button[data-tab]");

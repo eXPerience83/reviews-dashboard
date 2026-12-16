@@ -35,10 +35,14 @@
     #apify-progress { width: 100%; height: 12px; accent-color: #2867d8; margin-top: 12px; }
     .error { min-height: 24px; margin: 14px 0 0; color: #a32626; font-weight: 700; }
     code { padding: 2px 5px; border-radius: 5px; background: #eaf0fa; }
-    .release-footer { overflow-wrap: anywhere; line-height: 1.5; text-align: left; }
-    .release-footer #release-footer { display: block; font-weight: 750; margin-bottom: 8px; }
-    .release-footer p { margin: 6px 0; }
-    .release-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
+    .release-footer { overflow-wrap: anywhere; line-height: 1.5; text-align: center; }
+    .release-footer #release-footer { display: block; font-weight: 750; margin-bottom: 4px; }
+    .release-footer p { margin: 4px 0; }
+    .release-footer a, .release-about a { color: inherit; text-decoration: underline; }
+    .release-about { overflow-wrap: anywhere; text-align: left; }
+    .release-about summary { cursor: pointer; font-weight: 750; text-align: center; }
+    .release-about summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .release-footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
     .release-footer-section h2 { font-size: .9rem; font-weight: 750; margin: 0 0 6px; color: inherit; }
     .release-footer-section p + p { margin-top: 10px; }
     @media (max-width: 640px) { .release-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
@@ -156,17 +160,39 @@
     <p>
 Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience83/reviews-dashboard)
 </p>
-    <div class="release-footer-grid">
-      <section class="release-footer-section">
-        <h2 data-i18n="release.softwareHeading">Licencia del software</h2>
-        <p>Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p>
-      </section>
-      <section class="release-footer-section">
-        <h2 data-i18n="release.dataHeading">Fuentes de datos y atribuciones</h2>
-        <p><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p>
-        <p><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p>
-      </section>
-    </div>
+    <p>PolyForm Noncommercial License 1.0.0 · <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">https://polyformproject.org/licenses/noncommercial/1.0.0</a></p>
+    <details class="release-about" id="generator-about">
+      <summary data-i18n="info">Acerca de</summary>
+      <p><a href="https://github.com/eXPerience83/reviews-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/eXPerience83/reviews-dashboard/releases" target="_blank" rel="noopener noreferrer">Releases</a></p>
+      <dl><dt data-i18n="dash.version">Versión del código y revisión</dt><dd id="info-version"></dd><dt data-i18n="dash.channel">Canal</dt><dd id="info-channel"></dd><dt data-i18n="dash.fingerprint">Huella de compilación</dt><dd id="info-fingerprint"></dd></dl>
+      <h2 data-i18n="dash.changes">Cambios destacados de la versión</h2>
+      <ul id="info-changes"></ul>
+      <p><a href="https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="release.changelogLink">Historial completo de cambios</a></p>
+      <p data-i18n="dash.fingerprintNote">La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.</p>
+      <div class="release-footer-grid">
+        <section class="release-footer-section">
+          <h2 data-i18n="release.softwareHeading">Licencia del software</h2>
+          <p>Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p>
+        </section>
+        <section class="release-footer-section">
+          <h2 data-i18n="release.dataHeading">Fuentes de datos y atribuciones</h2>
+          <p><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p>
+          <p><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p>
+        </section>
+        <section class="release-footer-section">
+          <h2 data-i18n="release.servicesHeading">Servicios externos</h2>
+          <p data-i18n="release.apifyNotice">Apify y el actor Compass Google Maps Reviews Scraper, mantenido por Apify, son servicios externos opcionales para uso empresarial. Utiliza tu propia cuenta y token. El código del actor no se distribuye con este software; sus condiciones y los derechos de terceros son independientes de PolyForm.</p>
+          <p><a href="https://docs.apify.com/legal/general-terms-and-conditions" target="_blank" rel="noopener noreferrer">Apify — General Terms and Conditions</a> · <a href="https://docs.apify.com/legal/actor-terms-and-conditions" target="_blank" rel="noopener noreferrer">Actor Terms and Conditions</a> · <a href="https://docs.apify.com/legal/acceptable-use-policy" target="_blank" rel="noopener noreferrer">Acceptable Use Policy</a></p>
+          <p><a href="https://apify.com/compass/google-maps-reviews-scraper" target="_blank" rel="noopener noreferrer">Compass — Google Maps Reviews Scraper</a> · <code>compass/google-maps-reviews-scraper</code> · <code>Xb8osYTtOjlsgI6k9</code></p>
+          <p data-i18n="release.googleNotice">Google Maps es la fuente de las reseñas. Esta aplicación es independiente y no está afiliada ni respaldada por Google. Sus términos restringen la descarga masiva directa o mediante terceros. Utilizar Apify no concede por sí solo derechos de extracción ni reutilización.</p>
+          <p><a href="https://www.google.com/intl/es/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps — Terms of Service</a></p>
+        </section>
+        <section class="release-footer-section">
+          <h2 data-i18n="release.privacyHeading">Privacidad</h2>
+          <p data-i18n="release.privacyNotice">El procesamiento es local salvo adquisición externa solicitada expresamente. No se conservan el token de Apify ni los campos de nombre y perfil del reseñador; la adquisición solicita personalData=false. El texto, los identificadores y las estadísticas de comerciales pueden contener información personal. Protege los archivos exportados.</p>
+        </section>
+      </div>
+    </details>
   </footer>
 
   <script id="apify-provider">/*__APIFY_PROVIDER_SOURCE__*/</script>
@@ -241,6 +267,16 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     function renderReleaseInfo() {
       const info = DashboardI18n.releaseInfo(uiLocale, ReleaseMetadata.METADATA, ReleaseMetadata.formatFingerprint());
       document.getElementById("release-footer").textContent = info.footer;
+      document.getElementById("info-version").textContent = ReleaseMetadata.formatBuildLabel();
+      document.getElementById("info-channel").textContent = info.channel;
+      document.getElementById("info-fingerprint").textContent = info.fingerprint;
+      const changes = document.getElementById("info-changes");
+      changes.replaceChildren();
+      for (const change of info.changes) {
+        const item = document.createElement("li");
+        item.textContent = change;
+        changes.append(item);
+      }
       document.getElementById("generator-build").textContent = tr("release.build", { build: ReleaseMetadata.formatBuildLabel(), channel: info.channel, fingerprint: info.fingerprint });
     }
 

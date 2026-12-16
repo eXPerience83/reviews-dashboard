@@ -98,10 +98,14 @@
     .assignment { display: grid; min-width: 250px; gap: 6px; margin-top: 8px; }
     .assignment label { font-size: 12px; }
     @media (max-width: 800px) { .two-columns { grid-template-columns: 1fr; } .panel { padding: 15px; } main { width: min(100% - 18px, 1440px); } }
-    .release-footer { overflow-wrap: anywhere; line-height: 1.5; text-align: left; }
-    .release-footer #release-footer { display: block; font-weight: 750; margin-bottom: 8px; }
-    .release-footer p { margin: 6px 0; }
-    .release-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
+    .release-footer { overflow-wrap: anywhere; line-height: 1.5; text-align: center; }
+    .release-footer #release-footer { display: block; font-weight: 750; margin-bottom: 4px; }
+    .release-footer p { margin: 4px 0; }
+    .release-footer a, .release-about a { color: inherit; text-decoration: underline; }
+    .release-about { overflow-wrap: anywhere; text-align: left; }
+    .release-about summary { cursor: pointer; font-weight: 750; text-align: center; }
+    .release-about summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .release-footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: 1px solid #dbe3ef; margin-top: 12px; padding-top: 12px; }
     .release-footer-section h2 { font-size: .9rem; font-weight: 750; margin: 0 0 6px; color: inherit; }
     .release-footer-section p + p { margin-top: 10px; }
     @media (max-width: 640px) { .release-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
@@ -130,7 +134,7 @@
       <button class="tab" data-tab="alerts" type="button" role="tab" data-i18n="alerts">Alertas</button>
       <button class="tab" data-tab="update" type="button" role="tab" data-i18n="dash.update">Actualizar datos</button>
       <button class="tab" data-tab="config" type="button" role="tab" data-i18n="config">Configuración</button>
-      <button class="tab" data-tab="info" type="button" role="tab" data-i18n="info">Información</button>
+      <button class="tab" data-tab="info" type="button" role="tab" data-i18n="info">Acerca de</button>
     </nav>
 
     <section class="panel card" data-panel="summary">
@@ -205,13 +209,38 @@
       <div class="table-wrap"><table id="config-table"></table></div>
     </section>
     <section class="panel card" data-panel="info" hidden>
-      <div class="panel-head"><div><h2 data-i18n="dash.info">Información del dashboard</h2><p class="muted" data-i18n="dash.infoNote">Identificación de la versión instalada, independiente de la fecha de las reseñas.</p></div></div>
-      <dl><dt data-i18n="dash.version">Versión del código y revisión</dt><dd id="info-version"></dd><dt data-i18n="dash.channel">Canal</dt><dd id="info-channel"></dd><dt data-i18n="dash.fingerprint">Huella de compilación</dt><dd id="info-fingerprint"></dd></dl>
-      <h3 data-i18n="dash.changes">Cambios destacados de la versión</h3>
-      <ul id="info-changes"></ul>
-      <details class="config-box"><summary data-i18n="dash.changeHistory">Historial de desarrollo</summary><ul id="info-change-history"></ul></details>
-      <p class="small muted" data-i18n="dash.fingerprintNote">La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.</p>
-      <p class="small muted" data-i18n="dash.internal">Protege los archivos exportados: pueden contener datos personales.</p>
+      <div class="panel-head"><div><h2 data-i18n="info">Acerca de</h2><p class="muted" data-i18n="dash.infoNote">Identificación de la versión instalada, independiente de la fecha de las reseñas.</p></div></div>
+      <div class="release-about">
+        <p><a href="https://github.com/eXPerience83/reviews-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/eXPerience83/reviews-dashboard/releases" target="_blank" rel="noopener noreferrer">Releases</a></p>
+        <dl><dt data-i18n="dash.version">Versión del código y revisión</dt><dd id="info-version"></dd><dt data-i18n="dash.channel">Canal</dt><dd id="info-channel"></dd><dt data-i18n="dash.fingerprint">Huella de compilación</dt><dd id="info-fingerprint"></dd></dl>
+        <h2 data-i18n="dash.changes">Cambios destacados de la versión</h2>
+        <ul id="info-changes"></ul>
+        <p><a href="https://github.com/eXPerience83/reviews-dashboard/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="release.changelogLink">Historial completo de cambios</a></p>
+        <p data-i18n="dash.fingerprintNote">La huella identifica el código ensamblado, no la tienda ni las reseñas. Guardar el HTML o importar capturas no cambia la versión. Para actualizar el código, restaura una copia completa con el generador más reciente.</p>
+        <div class="release-footer-grid">
+          <section class="release-footer-section">
+            <h2 data-i18n="release.softwareHeading">Licencia del software</h2>
+            <p>Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p>
+          </section>
+          <section class="release-footer-section">
+            <h2 data-i18n="release.dataHeading">Fuentes de datos y atribuciones</h2>
+            <p><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p>
+            <p><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p>
+          </section>
+          <section class="release-footer-section">
+            <h2 data-i18n="release.servicesHeading">Servicios externos</h2>
+            <p data-i18n="release.apifyNotice">Apify y el actor Compass Google Maps Reviews Scraper, mantenido por Apify, son servicios externos opcionales para uso empresarial. Utiliza tu propia cuenta y token. El código del actor no se distribuye con este software; sus condiciones y los derechos de terceros son independientes de PolyForm.</p>
+            <p><a href="https://docs.apify.com/legal/general-terms-and-conditions" target="_blank" rel="noopener noreferrer">Apify — General Terms and Conditions</a> · <a href="https://docs.apify.com/legal/actor-terms-and-conditions" target="_blank" rel="noopener noreferrer">Actor Terms and Conditions</a> · <a href="https://docs.apify.com/legal/acceptable-use-policy" target="_blank" rel="noopener noreferrer">Acceptable Use Policy</a></p>
+            <p><a href="https://apify.com/compass/google-maps-reviews-scraper" target="_blank" rel="noopener noreferrer">Compass — Google Maps Reviews Scraper</a> · <code>compass/google-maps-reviews-scraper</code> · <code>Xb8osYTtOjlsgI6k9</code></p>
+            <p data-i18n="release.googleNotice">Google Maps es la fuente de las reseñas. Esta aplicación es independiente y no está afiliada ni respaldada por Google. Sus términos restringen la descarga masiva directa o mediante terceros. Utilizar Apify no concede por sí solo derechos de extracción ni reutilización.</p>
+            <p><a href="https://www.google.com/intl/es/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Maps — Terms of Service</a></p>
+          </section>
+          <section class="release-footer-section">
+            <h2 data-i18n="release.privacyHeading">Privacidad</h2>
+            <p data-i18n="release.privacyNotice">El procesamiento es local salvo adquisición externa solicitada expresamente. No se conservan el token de Apify ni los campos de nombre y perfil del reseñador; la adquisición solicita personalData=false. El texto, los identificadores y las estadísticas de comerciales pueden contener información personal. Protege los archivos exportados.</p>
+          </section>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -220,17 +249,8 @@
     <p>
 Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience83/reviews-dashboard)
 </p>
-    <div class="release-footer-grid">
-      <section class="release-footer-section">
-        <h2 data-i18n="release.softwareHeading">Licencia del software</h2>
-        <p>Software · PolyForm Noncommercial License 1.0.0 · https://polyformproject.org/licenses/noncommercial/1.0.0 </p>
-      </section>
-      <section class="release-footer-section">
-        <h2 data-i18n="release.dataHeading">Fuentes de datos y atribuciones</h2>
-        <p><span data-i18n="release.namesCredit">Datos de nombres: INE, Censos anuales de población, 01/01/2025 (publicado 23/04/2026); selección y normalización (113 nombres)</span> · https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ </p>
-        <p><span data-i18n="release.berlinNamesCredit">Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)</span> · BerlinOnline GmbH, auf Basis von Daten des Berliner Landesamtes für Bürger- und Ordnungsangelegenheiten (LABO) · https://github.com/berlin/haeufige-vornamen-berlin · CC BY 3.0 DE · https://creativecommons.org/licenses/by/3.0/de/ </p>
-      </section>
-    </div>
+    <p>PolyForm Noncommercial License 1.0.0 · <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">https://polyformproject.org/licenses/noncommercial/1.0.0</a></p>
+    <button class="btn" id="footer-about" type="button" data-i18n="info">Acerca de</button>
   </footer>
 
   <script id="runtime-release-metadata">/*__FINAL_RELEASE_METADATA_SOURCE__*/</script>

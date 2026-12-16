@@ -13,52 +13,27 @@
     // enabled locales. New languages use keyed dictionaries instead.
     const BASE_LOCALES = Object.freeze(["es-ES", "en", "fr-FR", "de-DE"]);
     const CATALAN_MESSAGES = Object.freeze({
+      "release.servicesHeading": "Serveis externs",
+      "release.apifyNotice":
+        "Apify i l’actor Compass Google Maps Reviews Scraper, mantingut per Apify, són serveis externs opcionals per a ús empresarial. Utilitza el teu compte i testimoni d’accés. El codi de l’actor no es distribueix amb aquest programari; les seues condicions i els drets de tercers són independents de PolyForm.",
+      "release.googleNotice":
+        "Google Maps és la font de les ressenyes. Aquesta aplicació és independent i no està afiliada ni avalada per Google. Els seus termes restringeixen la descàrrega massiva directa o mitjançant tercers. Utilitzar Apify no atorga per si sol drets d’extracció ni reutilització.",
+      "release.privacyHeading": "Privadesa",
+      "release.privacyNotice":
+        "El tractament és local excepte en l’adquisició externa sol·licitada expressament. No es conserven el testimoni d’Apify ni els camps de nom i perfil de l’autor de la ressenya; l’adquisició sol·licita personalData=false. El text, els identificadors i les estadístiques de comercials poden contindre informació personal. Protegeix els fitxers exportats.",
+      "release.changelogLink": "Historial complet de canvis",
+      "release.change.about":
+        "Peu de pàgina compacte i secció Quant a amb llicències, serveis externs, privadesa i novetats de la versió.",
       "release.softwareHeading": "Llicència del programari",
       "release.dataHeading": "Fonts de dades i atribucions",
-      "release.change.footerOrganization":
-        "Organització de les llicències i atribucions als peus de pàgina del generador i del tauler.",
-      "release.change.regionalLocales":
-        "Interfície en valencià, català, basc i gallec, amb paritat de catàleg.",
       "identity.omitted":
         "S’han omès {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada.",
       "identity.legacy":
         "Es conserven {count} ressenyes antigues amb identitat no verificada. No es fusionen automàticament amb identificadors nous.",
       "error.captureNoOriginalIds":
         "La captura no conté ressenyes amb identificador original; no s’apliquen canvis.",
-      "release.change.originalReviewIds":
-        "Identificadors originals obligatoris per a ressenyes noves; conservació de còpies antigues amb identitat no verificada.",
-      "release.change.commercialOccurrences":
-        "Coincidència dels àlies configurats amb els seus separadors i atribució conservadora en llistes i traduccions.",
-      "release.change.explicitServiceAttribution":
-        "Detecció automàtica d’atribucions explícites a la persona que ha prestat l’atenció.",
-      "release.change.observedComparison":
-        "Comparatives de dades disponibles després d’una actualització parcial, sense amagar la incertesa de cobertura.",
-      "release.change.noncommercialLicense":
-        "Llicència del programari PolyForm Noncommercial 1.0.0; es conserven les llicències de dades independents.",
-      "release.change.cspHashes":
-        "Política CSP amb resums criptogràfics SHA-256 per als scripts i bloqueig dels gestors en línia en tots dos HTML autònoms.",
-      "release.change.madridCalendar":
-        "Dates analítiques en Europe/Madrid i avís en comparar un mes en curs amb l’anterior complet.",
-      "release.change.nameFallbackAudit":
-        "Detecció automàtica de comercials més precisa davant d’homògrafs, marques i expressions comunes.",
-      "release.change.accessibleCorrections":
-        "Controls de correcció plegables, camps identificats i conservació del focus en editar ressenyes i comercials.",
-      "release.change.uiPolish":
-        "Indicadors ordenats per resultats, atribució i context de Google; millores de llegibilitat i navegació sense canvis de càlcul.",
-      "release.change.internalCleanup":
-        "Neteja de rutes internes heretades i validacions compartides d’identificadors i dates, sense canvis de comportament.",
-      "release.change.catalogVerification":
-        "Procedència de l’INE i Berlín verificada de nou; data de publicació de l’INE a l’atribució.",
-      "release.change.internationalNames":
-        "Pilot de noms internacionals amb context explícit i procedència separada.",
       "release.berlinNamesCredit":
         "Dades de noms de Berlín, 2023; selecció i normalització (60 candidats, 41 de nous habilitats al pilot)",
-      "release.change.multilingualContext":
-        "Contextos comercials en sis idiomes amb catàleg acreditat i textos separats.",
-      "release.change.editedMetadata":
-        "Metadades d’edició de ressenyes en sis idiomes; es conserven les dates i els textos originals.",
-      "release.change.nameMinimization":
-        "Minimització dels noms complets inferits; es conserven els àlies configurats.",
       "error.dashboardBytes": "L’historial del tauler supera els 64 MiB.",
       "error.dashboardSources": "L’historial supera les 1024 fonts.",
       "error.dashboardReferences":
@@ -68,13 +43,9 @@
       "error.configDepth":
         "La configuració supera els 32 nivells de profunditat.",
       "error.configNodes": "La configuració supera els 100000 elements.",
-      "release.change.historyLimits":
-        "Límits acumulats de l’historial i de l’estructura de configuració.",
       "error.apiResponseLimit": "Una resposta d’Apify supera els 8 MiB.",
       "error.apiDatasetBytes": "El conjunt de dades d’Apify supera els 24 MiB.",
       "error.apiJsonlBytes": "El JSONL d’Apify supera els 32 MiB.",
-      "release.change.apiLimits":
-        "Lectura limitada de respostes i mida acumulada d’Apify.",
       "error.limitReviewFile": "La captura supera els 32 MiB.",
       "error.limitReviewBatch": "La selecció de captures supera els 64 MiB.",
       "error.limitReviewFiles":
@@ -83,12 +54,6 @@
         "La selecció supera les 50000 files de ressenyes.",
       "error.limitConfig": "La configuració supera els 2 MiB.",
       "error.limitBackup": "La còpia completa supera els 96 MiB.",
-      "release.change.localLimits":
-        "Límits de mida i files en importacions locals i restauració.",
-      "release.change.ptIt":
-        "Interfície en portuguès de Portugal i italià, amb paritat de catàleg.",
-      "release.change.catalogReady":
-        "Catàleg extensible preparat per a idiomes nous, amb control de paritat.",
       "release.usage": "Versió estable",
       "release.candidate": "Candidat {version}",
       "release.unassembled": "Sense assemblar (desenvolupament)",
@@ -97,56 +62,6 @@
         "Dades de noms: INE, censos anuals de població, 01/01/2025 (publicat el 23/04/2026); selecció i normalització (113 noms)",
       "gen.pageTitle": "Generador de taulers de ressenyes",
       "jpg.downloadError": "No s’ha pogut generar el JPG.",
-      "release.change.metadata":
-        "Metadades de versió, atribució i avisos JPG traduïts.",
-      "release.change.validation":
-        "Errors parametritzats de configuració i importació traduïts.",
-      "release.change.diagnostics":
-        "Diagnòstics coneguts d’adquisició, captures i còpies traduïts.",
-      "release.change.generator":
-        "Selecció, resum, descàrregues i restauració del generador traduïts.",
-      "release.change.apiRedraw":
-        "Missatges d’Apify actualitzats en canviar l’idioma en tots dos HTML.",
-      "release.change.generatorApi":
-        "Missatges i resultats d’Apify del generador traduïts.",
-      "release.change.dashboardApi":
-        "Missatges d’adquisició d’Apify del tauler traduïts.",
-      "release.change.preview":
-        "Previsualitzacions, confirmacions i exportacions del tauler traduïdes.",
-      "release.change.capture":
-        "Indicadors de captura i recomptes traduïts en canviar l’idioma.",
-      "release.change.catalog":
-        "Procedència del catàleg de noms documentada; cobertura preservada.",
-      "release.change.license":
-        "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; aquesta versió utilitza PolyForm Noncommercial 1.0.0.",
-      "release.change.blue":
-        "Tema blau neutre per defecte en taulers nous; es conserven les preferències compatibles.",
-      "release.change.config":
-        "Missatges de configuració, assignació de comercials i desament traduïts.",
-      "release.change.comparison":
-        "Comparatives, dates visibles i diagnòstics coneguts traduïts sense alterar l’analítica.",
-      "release.change.tables":
-        "Taules de ressenyes i configuració, alertes i avisos de cobertura traduïts.",
-      "release.change.ranking":
-        "Rànquing HTML i JPG traduït a quatre idiomes (fase experimental).",
-      "release.change.firstLocale":
-        "Primera fase d’idiomes fora de línia: selectors, catàleg, textos estàtics i KPI (experimental).",
-      "release.change.themes":
-        "Cinc temes visuals reutilitzables per al tauler i el rànquing JPG.",
-      "release.change.identity":
-        "Protecció davant d’identitats de ressenya dubtoses i captures contradictòries.",
-      "release.change.version":
-        "Informació de versió i compilació integrada al tauler.",
-      "release.change.links":
-        "Enllaços individuals a Google i diagnòstic de possibles absències.",
-      "release.change.incremental":
-        "Actualització incremental per ID sense perdre les ressenyes anteriors.",
-      "release.change.history":
-        "Importació múltiple d’historials i còpia completa JSON restaurable.",
-      "release.change.merge":
-        "Grups de comercials fusionats: ignorar i reactivar conservant els àlies.",
-      "release.change.apify":
-        "Actualització autoritzada amb Apify, recuperació de captures i desament en HTML autònom.",
       "validation.object": "ha de ser un objecte",
       "validation.text": "ha de ser un text no buit",
       "validation.nonNegative": "ha de ser un enter major o igual que zero",
@@ -609,7 +524,7 @@
       reviews: "Ressenyes",
       alerts: "Alertes",
       "dash.update": "Actualitzar dades",
-      info: "Informació",
+      info: "Quant a",
       "dash.storeSummary": "Resum de la botiga",
       "dash.metrics": "Mètriques recalculades per al període seleccionat.",
       "dash.distribution": "Distribució de puntuacions",
@@ -774,8 +689,6 @@
         ...CATALAN_MESSAGES,
         "identity.omitted":
           "S’han omés {count} files sense identificador original verificable. No es comptabilitzen; cobertura no verificada.",
-        "release.change.license":
-          "Històric: la llicència PolyForm Small Business 1.0.0 es va utilitzar en una revisió anterior; esta versió utilitza PolyForm Noncommercial 1.0.0.",
         "validation.mergeMissing": "el comercial de destinació no existix",
         "importError.backup":
           "Restaura esta còpia des del generador, no com una captura",
@@ -892,52 +805,27 @@
           "Per substituir l’HTML anterior, activa en Chrome l’opció de preguntar on guardar cada descàrrega i confirma la substitució.",
       }),
       "eu-ES": Object.freeze({
+        "release.servicesHeading": "Kanpoko zerbitzuak",
+        "release.apifyNotice":
+          "Apify eta Apifyk mantentzen duen Compass Google Maps Reviews Scraper actorra enpresa-erabilerako aukerako kanpoko zerbitzuak dira. Erabili zure kontua eta tokena. Actorraren kodea ez da software honekin banatzen; haren baldintzak eta hirugarrenen eskubideak PolyFormetik bereizita daude.",
+        "release.googleNotice":
+          "Google Maps da iritzien iturria. Aplikazio hau independentea da, eta ez du Googlerekin loturarik edo haren babesik. Baldintzek deskarga masiboa mugatzen dute, zuzenean edo hirugarrenen bidez. Apify erabiltzeak ez du berez erauzteko edo berrerabiltzeko eskubiderik ematen.",
+        "release.privacyHeading": "Pribatutasuna",
+        "release.privacyNotice":
+          "Prozesamendua lokala da, berariaz eskatutako kanpoko eskuratzean izan ezik. Apifyren tokena eta iritzi-egilearen izen eta profil eremuak ez dira gordetzen; eskuratzeak personalData=false eskatzen du. Testuak, identifikatzaileak eta saltzaileen estatistikak datu pertsonalak izan daitezke. Babestu esportatutako fitxategiak.",
+        "release.changelogLink": "Aldaketen historia osoa",
+        "release.change.about":
+          "Orri-oin trinkoa eta Honi buruz atala, lizentziekin, kanpoko zerbitzuekin, pribatutasunarekin eta bertsioaren berritasunekin.",
         "release.softwareHeading": "Softwarearen lizentzia",
         "release.dataHeading": "Datu-iturriak eta aitortzak",
-        "release.change.footerOrganization":
-          "Lizentziak eta iturrien aitortzak sorgailuaren eta panelaren orri-oinean antolatuta.",
-        "release.change.regionalLocales":
-          "Interfazea valentzieraz, katalanez, euskaraz eta galegoz, katalogo osoarekin.",
         "identity.omitted":
           "Jatorrizko identifikatzaile egiaztagarririk gabeko {count} errenkada baztertu dira. Ez dira zenbatzen; estaldura egiaztatu gabe.",
         "identity.legacy":
           "Identitate egiaztatu gabeko {count} iritzi zahar gordetzen dira. Ez dira automatikoki identifikatzaile berriekin bateratzen.",
         "error.captureNoOriginalIds":
           "Kapturak ez du jatorrizko identifikatzailea duen iritzirik; ez da aldaketarik aplikatzen.",
-        "release.change.originalReviewIds":
-          "Jatorrizko identifikatzaileak nahitaezkoak iritzi berrietarako; identitate egiaztatu gabeko kopia zaharrak gordetzea.",
-        "release.change.commercialOccurrences":
-          "Konfiguratutako aliasak beren bereizleekin parekatzea eta esleipen zuhurra zerrendetan eta itzulpenetan.",
-        "release.change.explicitServiceAttribution":
-          "Arreta eman duen pertsonari egindako esleipen esplizituak automatikoki detektatzea.",
-        "release.change.observedComparison":
-          "Eguneratze partzialaren ondoren erabilgarri dauden datuen konparazioak, estalduraren ziurgabetasuna ezkutatu gabe.",
-        "release.change.noncommercialLicense":
-          "Softwarearen PolyForm Noncommercial 1.0.0 lizentzia; datuen lizentzia independenteak mantentzen dira.",
-        "release.change.cspHashes":
-          "CSP politika, scriptetarako SHA-256 hashekin eta bi HTML autonomoetan lineako gertaera-kudeatzaileak blokeatuta.",
-        "release.change.madridCalendar":
-          "Analisi-datak Europe/Madrid ordu-eremuan eta oharra uneko hilabetea aurreko hilabete osoarekin alderatzean.",
-        "release.change.nameFallbackAudit":
-          "Saltzaileen detekzio automatiko zehatzagoa homografo, marka eta esamolde arrunten aurrean.",
-        "release.change.accessibleCorrections":
-          "Zuzenketa-kontrol tolesgarriak, eremu identifikatuak eta fokua mantentzea iritziak eta saltzaileak editatzean.",
-        "release.change.uiPolish":
-          "Adierazleak emaitzen, esleipenaren eta Google-ren testuinguruaren arabera ordenatuta; irakurgarritasuna eta nabigazioa hobetu dira kalkuluak aldatu gabe.",
-        "release.change.internalCleanup":
-          "Heredatutako barne-ibilbideak garbitzea eta identifikatzaileen eta daten baliozkotze partekatuak, portaera aldatu gabe.",
-        "release.change.catalogVerification":
-          "INEren eta Berlingo datuen jatorria berriz egiaztatuta; INEren argitalpen-data iturriaren aitorpenean.",
-        "release.change.internationalNames":
-          "Nazioarteko izenen proba pilotua, testuinguru esplizituarekin eta jatorri bereiziarekin.",
         "release.berlinNamesCredit":
           "Berlingo izenen datuak, 2023; hautaketa eta normalizazioa (60 hautagai, pilotuan gaitutako 41 berri)",
-        "release.change.multilingualContext":
-          "Saltzaileen testuinguruak sei hizkuntzatan, iturria aitortuta duen katalogoarekin eta testu bereiziekin.",
-        "release.change.editedMetadata":
-          "Iritzien edizio-metadatuak sei hizkuntzatan; jatorrizko datak eta testuak gordetzen dira.",
-        "release.change.nameMinimization":
-          "Ondorioztatutako izen osoak minimizatzea; konfiguratutako aliasak gordetzen dira.",
         "error.dashboardBytes": "Panelaren historiak 64 MiB gainditzen ditu.",
         "error.dashboardSources": "Historiak 1024 iturri gainditzen ditu.",
         "error.dashboardReferences":
@@ -947,16 +835,12 @@
         "error.configDepth":
           "Konfigurazioak 32 sakonera-maila gainditzen ditu.",
         "error.configNodes": "Konfigurazioak 100000 elementu gainditzen ditu.",
-        "release.change.historyLimits":
-          "Historiaren eta konfigurazio-egituraren muga metatuak.",
         "error.apiResponseLimit":
           "Apify-ren erantzun batek 8 MiB gainditzen ditu.",
         "error.apiDatasetBytes":
           "Apify-ren datu multzoak 24 MiB gainditzen ditu.",
         "error.apiJsonlBytes":
           "Apify-ren JSONL fitxategiak 32 MiB gainditzen ditu.",
-        "release.change.apiLimits":
-          "Apify-ren erantzunen irakurketa eta tamaina metatua mugatuta.",
         "error.limitReviewFile": "Kapturak 32 MiB gainditzen ditu.",
         "error.limitReviewBatch": "Kapturen hautaketak 64 MiB gainditzen ditu.",
         "error.limitReviewFiles":
@@ -965,12 +849,6 @@
           "Hautaketak iritzien 50000 errenkada gainditzen ditu.",
         "error.limitConfig": "Konfigurazioak 2 MiB gainditzen ditu.",
         "error.limitBackup": "Kopia osoak 96 MiB gainditzen ditu.",
-        "release.change.localLimits":
-          "Tamainaren eta errenkaden mugak tokiko inportazioetan eta leheneratzean.",
-        "release.change.ptIt":
-          "Interfazea Portugalgo portugesez eta italieraz, katalogoaren parekotasunarekin.",
-        "release.change.catalogReady":
-          "Hizkuntza berrietarako katalogo hedagarria, parekotasun-kontrolarekin.",
         "release.usage": "Bertsio egonkorra",
         "release.candidate": "{version} hautagaia",
         "release.unassembled": "Muntatu gabe (garapena)",
@@ -979,56 +857,6 @@
           "Izenen datuak: INE, urteko biztanleria-erroldak, 01/01/2025 (23/04/2026an argitaratua); hautaketa eta normalizazioa (113 izen)",
         "gen.pageTitle": "Iritzien panelen sortzailea",
         "jpg.downloadError": "Ezin izan da JPGa sortu.",
-        "release.change.metadata":
-          "Bertsioaren metadatuak, iturrien aitorpena eta JPG oharrak itzulita.",
-        "release.change.validation":
-          "Konfigurazioaren eta inportazioaren errore parametrizatuak itzulita.",
-        "release.change.diagnostics":
-          "Eskuratzearen, kapturen eta kopien diagnostiko ezagunak itzulita.",
-        "release.change.generator":
-          "Sortzailearen hautaketa, laburpena, deskargak eta leheneratzea itzulita.",
-        "release.change.apiRedraw":
-          "Apify-ren mezuak bi HTMLetan eguneratzen dira hizkuntza aldatzean.",
-        "release.change.generatorApi":
-          "Sortzailearen Apify mezuak eta emaitzak itzulita.",
-        "release.change.dashboardApi":
-          "Panelaren Apify bidezko eskuratze-mezuak itzulita.",
-        "release.change.preview":
-          "Panelaren aurrebistak, baieztapenak eta esportazioak itzulita.",
-        "release.change.capture":
-          "Kapturaren adierazleak eta zenbaketak hizkuntza aldatzean itzulita.",
-        "release.change.catalog":
-          "Izenen katalogoaren jatorria dokumentatuta; estaldura mantenduta.",
-        "release.change.license":
-          "Historia: aurreko berrikuspen batean PolyForm Small Business 1.0.0 lizentzia erabili zen; bertsio honek PolyForm Noncommercial 1.0.0 erabiltzen du.",
-        "release.change.blue":
-          "Gai urdin neutroa lehenespenez panel berrietan; lehentasun bateragarriak mantentzen dira.",
-        "release.change.config":
-          "Konfigurazioaren, saltzaileen esleipenaren eta gordetzearen mezuak itzulita.",
-        "release.change.comparison":
-          "Konparazioak, ikusgai dauden datak eta diagnostiko ezagunak itzulita, analisia aldatu gabe.",
-        "release.change.tables":
-          "Iritzien eta konfigurazioaren taulak, alertak eta estaldura-oharrak itzulita.",
-        "release.change.ranking":
-          "HTML eta JPG sailkapena lau hizkuntzatara itzulita (fase esperimentala).",
-        "release.change.firstLocale":
-          "Lineaz kanpoko hizkuntzen lehen fasea: hautagailuak, katalogoa, testu estatikoak eta KPIak (esperimentala).",
-        "release.change.themes":
-          "Bost gai bisual berrerabilgarri panelerako eta JPG sailkapenerako.",
-        "release.change.identity":
-          "Iritzien identitate zalantzagarrien eta kaptura kontraesankorren aurkako babesa.",
-        "release.change.version":
-          "Bertsioaren eta konpilazioaren informazioa panelean integratuta.",
-        "release.change.links":
-          "Google-rako banakako estekak eta egon daitezkeen falten diagnostikoa.",
-        "release.change.incremental":
-          "IDaren araberako eguneratze inkrementala, aurreko iritziak galdu gabe.",
-        "release.change.history":
-          "Historia anitzen inportazioa eta leheneratu daitekeen JSON kopia osoa.",
-        "release.change.merge":
-          "Bateratutako saltzaile-taldeak: baztertu eta berraktibatu, aliasak gordez.",
-        "release.change.apify":
-          "Apify bidezko eguneratze baimendua, kapturak berreskuratzea eta HTML autonomoa gordetzea.",
         "validation.object": "objektu bat izan behar du",
         "validation.text": "hutsik ez dagoen testua izan behar du",
         "validation.nonNegative":
@@ -1497,7 +1325,7 @@
         reviews: "Iritziak",
         alerts: "Alertak",
         "dash.update": "Eguneratu datuak",
-        info: "Informazioa",
+        info: "Honi buruz",
         "dash.storeSummary": "Dendaren laburpena",
         "dash.metrics": "Metrikak hautatutako aldirako berriz kalkulatuta.",
         "dash.distribution": "Puntuazioen banaketa",
@@ -1659,52 +1487,27 @@
         "gen.fileNoteEnd": ", JSON zerrendak eta",
       }),
       "gl-ES": Object.freeze({
+        "release.servicesHeading": "Servizos externos",
+        "release.apifyNotice":
+          "Apify e o actor Compass Google Maps Reviews Scraper, mantido por Apify, son servizos externos opcionais de uso empresarial. Utiliza a túa propia conta e token. O código do actor non se distribúe con este software; as súas condicións e os dereitos de terceiros son independentes de PolyForm.",
+        "release.googleNotice":
+          "Google Maps é a fonte das recensións. Esta aplicación é independente e non está afiliada nin avalada por Google. Os seus termos restrinxen a descarga masiva directa ou mediante terceiros. Utilizar Apify non concede por si só dereitos de extracción nin reutilización.",
+        "release.privacyHeading": "Privacidade",
+        "release.privacyNotice":
+          "O tratamento é local agás a adquisición externa solicitada expresamente. Non se conservan o token de Apify nin os campos de nome e perfil do autor da recensión; a adquisición solicita personalData=false. O texto, os identificadores e as estatísticas dos comerciais poden conter información persoal. Protexe os ficheiros exportados.",
+        "release.changelogLink": "Historial completo de cambios",
+        "release.change.about":
+          "Pé de páxina compacto e sección Acerca de con licenzas, servizos externos, privacidade e novidades da versión.",
         "release.softwareHeading": "Licenza do software",
         "release.dataHeading": "Fontes de datos e atribucións",
-        "release.change.footerOrganization":
-          "Organización das licenzas e atribucións nos pés de páxina do xerador e do panel.",
-        "release.change.regionalLocales":
-          "Interface en valenciano, catalán, éuscaro e galego, con paridade de catálogo.",
         "identity.omitted":
           "Omitíronse {count} filas sen identificador orixinal verificable. Non se computan; cobertura non verificada.",
         "identity.legacy":
           "Consérvanse {count} recensións antigas con identidade non verificada. Non se fusionan automaticamente con identificadores novos.",
         "error.captureNoOriginalIds":
           "A captura non contén recensións con identificador orixinal; non se aplican cambios.",
-        "release.change.originalReviewIds":
-          "Identificadores orixinais obrigatorios para recensións novas; conservación de copias antigas con identidade non verificada.",
-        "release.change.commercialOccurrences":
-          "Coincidencia dos alias configurados cos seus separadores e atribución conservadora en listas e traducións.",
-        "release.change.explicitServiceAttribution":
-          "Detección automática das atribucións explícitas á persoa que prestou a atención.",
-        "release.change.observedComparison":
-          "Comparativas dos datos dispoñibles tras unha actualización parcial, sen agochar a incerteza da cobertura.",
-        "release.change.noncommercialLicense":
-          "Licenza do software PolyForm Noncommercial 1.0.0; consérvanse as licenzas de datos independentes.",
-        "release.change.cspHashes":
-          "Política CSP con resumos criptográficos SHA-256 para scripts e bloqueo de xestores en liña nos dous HTML autónomos.",
-        "release.change.madridCalendar":
-          "Datas analíticas en Europe/Madrid e aviso ao comparar un mes en curso co anterior completo.",
-        "release.change.nameFallbackAudit":
-          "Detección automática de comerciais máis precisa ante homógrafos, marcas e expresións comúns.",
-        "release.change.accessibleCorrections":
-          "Controis de corrección pregables, campos identificados e conservación do foco ao editar recensións e comerciais.",
-        "release.change.uiPolish":
-          "Indicadores ordenados por resultados, atribución e contexto de Google; melloras de lexibilidade e navegación sen cambios de cálculo.",
-        "release.change.internalCleanup":
-          "Limpeza de rutas internas herdadas e validacións compartidas de identificadores e datas, sen cambios de comportamento.",
-        "release.change.catalogVerification":
-          "Procedencia do INE e de Berlín verificada de novo; data de publicación do INE na atribución.",
-        "release.change.internationalNames":
-          "Piloto de nomes internacionais con contexto explícito e procedencia separada.",
         "release.berlinNamesCredit":
           "Datos de nomes de Berlín, 2023; selección e normalización (60 candidatos, 41 novos habilitados no piloto)",
-        "release.change.multilingualContext":
-          "Contextos comerciais en seis idiomas con catálogo acreditado e textos separados.",
-        "release.change.editedMetadata":
-          "Metadatos de edición de recensións en seis idiomas; consérvanse as datas e os textos orixinais.",
-        "release.change.nameMinimization":
-          "Minimización dos nomes completos inferidos; consérvanse os alias configurados.",
         "error.dashboardBytes": "O historial do panel supera os 64 MiB.",
         "error.dashboardSources": "O historial supera as 1024 fontes.",
         "error.dashboardReferences":
@@ -1714,14 +1517,10 @@
         "error.configDepth":
           "A configuración supera os 32 niveis de profundidade.",
         "error.configNodes": "A configuración supera os 100000 elementos.",
-        "release.change.historyLimits":
-          "Límites acumulados do historial e da estrutura de configuración.",
         "error.apiResponseLimit": "Unha resposta de Apify supera os 8 MiB.",
         "error.apiDatasetBytes":
           "O conxunto de datos de Apify supera os 24 MiB.",
         "error.apiJsonlBytes": "O JSONL de Apify supera os 32 MiB.",
-        "release.change.apiLimits":
-          "Lectura limitada de respostas e tamaño acumulado de Apify.",
         "error.limitReviewFile": "A captura supera os 32 MiB.",
         "error.limitReviewBatch": "A selección de capturas supera os 64 MiB.",
         "error.limitReviewFiles":
@@ -1730,12 +1529,6 @@
           "A selección supera as 50000 filas de recensións.",
         "error.limitConfig": "A configuración supera os 2 MiB.",
         "error.limitBackup": "A copia completa supera os 96 MiB.",
-        "release.change.localLimits":
-          "Límites de tamaño e filas nas importacións locais e na restauración.",
-        "release.change.ptIt":
-          "Interface en portugués de Portugal e italiano, con paridade de catálogo.",
-        "release.change.catalogReady":
-          "Catálogo extensible preparado para novos idiomas, con control de paridade.",
         "release.usage": "Versión estable",
         "release.candidate": "Candidato {version}",
         "release.unassembled": "Sen ensamblar (desenvolvemento)",
@@ -1744,56 +1537,6 @@
           "Datos de nomes: INE, censos anuais de poboación, 01/01/2025 (publicado o 23/04/2026); selección e normalización (113 nomes)",
         "gen.pageTitle": "Xerador de paneis de recensións",
         "jpg.downloadError": "Non se puido xerar o JPG.",
-        "release.change.metadata":
-          "Metadatos de versión, atribución e avisos JPG localizados.",
-        "release.change.validation":
-          "Erros parametrizados de configuración e importación localizados.",
-        "release.change.diagnostics":
-          "Diagnósticos coñecidos de adquisición, capturas e copias localizados.",
-        "release.change.generator":
-          "Selección, resumo, descargas e restauración do xerador localizados.",
-        "release.change.apiRedraw":
-          "Mensaxes de Apify actualizadas ao cambiar o idioma nos dous HTML.",
-        "release.change.generatorApi":
-          "Mensaxes e resultados de Apify do xerador localizados.",
-        "release.change.dashboardApi":
-          "Mensaxes de adquisición de Apify do panel localizadas.",
-        "release.change.preview":
-          "Vistas previas, confirmacións e exportacións do panel localizadas.",
-        "release.change.capture":
-          "Indicadores de captura e recontos localizados ao cambiar o idioma.",
-        "release.change.catalog":
-          "Procedencia do catálogo de nomes documentada; cobertura preservada.",
-        "release.change.license":
-          "Histórico: a licenza PolyForm Small Business 1.0.0 utilizouse nunha revisión anterior; esta versión utiliza PolyForm Noncommercial 1.0.0.",
-        "release.change.blue":
-          "Tema azul neutro por defecto nos paneis novos; consérvanse as preferencias compatibles.",
-        "release.change.config":
-          "Mensaxes de configuración, asignación de comerciais e gardado localizadas.",
-        "release.change.comparison":
-          "Comparativas, datas visibles e diagnósticos coñecidos localizados sen alterar a analítica.",
-        "release.change.tables":
-          "Táboas de recensións e configuración, alertas e avisos de cobertura localizados.",
-        "release.change.ranking":
-          "Clasificación HTML e JPG localizada en catro idiomas (fase experimental).",
-        "release.change.firstLocale":
-          "Primeira fase de idiomas sen conexión: selectores, catálogo, textos estáticos e KPI (experimental).",
-        "release.change.themes":
-          "Cinco temas visuais reutilizables para o panel e a clasificación JPG.",
-        "release.change.identity":
-          "Protección fronte a identidades de recensión dubidosas e capturas contraditorias.",
-        "release.change.version":
-          "Información de versión e compilación integrada no panel.",
-        "release.change.links":
-          "Ligazóns individuais a Google e diagnóstico de posibles ausencias.",
-        "release.change.incremental":
-          "Actualización incremental por ID sen perder as recensións anteriores.",
-        "release.change.history":
-          "Importación múltiple de historiais e copia completa JSON restaurable.",
-        "release.change.merge":
-          "Grupos de comerciais fusionados: ignorar e reactivar conservando os alias.",
-        "release.change.apify":
-          "Actualización autorizada con Apify, recuperación de capturas e gardado HTML autónomo.",
         "validation.object": "debe ser un obxecto",
         "validation.text": "debe ser un texto non baleiro",
         "validation.nonNegative": "debe ser un enteiro maior ou igual ca cero",
@@ -2266,7 +2009,7 @@
         reviews: "Recensións",
         alerts: "Alertas",
         "dash.update": "Actualizar datos",
-        info: "Información",
+        info: "Acerca de",
         "dash.storeSummary": "Resumo da tenda",
         "dash.metrics": "Métricas recalculadas para o período seleccionado.",
         "dash.distribution": "Distribución de puntuacións",
@@ -2427,52 +2170,27 @@
         "gen.fileNoteEnd": ", listas JSON e",
       }),
       "pt-PT": Object.freeze({
+        "release.servicesHeading": "Serviços externos",
+        "release.apifyNotice":
+          "Apify e o actor Compass Google Maps Reviews Scraper, mantido pela Apify, são serviços externos opcionais para uso empresarial. Utilize a sua própria conta e token. O código do actor não é distribuído com este software; as suas condições e os direitos de terceiros são independentes da PolyForm.",
+        "release.googleNotice":
+          "O Google Maps é a fonte das avaliações. Esta aplicação é independente e não está afiliada nem é apoiada pela Google. Os seus termos restringem a transferência em massa direta ou através de terceiros. Utilizar a Apify não concede por si só direitos de extração ou reutilização.",
+        "release.privacyHeading": "Privacidade",
+        "release.privacyNotice":
+          "O processamento é local, exceto na aquisição externa solicitada expressamente. O token da Apify e os campos de nome e perfil do autor da avaliação não são conservados; a aquisição solicita personalData=false. O texto, os identificadores e as estatísticas dos comerciais podem conter informações pessoais. Proteja os ficheiros exportados.",
+        "release.changelogLink": "Histórico completo de alterações",
+        "release.change.about":
+          "Rodapé compacto e secção Sobre com licenças, serviços externos, privacidade e novidades da versão.",
         "release.softwareHeading": "Licença do software",
         "release.dataHeading": "Fontes de dados e atribuições",
-        "release.change.footerOrganization":
-          "Organização das licenças e atribuições nos rodapés do gerador e do painel.",
-        "release.change.regionalLocales":
-          "Interface em valenciano, catalão, basco e galego, com paridade de catálogo.",
         "identity.omitted":
           "Foram omitidas {count} linhas sem identificador original verificável. Não são contabilizadas; cobertura não verificada.",
         "identity.legacy":
           "São conservadas {count} avaliações antigas com identidade não verificada. Não são fundidas automaticamente com novos identificadores.",
         "error.captureNoOriginalIds":
           "A captura não contém avaliações com identificador original; não são aplicadas alterações.",
-        "release.change.originalReviewIds":
-          "Identificadores originais obrigatórios para novas avaliações; conservação de cópias antigas com identidade não verificada.",
-        "release.change.explicitServiceAttribution":
-          "Deteção automática de menções explícitas a quem prestou o atendimento.",
-        "release.change.commercialOccurrences":
-          "Correspondência de aliases configurados com os respetivos separadores e atribuição prudente em listas e traduções.",
-        "release.change.observedComparison":
-          "Comparações dos dados disponíveis após atualização parcial, mantendo o aviso de cobertura.",
-        "release.change.noncommercialLicense":
-          "Licença do software PolyForm Noncommercial 1.0.0; mantidas as licenças de dados independentes.",
-        "release.change.cspHashes":
-          "Política CSP com hashes SHA-256 para scripts e bloqueio de manipuladores inline em ambos os HTML autónomos.",
-        "release.change.madridCalendar":
-          "Datas analíticas em Europe/Madrid e aviso na comparação do mês em curso com o mês anterior completo.",
-        "release.change.nameFallbackAudit":
-          "Deteção automática de comerciais mais precisa perante homógrafos, marcas e expressões comuns.",
-        "release.change.accessibleCorrections":
-          "Controlos de correção recolhíveis, campos identificados e foco preservado ao editar avaliações e comerciais.",
-        "release.change.uiPolish":
-          "Indicadores agrupados por resultados, atribuição e contexto Google; legibilidade e navegação melhoradas sem alterar os cálculos.",
-        "release.change.internalCleanup":
-          "Remoção de caminhos internos legados e validação partilhada de identificadores e datas, sem alterações de comportamento.",
-        "release.change.catalogVerification":
-          "Proveniência do INE e de Berlim novamente verificada; data de publicação do INE na atribuição.",
-        "release.change.internationalNames":
-          "Piloto de nomes internacionais com contexto explícito e proveniência separada.",
         "release.berlinNamesCredit":
           "Dados de nomes de Berlim, 2023; seleção e normalização (60 candidatos, 41 novos ativos no piloto)",
-        "release.change.multilingualContext":
-          "Contextos comerciais em seis idiomas com catálogo documentado e textos separados.",
-        "release.change.editedMetadata":
-          "Metadados de edição de avaliações em seis idiomas; datas e textos originais preservados.",
-        "release.change.nameMinimization":
-          "Minimização de nomes completos inferidos; aliases configurados preservados.",
         "error.dashboardBytes": "O histórico do painel excede 64 MiB.",
         "error.dashboardSources": "O histórico excede 1024 fontes.",
         "error.dashboardReferences":
@@ -2481,13 +2199,9 @@
         "error.configAliases": "A configuração excede 10000 aliases.",
         "error.configDepth": "A configuração excede 32 níveis de profundidade.",
         "error.configNodes": "A configuração excede 100000 elementos.",
-        "release.change.historyLimits":
-          "Limites acumulados do histórico e da estrutura de configuração.",
         "error.apiResponseLimit": "Uma resposta da Apify excede 8 MiB.",
         "error.apiDatasetBytes": "O dataset da Apify excede 24 MiB.",
         "error.apiJsonlBytes": "O JSONL da Apify excede 32 MiB.",
-        "release.change.apiLimits":
-          "Leitura limitada de respostas e tamanho acumulado da Apify.",
         "error.limitReviewFile": "A captura excede 32 MiB.",
         "error.limitReviewBatch": "As capturas selecionadas excedem 64 MiB.",
         "error.limitReviewFiles":
@@ -2496,10 +2210,6 @@
           "A seleção excede 50 000 linhas de avaliações.",
         "error.limitConfig": "A configuração excede 2 MiB.",
         "error.limitBackup": "A cópia completa excede 96 MiB.",
-        "release.change.localLimits":
-          "Limites de tamanho e linhas nas importações locais e no restauro.",
-        "release.change.catalogReady":
-          "Catálogo extensível preparado para novos idiomas, com verificação de paridade.",
         "release.usage": "Versão estável",
         "release.candidate": "Candidato {version}",
         "release.unassembled": "Não compilado (desenvolvimento)",
@@ -2508,56 +2218,6 @@
           "Dados de nomes: INE, Censos anuales de población, 01/01/2025 (publicado a 23/04/2026); seleção e normalização (113 nomes)",
         "gen.pageTitle": "Gerador de painel de avaliações",
         "jpg.downloadError": "Não foi possível gerar o JPG.",
-        "release.change.metadata":
-          "Metadados de versão, atribuição e avisos JPG localizados.",
-        "release.change.validation":
-          "Erros parametrizados de configuração e importação localizados.",
-        "release.change.diagnostics":
-          "Diagnósticos conhecidos de aquisição, capturas e cópias localizados.",
-        "release.change.generator":
-          "Seleção, resumo, transferências e restauro do gerador localizados.",
-        "release.change.apiRedraw":
-          "Mensagens da Apify atualizadas ao mudar o idioma em ambos os HTML.",
-        "release.change.generatorApi":
-          "Mensagens e resultados Apify do gerador localizados.",
-        "release.change.dashboardApi":
-          "Mensagens de aquisição Apify do painel localizadas.",
-        "release.change.preview":
-          "Pré-visualizações, confirmações e exportações do painel localizadas.",
-        "release.change.capture":
-          "Indicadores de captura e contagens localizados ao mudar de idioma.",
-        "release.change.catalog":
-          "Proveniência do catálogo de nomes documentada; cobertura preservada.",
-        "release.change.license":
-          "Histórico: a licença PolyForm Small Business 1.0.0 foi usada numa revisão anterior; esta versão usa PolyForm Noncommercial 1.0.0.",
-        "release.change.blue":
-          "Tema azul neutro por defeito nos novos painéis; preferências compatíveis preservadas.",
-        "release.change.config":
-          "Mensagens de configuração, atribuição de comerciais e gravação localizadas.",
-        "release.change.comparison":
-          "Comparações, datas visíveis e diagnósticos conhecidos localizados sem alterar a análise.",
-        "release.change.tables":
-          "Tabelas de avaliações e configuração, alertas e avisos de cobertura localizados.",
-        "release.change.ranking":
-          "Ranking HTML e JPG localizados em quatro idiomas (fase experimental).",
-        "release.change.firstLocale":
-          "Primeira fase de idiomas offline: seletores, catálogo, textos estáticos e KPIs (experimental).",
-        "release.change.themes":
-          "Cinco temas visuais reutilizáveis no painel e no ranking JPG.",
-        "release.change.identity":
-          "Proteção contra identidades de avaliações incertas e capturas contraditórias.",
-        "release.change.version":
-          "Informação de versão e compilação integrada no painel.",
-        "release.change.links":
-          "Ligações individuais ao Google e diagnóstico de possíveis ausências.",
-        "release.change.incremental":
-          "Atualização incremental por ID sem perder avaliações anteriores.",
-        "release.change.history":
-          "Importação múltipla de históricos e cópia JSON completa restaurável.",
-        "release.change.merge":
-          "Grupos de comerciais agregados: ignorar e reativar preservando os aliases.",
-        "release.change.apify":
-          "Atualização Apify autorizada, recuperação de capturas e gravação de HTML autónomo.",
         "validation.object": "tem de ser um objeto",
         "validation.text": "tem de ser texto não vazio",
         "validation.nonNegative": "tem de ser um inteiro maior ou igual a zero",
@@ -3027,7 +2687,7 @@
         reviews: "Avaliações",
         alerts: "Alertas",
         "dash.update": "Atualizar dados",
-        info: "Informação",
+        info: "Sobre",
         "dash.storeSummary": "Resumo da loja",
         "dash.metrics": "Métricas recalculadas para o período selecionado.",
         "dash.distribution": "Distribuição de pontuações",
@@ -3185,56 +2845,29 @@
         "gen.fileNote":
           "Exporta o dataset em JSONL se possível; JSON também é suportado. Aceita exportações do actor Apify",
         "gen.fileNoteEnd": ", listas JSON e",
-        "release.change.ptIt":
-          "Interface em português de Portugal e italiano, com paridade do catálogo.",
       }),
       "it-IT": Object.freeze({
+        "release.servicesHeading": "Servizi esterni",
+        "release.apifyNotice":
+          "Apify e l’actor Compass Google Maps Reviews Scraper, mantenuto da Apify, sono servizi esterni facoltativi per uso aziendale. Usa il tuo account e token. Il codice dell’actor non è distribuito con questo software; le sue condizioni e i diritti di terzi sono indipendenti da PolyForm.",
+        "release.googleNotice":
+          "Google Maps è la fonte delle recensioni. Questa applicazione è indipendente e non è affiliata né approvata da Google. I suoi termini limitano il download massivo diretto o tramite terzi. L’uso di Apify non conferisce di per sé diritti di estrazione o riutilizzo.",
+        "release.privacyHeading": "Privacy",
+        "release.privacyNotice":
+          "Il trattamento è locale salvo acquisizione esterna richiesta espressamente. Il token Apify e i campi del nome e del profilo del recensore non vengono conservati; l’acquisizione richiede personalData=false. Testo, identificativi e statistiche degli addetti alle vendite possono contenere dati personali. Proteggi i file esportati.",
+        "release.changelogLink": "Cronologia completa delle modifiche",
+        "release.change.about":
+          "Piè di pagina compatto e sezione Informazioni con licenze, servizi esterni, privacy e novità della versione.",
         "release.softwareHeading": "Licenza del software",
         "release.dataHeading": "Fonti dei dati e attribuzioni",
-        "release.change.footerOrganization":
-          "Organizzazione delle licenze e delle attribuzioni nei piè di pagina del generatore e del dashboard.",
-        "release.change.regionalLocales":
-          "Interfaccia in valenciano, catalano, basco e galiziano, con parità del catalogo.",
         "identity.omitted":
           "Sono state omesse {count} righe senza identificativo originale verificabile. Non vengono conteggiate; copertura non verificata.",
         "identity.legacy":
           "Sono conservate {count} recensioni precedenti con identità non verificata. Non vengono unite automaticamente a nuovi identificativi.",
         "error.captureNoOriginalIds":
           "Lo snapshot non contiene recensioni con identificativo originale; non vengono applicate modifiche.",
-        "release.change.originalReviewIds":
-          "Identificativi originali obbligatori per nuove recensioni; conservazione dei backup precedenti con identità non verificata.",
-        "release.change.explicitServiceAttribution":
-          "Rilevamento automatico delle menzioni esplicite della persona che ha prestato assistenza.",
-        "release.change.commercialOccurrences":
-          "Corrispondenza degli alias configurati con i rispettivi separatori e attribuzione prudente negli elenchi e nelle traduzioni.",
-        "release.change.observedComparison":
-          "Confronti dei dati disponibili dopo aggiornamenti parziali, mantenendo l’avviso di copertura.",
-        "release.change.noncommercialLicense":
-          "Licenza del software PolyForm Noncommercial 1.0.0; mantenute le licenze indipendenti dei dati.",
-        "release.change.cspHashes":
-          "Politica CSP con hash SHA-256 per gli script e blocco dei gestori inline in entrambi gli HTML autonomi.",
-        "release.change.madridCalendar":
-          "Date di analisi in Europe/Madrid e avviso nel confronto tra il mese in corso e il mese precedente completo.",
-        "release.change.nameFallbackAudit":
-          "Rilevamento automatico degli addetti più preciso con omografi, marchi ed espressioni comuni.",
-        "release.change.accessibleCorrections":
-          "Controlli di correzione richiudibili, campi identificati e focus mantenuto durante la modifica di recensioni e addetti.",
-        "release.change.uiPolish":
-          "Indicatori raggruppati per risultati, attribuzione e contesto Google; leggibilità e navigazione migliorate senza modificare i calcoli.",
-        "release.change.internalCleanup":
-          "Rimozione dei percorsi interni obsoleti e convalida condivisa di identificativi e date, senza modifiche al comportamento.",
-        "release.change.catalogVerification":
-          "Provenienza di INE e Berlino verificata di nuovo; data di pubblicazione INE nell’attribuzione.",
-        "release.change.internationalNames":
-          "Progetto pilota di nomi internazionali con contesto esplicito e provenienza separata.",
         "release.berlinNamesCredit":
           "Dati sui nomi di Berlino, 2023; selezione e normalizzazione (60 candidati, 41 nuovi attivi nel progetto pilota)",
-        "release.change.multilingualContext":
-          "Contesti commerciali in sei lingue con catalogo documentato e testi separati.",
-        "release.change.editedMetadata":
-          "Metadati di modifica delle recensioni in sei lingue; date e testi originali preservati.",
-        "release.change.nameMinimization":
-          "Minimizzazione dei nomi completi dedotti; alias configurati preservati.",
         "error.dashboardBytes": "Lo storico della dashboard supera 64 MiB.",
         "error.dashboardSources": "Lo storico supera 1024 fonti.",
         "error.dashboardReferences":
@@ -3245,13 +2878,9 @@
         "error.configDepth":
           "La configurazione supera 32 livelli di profondità.",
         "error.configNodes": "La configurazione supera 100000 elementi.",
-        "release.change.historyLimits":
-          "Limiti cumulativi dello storico e della struttura di configurazione.",
         "error.apiResponseLimit": "Una risposta Apify supera 8 MiB.",
         "error.apiDatasetBytes": "Il dataset Apify supera 24 MiB.",
         "error.apiJsonlBytes": "Il JSONL Apify supera 32 MiB.",
-        "release.change.apiLimits":
-          "Lettura limitata delle risposte e dimensione cumulativa Apify.",
         "error.limitReviewFile": "Lo snapshot supera 32 MiB.",
         "error.limitReviewBatch": "Gli snapshot selezionati superano 64 MiB.",
         "error.limitReviewFiles": "La selezione supera 128 file di recensioni.",
@@ -3259,10 +2888,6 @@
           "La selezione supera 50.000 righe di recensioni.",
         "error.limitConfig": "La configurazione supera 2 MiB.",
         "error.limitBackup": "Il backup completo supera 96 MiB.",
-        "release.change.localLimits":
-          "Limiti di dimensione e righe per importazioni locali e ripristino.",
-        "release.change.catalogReady":
-          "Catalogo estensibile predisposto per nuove lingue, con controllo di parità.",
         "release.usage": "Versione stabile",
         "release.candidate": "Versione candidata {version}",
         "release.unassembled": "Non assemblato (sviluppo)",
@@ -3271,56 +2896,6 @@
           "Dati sui nomi: INE, Censos anuales de población, 01/01/2025 (pubblicato il 23/04/2026); selezione e normalizzazione (113 nomi)",
         "gen.pageTitle": "Generatore di dashboard delle recensioni",
         "jpg.downloadError": "Impossibile generare il JPG.",
-        "release.change.metadata":
-          "Metadati di versione, attribuzione e messaggi JPG localizzati.",
-        "release.change.validation":
-          "Errori parametrizzati di configurazione e importazione localizzati.",
-        "release.change.diagnostics":
-          "Diagnostica nota di acquisizione, snapshot e backup localizzata.",
-        "release.change.generator":
-          "Selezione, riepilogo, download e ripristino del generatore localizzati.",
-        "release.change.apiRedraw":
-          "Messaggi Apify aggiornati al cambio di lingua in entrambi gli HTML.",
-        "release.change.generatorApi":
-          "Messaggi e risultati Apify del generatore localizzati.",
-        "release.change.dashboardApi":
-          "Messaggi di acquisizione Apify della dashboard localizzati.",
-        "release.change.preview":
-          "Anteprime, conferme ed esportazioni della dashboard localizzate.",
-        "release.change.capture":
-          "Indicatori degli snapshot e conteggi localizzati al cambio di lingua.",
-        "release.change.catalog":
-          "Provenienza del catalogo dei nomi documentata; copertura preservata.",
-        "release.change.license":
-          "Storico: la licenza PolyForm Small Business 1.0.0 era usata in una revisione precedente; questa versione usa PolyForm Noncommercial 1.0.0.",
-        "release.change.blue":
-          "Tema blu neutro predefinito nelle nuove dashboard; preferenze compatibili preservate.",
-        "release.change.config":
-          "Messaggi di configurazione, assegnazione degli addetti alle vendite e salvataggio localizzati.",
-        "release.change.comparison":
-          "Confronti, date visibili e diagnostica nota localizzati senza modificare l’analisi.",
-        "release.change.tables":
-          "Tabelle delle recensioni e di configurazione, avvisi e notifiche di copertura localizzati.",
-        "release.change.ranking":
-          "Classifica HTML e JPG localizzata in quattro lingue (fase sperimentale).",
-        "release.change.firstLocale":
-          "Prima fase delle lingue offline: selettori, catalogo, testi statici e KPI (sperimentale).",
-        "release.change.themes":
-          "Cinque temi grafici riutilizzabili nella dashboard e nella classifica JPG.",
-        "release.change.identity":
-          "Protezione da identità delle recensioni incerte e snapshot contraddittori.",
-        "release.change.version":
-          "Informazioni di versione e build integrate nella dashboard.",
-        "release.change.links":
-          "Link individuali a Google e diagnostica delle possibili assenze.",
-        "release.change.incremental":
-          "Aggiornamento incrementale per ID senza perdere le recensioni precedenti.",
-        "release.change.history":
-          "Importazione multipla dello storico e backup JSON completo ripristinabile.",
-        "release.change.merge":
-          "Gruppi di addetti uniti: ignorare e riattivare conservando gli alias.",
-        "release.change.apify":
-          "Aggiornamento Apify autorizzato, recupero degli snapshot e salvataggio HTML autonomo.",
         "validation.object": "deve essere un oggetto",
         "validation.text": "deve essere un testo non vuoto",
         "validation.nonNegative":
@@ -3961,11 +3536,51 @@
         "gen.fileNote":
           "Esporta il dataset in JSONL se possibile; anche JSON è supportato. Accetta esportazioni dell’actor Apify",
         "gen.fileNoteEnd": ", elenchi JSON e",
-        "release.change.ptIt":
-          "Interfaccia in portoghese europeo e italiano, con parità del catalogo.",
       }),
     });
     const MESSAGES = {
+      "release.servicesHeading": [
+        "Servicios externos",
+        "External services",
+        "Services externes",
+        "Externe Dienste",
+      ],
+      "release.apifyNotice": [
+        "Apify y el actor Compass Google Maps Reviews Scraper, mantenido por Apify, son servicios externos opcionales para uso empresarial. Utiliza tu propia cuenta y token. El código del actor no se distribuye con este software; sus condiciones y los derechos de terceros son independientes de PolyForm.",
+        "Apify and the Compass Google Maps Reviews Scraper actor, maintained by Apify, are optional external services for business use. Use your own account and token. The actor code is not distributed with this software; its terms and third-party rights are separate from PolyForm.",
+        "Apify et l’actor Compass Google Maps Reviews Scraper, maintenu par Apify, sont des services externes facultatifs à usage professionnel. Utilisez votre propre compte et jeton. Le code de l’actor n’est pas distribué avec ce logiciel ; ses conditions et les droits des tiers sont distincts de PolyForm.",
+        "Apify und der von Apify gepflegte Actor Compass Google Maps Reviews Scraper sind optionale externe Dienste für die geschäftliche Nutzung. Verwenden Sie Ihr eigenes Konto und Token. Der Actor-Code wird nicht mit dieser Software verbreitet; seine Bedingungen und Rechte Dritter sind von PolyForm unabhängig.",
+      ],
+      "release.googleNotice": [
+        "Google Maps es la fuente de las reseñas. Esta aplicación es independiente y no está afiliada ni respaldada por Google. Sus términos restringen la descarga masiva directa o mediante terceros. Utilizar Apify no concede por sí solo derechos de extracción ni reutilización.",
+        "Google Maps is the review source. This application is independent and is not affiliated with or endorsed by Google. Its terms restrict bulk downloading directly or through third parties. Using Apify does not itself grant extraction or reuse rights.",
+        "Google Maps est la source des avis. Cette application est indépendante, sans affiliation ni approbation de Google. Ses conditions limitent le téléchargement en masse, directement ou par des tiers. Utiliser Apify ne confère pas en soi de droits d’extraction ou de réutilisation.",
+        "Google Maps ist die Quelle der Rezensionen. Diese Anwendung ist unabhängig und weder mit Google verbunden noch von Google unterstützt. Die Bedingungen beschränken Massendownloads direkt oder über Dritte. Die Nutzung von Apify gewährt an sich keine Rechte zur Extraktion oder Wiederverwendung.",
+      ],
+      "release.privacyHeading": [
+        "Privacidad",
+        "Privacy",
+        "Confidentialité",
+        "Datenschutz",
+      ],
+      "release.privacyNotice": [
+        "El procesamiento es local salvo adquisición externa solicitada expresamente. No se conservan el token de Apify ni los campos de nombre y perfil del reseñador; la adquisición solicita personalData=false. El texto, los identificadores y las estadísticas de comerciales pueden contener información personal. Protege los archivos exportados.",
+        "Processing is local except for explicitly requested external acquisition. The Apify token and reviewer name and profile fields are not retained; acquisition requests personalData=false. Text, identifiers and salesperson statistics may contain personal information. Protect exported files.",
+        "Le traitement est local sauf acquisition externe expressément demandée. Le jeton Apify et les champs de nom et de profil de l’auteur de l’avis ne sont pas conservés ; l’acquisition demande personalData=false. Le texte, les identifiants et les statistiques des commerciaux peuvent contenir des données personnelles. Protégez les fichiers exportés.",
+        "Die Verarbeitung erfolgt lokal, außer bei ausdrücklich angeforderter externer Beschaffung. Apify-Token sowie Namens- und Profilfelder der Rezensenten werden nicht gespeichert; die Beschaffung fordert personalData=false an. Texte, Kennungen und Mitarbeiterstatistiken können personenbezogene Daten enthalten. Schützen Sie exportierte Dateien.",
+      ],
+      "release.changelogLink": [
+        "Historial completo de cambios",
+        "Full changelog",
+        "Historique complet des modifications",
+        "Vollständiger Änderungsverlauf",
+      ],
+      "release.change.about": [
+        "Footer compacto y sección Acerca de con licencias, servicios externos, privacidad y novedades de la versión.",
+        "Compact footer and About section with licenses, external services, privacy and version highlights.",
+        "Pied de page compact et section À propos avec licences, services externes, confidentialité et nouveautés.",
+        "Kompakte Fußzeile und Info-Bereich mit Lizenzen, externen Diensten, Datenschutz und Versionsneuigkeiten.",
+      ],
       "release.softwareHeading": [
         "Licencia del software",
         "Software license",
@@ -3977,18 +3592,6 @@
         "Data sources and attributions",
         "Sources de données et attributions",
         "Datenquellen und Quellenangaben",
-      ],
-      "release.change.footerOrganization": [
-        "Organización de las licencias y atribuciones en los pies del generador y dashboard.",
-        "Organized licenses and attributions in the generator and dashboard footers.",
-        "Organisation des licences et attributions dans les pieds de page du générateur et du tableau de bord.",
-        "Lizenzen und Quellenangaben in den Fußzeilen von Generator und Dashboard neu geordnet.",
-      ],
-      "release.change.regionalLocales": [
-        "Interfaz en valenciano, catalán, euskera y gallego, con paridad de catálogo.",
-        "Interface in Valencian, Catalan, Basque and Galician, with full catalogue coverage.",
-        "Interface en valencien, catalan, basque et galicien, avec parité du catalogue.",
-        "Oberfläche auf Valencianisch, Katalanisch, Baskisch und Galicisch mit vollständigem Katalog.",
       ],
       "identity.omitted": [
         "Se han omitido {count} filas sin identificador original verificable. No se computan; cobertura no verificada.",
@@ -4008,107 +3611,11 @@
         "La capture ne contient aucun avis avec un identifiant d’origine ; aucune modification n’est appliquée.",
         "Die Erfassung enthält keine Rezensionen mit Original-ID; es werden keine Änderungen vorgenommen.",
       ],
-      "release.change.originalReviewIds": [
-        "Identificadores originales obligatorios para nuevas reseñas; conservación de copias antiguas con identidad no verificada.",
-        "Original IDs required for new reviews; older backups with unverified identity are preserved.",
-        "Identifiants d’origine obligatoires pour les nouveaux avis ; conservation des anciennes sauvegardes à identité non vérifiée.",
-        "Original-IDs für neue Rezensionen erforderlich; ältere Sicherungen mit nicht verifizierter Identität bleiben erhalten.",
-      ],
-      "release.change.commercialOccurrences": [
-        "Coincidencia de aliases configurados con sus separadores y atribución conservadora en listas y traducciones.",
-        "Configured aliases match their separators, with conservative attribution in lists and translations.",
-        "Respect des séparateurs des alias configurés et attribution prudente dans les listes et les traductions.",
-        "Konfigurierte Aliasse berücksichtigen ihre Trennzeichen. Zuordnungen in Listen und Übersetzungen erfolgen zurückhaltend.",
-      ],
-      "release.change.explicitServiceAttribution": [
-        "Autodetección ante atribuciones explícitas mediante atención recibida por parte de una persona.",
-        "Automatic detection of explicit mentions of the person who provided service.",
-        "Détection automatique des mentions explicites de la personne ayant assuré le service.",
-        "Automatische Erkennung ausdrücklicher Nennungen der Person, die den Service erbracht hat.",
-      ],
-      "release.change.observedComparison": [
-        "Comparativas de datos disponibles tras actualización parcial, sin ocultar la incertidumbre de cobertura.",
-        "Comparisons of available data after partial updates, retaining the coverage warning.",
-        "Comparaisons des données disponibles après une mise à jour partielle, avec maintien de l’avertissement de couverture.",
-        "Vergleiche verfügbarer Daten nach Teilaktualisierungen bei weiterhin sichtbarem Abdeckungshinweis.",
-      ],
-      "release.change.noncommercialLicense": [
-        "Licencia del software PolyForm Noncommercial 1.0.0; licencias de datos independientes conservadas.",
-        "Software license PolyForm Noncommercial 1.0.0; independent data licenses preserved.",
-        "Licence du logiciel PolyForm Noncommercial 1.0.0 ; licences de données indépendantes conservées.",
-        "Softwarelizenz PolyForm Noncommercial 1.0.0; unabhängige Datenlizenzen bleiben erhalten.",
-      ],
-      "release.change.cspHashes": [
-        "Política CSP con hashes SHA-256 para scripts y bloqueo de manejadores inline en ambos HTML autónomos.",
-        "CSP policy with SHA-256 script hashes and inline handler blocking in both standalone HTML files.",
-        "Politique CSP avec hachages SHA-256 pour les scripts et blocage des gestionnaires inline dans les deux HTML autonomes.",
-        "CSP-Richtlinie mit SHA-256-Skript-Hashes und Blockierung von Inline-Handlern in beiden eigenständigen HTML-Dateien.",
-      ],
-      "release.change.madridCalendar": [
-        "Fechas analíticas en Europe/Madrid y aviso al comparar un mes en curso con el anterior completo.",
-        "Analytics dates in Europe/Madrid and a notice when comparing month to date with the full previous month.",
-        "Dates d’analyse en Europe/Madrid et indication lors de la comparaison du mois en cours avec le mois précédent complet.",
-        "Analysedaten in Europe/Madrid und Hinweis beim Vergleich des laufenden Monats mit dem vollständigen Vormonat.",
-      ],
-      "release.change.nameFallbackAudit": [
-        "Autodetección comercial más precisa ante homógrafos, marcas y expresiones comunes.",
-        "More accurate staff detection around homographs, brands and common expressions.",
-        "Détection automatique du personnel plus précise face aux homographes, aux marques et aux expressions courantes.",
-        "Genauere automatische Mitarbeitererkennung bei Homografen, Marken und gängigen Ausdrücken.",
-      ],
-      "release.change.accessibleCorrections": [
-        "Controles de corrección plegables, campos identificados y foco conservado al editar reseñas y comerciales.",
-        "Collapsible correction controls, identified fields and preserved focus when editing reviews and staff.",
-        "Commandes de correction repliables, champs identifiés et maintien du focus lors de la modification des avis et des commerciaux.",
-        "Einklappbare Korrektursteuerung, gekennzeichnete Felder und erhaltener Fokus beim Bearbeiten von Rezensionen und Mitarbeitern.",
-      ],
-      "release.change.uiPolish": [
-        "Indicadores ordenados por resultados, atribución y contexto Google; mejoras de legibilidad y navegación sin cambios de cálculo.",
-        "Indicators grouped by results, attribution and Google context; readability and navigation improved without calculation changes.",
-        "Indicateurs regroupés par résultats, attribution et contexte Google ; lisibilité et navigation améliorées sans modifier les calculs.",
-        "Kennzahlen nach Ergebnissen, Zuordnung und Google-Kontext gruppiert; bessere Lesbarkeit und Navigation ohne geänderte Berechnungen.",
-      ],
-      "release.change.internalCleanup": [
-        "Limpieza de rutas internas heredadas y validaciones compartidas de identificadores y fechas, sin cambios de comportamiento.",
-        "Legacy internal paths removed and identifier and date validation shared, with no behavior changes.",
-        "Suppression des chemins internes obsolètes et validation partagée des identifiants et des dates, sans changement de comportement.",
-        "Veraltete interne Pfade entfernt und Kennungs- und Datumsvalidierung vereinheitlicht, ohne Verhaltensänderungen.",
-      ],
-      "release.change.catalogVerification": [
-        "Procedencia de INE y Berlín verificada de nuevo; fecha de publicación del INE en la atribución.",
-        "INE and Berlin provenance rechecked; INE publication date in the attribution.",
-        "Provenance INE et Berlin revérifiée ; date de publication INE dans l’attribution.",
-        "Herkunft der INE- und Berliner Daten erneut geprüft; INE-Veröffentlichungsdatum in der Quellenangabe.",
-      ],
-      "release.change.internationalNames": [
-        "Piloto de nombres internacionales con contexto explícito y procedencia separada.",
-        "International name pilot with explicit context and separate provenance.",
-        "Pilote de prénoms internationaux avec contexte explicite et provenance distincte.",
-        "Pilot für internationale Vornamen mit explizitem Kontext und separater Herkunft.",
-      ],
       "release.berlinNamesCredit": [
         "Datos de nombres de Berlín, 2023; selección y normalización (60 candidatos, 41 nuevos habilitados en el piloto)",
         "Berlin name data, 2023; selection and normalization (60 candidates, 41 new enabled in the pilot)",
         "Données de prénoms de Berlin, 2023 ; sélection et normalisation (60 candidats, 41 nouveaux activés dans le pilote)",
         "Berliner Vornamensdaten, 2023; Auswahl und Normalisierung (60 Kandidaten, 41 neue im Pilot aktiviert)",
-      ],
-      "release.change.multilingualContext": [
-        "Contextos comerciales en seis idiomas con catálogo acreditado y textos separados.",
-        "Service contexts in six languages with a documented catalog and separate texts.",
-        "Contextes de service en six langues avec catalogue documenté et textes séparés.",
-        "Servicekontexte in sechs Sprachen mit dokumentiertem Katalog und getrennten Texten.",
-      ],
-      "release.change.editedMetadata": [
-        "Metadatos de edición de reseñas en seis idiomas; conservar fechas y textos originales.",
-        "Review edit metadata in six languages; original dates and texts preserved.",
-        "Métadonnées de modification des avis en six langues ; dates et textes originaux conservés.",
-        "Bearbeitungsmetadaten von Rezensionen in sechs Sprachen; ursprüngliche Daten und Texte bleiben erhalten.",
-      ],
-      "release.change.nameMinimization": [
-        "Minimización de nombres completos inferidos; conservar los aliases configurados.",
-        "Minimization of inferred full names; configured aliases preserved.",
-        "Minimisation des noms complets inférés ; alias configurés conservés.",
-        "Minimierung abgeleiteter vollständiger Namen; konfigurierte Aliasse bleiben erhalten.",
       ],
       "error.dashboardBytes": [
         "El historial del dashboard supera 64 MiB.",
@@ -4152,12 +3659,6 @@
         "La configuration dépasse 100 000 éléments.",
         "Die Konfiguration überschreitet 100000 Elemente.",
       ],
-      "release.change.historyLimits": [
-        "Límites acumulados del historial y estructura de configuración.",
-        "Cumulative history and configuration structure limits.",
-        "Limites cumulées de l’historique et de la structure de configuration.",
-        "Kumulative Verlaufs- und Konfigurationsstrukturlimits.",
-      ],
       "error.apiResponseLimit": [
         "Una respuesta de Apify supera 8 MiB.",
         "An Apify response exceeds 8 MiB.",
@@ -4175,12 +3676,6 @@
         "The Apify JSONL exceeds 32 MiB.",
         "Le JSONL Apify dépasse 32 MiB.",
         "Die Apify-JSONL-Datei überschreitet 32 MiB.",
-      ],
-      "release.change.apiLimits": [
-        "Lectura acotada de respuestas y tamaño acumulado de Apify.",
-        "Bounded response reading and cumulative Apify size.",
-        "Lecture bornée des réponses et taille cumulée Apify.",
-        "Begrenztes Lesen von Antworten und kumulierte Apify-Größe.",
       ],
       "error.limitReviewFile": [
         "La captura supera 32 MiB.",
@@ -4217,24 +3712,6 @@
         "The full backup exceeds 96 MiB.",
         "La sauvegarde complète dépasse 96 MiB.",
         "Die vollständige Sicherung überschreitet 96 MiB.",
-      ],
-      "release.change.localLimits": [
-        "Límites de tamaño y filas en importaciones locales y restauración.",
-        "Size and row limits for local imports and restoration.",
-        "Limites de taille et de lignes pour les imports locaux et la restauration.",
-        "Größen- und Zeilenlimits für lokale Importe und Wiederherstellung.",
-      ],
-      "release.change.ptIt": [
-        "Interfaz en portugués de Portugal e italiano, con paridad de catálogo.",
-        "Interface in European Portuguese and Italian, with catalogue parity.",
-        "Interface en portugais du Portugal et en italien, avec parité du catalogue.",
-        "Oberfläche auf europäischem Portugiesisch und Italienisch mit vollständigem Katalog.",
-      ],
-      "release.change.catalogReady": [
-        "Catálogo extensible preparado para nuevos idiomas, con control de paridad.",
-        "Extensible catalogue prepared for new languages, with parity checks.",
-        "Catalogue extensible préparé pour de nouvelles langues, avec contrôle de parité.",
-        "Erweiterbarer Katalog für neue Sprachen mit Vollständigkeitsprüfung vorbereitet.",
       ],
       "release.usage": [
         "Versión estable",
@@ -4277,156 +3754,6 @@
         "Could not generate the JPG.",
         "Impossible de générer le JPG.",
         "JPG konnte nicht erstellt werden.",
-      ],
-      "release.change.metadata": [
-        "Metadatos de versión, atribución y avisos JPG localizados.",
-        "Release metadata, attribution and JPG feedback localized.",
-        "Métadonnées de version, attribution et messages JPG localisés.",
-        "Versionsmetadaten, Quellenangaben und JPG-Meldungen lokalisiert.",
-      ],
-      "release.change.validation": [
-        "Errores parametrizados de configuración e importación localizados.",
-        "Parameterized settings and import errors localized.",
-        "Erreurs paramétrées de configuration et d’importation localisées.",
-        "Parametrisierte Konfigurations- und Importfehler lokalisiert.",
-      ],
-      "release.change.diagnostics": [
-        "Diagnósticos conocidos de adquisición, capturas y copias localizados.",
-        "Known acquisition, snapshot and backup diagnostics localized.",
-        "Diagnostics connus d’acquisition, de captures et de sauvegardes localisés.",
-        "Bekannte Diagnosen zu Erfassung, Aufnahmen und Sicherungen lokalisiert.",
-      ],
-      "release.change.generator": [
-        "Selección, resumen, descargas y restauración del generador localizados.",
-        "Generator selection, summary, downloads and restore localized.",
-        "Sélection, résumé, téléchargements et restauration du générateur localisés.",
-        "Auswahl, Übersicht, Downloads und Wiederherstellung des Generators lokalisiert.",
-      ],
-      "release.change.apiRedraw": [
-        "Mensajes de Apify actualizados al cambiar el idioma en ambos HTML.",
-        "Apify messages update when changing language in both HTML files.",
-        "Les messages Apify sont actualisés au changement de langue dans les deux fichiers HTML.",
-        "Apify-Meldungen werden beim Sprachwechsel in beiden HTML-Dateien aktualisiert.",
-      ],
-      "release.change.generatorApi": [
-        "Mensajes y resultados Apify del generador localizados.",
-        "Generator Apify messages and results localized.",
-        "Messages et résultats Apify du générateur localisés.",
-        "Apify-Meldungen und Ergebnisse des Generators lokalisiert.",
-      ],
-      "release.change.dashboardApi": [
-        "Mensajes de adquisición Apify del dashboard localizados.",
-        "Dashboard Apify acquisition messages localized.",
-        "Messages d’acquisition Apify du tableau de bord localisés.",
-        "Apify-Erfassungsmeldungen des Dashboards lokalisiert.",
-      ],
-      "release.change.preview": [
-        "Vistas previas, confirmaciones y exportaciones del dashboard localizadas.",
-        "Dashboard previews, confirmations and exports localized.",
-        "Aperçus, confirmations et exports du tableau de bord localisés.",
-        "Vorschauen, Bestätigungen und Exporte des Dashboards lokalisiert.",
-      ],
-      "release.change.capture": [
-        "Indicadores de captura y recuentos localizados al cambiar el idioma.",
-        "Snapshot indicators and counts localized when changing language.",
-        "Indicateurs de capture et comptages localisés au changement de langue.",
-        "Erfassungsindikatoren und Anzahlen beim Sprachwechsel lokalisiert.",
-      ],
-      "release.change.catalog": [
-        "Procedencia del catálogo de nombres documentada; cobertura preservada.",
-        "Name catalogue provenance documented; coverage preserved.",
-        "Provenance du catalogue de prénoms documentée ; couverture préservée.",
-        "Herkunft des Namenskatalogs dokumentiert; Abdeckung unverändert.",
-      ],
-      "release.change.license": [
-        "Histórico: la licencia PolyForm Small Business 1.0.0 se usó en una revisión anterior; esta versión usa PolyForm Noncommercial 1.0.0.",
-        "Historical: PolyForm Small Business 1.0.0 was used in an earlier revision; this version uses PolyForm Noncommercial 1.0.0.",
-        "Historique : la licence PolyForm Small Business 1.0.0 était utilisée dans une révision antérieure ; cette version utilise PolyForm Noncommercial 1.0.0.",
-        "Historisch: PolyForm Small Business 1.0.0 galt für eine frühere Revision; diese Version verwendet PolyForm Noncommercial 1.0.0.",
-      ],
-      "release.change.blue": [
-        "Tema azul neutro por defecto en nuevos dashboards; preferencias compatibles preservadas.",
-        "Neutral blue theme by default in new dashboards; compatible preferences preserved.",
-        "Thème bleu neutre par défaut dans les nouveaux tableaux de bord ; préférences compatibles préservées.",
-        "Neutrales blaues Standarddesign für neue Dashboards; kompatible Einstellungen bleiben erhalten.",
-      ],
-      "release.change.config": [
-        "Mensajes de configuración, asignación de comerciales y guardado localizados.",
-        "Settings, salesperson assignment and save messages localized.",
-        "Messages de configuration, d’affectation des conseillers et d’enregistrement localisés.",
-        "Meldungen zu Einstellungen, Personalzuordnung und Speichern lokalisiert.",
-      ],
-      "release.change.comparison": [
-        "Comparativas, fechas visibles y diagnósticos conocidos localizados sin alterar la analítica.",
-        "Comparisons, displayed dates and known diagnostics localized without changing analytics.",
-        "Comparaisons, dates affichées et diagnostics connus localisés sans modifier l’analyse.",
-        "Vergleiche, angezeigte Daten und bekannte Diagnosen ohne Änderung der Analyse lokalisiert.",
-      ],
-      "release.change.tables": [
-        "Tablas de reseñas y configuración, alertas y avisos de cobertura localizados.",
-        "Review and settings tables, alerts and coverage notices localized.",
-        "Tableaux des avis et de configuration, alertes et avis de couverture localisés.",
-        "Rezensions- und Einstellungstabellen, Warnungen und Abdeckungshinweise lokalisiert.",
-      ],
-      "release.change.ranking": [
-        "Ranking HTML y JPG localizados en cuatro idiomas (fase experimental).",
-        "HTML and JPG rankings localized in four languages (experimental phase).",
-        "Classement HTML et JPG localisé en quatre langues (phase expérimentale).",
-        "HTML- und JPG-Rangliste in vier Sprachen lokalisiert (experimentelle Phase).",
-      ],
-      "release.change.firstLocale": [
-        "Primera fase de idiomas offline: selectores, catálogo, textos estáticos y KPIs (experimental).",
-        "First offline language phase: selectors, catalogue, static texts and KPIs (experimental).",
-        "Première phase linguistique hors ligne : sélecteurs, catalogue, textes statiques et KPI (expérimentale).",
-        "Erste Offline-Sprachphase: Auswahlfelder, Katalog, statische Texte und KPIs (experimentell).",
-      ],
-      "release.change.themes": [
-        "Cinco temas visuales reutilizables para el dashboard y el ranking JPG.",
-        "Five reusable visual themes for the dashboard and JPG ranking.",
-        "Cinq thèmes visuels réutilisables pour le tableau de bord et le classement JPG.",
-        "Fünf wiederverwendbare Designs für das Dashboard und die JPG-Rangliste.",
-      ],
-      "release.change.identity": [
-        "Protección frente a identidades de reseña dudosas y snapshots contradictorios.",
-        "Protection against uncertain review identities and contradictory snapshots.",
-        "Protection contre les identités d’avis incertaines et les captures contradictoires.",
-        "Schutz vor unsicheren Rezensionsidentitäten und widersprüchlichen Erfassungen.",
-      ],
-      "release.change.version": [
-        "Información de versión y compilación integrada en el dashboard.",
-        "Version and build information integrated into the dashboard.",
-        "Informations de version et de compilation intégrées au tableau de bord.",
-        "Versions- und Build-Informationen in das Dashboard integriert.",
-      ],
-      "release.change.links": [
-        "Enlaces individuales a Google y diagnóstico de posibles ausencias.",
-        "Individual Google links and possible absence diagnostics.",
-        "Liens Google individuels et diagnostic des absences possibles.",
-        "Einzelne Google-Links und Diagnose möglicherweise fehlender Rezensionen.",
-      ],
-      "release.change.incremental": [
-        "Actualización incremental por ID sin perder las reseñas anteriores.",
-        "Incremental update by ID without losing earlier reviews.",
-        "Mise à jour incrémentale par ID sans perdre les avis antérieurs.",
-        "Inkrementelle Aktualisierung nach ID ohne Verlust früherer Rezensionen.",
-      ],
-      "release.change.history": [
-        "Importación múltiple de históricos y copia completa JSON restaurable.",
-        "Multiple history imports and restorable full JSON backup.",
-        "Importation de plusieurs historiques et sauvegarde JSON complète restaurable.",
-        "Mehrfachimport des Verlaufs und wiederherstellbare vollständige JSON-Sicherung.",
-      ],
-      "release.change.merge": [
-        "Grupos comerciales fusionados: ignorar y reactivar conservando aliases.",
-        "Merged salesperson groups: ignore and reactivate while preserving aliases.",
-        "Groupes de conseillers fusionnés : ignorer et réactiver en conservant les alias.",
-        "Zusammengeführte Mitarbeitergruppen: ignorieren und reaktivieren, Aliase bleiben erhalten.",
-      ],
-      "release.change.apify": [
-        "Actualización Apify autorizada, recuperación de capturas y guardado HTML autónomo.",
-        "Authorized Apify updates, snapshot recovery and self-contained HTML saving.",
-        "Mises à jour Apify autorisées, récupération des captures et enregistrement HTML autonome.",
-        "Autorisierte Apify-Aktualisierungen, Erfassungswiederherstellung und autonomes HTML-Speichern.",
       ],
       "validation.object": [
         "debe ser un objeto",
@@ -6431,7 +5758,7 @@
         "Actualiser les données",
         "Daten aktualisieren",
       ],
-      info: ["Información", "Information", "Informations", "Informationen"],
+      info: ["Acerca de", "About", "À propos", "Über"],
       "dash.storeSummary": [
         "Resumen de tienda",
         "Store summary",
@@ -7394,10 +6721,15 @@
     }
 
     function releaseFooter(value, metadata) {
-      const usage =
-        metadata.usageLabel === t("es-ES", "release.usage")
-          ? t(value, "release.usage")
-          : metadata.usageLabel;
+      const candidate = /^Candidato (v\d+\.\d+\.\d+)$/.exec(
+        metadata.usageLabel,
+      );
+      let usage = metadata.usageLabel;
+      if (candidate) {
+        usage = t(value, "release.candidate", { version: candidate[1] });
+      } else if (usage === t("es-ES", "release.usage")) {
+        usage = t(value, "release.usage");
+      }
       return [
         metadata.appName,
         "v" + metadata.version,
