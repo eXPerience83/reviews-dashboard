@@ -159,6 +159,11 @@ try {
  async function verifyMetrics(count,ana,pablo){await setAll();await check(count,ana,pablo);}
  phase="demo generation and wrong configuration rejection";
  await navigate(gen);assert.equal(await js("return ReleaseMetadata.METADATA.fingerprint"),fingerprint);
+ phase="local logo raster decoding";
+ const raster=await call("POST","/execute/async",{script:"const done=arguments[arguments.length-1];(async()=>{const c=document.createElement('canvas');c.width=800;c.height=400;const ctx=c.getContext('2d');ctx.fillStyle='#336699';ctx.fillRect(0,0,800,400);const result=[];for(const type of ['image/png','image/jpeg']){const blob=await new Promise(r=>c.toBlob(r,type));const url=await ConfigCodec.normalizeLogoFile(blob);const decoded=await ConfigCodec.decodeLogoDataUrl(url);result.push({type,width:decoded?.width,height:decoded?.height,png:url.startsWith('data:image/png;base64,')});}let rejected=false;try{await ConfigCodec.normalizeLogoFile(new Blob(['<svg>'+ ' '.repeat(30)],{type:'image/png'}));}catch{rejected=true;}done({result,rejected});})().catch(e=>done({error:String(e)}));",args:[]});
+ assert.deepEqual(raster,{result:[{type:"image/png",width:512,height:256,png:true},{type:"image/jpeg",width:512,height:256,png:true}],rejected:true});
+ console.log("LOGO_RASTER_DECODE_PASS");
+ phase="demo generation and wrong configuration rejection";
  for(const entry of regional){
    await select("#generator-locale",entry.tag);
    assert(await js("return document.documentElement.lang===arguments[0]&&DashboardI18n.formatLocale(arguments[0])===arguments[1]",entry.tag,entry.numberSupported&&entry.dateSupported?entry.tag:"es-ES"));
