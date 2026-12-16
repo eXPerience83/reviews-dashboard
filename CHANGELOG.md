@@ -1,5 +1,10 @@
 # Changelog
 
+## En desarrollo — v0.3.0
+
+- Footer compacto y sección Acerca de en ambos HTML, con licencias y atribuciones completas, servicios externos, privacidad y novedades de la versión disponibles offline (#88). El historial completo se consulta en este documento. No implica publicación ni cambio de licencia.
+- [Notas históricas de desarrollo hasta r58](https://github.com/eXPerience83/reviews-dashboard/blob/1040955b80083ec15275909ef2e8e178150d87b5/app/assets/releaseMetadata.js), conservadas en la revisión anterior del repositorio.
+
 ## v0.2.6 — organización de licencias y atribuciones
 
 - Pies del generador y dashboard con secciones separadas de licencia del software y fuentes de datos, encabezados localizados en diez idiomas y disposición adaptable a pantallas estrechas (#82/#84).
