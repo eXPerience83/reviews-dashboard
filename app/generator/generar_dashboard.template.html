@@ -153,7 +153,7 @@
         <input id="logo-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
         <p class="hint" data-i18n="logo.help">PNG o JPEG, hasta 2 MiB y 2048 × 2048 px. Usa imágenes autorizadas. El logo viaja con los archivos exportados.</p>
         <canvas id="logo-preview" class="logo-preview" aria-hidden="true" hidden></canvas>
-        <button id="logo-remove" type="button" disabled data-i18n="logo.remove">Quitar logotipo</button>
+        <button id="logo-remove" type="button" hidden disabled data-i18n="logo.remove">Quitar logotipo</button>
         <p id="logo-status" class="hint" role="status"></p>
       </div>
       <p id="error-message" class="error" role="alert"></p>
@@ -299,6 +299,7 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
       const busy = apiBusy || apiCancelling || reviewLoading || configLoading;
       document.getElementById("logo-controls").hidden = !enabled;
       logoInput.disabled = !enabled || busy;
+      logoRemove.hidden = !canvas;
       logoRemove.disabled = !canvas || busy;
       logoPreview.hidden = !canvas;
       logoPreview.width = canvas?.width || 1;
@@ -334,10 +335,12 @@ Required Notice: Copyright (c) 2026 Roberto Ribes (https://github.com/eXPerience
     function removeLogo() {
       const storeId = state.selection?.selected_store_id;
       if (!storeId || logoRemove.disabled) return;
+      const restoreFocus = document.activeElement === logoRemove;
       logoOverride = { storeId, value: undefined, canvas: null };
       logoInvalid = false;
       setDownloadFeedback("");
       renderLogo();
+      if (restoreFocus) logoInput.focus();
     }
 
     async function verifyPortableLogo(config) {

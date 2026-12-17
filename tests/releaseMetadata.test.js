@@ -9,7 +9,7 @@ const StoreGenerator = require("../app/assets/storeGenerator.js");
 const pkg = require("../package.json");
 
 const EXPECTED_FOOTER =
-  "Dashboard Reseñas Google · v0.3.0 · 2026.12.17-r61 · Roberto Ribes, 2026 · Versión estable";
+  "Dashboard Reseñas Google · v0.3.0 · 2026.12.17-r62 · Roberto Ribes, 2026 · Versión estable";
 
 test("metadata version matches package.json", () => {
   assert.equal(ReleaseMetadata.METADATA.version, pkg.version);

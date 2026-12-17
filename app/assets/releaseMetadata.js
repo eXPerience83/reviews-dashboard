@@ -13,7 +13,7 @@
       appName: "Dashboard Reseñas Google",
       version: "0.3.0",
       channel: "Versión estable",
-      revision: "2026.12.17-r61",
+      revision: "2026.12.17-r62",
       fingerprint: "__BUILD_FINGERPRINT__",
       changes: Object.freeze([
         "Footer compacto y sección Acerca de con licencias, servicios externos, privacidad y novedades de la versión.",
