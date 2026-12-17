@@ -71,6 +71,7 @@ export const APPROVED_BINARY_IMAGE_PATHS = new Set([
   "docs/images/dashboard-config.webp",
   "docs/images/dashboard-update.webp",
   "docs/images/generator-restore.webp",
+  "docs/images/dashboard-about.webp",
 ]);
 
 function git(args, cwd = process.cwd()) {

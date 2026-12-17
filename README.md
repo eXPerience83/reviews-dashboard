@@ -17,7 +17,7 @@ El flujo manual funciona sin conexión, servidor, instalación, Node, Python, CD
 
 En el dashboard, abre **Actualizar datos** e importa JSONL/JSON de la misma tienda, o utiliza Apify opcionalmente con conexión a internet, tu token y tu cuenta. Obtener reseñas requiere consentimiento y límite en USD; Recuperar resultados usa un Run ID anterior sin iniciar otra extracción. Revisa la vista previa y pulsa Aplicar actualización, después Guarda el dashboard actualizado. Una captura parcial no confirma desapariciones ni elimina automáticamente las reseñas anteriores. El token no se guarda. Cerrar el HTML no cancela una ejecución remota. Para reemplazar manualmente el archivo anterior, activa la pregunta de ubicación de descarga en Chrome.
 
-El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La [versión estable v0.2.0](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.0) está publicada y aceptada en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12). La [versión estable v0.2.5](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.5) se publicó el 15/12/2026. La [versión estable v0.2.6](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.6) se publicó el 16/12/2026 con los pies de licencias y atribuciones reorganizados (#82/#84). La versión v0.3.0 se está preparando, con footer compacto, Acerca de y logotipo local opcional, según el [roadmap](docs/ROADMAP.md); consultar la [página de releases](https://github.com/eXPerience83/reviews-dashboard/releases) para descargar únicamente versiones efectivamente publicadas.
+El candidato r52 superó las comprobaciones de aceptación de [#2](https://github.com/eXPerience83/reviews-dashboard/issues/2) y [#10](https://github.com/eXPerience83/reviews-dashboard/issues/10). La [versión estable v0.2.0](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.0) está publicada y aceptada en [#12](https://github.com/eXPerience83/reviews-dashboard/issues/12). La [versión estable v0.2.5](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.5) se publicó el 15/12/2026. La [versión estable v0.2.6](https://github.com/eXPerience83/reviews-dashboard/releases/tag/v0.2.6) se publicó el 16/12/2026 con los pies de licencias y atribuciones reorganizados (#82/#84). La versión v0.3.0 (r62) está validada técnicamente, con footer compacto, Acerca de y logotipo local opcional; publicación pendiente, según el [roadmap](docs/ROADMAP.md); consultar la [página de releases](https://github.com/eXPerience83/reviews-dashboard/releases) para descargar únicamente versiones efectivamente publicadas.
 
 ### Manuales de usuario
 
@@ -32,13 +32,13 @@ El candidato r52 superó las comprobaciones de aceptación de [#2](https://githu
 - [Euskara — erabiltzailearen eskuliburua](docs/manual/EU.md)
 - [Galego — manual de usuario](docs/manual/GL.md)
 
-Documentación de v0.2.6 publicada, con diez idiomas de interfaz. La versión v0.2.5 (r56, #13/#52) está publicada; r57 reorganizó los pies de licencias y atribuciones y r58 corresponde a v0.2.6 estable. Las pruebas de referencia de los seis idiomas originales están registradas en #10; la revisión de los nuevos idiomas se gestiona en #52. No equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
+Documentación actualizada para v0.3.0 (r62), con diez idiomas de interfaz. La versión v0.2.5 (r56, #13/#52) está publicada; r57 reorganizó los pies de licencias y atribuciones y r58 corresponde a v0.2.6 estable. Las pruebas de referencia de los seis idiomas originales están registradas en #10; la revisión de los nuevos idiomas se gestiona en #52. No equivalen a revisión lingüística nativa exhaustiva ni a validar todas las instalaciones de Chrome.
 
 ### Demo ficticia sin Apify
 
 Prueba el flujo offline con la [demo reproducible y sus resultados esperados](docs/demo/README.md). Descarga el JSONL y la configuración de ejemplo por separado. Selecciona Todo el rango importado para comprobar sus fechas fijas. No contiene datos reales ni requiere una cuenta de Apify.
 
-#### Capturas de la demo ficticia (candidato v0.2.0, r51 · huella `f5e0d64634fe24bb`)
+#### Capturas de la demo ficticia (v0.3.0, r62 · huella `2b48fd7501770f34`)
 
 | Generador y selección | Resumen y KPIs |
 | --- | --- |
@@ -46,7 +46,14 @@ Prueba el flujo offline con la [demo reproducible y sus resultados esperados](do
 
 | Ranking comercial | Exportación JPG |
 | --- | --- |
-| ![Ranking comercial](docs/images/dashboard-ranking.webp) | ![Exportación JPG del ranking](docs/images/ranking-export-jpg.webp) |
+| ![Ranking comercial](docs/images/dashboard-ranking.webp) | ![Exportación JPG del ranking con logotipo ficticio opcional](docs/images/ranking-export-jpg.webp) |
+
+<details>
+<summary>Acerca de: versión, licencias, fuentes y privacidad</summary>
+
+![Acerca de del dashboard ficticio](docs/images/dashboard-about.webp)
+
+</details>
 
 ## Funcionalidad MVP
 
