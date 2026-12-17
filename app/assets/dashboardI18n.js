@@ -6803,6 +6803,7 @@
       return [
         metadata.appName,
         "v" + metadata.version,
+        metadata.revision,
         metadata.authorLine,
         usage,
       ].join(" · ");
