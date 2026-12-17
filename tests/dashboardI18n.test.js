@@ -426,10 +426,7 @@ test("release metadata is localized without changing attribution or identity", (
     const info = I18n.releaseInfo(locale, METADATA, fingerprint);
     assert.equal(info.changes.length, METADATA.changes.length);
     assert.equal(info.fingerprint, fingerprint);
-    assert.equal(
-      info.channel,
-      I18n.t(locale, "release.usage"),
-    );
+    assert.equal(info.channel, I18n.t(locale, "release.usage"));
     assert.ok(info.footer.includes(METADATA.revision));
     assert.ok(info.footer.includes(METADATA.authorLine));
     for (const [index, change] of METADATA.changes.entries()) {
