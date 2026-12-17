@@ -1,9 +1,10 @@
 # Changelog
 
-## En desarrollo — v0.3.0
+## v0.3.0 — preparación de la versión estable
 
-- Footer compacto y sección Acerca de en ambos HTML, con licencias y atribuciones completas, servicios externos, privacidad y novedades de la versión disponibles offline (#88). El historial completo se consulta en este documento. No implica publicación ni cambio de licencia.
+- Footer compacto y sección Acerca de en ambos HTML, con licencias y atribuciones completas, servicios externos, privacidad y novedades de la versión disponibles offline (#88). El historial completo se consulta en este documento. El footer incluye versión y revisión. Sin cambio de licencia.
 - Logotipo local opcional por tienda en generador, dashboard y ranking JPG; PNG/JPEG normalizados, vista previa, reemplazo y eliminación, configuración portable y aislamiento entre tiendas (#89).
+- Consolidación del workflow manual Release (#87), con validación optativa mediante `dry_run=true`, colas separadas y publicación manual. Sin cambios de analítica ni nuevas dependencias de ejecución.
 - [Notas históricas de desarrollo hasta r58](https://github.com/eXPerience83/reviews-dashboard/blob/1040955b80083ec15275909ef2e8e178150d87b5/app/assets/releaseMetadata.js), conservadas en la revisión anterior del repositorio.
 
 ## v0.2.6 — organización de licencias y atribuciones
