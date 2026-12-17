@@ -43,6 +43,7 @@ exports/
 !docs/images/dashboard-config.webp
 !docs/images/dashboard-update.webp
 !docs/images/generator-restore.webp
+!docs/images/dashboard-about.webp
 
 # CSV (except test fixtures)
 *.csv
