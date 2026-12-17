@@ -176,12 +176,17 @@ try {
  await file("#config-file",wrong);await wait(async()=>!(await ready("#generate-button")),"wrong config blocked");
  await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"correct config");
  phase="generator local logo upload and reset";
+ assert(await js("const e=document.querySelector('#logo-remove');return e.hidden&&e.disabled&&getComputedStyle(e).display==='none'"),"remove control hidden without logo");
  const logoFile=path.join(tmp,"synthetic-logo.png");
  await fs.writeFile(logoFile,Buffer.from("iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAIAAAD4YuoOAAAAIElEQVR4nGM87NDAQEvARFPTRy0YtWDUglELRi2gEgAAjwQBo+YyD88AAAAASUVORK5CYII=","base64"));
  await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"logo preview");
  assert(await js("return !document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-preview').width===32&&document.querySelector('#logo-preview').height===16"));
+ assert(await js("const e=document.querySelector('#logo-remove');return !e.hidden&&!e.disabled&&getComputedStyle(e).display!=='none'"),"remove control visible with logo");
  const branded=await download(()=>click("#generate-button"),".html");assert((await embedded(branded)).config.logo_data_url.startsWith("data:image/png;base64,"));
- await click("#logo-remove");assert(await js("return document.querySelector('#logo-preview').hidden"));
+ await js("document.querySelector('#logo-remove').focus()");await click("#logo-remove");assert(await js("const e=document.querySelector('#logo-remove');return document.querySelector('#logo-preview').hidden&&e.hidden&&e.disabled&&getComputedStyle(e).display==='none'&&document.activeElement===document.querySelector('#logo-file')"),"remove hides control and returns focus to file input");
+ const brandedConfig=path.join(tmp,"branded-generator-config.json");await fs.writeFile(brandedConfig,JSON.stringify((await embedded(branded)).config));
+ await file("#config-file",brandedConfig);await wait(()=>ready("#logo-remove"),"imported logo control ready");assert(await js("const e=document.querySelector('#logo-remove');return !e.hidden&&getComputedStyle(e).display!=='none'"));
+ await file("#config-file",demo("config.json"));await wait(()=>ready("#generate-button"),"unbranded config restored");assert(await js("const e=document.querySelector('#logo-remove');return e.hidden&&e.disabled&&getComputedStyle(e).display==='none'"));
  phase="demo generation and wrong configuration rejection";
  await logCheck();
  const initial=await download(()=>click("#generate-button"),".html");assertPayload(await embedded(initial),7);assert.equal((await embedded(initial)).config.logo_data_url,undefined);
@@ -221,7 +226,7 @@ try {
  await file("#logo-file",logoFile);await wait(()=>ready("#logo-remove"),"first store logo preview");
  const isolatedA=await download(()=>click("#generate-button"),".html");assert((await embedded(isolatedA)).config.logo_data_url);
  await select("#store-selector","placeId:demo-fictional-place-id");await wait(()=>ready("#generate-button"),"stable store selected");
- assert(await js("return document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-remove').disabled"),"logo draft cleared when store key changes");
+ assert(await js("return document.querySelector('#logo-preview').hidden&&document.querySelector('#logo-remove').hidden&&document.querySelector('#logo-remove').disabled"),"logo draft cleared when store key changes");
  const isolatedB=await download(()=>click("#generate-button"),".html");const bPayload=await embedded(isolatedB);assert.equal(bPayload.store.placeId,"demo-fictional-place-id");assert.equal(bPayload.config.logo_data_url,undefined);
  await select("#store-selector","id:demo-shared-local-id");assert(await js("return document.querySelector('#logo-preview').hidden"),"old logo draft not revived");
  console.log("LOGO_STORE_ISOLATION_PASS");
