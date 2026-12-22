@@ -15,23 +15,53 @@
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
-      "description": "Require 72-hour maturity for ordinary npm and PyPI version proposals",
+      "description": "Require 72-hour maturity for supported ordinary version proposals",
       "matchDatasources": [
         "npm",
-        "pypi"
+        "pypi",
+        "github-tags",
+        "github-digest",
+        "github-releases",
+        "node-version",
+        "golang-version",
+        "github-runners"
       ],
       "minimumReleaseAge": "3 days",
       "minimumReleaseAgeBehaviour": "timestamp-required",
       "internalChecksFilter": "strict"
     },
     {
-      "description": "Keep lockfile maintenance reviewable; the package manager resolves transitive versions",
+      "description": "Let npm resolve lock maintenance with its configured maturity cutoff",
+      "matchManagers": [
+        "npm"
+      ],
       "matchUpdateTypes": [
-        "lockFileMaintenance",
-        "lockfileUpdate",
-        "rollback"
+        "lockFileMaintenance"
       ],
       "minimumReleaseAge": null
     }
-  ]
+  ],
+  "timezone": "Europe/Madrid",
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "updateNotScheduled": false,
+  "prConcurrentLimit": 3,
+  "constraints": {
+    "npm": "^11.21.3"
+  },
+  "lockFileMaintenance": {
+    "schedule": [
+      "* 0-5 * * 1"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [],
+    "minimumReleaseAge": null,
+    "automerge": false
+  },
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  }
 }
