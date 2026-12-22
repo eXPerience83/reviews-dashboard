@@ -48,7 +48,7 @@
   "updateNotScheduled": false,
   "prConcurrentLimit": 3,
   "constraints": {
-    "npm": "^11.21.3"
+    "npm": "^12.0.0"
   },
   "lockFileMaintenance": {
     "schedule": [
