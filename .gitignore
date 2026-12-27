@@ -1,5 +1,8 @@
 # Environment
 .env
+.env.*
+*.env
+.envrc
 
 # OS
 .DS_Store
@@ -49,7 +52,7 @@ exports/
 *.csv
 !tests/fixtures/*.csv
 
-# JSON/JSONL (except test fixtures)
+# JSON/JSONL (test fixtures and approved project files)
 *.json
 *.jsonl
 !tests/fixtures/*.jsonl
@@ -57,6 +60,13 @@ exports/
 !package.json
 !package-lock.json
 !biome.json
+!/.htmlvalidate.json
+!/renovate.json
+!/docs/catalogs/berlin-2023-candidate.json
+!/docs/demo/config.json
+!/docs/demo/history.jsonl
+!/docs/demo/reviews.jsonl
+!/docs/demo/update.jsonl
 
 # Real store configs — never version these
 config/stores.yml
