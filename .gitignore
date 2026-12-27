@@ -1,9 +1,3 @@
-# Environment
-.env
-.env.*
-*.env
-.envrc
-
 # OS
 .DS_Store
 
@@ -80,3 +74,9 @@ config/config-sync-report.yml
 !config/examples/
 !config/examples/*.yml
 !config/examples/*.json
+
+# Environment (takes precedence over fixture and example exceptions)
+.env
+.env.*
+*.env
+.envrc
